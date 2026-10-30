@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "path": "agent/src/authorization/action-manifest.mjs",
+      "bytes": 9848,
+      "sha256": "ed5bc5b44a982ce5ccfb75feda77d182cef07afbb3ed6fb4b8e53f129faacff5"
+    },
+    {
+      "path": "agent/src/authorization/data-inspection-command.mjs",
+      "bytes": 6049,
+      "sha256": "59b241ab4b258d1610f57284a35d903eb65cd7a3b1eac491899e73d756625604"
+    },
+    {
+      "path": "agent/src/authorization/decision-engine.mjs",
+      "bytes": 7539,
+      "sha256": "7169212b01f61a40f15eb30a96979d5a2573c0586926a6f195bfeaa503951b1d"
+    },
+    {
+      "path": "agent/src/authorization/direct-process-classification.mjs",
+      "bytes": 3807,
+      "sha256": "100c0135c37eec7e8220fa3b8a87329a2fd57974a3fcc442cf6d17c1f5801c41"
+    },
+    {
+      "path": "agent/src/authorization/effective-config.mjs",
+      "bytes": 2243,
+      "sha256": "3fe9a48121ba7fde450331ad64f1dcd43cfc8f08c3fb27b8dcd28b128d646742"
+    },
+    {
+      "path": "agent/src/authorization/policy-gate.mjs",
+      "bytes": 2809,
+      "sha256": "ea8d5d6615d7144017c506f24d4e2f900d21c35c4d1d8a9d039e696591bc91eb"
+    },
+    {
+      "path": "agent/src/authorization/target-registry.mjs",
+      "bytes": 9486,
+      "sha256": "848d1df2e393316bc08357bfe24e975590173c9f15920dc7b4d023c0128029e9"
+    },
+    {
+      "path": "agent/src/browser/sessions.mjs",
+      "bytes": 47821,
+      "sha256": "a1b93fe32e67323c46ae27dc3ffc11cf4f4722cb36df3de19d4cf24fc261aef2"
+    },
+    {
+      "path": "agent/src/native-ui.mjs",
+      "bytes": 1669,
+      "sha256": "b0d95856def5e6444c8e2b2b7162ee2a9994feafaabae6d03e4491517d7debaf"
+    },
+    {
+      "path": "agent/src/policy.mjs",
+      "bytes": 23772,
+      "sha256": "6727f4b3bbd61392f3c30f9b34bb56d2491da8c05c59e93916ed9d91b5518b11"
+    },
+    {
+      "path": "agent/src/registry.mjs",
+      "bytes": 63695,
+      "sha256": "3dc60f13e87e3cc4d7e998b6824c3620e08e4ee9e6eeb966c3981b9870224406"
+    },
+    {
+      "path": "agent/src/runtime.mjs",
+      "bytes": 44874,
+      "sha256": "0ef5ccd3f48998884d7312b785029d4415293921308dc66098c77a1fadd32885"
+    },
+    {
+      "path": "agent/src/sensitive-surface.mjs",
+      "bytes": 6792,
+      "sha256": "9c3b5c37e7384976a105793874a47fe85271c9c9a8268f7d81c87426e0cb0e5c"
+    },
+    {
+      "path": "agent/src/tools/browser.mjs",
+      "bytes": 10561,
+      "sha256": "95d5518da0abd06953d34dfe863bdcb0c8be3d6c7f96fe1a7e3a71c9e3164a95"
+    },
+    {
+      "path": "agent/src/updates/native-paths.mjs",
+      "bytes": 3031,
+      "sha256": "16054c2c39bc97e05d6dad1ae540d2aad35bf609640a2a7ddb331437bc44cbb2"
+    },
+    {
+      "path": "agent/src/tools/system-dialogs.mjs",
+      "bytes": 2895,
+      "sha256": "2693ce2ac307f18d13d94c6c8c1e3751e5703bafaf24f78b58cd5bf64d64cc1e"
+    },
+    {
+      "path": "agent/src/documents/isolated-runtime.mjs",
+      "bytes": 3202,
+      "sha256": "fd25f4dd427f5f15c22a550d5c713be410b71b669c1632f1596f44710e8eb156"
+    }
+  ],
+  "node": "v26.7.0"
+}

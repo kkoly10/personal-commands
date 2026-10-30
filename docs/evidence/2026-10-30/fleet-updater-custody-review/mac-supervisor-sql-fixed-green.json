@@ -1,0 +1,185 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27391,
+  "args": [
+    "--test",
+    "cloud/connection/tests/fleet-releases-postgres.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "▶ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "  ✔ tables are inaccessible and both transport and exact bound owner are required (48.62925ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "  ✔ owner publication is immutable and a lost reply can be reconciled without a new release (76.286125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "  ✔ existing/offline fleet is assigned one source and Linux is explicitly unsupported (26.126708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "  ✔ feed authenticates exact device/session, future enrollment and exact audience (118.433625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "  ✔ reports enforce durable identity, monotonic current-session counters and observed active equality (208.272958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "  ✔ concurrent expiry catch-up renews one global sequence and leaves earlier offers immutable (181.364583ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (1593.574125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "ℹ tests 7",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "ℹ pass 7",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 1652.992334",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:30:26.770Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793356226767,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 16,
+  "rendered": "[stdout] ▶ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound\n[stdout]   ✔ tables are inaccessible and both transport and exact bound owner are required (48.62925ms)\n[stdout]   ✔ owner publication is immutable and a lost reply can be reconciled without a new release (76.286125ms)\n[stdout]   ✔ existing/offline fleet is assigned one source and Linux is explicitly unsupported (26.126708ms)\n[stdout]   ✔ feed authenticates exact device/session, future enrollment and exact audience (118.433625ms)\n[stdout]   ✔ reports enforce durable identity, monotonic current-session counters and observed active equality (208.272958ms)\n[stdout]   ✔ concurrent expiry catch-up renews one global sequence and leaves earlier offers immutable (181.364583ms)\n[stdout] ✔ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (1593.574125ms)\n[stdout] ℹ tests 7\n[stdout] ℹ suites 0\n[stdout] ℹ pass 7\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 1652.992334",
+  "timedOut": false,
+  "sessionId": "aff24e0e-6546-45ea-a2ac-2e95fa418c59",
+  "startedAt": "2026-10-30T10:30:25.039Z",
+  "truncated": false,
+  "durationMs": 1742,
+  "executable": "node",
+  "nextOffset": 16,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 1000,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 1000
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110233",
+  "requestState": "completed"
+}

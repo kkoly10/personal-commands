@@ -31,6 +31,7 @@ test('owned PostgreSQL release service keeps fleet publication, enrollment, rene
  sql(await fs.readFile(new URL('../schema.sql',import.meta.url),'utf8'));
  const dispatcherBefore=sql("select md5(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));");
  sql(await fs.readFile(new URL('../supabase/migrations/20261030100219_shared_fleet_release_control.sql',import.meta.url),'utf8'));
+ sql(await fs.readFile(new URL('../supabase/migrations/20261030102606_shared_fleet_supervisor_observations.sql',import.meta.url),'utf8'));
  assert.equal(sql("select md5(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));"),dispatcherBefore);
  const transport='owned-fleet-transport',accountId=hash('owned-fleet-owner'),deviceId=randomUUID(),macId=randomUUID(),linuxId=randomUUID();
  const token='synthetic-fleet-device-token',session='session-1',artifactOrigins=['https://release.invalid'];
@@ -85,11 +86,17 @@ test('owned PostgreSQL release service keeps fleet publication, enrollment, rene
   await assert.rejects(service.report(deviceId,token,{...body,reportId:randomUUID()}),{code:'RELEASE_REPORT_OUT_OF_ORDER'});
   await assert.rejects(service.report(deviceId,token,{...body,reportId:randomUUID(),counter:2,phase:'active'}),{code:'RELEASE_REPORT_ACTIVE_MISMATCH'});
   const active={...body,reportId:randomUUID(),counter:2,phase:'active',actualSourceCommit:offered.sourceCommit,actualReleaseDigest:offered.digest,reasonCode:null};
-  await service.report(deviceId,token,active);assert.equal((await service.status('stable')).devices.find(d=>d.deviceId===deviceId).phase,'active');
+  await service.report(deviceId,token,active);
+  const legacy=(await service.status('stable')).devices.find(d=>d.deviceId===deviceId);assert.equal(legacy.phase,'pending');assert.equal(legacy.reportedPhase,'active');assert.equal(legacy.reasonCode,'SUPERVISOR_UNOBSERVED');
+  const supervised={...active,reportId:randomUUID(),counter:3,supervisorSourceCommit:offered.sourceCommit,supervisorReleaseDigest:offered.digest,supervisorTreeDigest:'d'.repeat(64)};
+  await assert.rejects(service.report(deviceId,token,{...supervised,supervisorSourceCommit:'e'.repeat(40)}),{code:'RELEASE_REPORT_SUPERVISOR_MISMATCH'});
+  await assert.rejects(service.report(deviceId,token,{...supervised,supervisorTreeDigest:'f'.repeat(64)}),{code:'RELEASE_REPORT_SUPERVISOR_MISMATCH'});
+  await service.report(deviceId,token,supervised);assert.equal((await service.status('stable')).devices.find(d=>d.deviceId===deviceId).phase,'active');
   sql(`update pc_connection.devices set session='session-2' where id=${literal(deviceId)};`);
   await assert.rejects(service.report(deviceId,token,active),{code:'DEVICE_SESSION_SUPERSEDED'});
   assert.equal((await service.status('stable')).devices.find(d=>d.deviceId===deviceId).phase,'pending');
-  await service.report(deviceId,token,{...active,session:'session-2',counter:1,reportId:randomUUID()});
+  assert.equal((await service.status('stable')).devices.find(d=>d.deviceId===deviceId).supervisorConverged,false);
+  await service.report(deviceId,token,{...supervised,session:'session-2',counter:1,reportId:randomUUID()});
   sql(`update pc_connection.devices set session=${literal(session)} where id=${literal(deviceId)};`);
  });
  await t.test('concurrent expiry catch-up renews one global sequence and leaves earlier offers immutable',async()=>{
@@ -100,6 +107,8 @@ test('owned PostgreSQL release service keeps fleet publication, enrollment, rene
   assert.equal(sql(`select count(*) from pc_releases.releases where account_id=${literal(accountId)} and channel='stable' and sequence>10;`),'1');
   assert.equal(sql(`select digest from pc_releases.offers where account_id=${literal(accountId)} and channel='stable' and sequence=3 and device_id=${literal(deviceId)};`),offered.digest);
   assert.equal((await service.offer(deviceId,token,query)).digest,windows.digest);
+  const renewedReport={session,channel:'stable',reportId:randomUUID(),counter:5,desiredDigest:windows.digest,phase:'active',actualSourceCommit:windows.sourceCommit,actualReleaseDigest:windows.digest,reasonCode:null,supervisorSourceCommit:windows.sourceCommit,supervisorReleaseDigest:offered.digest,supervisorTreeDigest:'d'.repeat(64)};
+  await service.report(deviceId,token,renewedReport);assert.equal((await service.status('stable')).devices.find(d=>d.deviceId===deviceId).supervisorConverged,true);
   const oldReport={session,channel:'stable',reportId:randomUUID(),counter:99,desiredDigest:offered.digest,phase:'active',actualSourceCommit:offered.sourceCommit,actualReleaseDigest:offered.digest,reasonCode:null};
   await assert.rejects(service.report(deviceId,token,oldReport),{code:'RELEASE_REPORT_ASSIGNMENT_STALE'});
   const current=await rpc('current',{accountId,channel:'stable',deviceId,tokenHash:hash(token),session});

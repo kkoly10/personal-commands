@@ -55,3 +55,4 @@ docs/evidence/2026-10-26/developer-blocker-repairs/rollout-qualified/* -text
 
 # Preserve updater qualification captures and recorded byte hashes exactly.
 docs/evidence/2026-10-29/account-updates/** -text
+docs/evidence/2026-10-30/fleet-*/** -text

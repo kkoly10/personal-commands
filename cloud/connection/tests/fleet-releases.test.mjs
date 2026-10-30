@@ -84,3 +84,12 @@ test('release persistence is a fixed separate RPC and transport ambiguity is nev
  let count=0;const store=new ConnectionStore({url:'https://db.invalid',key:'synthetic',transport:'synthetic',fetchImpl:async(url,options)=>{count++;assert.equal(url,'https://db.invalid/rest/v1/rpc/pc_release_dispatch');assert.equal(JSON.parse(options.body).p_action,'publish');throw new DOMException('synthetic lost reply','TimeoutError');}});
  await assert.rejects(store.releaseRpc('publish',{}),{code:'CONNECTION_DATABASE_TIMEOUT'});assert.equal(count,1);
 });
+test('supervisor observations are an optional complete typed group, never a partially accepted identity',async()=>{
+ const calls=[],service=new FleetReleases({store:{releaseRpc:async(action,body)=>{calls.push(body);return {accepted:true};}},...context});
+ const body={session:'current-session',channel:'stable',reportId:randomUUID(),counter:1,desiredDigest:null,phase:'pending',actualSourceCommit:null,actualReleaseDigest:null,reasonCode:null};
+ await assert.rejects(service.report(deviceId,'synthetic-device-token',{...body,supervisorSourceCommit:'b'.repeat(40)}),{code:'RELEASE_REPORT_INVALID'});
+ await assert.rejects(service.report(deviceId,'synthetic-device-token',{...body,supervisorSourceCommit:['b'.repeat(40)],supervisorReleaseDigest:'c'.repeat(64),supervisorTreeDigest:'d'.repeat(64)}),{code:'RELEASE_REPORT_INVALID'});
+ assert.equal(calls.length,0);
+ await service.report(deviceId,'synthetic-device-token',{...body,supervisorSourceCommit:null,supervisorReleaseDigest:null,supervisorTreeDigest:null});
+ assert.equal(calls.length,1);assert.equal(calls[0].supervisorSourceCommit,null);
+});
