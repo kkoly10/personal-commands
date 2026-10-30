@@ -24,7 +24,7 @@
       "Trusted legacy-mcp cloud namespace preservation on the existing Mac runtime-worker path.",
       "Parent-owned Windows Mesh recovery lifecycle and its distinct authenticated request/receipt contract.",
       "Installed startup/status/native-sidecar and privileged-broker compatibility, including component-level source reporting.",
-      "Release-derived configuration rebasing, an executable/native package staging profile, and actual authenticated offer discovery/download/selection orchestration.",
+      "Installed owner-configuration and relocation acceptance, an executable/native package staging profile, and actual authenticated offer discovery/download/selection orchestration.",
       "An idle first-bootstrap handoff plus installed crash/recovery and acceptance evidence."
     ],
     "recommendation": "Retain the current installed bootstraps until a stable-host adapter preserves every enabled transport and the installed acceptance gates below pass. Introduce the parent in one separately qualified idle handoff; then use the existing idle child replacement protocol. Do not present source-test success or a signed reviewable offer as a complete installed automatic-update system."
@@ -172,11 +172,16 @@
         "agent/src/documents/backends.mjs:19",
         "agent/src/devices/runtime-bridge.mjs:168",
         "agent/src/installation/service-ops.mjs:13",
-        "agent/src/updates/release-offer.mjs:67"
+        "agent/src/updates/release-offer.mjs:67",
+        "agent/src/documents/tools.mjs:20",
+        "agent/src/documents/tools.mjs:33",
+        "agent/src/documents/tools.mjs:40",
+        "agent/src/documents/tools.mjs:124",
+        "agent/src/documents/codecs/office-worker.mjs:12"
       ],
-      "gap": "The bridge clones the original config and replaces release/provenance metadata, but documentBackends.workspace defaults to the original agentRoot and is not rebased. The existing Mac private .env may live beside the original code; an offered runtime is correctly forbidden from supplying .env. Filtered child environment is not a replacement for the installed owner profile.",
-      "minimalChange": "Separate durable owner configuration from package-derived paths. Preserve the same state/consent, clients, device credentials, allowed/trusted targets, standing permissions, Stop/privacy files, idempotency/audit paths, browser relay and explicit Python/renderer/workspace overrides. Recompute default release-derived workspace/helper/module roots from the verified selected root with explicit origin tracking for overrides. Read/validate current owner settings before enable; never take policy/environment overrides from release metadata. Keep trusted private config outside rotating runtime packages.",
-      "acceptance": "Run a candidate copied to a different root after the prior root is made unavailable in an owned fixture; documents and native helpers must use the selected package, not the old workspace. Compare effective policy/consent/client generations and persistent paths before/after update and rollback. Explicit owner backend overrides remain intact and offered .env/injection variables remain rejected."
+      "gap": "The bridge clones the original trusted config and replaces release/provenance metadata. Existing Mac private .env may live beside the original code; an offered runtime is correctly forbidden from supplying .env. Filtered child environment is not a replacement for the installed owner profile. A default documentBackends.workspace can retain the original agentRoot, but source-to-sink review found no current consumer of that field: it is only constructed and serialized. This is not an established old-code execution defect.",
+      "minimalChange": "Define a persistent owner-configuration contract for the eventual bootstrap. Preserve the same state/consent, clients, device credentials, allowed/trusted targets, standing permissions, Stop/privacy files, idempotency/audit paths, browser relay and explicit Python/renderer/workspace overrides. Validate any actually consumed release-derived paths against the selected package while preserving explicit owner overrides. Do not add an unused-field provenance refactor as a production fix. Read/validate current owner settings when designing installed activation; never take policy/environment overrides from release metadata. Keep trusted private config separate from rotating offered runtime packages.",
+      "acceptance": "Use a candidate copied to a different root and verify actual document and native helper execution in an owned fixture. Current document tools resolve script paths from import.meta.url (tools.mjs:20), execute in stateRoot (tools.mjs:40), and office-worker resolves its codec from its own import.meta.url (:12); no current workspace sink was found. Compare effective policy/consent/client generations and persistent paths before/after update and rollback. Explicit backend overrides remain intact and offered .env/injection variables remain rejected."
     },
     {
       "id": "authenticated-release-discovery-and-real-staging",
@@ -519,7 +524,23 @@
       "gitBlobAtCheckpoint": "c712227dbd997a713200202610df3d642bebb1ca",
       "inspectedWorkingTreeSha256": "e024e5a343bbd1f17574c9d59aeade81f923d82e882604e46aabb0a30002a37a",
       "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/documents/tools.mjs": {
+      "gitBlobAtCheckpoint": "4220352e3f0b1cd8c634f291b20d065abdcb5ceb",
+      "inspectedWorkingTreeSha256": "253cd8ee1b49b7036c48abd037667339398dba6823c89a43e9014cdc32108fff",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/documents/codecs/office-worker.mjs": {
+      "gitBlobAtCheckpoint": "cb092a5324e1f5b88d954d95229a37cb0b37c47e",
+      "inspectedWorkingTreeSha256": "b3462b120411bba24a1c1019afb0c1bb3b40866ab6a458d0a964316b7e14ce42",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/documents/codecs/render.mjs": {
+      "gitBlobAtCheckpoint": "076946c4d85444d9ed8daa59cfb0546075c9255b",
+      "inspectedWorkingTreeSha256": "f3b8745f0cf587f7213f927a9d1277442dfc8fbc2f74b83255e7540f6eeae9fe",
+      "workingTreeMatchesCheckpoint": true
     }
   },
-  "recordedAtUtc": "2026-10-30T03:29:11.5566913Z"
+  "recordedAtUtc": "2026-10-30T03:30:35.3071578Z",
+  "correctedObservation": "Initial commentary inferred old document code could execute from the retained workspace setting. Parent and independent full sink trace showed the field is unused; that implication is withdrawn. No application change is requested for that observation."
 }

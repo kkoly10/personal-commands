@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "scope": "read-only review of one frozen prototype demo regression",
+  "sourceCommit": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "sourceHashes": "source-hashes-before.json",
+  "originalFullRun": {
+    "path": "outputs/account-updates-6e4aadf-windows/full.stdout.tap",
+    "observedCase": "demo gate-timeout records a bounded failure and cleans up",
+    "observedDurationMs": 657.9241,
+    "assertionAndStackAtReviewTime": "runDemo at account-updates-demo-manifest.test.mjs:63:9: lstat(out) resolved through the catch-all failure arm, false !== true; expected gate failure record/message assertions were never reached",
+    "fullRunResult": {"passed":1450,"failed":4,"skipped":156,"trackedAgentSourceUnchanged":true},
+    "statErrorCode": "not retained by existing test",
+    "childExitStatusAndStdout": "not retained in existing failure assertion",
+    "underlyingFailure": "unestablished"
+  },
+  "approvedExactIsolatedCase": {
+    "command": "node --import ./tests/isolate-state-env.mjs --test --test-reporter=spec --test-name-pattern='demo gate-timeout' tests/account-updates-demo-manifest.test.mjs",
+    "log": "isolated-original-test.log",
+    "exitCode": 0,
+    "passed": 1,
+    "failed": 0,
+    "durationMs": 11249.3867,
+    "caseDurationMs": 11094.6247,
+    "originalFailureReproduced": false
+  },
+  "sourceAnalysis": {
+    "v2InjectedDelayMs": 6500,
+    "activationGateTimeoutMs": 6000,
+    "existingWorkDelayMs": 900,
+    "conclusion": "The full-run657ms failure did not reach the expected 6500ms injected-delay/6000ms gate-timeout path. The failed assertion collapses every evidence-path stat error to false, so it does not establish ENOENT. Existing output does not retain child exit status or stdout. An ordinary caught demo rejection should still save failure evidence; the exact cause remains unestablished.",
+    "detailedReview": "existing-source-analysis.md",
+    "additionalExecutionAfterParentStop": false
+  },
+  "automaticReviewRejection": {
+    "action": "Generate and execute a controlled copy of the test harness, retain runDemo evidence/stdout before its original teardown, and remove its owned temporary harness directory",
+    "result": "rejected before process creation",
+    "statedReason": "blocked by policy",
+    "narrowerReasonProvided": false,
+    "controlledHarnessExecuted": false,
+    "controlledHarnessCreated": false,
+    "parentDirectedStop": true,
+    "repackagedOrRetriedAfterStop": false,
+    "permissionOverrideRequested": false
+  },
+  "sourceModified": false,
+  "fullRunDisturbed": false,
+  "installedOrPersonalStateChanged": false,
+  "fullFrozenWindowsQualified": false
+}

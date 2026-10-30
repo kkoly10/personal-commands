@@ -1,0 +1,87 @@
+{
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "observation": "Fresh explicit-device system.health after fixture-only source qualification; installed runtime was not changed",
+  "health": {
+    "ok": true,
+    "mode": "full",
+    "release": {
+      "createdAt": "2026-10-29T17:51:44.738Z",
+      "treeDigest": "8908809b12a6ed9a19c4fa7a68a6c99bf80ed6ddb12f3709c843571e4d64f867",
+      "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5"
+    },
+    "processId": 80162,
+    "timestamp": "2026-10-30T03:36:46.067Z",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "controlLimits": {
+      "keyboard": {
+        "effectVerification": "EVENT_DELIVERY_ONLY_UNLESS_TOOL_REPORTS_AN_OBSERVED_EFFECT"
+      },
+      "mouseFallback": {
+        "enabled": false,
+        "reasonCode": "COORDINATE_CLICK_DISABLED"
+      },
+      "screenCapture": {
+        "enabled": true,
+        "osPermission": "NOT_PROBED_BY_HEALTH",
+        "maximumInlineBytes": 2097152
+      },
+      "systemDialogs": {
+        "cancelTool": "ui.cancel_system_dialog",
+        "osPermission": "CHECK_WITH_DISCOVERY_TOOL",
+        "discoveryTool": "ui.system_dialogs",
+        "authentication": "HUMAN_REQUIRED",
+        "allSystemScreensSupported": false
+      }
+    },
+    "policyProfile": "personal_trusted_owner",
+    "configuredMode": "developer",
+    "processSessions": 22,
+    "killSwitchActive": false,
+    "ownerTrustActive": true,
+    "safetyHoldActive": false,
+    "runtimeProvenance": {
+      "state": "unrecorded",
+      "nativeVerified": false,
+      "sourceVerified": false,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "authorizationBasis": "local_user_consent",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "processUptimeSeconds": 35075,
+    "connectionDiagnostics": {
+      "state": "observed",
+      "source": "fixed_first_party_lifecycle_fields",
+      "status": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 80162,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-10-30T03:36:46.060Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "supervisor": {
+        "state": "absent",
+        "events": [],
+        "malformedRows": 0,
+        "historyLimited": false
+      },
+      "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+      "lastWorkerFailure": {
+        "state": "absent"
+      }
+    },
+    "ownerEmergencyStopActive": false,
+    "requestId": "0afadb1c-7290-434a-abee-6ff1f03b1cca",
+    "requestState": "completed"
+  }
+}

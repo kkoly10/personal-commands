@@ -1,0 +1,136 @@
+{
+  "commit": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "tree": "49104ca6fddb8d0f7ef3a50251ff00a5f3a9456a",
+  "kind": "exact-shallow-source-snapshot",
+  "historyIncluded": false,
+  "pack": {
+    "file": "C:/Users/Komlan/Documents/New project/outputs/personal-commands-6e4aadf-small-objects.pack",
+    "bytes": 23443812,
+    "sha256": "c0dfa064be9a9cdfe84ed556795298775eca937c312e3d1390206d6ad502e61a",
+    "objectCount": 2961
+  },
+  "publicData": [
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7056ac9cc893be8f7d4a849dac20ca014db20840",
+      "bytes": 24879663,
+      "file": "cloud/connection/public/setup/PersonalCommands-Recover-20261025-v2-x64.exe",
+      "sha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Recover-20261025-v2-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "833cbca76020392ba4670da841ee745b02638ad4",
+      "bytes": 24495010,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-0622e00860d5-x64.exe",
+      "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-0622e00860d5-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "903602449c38a15de965d1b9a496150c0724f50a",
+      "bytes": 24599479,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-08bbecbc6259-x64.exe",
+      "sha256": "8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-08bbecbc6259-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ac9ffd8a995b0d18cfedbd81e584611b0bf37423",
+      "bytes": 24568697,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-154ac1013530-x64.exe",
+      "sha256": "7594559b3c961d07c17b1f65aa5e671cda4dd9141e88b405555d1792f5453024",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-154ac1013530-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4bd91c5f9aa09c46f4ad2f3c0b1601f697c2e3fc",
+      "bytes": 24576073,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-2ef5d4386df4-x64.exe",
+      "sha256": "30599cfa800508b9aad926a0a6f42b656045f0f3e71db2fff972706a34694b3d",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-2ef5d4386df4-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "18dd29d8aabfac05ec9ab7b8c21c0fa7d54817da",
+      "bytes": 24604627,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-6b29614f4815-x64.exe",
+      "sha256": "58c9993878e8858bfa55f91e96a5ef728c1ff0b69f391df41615c8e6132ce1de",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-6b29614f4815-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c7eafd2cad9af6eb9381e7de6d49c9c175290307",
+      "bytes": 24605333,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-7c4e5f667a09-x64.exe",
+      "sha256": "f42627f1c5d0b5ace8640e8f91bcd82f0a79ea0b8e546f0f1c1ee5405247f4a1",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-7c4e5f667a09-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "de1d71ca8250671c1cfb17dfb1200f63dbe99886",
+      "bytes": 24603056,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-8d2001c2caa6-x64.exe",
+      "sha256": "30d6d1d5b8ff37c5328e55fd8f606c6b409be5b1fc75d67719b6a9ed6043c870",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-8d2001c2caa6-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eb976b835142ce4c32cf85734d7b969ffda7c11e",
+      "bytes": 24657551,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-a53ae0e5e390-x64.exe",
+      "sha256": "be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-a53ae0e5e390-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c7ad79f60347ef43a14c7c516c2de58b1f305ab1",
+      "bytes": 24578936,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-b6785610806f-x64.exe",
+      "sha256": "71fa20385cddddf38097020afe7d682ad31092e05af6e9e3eaab8e46b610eef3",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-b6785610806f-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7f542c4cb06ebfc45356e87ed65dbc02221fa183",
+      "bytes": 24489029,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-d2c4966916ef-x64.exe",
+      "sha256": "0dd81b5fe3b24ba266ef830958b542d11fe67dca5389886c753b9098731ba69c",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-d2c4966916ef-x64.exe",
+      "headStatus": 200
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2d7157339f7ec19d35ef7c3c04bf0e6de038da01",
+      "bytes": 24595404,
+      "file": "cloud/connection/public/setup/PersonalCommands-Setup-df6fc7630cb7-x64.exe",
+      "sha256": "85e432f555985f99dfe900339cb6acd6db70ff6f3a97df853e7863178fe8f3ad",
+      "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-df6fc7630cb7-x64.exe",
+      "headStatus": 200
+    }
+  ],
+  "installerExecutionAllowed": false,
+  "osTrustChange": false
+}

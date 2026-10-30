@@ -1,0 +1,39 @@
+{
+  "name": "fixture-only-delta",
+  "checkpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "startedAt": "2026-10-30T03:33:38.241Z",
+  "endedAt": "2026-10-30T03:33:38.406Z",
+  "exitCode": 0,
+  "signal": null,
+  "args": [
+    "--import",
+    "./tests/isolate-state-env.mjs",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/mesh-recovery-health.test.mjs",
+    "tests/windows-process-creation-job.test.mjs"
+  ],
+  "summary": [
+    "# tests 8",
+    "# suites 0",
+    "# pass 5",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 3",
+    "# todo 0",
+    "# duration_ms 121.817334"
+  ],
+  "logs": [
+    {
+      "name": "fixture-only-delta.stdout.log",
+      "bytes": 1987,
+      "sha256": "319ca96bd508f108b4cbe4c320fe63f13647d9ec72027bced90aa1ddee102d98"
+    },
+    {
+      "name": "fixture-only-delta.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

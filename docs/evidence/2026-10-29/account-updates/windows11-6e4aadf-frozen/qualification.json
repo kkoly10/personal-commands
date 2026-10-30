@@ -1,0 +1,25 @@
+{
+  "checkpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "platform": "Windows 11 DESKTOP-GK1O0VJ",
+  "status": "COMPLETE_WITH_FOUR_RECORDED_FAILURES_NOT_FULL_PASS",
+  "tests": 1610,
+  "pass": 1450,
+  "fail": 4,
+  "skip": 156,
+  "trackedAgentSourceUnchanged": true,
+  "applicationSourceEquivalentToQualifiedMac": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "stdoutSha256": "39bd893d077ea937e4fa7f6838eeab87dd4ce6d753e37b20d9d4cb28d640054b",
+  "stderrEmpty": true,
+  "failures": [
+    {"test": "demo gate-timeout records a bounded failure and cleans up", "observation": "The helper's lstat output check returned false after657ms; it collapses every stat error. Child status/stdout were not recorded. This does not establish ENOENT or a timeout-logic defect.", "isolatedFrozenCase": "PASS1/1; original whole-run failure remains retained", "cause": "UNRESOLVED"},
+    {"test": "companion installer handoff normal-exit", "observation": "WINDOWS_NATIVE_POLICY_BLOCK", "cause": "NATIVE_POLICY_REFUSAL; exact vendor mechanism not further established"},
+    {"test": "Windows Mesh task host preserves foreground", "observation": "statusnull; exact owned ForegroundProbe.exe has Code Integrity3033/3077 signing-level refusal", "cause": "OS_CODE_INTEGRITY_SIGNING_REQUIREMENT"},
+    {"test": "host termination immediately after CreateProcess", "observation": "spawnUNKNOWN; exact owned Probe.exe has Code Integrity3033/3077 signing-level refusal", "cause": "OS_CODE_INTEGRITY_SIGNING_REQUIREMENT"}
+  ],
+  "nativePrerequisites": "All four helpers compiled from exact source; a separate actual native selection passed23/23 before this full run.",
+  "dependencyPrerequisites": "agent and sibling cloud/connection pinned dependencies installed; cloud lock22e9601c89489eb52352111f70c2b47d9030cda1c57c528627de7bc4643bf000",
+  "policyChanged": false,
+  "securityPolicyBypassed": false,
+  "installedAgentChanged": false,
+  "followup": "Qualify same frozen source on existing Windows10 device without weakening Windows11 signing policy. Preserve all four failures."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "mesh-test-node-check",
+  "checkpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "startedAt": "2026-10-30T03:33:38.165Z",
+  "endedAt": "2026-10-30T03:33:38.204Z",
+  "exitCode": 0,
+  "signal": null,
+  "args": [
+    "--check",
+    "tests/mesh-recovery-health.test.mjs"
+  ],
+  "summary": [],
+  "logs": [
+    {
+      "name": "mesh-test-node-check.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "mesh-test-node-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
