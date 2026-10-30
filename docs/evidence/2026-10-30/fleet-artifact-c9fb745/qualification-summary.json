@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-30T17:20:09.149Z",
+  "sourceCommit": "c9fb745f29722a7bb7850bcdb91dce2e027cd8d1",
+  "nodeVersion": "24.22.2",
+  "audience": "Owner development devices and browser worker; no current customers.",
+  "checkpoint": "Pre-live-E-activation artifact and source qualification; asset hosting is separate from default promotion and installed convergence.",
+  "artifactIndex": {
+    "schemaVersion": 1,
+    "sourceCommit": "c9fb745f29722a7bb7850bcdb91dce2e027cd8d1",
+    "nodeVersion": "24.22.2",
+    "distribution": "owner-development",
+    "publisherAuthenticated": false,
+    "artifacts": [
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "file": "releases/personal-commands-c9fb745f2972-macos-arm64.tar.gz",
+        "bytes": 43954097,
+        "sha256": "5dee0c1059088321512b6c576d5a9321284a4d2d5eb4c706bbdb5c3ede30560c",
+        "treeDigest": "ebffacda84da7095b92da1dea83154914871787cf346e0709bba35371293f861"
+      },
+      {
+        "platform": "win32",
+        "arch": "x64",
+        "file": "releases/personal-commands-c9fb745f2972-win32-x64.tar.gz",
+        "bytes": 39415122,
+        "sha256": "06ed21758fe8f8be959807ede1c635dbe6f7c7ef700122bb6524b452f80496c9",
+        "treeDigest": "90431118374cbecb342fb63f9bcca4bbc2d24512cb9d6371b98acc2faac79282"
+      },
+      {
+        "platform": "linux",
+        "arch": "x64",
+        "file": "releases/personal-commands-c9fb745f2972-linux-x64.tar.gz",
+        "bytes": 50135659,
+        "sha256": "e14d7dc2786c346cfe40ce026c8251c08aa889772f59d718f581ed138df281d8",
+        "treeDigest": "e8701f3f75bea3555147885951e278be7da2afc7d057809dcc0d108cdc5cb406"
+      },
+      {
+        "platform": "win32",
+        "arch": "x64",
+        "file": "setup/PersonalCommands-Setup-c9fb745f2972-x64.exe",
+        "bytes": 25599476,
+        "sha256": "f4a898d788ce65ab59117b1f6fb4af9804b073f2d3249a3a32b7dc6b1bd6a0aa",
+        "treeDigest": "90431118374cbecb342fb63f9bcca4bbc2d24512cb9d6371b98acc2faac79282"
+      }
+    ]
+  },
+  "windows": {
+    "selectedSuite": {
+      "tests": 229,
+      "pass": 222,
+      "fail": 1,
+      "skip": 6
+    },
+    "originalFailure": "BROWSER_CLEANUP_UNCONFIRMED",
+    "isolatedConfirmation": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "sourceUnmodified": true
+    },
+    "latestUniqueCaseComposite": {
+      "pass": 223,
+      "skip": 6,
+      "duplicatePassingCasesNotAdded": true
+    },
+    "unbrokenWholeSuiteGreen": false
+  },
+  "mac": {
+    "first": {
+      "tests": 270,
+      "pass": 265,
+      "fail": 1,
+      "skip": 4
+    },
+    "confirmation": {
+      "tests": 270,
+      "pass": 266,
+      "fail": 0,
+      "skip": 4
+    },
+    "sourceUnchanged": true,
+    "confirmationWithoutDiagnosticPreload": true,
+    "originalFailure": "Transient privacy/Stop sampling expected immediate quiesced, observed defer."
+  },
+  "linux": {
+    "selectedSuite": {
+      "tests": 222,
+      "pass": 215,
+      "fail": 0,
+      "skip": 7
+    },
+    "actualDisposableHostAssertions": 11,
+    "syntheticOffers": true,
+    "liveServiceModified": false,
+    "browserOnly": true,
+    "assertions": {
+      "exactThirteenToolCatalog": true,
+      "realOsAuthority": true,
+      "actualNonRootChromeStartup": true,
+      "desktopAndTaskIngressDenied": true,
+      "realChromeSandbox": true,
+      "busySessionPreventsReplacement": true,
+      "activationExactlyOnceAndClientSurvives": true,
+      "realCandidateFailureRestoresVerifiedRuntime": true,
+      "cleanRetainedRestart": true,
+      "noHumanFullPreferenceWritten": true,
+      "allAnnouncementsStrictBrowserOnly": true
+    }
+  },
+  "windowsStageOnly": {
+    "exitCode": 0,
+    "stageOnly": true,
+    "embeddedPreparedTreeVerified": true,
+    "expectedTree": "90431118374cbecb342fb63f9bcca4bbc2d24512cb9d6371b98acc2faac79282",
+    "observedTree": "90431118374cbecb342fb63f9bcca4bbc2d24512cb9d6371b98acc2faac79282",
+    "ownerIdentityControlsProtectedComponentsAndTaskUnchanged": true,
+    "originalOutput": "fleet-updater-20261030/windows-installer-c9fb745-stage-receipt.json",
+    "originalSha256": "0677a53e05276b5a9fe9ad2ea6119fc93a50ec13a96504434459299390fb2a12"
+  },
+  "securityScan": {
+    "id": "f9c86734-0f7e-406d-b76c-19b6a8d0879d",
+    "sourceCommit": "c9fb745f29722a7bb7850bcdb91dce2e027cd8d1",
+    "baseCommit": "6fa2a289e2b98b511c1c90d8c88479f8309e0b48",
+    "status": "COMPLETED",
+    "changedShippingFiles": 8,
+    "coverage": "complete",
+    "findings": 0,
+    "evidenceBasis": "Root-provided sealed MCP result for this exact source range; no report copy or new scan.",
+    "shippingFileScope": [
+      "agent/scripts/repair-offline-fleet.mjs",
+      "agent/src/companion/updating-connection.mjs",
+      "agent/src/companion/windows-cold-boundary.mjs",
+      "agent/src/companion/windows-offline-fleet-repair.mjs",
+      "agent/src/platform/windows-cold-boundary.ps1",
+      "agent/src/platform/windows-maintenance-observer.mjs",
+      "agent/src/platform/windows-maintenance-observer.ps1",
+      "agent/src/updates/runtime-readiness.mjs"
+    ],
+    "notRepositoryWide": true,
+    "newScanPerformedByEvidenceSelector": false
+  },
+  "nativeHolds": {
+    "windowsPositiveColdKernelAcceptance": "PENDING; earlier actual CODE_UNAVAILABLE/line51 red preserved in fleet-retained-history-source evidence.",
+    "windowsProtectedBaseline": "Windows11 only; no fleet-wide or Windows10 baseline acceptance.",
+    "windows10": "Separate OS-upgrade hold; no E installation/native acceptance in this checkpoint.",
+    "mac": "Native compilation skipped; nine public native references are package-authoring inputs, not installed native/TCC/browser/auth acceptance.",
+    "linux": "Browser-only; no desktop capability parity."
+  },
+  "remainingLimits": [
+    "Original Windows cleanup failure and Mac timing failure retained; their successful confirmations do not establish timing causes.",
+    "Explicit platform, actual-kernel opt-in and package-builder skips remain skips.",
+    "Live E activation, offline catch-up and changed-code parent adoption are separate acceptance.",
+    "Unsigned development installer; publisher identity, clean-machine qualification and broader commercial qualification remain open."
+  ],
+  "publicPreparation": {
+    "canonicalDefaultUnchanged": "a53ae0e5e3908fa91288a94591267b543f874961",
+    "canonicalDownloadTests": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "outputOnlyEProjectionAndAssetTests": {
+      "pass": 11,
+      "fail": 0,
+      "skip": 0
+    },
+    "webBuildPassed": true,
+    "generatedRelease": "74ef6b98ad11925b429a",
+    "finalEPointerApplied": false
+  },
+  "selectedEvidence": [
+    {
+      "file": "windows-selected-FIRST-FAILED.tap",
+      "originalOutput": "shared-fleet-build-c9fb745-windows/final-focused-tests.tap",
+      "originalBytes": 27271,
+      "originalSha256": "a9de30a325de422938bdcf3018d775995fdace2420e0ea818783140790c74ec1",
+      "selectedBytes": 27111,
+      "selectedSha256": "bd308f600cc600eb8598efef77fea466217786d15f560ad579db0f447f680b4c",
+      "sanitization": "Only local account and disposable-directory path prefixes replaced; original raw output retained unchanged."
+    },
+    {
+      "file": "windows-browser-isolated-confirmation.tap",
+      "originalOutput": "shared-fleet-build-c9fb745-windows/managed-browser-adversarial-isolated-confirmation.tap",
+      "originalBytes": 430,
+      "originalSha256": "09bdd575030b67f927fd7ee5475e41c818b0e23494cb33d5299354f7b8563fc1",
+      "selectedBytes": 430,
+      "selectedSha256": "09bdd575030b67f927fd7ee5475e41c818b0e23494cb33d5299354f7b8563fc1",
+      "sanitization": "Only local account and disposable-directory path prefixes replaced; original raw output retained unchanged."
+    },
+    {
+      "file": "mac-selected-FIRST-FAILED.tap",
+      "originalOutput": "shared-fleet-build-c9fb745-macos/evidence/logs/mac-nonauth-affected.txt",
+      "originalBytes": 31418,
+      "originalSha256": "e149967638040e3c2453e389bad7d5e7eeb6e4922a3521bf1b9d11a0b5d7d293",
+      "selectedBytes": 31398,
+      "selectedSha256": "c8be989737b253d0cb210387cd76e4a750b9627179e169811e471b5c71049f51",
+      "sanitization": "Only local account and disposable-directory path prefixes replaced; original raw output retained unchanged."
+    },
+    {
+      "file": "mac-selected-confirmation.tap",
+      "originalOutput": "shared-fleet-build-c9fb745-macos/evidence/logs/mac-nonauth-affected-confirmation.txt",
+      "originalBytes": 30594,
+      "originalSha256": "7c9e54ddae20d566977350309e7d5eb8d713c823b01cd00cd0f3f5c24a36b565",
+      "selectedBytes": 30594,
+      "selectedSha256": "7c9e54ddae20d566977350309e7d5eb8d713c823b01cd00cd0f3f5c24a36b565",
+      "sanitization": "Only local account and disposable-directory path prefixes replaced; original raw output retained unchanged."
+    },
+    {
+      "file": "linux-selected.tap",
+      "originalOutput": "shared-fleet-build-c9fb745-linux/focused-tests.log",
+      "originalBytes": 57150,
+      "originalSha256": "9eb9b61851f3c65502286fdc5ab7f81c977f7db95858392e9de9e8a1aa1374e8",
+      "selectedBytes": 57150,
+      "selectedSha256": "9eb9b61851f3c65502286fdc5ab7f81c977f7db95858392e9de9e8a1aa1374e8",
+      "sanitization": "Only local account and disposable-directory path prefixes replaced; original raw output retained unchanged."
+    },
+    {
+      "file": "linux-isolated-host.jsonl",
+      "originalOutput": "shared-fleet-build-c9fb745-linux/actual-host-qualification.log",
+      "originalBytes": 3870,
+      "originalSha256": "8f319de7073e02dff4b5c3645ee8ea01964fcde261da28b9b577780811f85cab",
+      "selectedBytes": 3778,
+      "selectedSha256": "f17b6c6cf35797ee9a41ded88a8b4981e17dd397154d6b4b9e558303a6aa254c",
+      "sanitization": "Only local account and disposable-directory path prefixes replaced; original raw output retained unchanged."
+    }
+  ],
+  "originalRawFailuresPreserved": true,
+  "sourceOrIndexChangedByEvidenceSelection": false
+}

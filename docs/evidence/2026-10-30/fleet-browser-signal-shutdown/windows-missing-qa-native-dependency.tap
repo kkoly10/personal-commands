@@ -1,0 +1,50 @@
+✔ real IPC browser child exits0 only after confirmed retirement and coalesces repeated signals (507.9822ms)
+✔ real IPC browser child keeps process alive for deferred, failed and unknown retirement (1569.2839ms)
+✔ signal does not overtake the actual supervisor handoff clean journal and IPC send (550.8752ms)
+✔ a deferred handoff is followed by signal retirement, not a fabricated handoff (538.6934ms)
+﹣ native POSIX SIGTERM is delivered to the same production IPC handler (0.4895ms) # SKIP
+✔ the packaged supervisor uses its platform entry and strips private binding arguments from the application command line (149.5314ms)
+✔ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (39.3315ms)
+✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (28.6149ms)
+✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (21.3521ms)
+✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (3.0043ms)
+✔ loss of the monitor is detected before retiring a working full host (4.5083ms)
+✔ actual OS child exits before a new selected supervisor is verified and launched (234.3584ms)
+✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (1.1299ms)
+✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.7152ms)
+✔ selected supervisor is bound to durable account/device/HWM and an independently retained digest (16.2807ms)
+✔ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (260.5765ms)
+✖ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (2881.0724ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 3718.9106
+
+✖ failing tests:
+
+test at tests\supervisor-handoff.test.mjs:116:1
+✖ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (2881.0724ms)
+  Error: Owned child exited before phase: file:///<OWNER_HOME>/Documents/New%20project/personal-commands-graceful-signal-fix/agent/src/devices/runtime-bridge.mjs:12
+  const fail=code=>Object.assign(Error(code),{code});
+                                 ^
+
+  Error: WINDOWS_PROCESS_HOST_REQUIRED
+      at fail (file:///<OWNER_HOME>/Documents/New%20project/personal-commands-graceful-signal-fix/agent/src/devices/runtime-bridge.mjs:12:32)
+      at ChildProcess.<anonymous> (file:///<OWNER_HOME>/Documents/New%20project/personal-commands-graceful-signal-fix/agent/src/devices/runtime-bridge.mjs:80:60)
+      at ChildProcess.emit (node:events:514:28)
+      at emit (node:internal/child_process:1020:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:91:21) {
+    code: 'WINDOWS_PROCESS_HOST_REQUIRED',
+    runtimeResponseConfirmed: true
+  }
+
+  Node.js v24.22.2
+
+      at ChildProcess.<anonymous> (file:///<OWNER_HOME>/Documents/New%20project/personal-commands-graceful-signal-fix/agent/tests/supervisor-handoff.test.mjs:142:105)
+      at ChildProcess.wrapper (node:events:639:12)
+      at ChildProcess.emit (node:events:526:24)
+      at ChildProcess._handle.onexit (node:internal/child_process:324:12)

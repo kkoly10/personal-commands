@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "c9fb745f29722a7bb7850bcdb91dce2e027cd8d1",
+  "sourceHashes": {
+    "agent/src/companion/browser-installed-entry.mjs": "79499e5706f579e819f6986e15192c5a64955161bea72d097404b6c252c15aa2",
+    "agent/tests/browser-service-signals.test.mjs": "502a30c49f06cf2933293d7e707002db1f8b1702f2a448f970ddd722dc01d1fd",
+    "agent/tests/fixtures/browser-service-signal-child.mjs": "bcb9a35d62773e5c7b224acb2099ff4a5bfce9b44fb0178c6539e29ab7481909"
+  },
+  "shippingGraphChanged": [
+    "agent/src/companion/browser-installed-entry.mjs"
+  ],
+  "node": "v24.22.2",
+  "platform": "win32-x64",
+  "finalFocused": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 1,
+    "total": 20
+  },
+  "nativePosixSkip": "Windows uses IPC-triggered real production listeners; native POSIX SIGTERM test remains present for isolated Linux qualification.",
+  "baselineRed": "Production handler extracted without semantic change; actual IPC child reported closed:true then timed out instead of exiting0.",
+  "initialFixtureFailure": {
+    "code": "WINDOWS_PROCESS_HOST_REQUIRED",
+    "cause": "New worktree lacked ignored QA ProcessHost.exe",
+    "resolution": "Copied already verified unchanged QA ProcessHost; no rebuild/protected/installed change",
+    "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef"
+  },
+  "captures": [
+    {
+      "originalOutput": "F-browser-signal-red.tap",
+      "originalSha256": "528d239d777f08505ace153b5506f3d797b4dd94fc4b677fc019d9a8a4e4a5d2",
+      "sanitizedFile": "windows-ipc-signal-red.tap",
+      "sanitizedSha256": "afacf874bd2b3dc43d67945a5015690f2ade7dcb63564bf7acf9c2246995d351"
+    },
+    {
+      "originalOutput": "F-browser-signal-initial-green.tap",
+      "originalSha256": "3c7877c5459f4c85fcb128f27efa01abbf53986e1d2b8b01ced12da1b480a640",
+      "sanitizedFile": "windows-missing-qa-native-dependency.tap",
+      "sanitizedSha256": "c7db61007e594b0acf1917422d9c4e8d3b41459235bb6750ddd7bdcf91ffb2fa"
+    },
+    {
+      "originalOutput": "F-browser-signal-green.tap",
+      "originalSha256": "c6c1bf5710abc67fa47de2a2edbf9e385e44e7459b914eba6506d32067e53b75",
+      "sanitizedFile": "windows-signal-before-cleanup-integration-green.tap",
+      "sanitizedSha256": "036bdb97b118e3c5c353362ae3a65ab1b0b3ec550f49ed7634ee73037bc79314"
+    },
+    {
+      "originalOutput": "F-browser-signal-cleanup-integration-green.tap",
+      "originalSha256": "b7306a1b4908382436d3c5c458b3d01497fe7f8df06ecf578d1772eaa368ddac",
+      "sanitizedFile": "windows-final-focused-green.tap",
+      "sanitizedSha256": "e4c68f2b664acbbd185e51a5828b1ac99be1e693d598f8c86121fc9ec06db792"
+    }
+  ],
+  "sanitization": "Derived copies replace owner paths, normalize CRLF to LF and remove trailing diagnostic whitespace. Original raw captures remain unchanged.",
+  "rootSourceFreezeApproved": true,
+  "shippingEOrMainChanged": false,
+  "installedOrLiveUnitChanged": false,
+  "pcOrUiCalls": false,
+  "securityPolicyChanged": false,
+  "broaderOsStopPolicyQualified": false,
+  "packagePublicationOrAutomaticDeliveryQualified": false
+}

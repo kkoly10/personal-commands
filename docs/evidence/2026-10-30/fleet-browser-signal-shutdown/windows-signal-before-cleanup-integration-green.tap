@@ -1,0 +1,26 @@
+✔ real IPC browser child exits0 only after confirmed retirement and coalesces repeated signals (552.905ms)
+✔ real IPC browser child keeps process alive for deferred, failed and unknown retirement (1491.9906ms)
+✔ signal does not overtake the actual supervisor handoff clean journal and IPC send (544.856ms)
+✔ a deferred handoff is followed by signal retirement, not a fabricated handoff (469.0943ms)
+✔ unknown handoff retirement is not overridden by a simultaneous signal exit (601.4514ms)
+﹣ native POSIX SIGTERM is delivered to the same production IPC handler (0.2897ms) # SKIP
+✔ the packaged supervisor uses its platform entry and strips private binding arguments from the application command line (193.1702ms)
+✔ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (47.2492ms)
+✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (28.7859ms)
+✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (23.2991ms)
+✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (3.7663ms)
+✔ loss of the monitor is detected before retiring a working full host (3.7823ms)
+✔ actual OS child exits before a new selected supervisor is verified and launched (249.4361ms)
+✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (1.1359ms)
+✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.715ms)
+✔ selected supervisor is bound to durable account/device/HWM and an independently retained digest (16.1216ms)
+✔ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (253.3416ms)
+✔ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (4040.5378ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 4933.6591

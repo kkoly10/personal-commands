@@ -1,0 +1,28 @@
+✔ real IPC browser child exits0 only after confirmed retirement and coalesces repeated signals (512.0314ms)
+✔ real IPC browser child keeps process alive for deferred, failed and unknown retirement (1452.6427ms)
+✔ signal does not overtake the actual supervisor handoff clean journal and IPC send (510.7347ms)
+✔ a deferred handoff is followed by signal retirement, not a fabricated handoff (524.8898ms)
+✔ unknown handoff retirement is not overridden by a simultaneous signal exit (558.2962ms)
+✔ production service closer retains coalesced signal handlers through host close and pending retirement (604.5362ms)
+✔ production service closer preserves IPC and signal handlers when host close is deferred, rejected or unknown (1023.9407ms)
+﹣ native POSIX SIGTERM is delivered to the same production IPC handler (0.3295ms) # SKIP
+✔ the packaged supervisor uses its platform entry and strips private binding arguments from the application command line (151.865ms)
+✔ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (42.8836ms)
+✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (37.339ms)
+✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (21.853ms)
+✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (2.7629ms)
+✔ loss of the monitor is detected before retiring a working full host (3.4194ms)
+✔ actual OS child exits before a new selected supervisor is verified and launched (237.6832ms)
+✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (1.1253ms)
+✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.7459ms)
+✔ selected supervisor is bound to durable account/device/HWM and an independently retained digest (14.2042ms)
+✔ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (250.3238ms)
+✔ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (4117.582ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 6312.1638
