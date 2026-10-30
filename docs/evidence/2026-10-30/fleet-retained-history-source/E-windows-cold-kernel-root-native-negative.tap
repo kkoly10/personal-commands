@@ -1,0 +1,31 @@
+✔ strict Windows snapshot verifies SID, executable, generation and exact real service startup chain (3.4434ms)
+✔ wrong SID, session, old live generation, proof code, actor path or browser profile is never waived (2.4382ms)
+✔ startup rejects Mac remote entry, changed launcher, mismatched state or foreign ancestor identity (1.711ms)
+✔ proof requires exact captured generations, no force/custody assertion or duplicate PID (0.4622ms)
+✖ actual isolated Windows CIM/SID/creation negative proof retains global production Mesh port fence (5604.9758ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5744.0652
+
+✖ failing tests:
+
+test at agent\tests\windows-cold-boundary.test.mjs:11:1
+✖ actual isolated Windows CIM/SID/creation negative proof retains global production Mesh port fence (5604.9758ms)
+  AssertionError [ERR_ASSERTION]: {"code":"WINDOWS_COLD_OBSERVATION_UNAVAILABLE","diagnostic":{"stage":"owner_query","exceptionType":"System.Management.Automation.RuntimeException","errorId":"CODE_UNAVAILABLE","line":51}}
+      at file:///C:/Users/Komlan/Documents/New%20project/personal-commands-fleet-history-fix/agent/tests/windows-cold-boundary.test.mjs:17:344
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-fleet-history-fix/agent/tests/windows-cold-boundary.test.mjs:17:286)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }

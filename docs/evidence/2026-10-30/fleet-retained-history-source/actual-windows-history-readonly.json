@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-windows-cold-history-readonly-v1",
+  "observedAt": "2026-10-30T16:23:49.898Z",
+  "sourceWorktreeHead": "6fa2a289e2b98b511c1c90d8c88479f8309e0b48",
+  "readOnly": true,
+  "nonAtomicObservation": true,
+  "configurationSource": "installed start-device -> windowsOwnerEnvironment -> loadConfig default path contracts; no loader/init/authority invocation",
+  "customStopOrIdempotencyOverride": false,
+  "inspectorAccepted": true,
+  "idempotency": {
+    "sha256": "0d841ac614d5df00d9b42a54a9f6123917de3d221bf789222d67661f1c5f687a",
+    "latestOperations": 2325,
+    "states": {
+      "completed": 2305,
+      "failed_or_uncertain": 20
+    },
+    "bytesUnchanged": true
+  },
+  "tasks": {
+    "total": 29,
+    "uncertain": 4,
+    "endedUncertain": 4
+  },
+  "browsers": {
+    "total": 25,
+    "allClosed": true
+  },
+  "protectedMaintenance": {
+    "total": 4,
+    "states": {
+      "completed": 3,
+      "failed": 1
+    },
+    "allExecutionEnded": true,
+    "failedRemainFailed": true
+  },
+  "dpapi": {
+    "files": 4,
+    "ciphertextInventorySha256": "641f00b3903460dad17b95326e7f404a6b47c0a550fa7f2070129b2a104e303a",
+    "allBytesStableAtEnd": true
+  },
+  "controlsSha256": "5b063d0cdde0a208db49e3fa9738dcf4267359ac0f0bbe1df1939022efa3eace",
+  "historySha256": "96dae0999c0342af00e5db43e56bfe2287e16ff9dfd759c8ef66fd4524ff2efd",
+  "mesh": {
+    "requests": 0,
+    "ledgerSha256": null
+  },
+  "noKernelBoundaryProbe": true,
+  "noAuthorityAcquire": true,
+  "noInstalledWrites": true,
+  "noRuntimeOrHandlerInitialized": true
+}

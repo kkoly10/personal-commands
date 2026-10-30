@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-30T15:57:16.550Z",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "actualReadOnly": true,
+  "queryCount": 1,
+  "stateDir": "C:/Users/Komlan/.personal-commands-device/runtime",
+  "sourceHashes": {
+    "src/platform/windows-maintenance-observer.mjs": "b683426e17a3e4946edb4ff644b0840d5fe6b70cae4df05ef9f62dd808ae773b",
+    "src/platform/windows-maintenance-observer.ps1": "a1c91d42ae22472b17db1787c596db73b6e7fa0b65103b931a4800ff486e7fd2"
+  },
+  "requests": [
+    {
+      "id": "12b96cde4f5525efb4b7ba23689e08188d7d28e703fd0fecf4a9bf64a231ee1e",
+      "requestSha256": "2b0747722f256ae61c0c19315676316b720f3f49974c5da2b74d99d4f5dcb3f0"
+    },
+    {
+      "id": "a9b7a7e8c3b81ced012f92759cc0987d58d1c988ed38e0260c34fc31bb40dcf4",
+      "requestSha256": "a4dcf05cbbf3da2600503628930ad6c496bc1df79c89b1df0a2c6119eaf3492b"
+    },
+    {
+      "id": "dfc856c7e30ae46762f0a84777a0df92774af2adb0c528634d8a21000869c6d9",
+      "requestSha256": "c2978626910bf089ba9014269db7ad72f6b9fb35d406727da76404f9179df8f4"
+    }
+  ],
+  "verified": true,
+  "jobs": [
+    {
+      "id": "12b96cde4f5525efb4b7ba23689e08188d7d28e703fd0fecf4a9bf64a231ee1e",
+      "requestSha256": "2b0747722f256ae61c0c19315676316b720f3f49974c5da2b74d99d4f5dcb3f0",
+      "state": "completed",
+      "completed": true
+    },
+    {
+      "id": "a9b7a7e8c3b81ced012f92759cc0987d58d1c988ed38e0260c34fc31bb40dcf4",
+      "requestSha256": "a4dcf05cbbf3da2600503628930ad6c496bc1df79c89b1df0a2c6119eaf3492b",
+      "state": "completed",
+      "completed": true
+    },
+    {
+      "id": "dfc856c7e30ae46762f0a84777a0df92774af2adb0c528634d8a21000869c6d9",
+      "requestSha256": "c2978626910bf089ba9014269db7ad72f6b9fb35d406727da76404f9179df8f4",
+      "state": "completed",
+      "completed": true
+    }
+  ],
+  "allThreeCompleted": true,
+  "stdoutOrStderrRead": false,
+  "requestCredentialsExported": false,
+  "statusHandlerCalled": false,
+  "wakeOrDispatchCalled": false,
+  "historyOrControlWrites": false,
+  "protectedFilesChangedByThisOperation": false,
+  "installedAgentUpdated": false,
+  "nodeVersion": "v24.22.2"
+}

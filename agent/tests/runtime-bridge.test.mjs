@@ -206,12 +206,15 @@ test('confirmed child read-only error and uploaded ACK complete its dispatch rec
   assert.equal((await bridge.activateVerifiedRelease(await stage())).decision,'activated');assert.equal((await bridge.retire()).decision,'retired');
 });
 
-test('confirmed side-effect error still defers on the actual runtime uncertainty journal instead of inventing IPC uncertainty',async t=>{
+test('confirmed side-effect failure preserves its replay fence without becoming permanently active work',async t=>{
   const {config,bridge,stage}=await fixture(t);await bridge.activateVerifiedRelease(await stage());const target=path.join(config.__root,'existing-owned-file.txt');await fs.writeFile(target,'preserved');
   const worker=new DeviceWorker({config:{deviceId:randomUUID()},runtime:bridge,stateDir:config.__root,request:async()=>({})});
   await worker.execute({id:'failed-effect-original-job',principal,deadline:Date.now()+10000,tool:'filesystem.write',args:{path:target,content:'must preserve existing',operationId:'failed-owned-side-effect'}});
   assert.equal(bridge.unknownJobs.size,0);assert.equal(bridge.awaitingDelivery.size,0);
-  const result=await bridge.activateVerifiedRelease(await stage());assert.equal(result.decision,'defer');assert.ok(result.readiness.counts.idempotency>0);assert.equal(await fs.readFile(target,'utf8'),'preserved');
+  const history=await fs.readFile(config.idempotencyFile),oldPid=bridge.childPid;
+  const result=await bridge.activateVerifiedRelease(await stage());assert.equal(result.decision,'activated');assert.notEqual(bridge.childPid,oldPid);assert.equal(await fs.readFile(target,'utf8'),'preserved');
+  await worker.execute({id:'failed-effect-replay-job',principal,deadline:Date.now()+10000,tool:'filesystem.write',args:{path:target,content:'must preserve existing',operationId:'failed-owned-side-effect'}});
+  assert.deepEqual(await fs.readFile(config.idempotencyFile),history);assert.equal(await fs.readFile(target,'utf8'),'preserved');assert.equal((await bridge.retire()).decision,'retired');
 });
 
 async function local(t){const config=await tempConfig(),runtime=await new AgentRuntime(config).init();t.after(async()=>{await runtime.close();await fs.rm(config.__root,{recursive:true,force:true});});return {config,runtime};}

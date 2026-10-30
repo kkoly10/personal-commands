@@ -8,7 +8,9 @@ import {createHash} from 'node:crypto';
 import {killSwitchStatus} from '../policy.mjs';
 import {ownerModeMatches} from '../state-file-platform.mjs';
 import {validCommandOutcome} from '../command-outcome.mjs';
+import {validTaskFailure} from '../tasks/task-execution-evidence.mjs';
 import {browserHostedToolNames} from '../devices/browser-hosted-runtime.mjs';
+import {observeProtectedMaintenance} from '../platform/windows-maintenance-observer.mjs';
 
 const BYTE_LIMIT=1024*1024;
 const pendingTask=new Set(['queued','running','committing','paused','uncertain']);
@@ -47,9 +49,9 @@ async function regular(file,maxBytes=65536){
  await yieldTurn();return bytes;
 }
 
-async function receiptRows(file,maxRecordBytes=BYTE_LIMIT){
+export async function readIdempotencyHistory(file,maxRecordBytes=BYTE_LIMIT){
  const rows=new Map(),decoder=new StringDecoder('utf8'),buffer=Buffer.alloc(65536);let pending='',position=0,identity;
- const line=text=>{if(!text.trim())return;if(Buffer.byteLength(text)>maxRecordBytes)throw Error();const r=JSON.parse(text);if(typeof r.operationId!=='string'||r.operationId.length>256||typeof r.tool!=='string'||typeof r.fingerprint!=='string'||!Number.isFinite(Date.parse(r.ts))||!receiptStates.has(r.status)||r.executionOutcome!==undefined&&!validCommandOutcome(r.executionOutcome))throw Error();rows.set(r.operationId,r.status);};
+ const line=text=>{if(!text.trim())return;if(Buffer.byteLength(text)>maxRecordBytes)throw Error();const r=JSON.parse(text);if(typeof r.operationId!=='string'||r.operationId.length>256||typeof r.tool!=='string'||typeof r.fingerprint!=='string'||!Number.isFinite(Date.parse(r.ts))||!receiptStates.has(r.status)||r.executionOutcome!==undefined&&!validCommandOutcome(r.executionOutcome))throw Error();rows.set(r.operationId,r);};
  for(;;){
   let h,n;
   try{
@@ -64,7 +66,32 @@ async function receiptRows(file,maxRecordBytes=BYTE_LIMIT){
  pending+=decoder.end();if(pending)line(pending);return rows;
 }
 
-export async function runtimeUpdateReadiness(runtime){
+export function idempotencyBlocksUpdate(row){
+ if(!row||!receiptStates.has(row.status))throw Error();
+ // fail() is appended after the awaited invocation unwinds. It preserves an
+ // unknown effect and forbids replay; it is not a still-running invocation.
+ return row.status==='reserved';
+}
+export function terminalAppExecutionUnconfirmed(row){
+ return row.tool==='terminal.app_run'&&(row.status!=='completed'||!row.executionOutcome||row.executionOutcome.pending||row.executionOutcome.status==='running'||row.executionOutcome.exitCode===null);
+}
+export function taskBlocksUpdate(record,receipts){
+ if(!record||!taskStates.has(record.status)||!(receipts instanceof Map))throw Error();
+ if(!pendingTask.has(record.status))return false;
+ const f=record.failure,p=f?.process,step=record.inFlight;
+ // A command can finish unsuccessfully while the task still requires human
+ // reconciliation. Keep its task state/step/replay fences entirely unchanged.
+ if(record.status!=='uncertain'||!['TASK_STEP_FAILED','TASK_RECONCILIATION_REQUIRED','TASK_CANCELLED'].includes(record.reasonCode)||!validTaskFailure(f)||f.reasonCode!=='NONZERO_EXIT'||f.tool!=='process.exec'||!Number.isFinite(Date.parse(f.observedAt))||
+  step?.tool!==f.tool||step.index!==f.stepIndex||step.index!==record.completedSteps||step.sideEffect!==true||step.uncertainOutcome!==true||
+  p?.status!=='exited'||!Number.isSafeInteger(p.exitCode)||p.exitCode===0||p.timedOut!==false||p.signal!==null)return true;
+ const candidates=[...receipts.values()].filter(row=>row.tool==='process.exec'&&row.executionOutcome?.sessionId===p.sessionId);
+ if(candidates.length!==1)return true;
+ const row=candidates[0],o=row.executionOutcome;
+ return !(row.status==='completed'&&hashPattern.test(row.resultHash??'')&&validCommandOutcome(o)&&o.successful===false&&o.status==='exited'&&o.exitCode===p.exitCode&&o.pending===false&&o.timedOut===false&&o.signal===null);
+}
+const receiptLifetimeMetadata=row=>JSON.stringify([row.operationId,row.tool,row.fingerprint,row.status,row.ts,row.resultHash??null,row.executionOutcome??null]);
+
+export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observeProtectedMaintenance}={}){
  const reasons=new Set(), unknown=new Set(),unsampled=new Set(), counts=Object.fromEntries(['processes','inflight','documents','queued','resourceLeases','activeTasks','taskWrites','idempotency','terminalUnconfirmed','downloads','searches','maintenance','admin','browsers','humanBrowsers','browserEffects','browserDownloads','humanSessions','humanPairings','routines','taskJournal','idempotencyJournal','downloadJournal','browserJournal','documentJournal','maintenanceJournal'].map(k=>[k,null]));
  const read=regular;
  // This role deliberately does not construct desktop download/search managers.
@@ -91,8 +118,8 @@ export async function runtimeUpdateReadiness(runtime){
  inspect('queued',()=>{if(!Array.isArray(runtime.coordinator.waiters))throw Error();count('queued',runtime.coordinator.waiters.length);count('resourceLeases',[...map(runtime.coordinator.active).values()].filter(row=>{if(!Array.isArray(row.resources))throw Error();return row.resources.length>0;}).length);});
  inspect('activeTasks',()=>count('activeTasks',map(runtime.activeTasks).size));
  inspect('taskWrites',()=>count('taskWrites',map(runtime.tasks.queue).size));
- inspect('idempotency',()=>count('idempotency',states(runtime.idempotency.entries,'status',receiptStates,new Set(['reserved','failed_or_uncertain']))));
- inspect('terminalUnconfirmed',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(r.tool==='terminal.app_run'&&(r.status!=='completed'||!r.executionOutcome||r.executionOutcome.pending||r.executionOutcome.status==='running'||r.executionOutcome.exitCode===null))n++;count('terminalUnconfirmed',n);});
+ inspect('idempotency',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(idempotencyBlocksUpdate(r))n++;count('idempotency',n);});
+ inspect('terminalUnconfirmed',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(terminalAppExecutionUnconfirmed(r))n++;count('terminalUnconfirmed',n);});
  inspect('downloads',()=>{if(browserOnly&&runtime.registry.downloadManager===undefined){count('downloads',0);return;}count('downloads',states(runtime.registry.downloadManager.jobs,'status',downloadStates,new Set(['running','interrupted'])));});
  inspect('searches',()=>{if(browserOnly&&runtime.registry.searches===undefined){count('searches',0);return;}let n=0;for(const s of map(runtime.registry.searches.sessions).values()){if(!['running','completed','limited','failed','timed_out','cancelled'].includes(s.status))throw Error();if(s.status==='running'||s.workerStopped!==true)n++;}count('searches',n);});
  for(const key of ['maintenance','admin'])inspect(key,()=>{
@@ -119,16 +146,17 @@ export async function runtimeUpdateReadiness(runtime){
  inspect('routines',()=>{if(runtime.routines.fault||!Array.isArray(runtime.routines.state.runs))throw Error();const runs=runtime.routines.state.runs;if(runs.length>10000)throw Error();let n=runtime.routines.ticking?1:0;for(const r of runs){if(!['queued','running','submitted','completed','failed','uncertain'].includes(r.status))throw Error();if(['queued','running','submitted','uncertain'].includes(r.status))n++;}count('routines',n);});
  // Inspect durable metadata without calling status handlers (some reconcile or
  // create state). Unknown/oversized/symlinked journals always defer.
- await disk('taskJournal',async()=>{
-  const d=await directory(runtime.config.stateDir,['tasks']);if(!d)throw Error();let n=0;
-  if(d)for await(const name of d.names){if(!/^[a-f0-9]{64}\.json$/.test(name))throw Error();const key=name.slice(0,-5);if(runtime.tasks.queue.has(key)||runtime.activeTasks.has(key)){unsampled.add('taskJournal');continue;}const r=await runtime.tasks._read(key,{bytes:await read(path.join(d.dir,name))});if(!r||!taskStates.has(r.status))throw Error();if(pendingTask.has(r.status))n++;}
-  count('taskJournal',n);
- });
+ let durableReceipts;
  await disk('idempotencyJournal',async()=>{
   if(counts.inflight>0||[...runtime.idempotency.entries.values()].some(row=>row.status==='reserved')){unsampled.add('idempotencyJournal');count('idempotencyJournal',0);return;}
-  let rows;try{rows=await receiptRows(runtime.config.idempotencyFile,Math.max(BYTE_LIMIT,(runtime.config.maxToolOutputBytes??0)+65536));}catch(e){if(e.code==='ENOENT'&&runtime.idempotency.entries.size===0){count('idempotencyJournal',0);return;}throw e;}
+  let rows;try{rows=await readIdempotencyHistory(runtime.config.idempotencyFile,Math.max(BYTE_LIMIT,(runtime.config.maxToolOutputBytes??0)+65536));}catch(e){if(e.code==='ENOENT'&&runtime.idempotency.entries.size===0){durableReceipts=new Map();count('idempotencyJournal',0);return;}throw e;}
   if(rows.size!==runtime.idempotency.entries.size)throw Error();
-  let n=0;for(const [id,status] of rows){if(runtime.idempotency.entries.get(id)?.status!==status)throw Error();if(status!=='completed')n++;}count('idempotencyJournal',n);
+  let n=0;for(const [id,row] of rows){const live=runtime.idempotency.entries.get(id);if(!live||receiptLifetimeMetadata(live)!==receiptLifetimeMetadata(row))throw Error();if(idempotencyBlocksUpdate(row)||terminalAppExecutionUnconfirmed(row))n++;}durableReceipts=rows;count('idempotencyJournal',n);
+ });
+ await disk('taskJournal',async()=>{
+  const d=await directory(runtime.config.stateDir,['tasks']);if(!d)throw Error();let n=0;
+  if(d)for await(const name of d.names){if(!/^[a-f0-9]{64}\.json$/.test(name))throw Error();const key=name.slice(0,-5);if(runtime.tasks.queue.has(key)||runtime.activeTasks.has(key)){unsampled.add('taskJournal');continue;}const r=await runtime.tasks._read(key,{bytes:await read(path.join(d.dir,name))});if(!r||!taskStates.has(r.status))throw Error();if(!durableReceipts){if(pendingTask.has(r.status))n++;}else if(taskBlocksUpdate(r,durableReceipts))n++;}
+  count('taskJournal',n);
  });
  await disk('downloadJournal',async()=>{
   const d=await directory(runtime.config.stateDir,['downloads']);let n=0;
@@ -162,18 +190,21 @@ export async function runtimeUpdateReadiness(runtime){
  });
  await disk('maintenanceJournal',async()=>{
   if(counts.maintenance>0||counts.admin>0){unsampled.add('maintenanceJournal');count('maintenanceJournal',0);return;}
-  const d=await directory(runtime.config.stateDir,['maintenance']);let n=0;
+  const d=await directory(runtime.config.stateDir,['maintenance']);let n=0;const protectedRequests=[];
   if(d)for await(const name of d.names){
    if(!hashPattern.test(name))throw Error();const job=await directory(d.dir,[name]);if(!job)throw Error();
-   const request=await json(path.join(job.dir,'request.json'));
+   const requestBytes=await read(path.join(job.dir,'request.json'),131072),request=JSON.parse(requestBytes.toString('utf8'));
    if(![1,2].includes(request.version)||request.id!==name||!hashPattern.test(request.fingerprint??request.cloudFingerprint??''))throw Error();
    if(runtime.registry.maintenance?.active?.has(name)||runtime.registry.admin?.active?.has(name)){n++;continue;}
-   // Enrolled executors keep final results in protected storage. Absence of a
-   // local result is unknown, never evidence that an old privileged job ended.
+   // The existing enrolled executor owns authoritative completion receipts.
+   // A local queue result cannot certify privileged lifetime or stop it.
+   if(request.executorBasis==='existing_enrolled_executor'){protectedRequests.push({id:name,requestSha256:digest(requestBytes)});continue;}
    let result;try{result=await json(path.join(job.dir,'result.json'));}catch(e){if(e.code==='ENOENT'&&request.executorBasis!=='existing_enrolled_executor'){n++;continue;}throw e;}
    if(result.version!==request.version||result.id!==name||result.fingerprint!==(request.fingerprint??request.cloudFingerprint)||!['submitted','running','completed','failed','cancelled','unknown'].includes(result.state))throw Error();
    if(!['completed','failed','cancelled'].includes(result.state))n++;
-  }count('maintenanceJournal',n);
+  }
+  if(protectedRequests.length){const observed=await observeMaintenance({stateDir:runtime.config.stateDir,platform:runtime.config.platform??process.platform,requests:protectedRequests});for(const request of protectedRequests){const row=observed.get(request.id);if(!row||row.requestSha256!==request.requestSha256)throw Error();if(row.executionEnded!==true)n++;}}
+  count('maintenanceJournal',n);
  });
  try{await fs.lstat(path.join(runtime.config.stateDir,'CONNECTION_PAUSED'));controls.connectionPaused=true;reasons.add('CONNECTION_PAUSED');}catch(e){if(e.code==='ENOENT')controls.connectionPaused=false;else unavailable('controls');}
  // Refresh the safe control metadata again after asynchronous disk observation.

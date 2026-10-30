@@ -1,0 +1,51 @@
+✖ uncertain tasks require exact durable terminal process outcome; completion is never invented (10.1404ms)
+✖ real child replacement preserves failed effect and terminal failed-task history while deferring an actual live process (1990.5314ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2386.4242
+
+✖ failing tests:
+
+test at tests\runtime-lifetime-history.test.mjs:27:1
+✖ uncertain tasks require exact durable terminal process outcome; completion is never invented (10.1404ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-fleet-history-fix/agent/tests/runtime-lifetime-history.test.mjs:31:84)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\runtime-lifetime-history.test.mjs:66:1
+✖ real child replacement preserves failed effect and terminal failed-task history while deferring an actual live process (1990.5314ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'defer'
+  - 'activated'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-fleet-history-fix/agent/tests/runtime-lifetime-history.test.mjs:86:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'defer',
+    expected: 'activated',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

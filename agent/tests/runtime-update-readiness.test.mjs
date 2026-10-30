@@ -96,7 +96,7 @@ test('durable task/effect/document/browser/download records defer after active m
  for(let i=0;i<files.length;i++){const f=path.join(config.stateDir,...files[i]);await fs.mkdir(path.dirname(f),{recursive:true,mode:0o700});await fs.writeFile(f,JSON.stringify(bodies[i]),{mode:0o600});}
  await fs.mkdir(path.join(config.stateDir,'documents',document),{recursive:true,mode:0o700});
  const before=await Promise.all(files.map(p=>fs.readFile(path.join(config.stateDir,...p),'utf8')));
- const r=await snapshot(runtime);assertShadow(r);assert.equal(r.counts.activeTasks,0);for(const key of ['taskJournal','idempotency','idempotencyJournal','documentJournal','browserJournal','downloadJournal'])assert.equal(r.counts[key],1,key);
+ const r=await snapshot(runtime);assertShadow(r);assert.equal(r.counts.activeTasks,0);for(const key of ['taskJournal','documentJournal','browserJournal','downloadJournal'])assert.equal(r.counts[key],1,key);for(const key of ['idempotency','idempotencyJournal'])assert.equal(r.counts[key],0,key);
  assert.ok(!JSON.stringify(r).includes('private-'));assert.deepEqual(await Promise.all(files.map(p=>fs.readFile(path.join(config.stateDir,...p),'utf8'))),before);
  assert.equal(runtime.registry.browserSessions.initPromise,undefined);assert.equal(runtime.registry.downloadManager.jobs.size,0);
 });
