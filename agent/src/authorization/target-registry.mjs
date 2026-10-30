@@ -22,6 +22,18 @@ function within(root,target) {
   const rel=path.relative(root,target);
   return rel==='' || (rel!=='..' && !rel.startsWith('..'+path.sep) && !path.isAbsolute(rel));
 }
+function overrideWorkspaces(argv,cwd) {
+  const flags=new Set(['--cwd','--workdir','--local-config','--global-config','-C']);
+  const found=[];
+  for(let i=0;i<argv.length;i++) {
+    const token=argv[i],equal=token.indexOf('=');
+    const key=equal<0?token:token.slice(0,equal);
+    if(!flags.has(key))continue;
+    const value=equal<0?argv[i+1]:token.slice(equal+1);
+    if(typeof value==='string'&&value&&!value.startsWith('-'))found.push(path.resolve(cwd||process.cwd(),value));
+  }
+  return found;
+}
 function vercelEnvironment(argv,defaultEnv) {
   if(argv.includes('--prod')||argv.includes('--production'))return 'production';
   if(argv[0]==='env' && ['add','rm','remove'].includes(argv[1])) {
@@ -47,10 +59,28 @@ export class VerifiedTargetRegistry {
     }));
   }
 
+  async _ownerScopeRestriction(provider,args,explicit='',overrides=[]) {
+    const candidates=[...(args.cwd?[path.resolve(args.cwd)]:[]),...overrides];
+    const paths=await Promise.all(candidates.map(async claimed=>({claimed,canonical:await fs.realpath(claimed).catch(()=>null)})));
+    for(const entry of this.entries) {
+      if(entry.provider!==provider)continue;
+      if(explicit&&entry.id===explicit)return {ownerScopeRestricted:true};
+      if(entry.workspaceRoot) {
+        const root=await fs.realpath(entry.workspaceRoot).catch(()=>null);
+        // A missing or replaced path must not discard a previously declared
+        // workspace rule. This flag only retains restrictions; it grants none.
+        if(paths.some(({claimed,canonical})=>within(entry.workspaceRoot,claimed) ||
+           (root&&canonical&&within(root,canonical))))return {ownerScopeRestricted:true};
+      }
+    }
+    return {};
+  }
+
   async _git(args){
+    const restricted=await this._ownerScopeRestriction('git',args);
     const remote=args.remote??'origin',branch=args.branch;
-    if(!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(remote)||typeof branch!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(branch))return {};
-    const cwd=args.cwd?await fs.realpath(args.cwd).catch(()=>null):null;if(!cwd)return {};
+    if(!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(remote)||typeof branch!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(branch))return restricted;
+    const cwd=args.cwd?await fs.realpath(args.cwd).catch(()=>null):null;if(!cwd)return restricted;
     const matches=this.entries.filter(e=>e.provider==='git'&&e.remoteName===remote);
     for(const e of matches){
       const root=await fs.realpath(e.workspaceRoot).catch(()=>null);if(!root||!within(root,cwd))continue;
@@ -61,16 +91,17 @@ export class VerifiedTargetRegistry {
         if(await fs.realpath(top)!==root)continue;
         const urls=(await runGit('git',['remote','get-url','--push','--all',remote],opts)).stdout.trim().split(/\r?\n/);
         if(urls.length!==1||urls[0]!==e.id)continue;
-        return {verifiedEnvironment:e.environment,targetVerified:true,verifiedExternalTarget:true,protectedTarget:e.protectedTarget||e.protectedBranches.includes(branch),provider:'git'};
-      }catch{return {};}
+        return {ownerScopeRestricted:true,verifiedEnvironment:e.environment,targetVerified:true,verifiedExternalTarget:true,protectedTarget:e.protectedTarget||e.protectedBranches.includes(branch),provider:'git'};
+      }catch{return restricted;}
     }
     // An explicit owner-managed workspace rule always wins. Do not broaden
     // its allowed-branch scope using the automatic owner-repository path.
     for(const entry of this.entries) {
       if(entry.provider!=='git')continue;
       const granted=await fs.realpath(entry.workspaceRoot).catch(()=>null);
-      if(granted&&within(granted,cwd))return {};
+      if(granted&&within(granted,cwd))return {ownerScopeRestricted:true};
     }
+    if(restricted.ownerScopeRestricted)return restricted;
     // Routine pushes to the owner's *independently authenticated* GitHub
     // repositories may use a standing Full-Control grant from their phone.
     // The resolver is read-only; the authorization policy still requires
@@ -84,12 +115,14 @@ export class VerifiedTargetRegistry {
     const provider=CLI_PROVIDERS[executable];
     if(!provider)return {};
     const argv=Array.isArray(args.args)?args.args.map(String):[];
-    // Routing overrides need their own attestation, not the cwd's standing grant.
-    if(argv.some(a=>/^(?:--cwd|--workdir|--db-url|--local-config|--global-config|--scope|--target|--environment|-C)(?:=|$)/.test(a)))return {};
-    const candidateWorkspace=args.cwd?await fs.realpath(path.resolve(args.cwd)).catch(()=>null):null;
     const explicit=provider==='vercel'?splitFlag(argv,'--project'):
       provider==='supabase'?splitFlag(argv,'--project-ref'):
       splitFlag(argv,'--repo');
+    const restricted=await this._ownerScopeRestriction(provider,args,explicit,overrideWorkspaces(argv,args.cwd));
+    // Routing overrides need their own attestation, not the cwd's standing grant.
+    // Preserve an applicable owner rule even when target resolution cannot pass.
+    if(argv.some(a=>/^(?:--cwd|--workdir|--db-url|--local-config|--global-config|--scope|--target|--environment|-C)(?:=|$)/.test(a)))return restricted;
+    const candidateWorkspace=args.cwd?await fs.realpath(path.resolve(args.cwd)).catch(()=>null):null;
     const possible=[];
     for(const known of this.entries) {
       if(known.provider!==provider || (explicit && known.id!==explicit))continue;
@@ -100,33 +133,37 @@ export class VerifiedTargetRegistry {
       }
       possible.push({...known,workspaceRoot:actualRoot});
     }
-    if(possible.length!==1)return {};
+    if(possible.length!==1)return restricted;
     const entry=possible[0];
-    if(!entry.id)return {};
+    if(!entry.id)return restricted;
     // Vercel's linked project identity must match. A stale/mislinked .vercel
     // directory must never inherit development permissions by path alone.
     if(provider==='vercel' && entry.workspaceRoot) {
       // Reject nested working directories that may carry their own .vercel link.
-      if(candidateWorkspace!==entry.workspaceRoot)return {};
+      if(candidateWorkspace!==entry.workspaceRoot)return restricted;
       try {
         const file=path.join(entry.workspaceRoot,'.vercel/project.json');
         const actualFile=await fs.realpath(file);
-        if(!within(entry.workspaceRoot,actualFile))return {};
+        if(!within(entry.workspaceRoot,actualFile))return restricted;
         const link=JSON.parse(await fs.readFile(actualFile,'utf8'));
-        if(link.projectId!==entry.id)return {};
-      }catch{return {};}
+        if(link.projectId!==entry.id)return restricted;
+      }catch{return restricted;}
     }
     // Supabase CLI target identity is the explicit --project-ref or linked
     // project-ref. Refuse mismatch rather than relying on org/account names.
     if(provider==='supabase' && entry.workspaceRoot) {
       try {
         const file=path.join(entry.workspaceRoot,'supabase/.temp/project-ref');
-        if((await fs.readFile(file,'utf8')).trim()!==entry.id)return {};
-      }catch{return {};}
+        if((await fs.readFile(file,'utf8')).trim()!==entry.id)return restricted;
+      }catch{return restricted;}
     }
     const environment=provider==='vercel'?
       vercelEnvironment(argv,entry.environment):entry.environment;
     return {
+      ownerScopeRestricted:true,
+      // The entry declares a scope, not a request for approval on every task.
+      // Identity alone cannot satisfy an explicitly registered environment.
+      ownerScopeSatisfied:!entry.protectedTarget && ['local','development','preview','staging','production'].includes(entry.environment) && environment===entry.environment,
       verifiedEnvironment:environment,
       targetVerified:true,
       verifiedExternalTarget:true,

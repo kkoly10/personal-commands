@@ -1,0 +1,497 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27840,
+  "args": [
+    "--test",
+    "agent/tests/executable-release.test.mjs",
+    "agent/tests/release-offer.test.mjs",
+    "agent/tests/browser-update-readiness.test.mjs",
+    "agent/tests/runtime-update-readiness.test.mjs",
+    "agent/tests/fresh-fleet-bootstrap.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ idle browser-only role observes absent desktop managers as unsupported and retains durable-state checks (44.807917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ the Linux service role cannot change the actual Mac or Windows desktop configuration (0.625042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (351.910167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ fabricated accepted metadata cannot allocate or inspect a stage (11.445666ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ producer verifies executable metadata before signing without minting an activation capability (187.3195ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ publisher rejects stale native bundle hashes and never leaves a partial package (110.395042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ Linux browser host producer has no native helpers or external pins and authenticates its full supervisor entry set (287.419791ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ signed Linux x64 archive stages only its authenticated browser-host profile without desktop native identity (303.631458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ publisher never includes .env or untracked mode metadata (28.724167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (216.269ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (229.5765ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (191.885ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "✔ an abandoned private extraction tree is never treated as a runnable retained release (132.584291ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (138.059ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "✔ mode drift on a retained executable is rejected rather than silently repaired (137.193833ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "✔ only inventoried internal node_modules file links are materialized (131.067958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "✔ new enrollment provisions verified account/device-bound updater trust with no permissions or code-root changes (256.664625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "✔ existing enrollment, existing bootstrap or prior watermark are never rewritten or announced (117.212667ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "✔ an already running executor, observed worker or active owner stop prevents session supersession (140.77ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "✔ a globally untrusted signer, other device audience or stale installed tree cannot configure initial selection (431.997625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "✔ a lost fresh announce resumes the same durable device/root/session without repeating enrollment (240.06575ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "✔ fresh resume is bound to its original package, trust, connection and absence of a running worker (114.5475ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "✔ a committed bootstrap with a lost final local receipt reconciles without another announce or release selection (171.535167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "✔ bundled updater trust rejects private keys, changed service origins and accidental owner credentials (0.606042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "✔ one signed release selects its exact Mac or Windows package and retains immutable metadata (3.878ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "✔ unknown signer, signature corruption and unsigned instructions are rejected (0.878833ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "✔ release context rejects incompatible accountId (0.561417ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "✔ release context rejects incompatible deviceIds (0.419875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "✔ release context rejects incompatible channel (0.412875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "✔ release context rejects incompatible protocolVersion (0.685042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "✔ release context rejects incompatible stateVersion (0.606ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "✔ expiration, future issue time, rollback and equal-sequence equivocation are rejected (1.629542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 32,
+      "kind": "stdout",
+      "text": "✔ remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture (3.454083ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 33,
+      "kind": "stdout",
+      "text": "✔ verified artifact bytes stage without execution, redirect following or replacement (50.618708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 34,
+      "kind": "stdout",
+      "text": "✔ artifact oversize leaves no staged or partial files (10.38275ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 35,
+      "kind": "stdout",
+      "text": "✔ artifact corrupt leaves no staged or partial files (13.974875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 36,
+      "kind": "stdout",
+      "text": "✔ artifact unavailable leaves no staged or partial files (4.991375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 37,
+      "kind": "stdout",
+      "text": "✔ a caller-fabricated frozen accepted value cannot stage or verify an executable tree (6.476292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 38,
+      "kind": "stdout",
+      "text": "✔ expiry during download refuses publication and cleans the partial file (23.445875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 39,
+      "kind": "stdout",
+      "text": "✔ interrupted streaming download cleans partial state and a verified retry can stage normally (14.387208ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 40,
+      "kind": "stdout",
+      "text": "✔ staged tree source and inventory must match the signed package before child selection (27.78475ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 41,
+      "kind": "stdout",
+      "text": "✔ retained rollback permits only the exact previously qualified offer without lowering a watermark (4.8875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 42,
+      "kind": "stdout",
+      "text": "✔ real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority (53.995542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 43,
+      "kind": "stdout",
+      "text": "✔ live handler lifetime and queued conflicting work are observed; the snapshot never waits for or cancels them (84.346125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 44,
+      "kind": "stdout",
+      "text": "✔ real background download remains busy after its dispatch returns with no inflight request (123.086667ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 45,
+      "kind": "stdout",
+      "text": "✔ retained process/terminal, human browser, browser uncertainty, maintenance, and routines block even with no inflight requests (27.479917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 46,
+      "kind": "stdout",
+      "text": "✔ durable task/effect/document/browser/download records defer after active maps are empty; observation changes no bytes (95.595917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 47,
+      "kind": "stdout",
+      "text": "✔ hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers (26.571708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 48,
+      "kind": "stdout",
+      "text": "✔ persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer (35.078875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 49,
+      "kind": "stdout",
+      "text": "✔ corrupt, unknown, oversized, or symlinked state never becomes idle and never leaks diagnostic content (30.605333ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 50,
+      "kind": "stdout",
+      "text": "✔ Stop, safety hold, Private Human and connection pause defer without clearing owner markers (58.445708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 51,
+      "kind": "stdout",
+      "text": "✔ bounded journal scans and a concurrent invocation during sampling fail closed (129.326ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 52,
+      "kind": "stdout",
+      "text": "ℹ tests 52",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 53,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 54,
+      "kind": "stdout",
+      "text": "ℹ pass 52",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 55,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 56,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 57,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 58,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 59,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 2541.04475",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:57:56.803Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793357876799,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 60,
+  "rendered": "[stdout] ✔ idle browser-only role observes absent desktop managers as unsupported and retains durable-state checks (44.807917ms)\n[stdout] ✔ the Linux service role cannot change the actual Mac or Windows desktop configuration (0.625042ms)\n[stdout] ✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (351.910167ms)\n[stdout] ✔ fabricated accepted metadata cannot allocate or inspect a stage (11.445666ms)\n[stdout] ✔ producer verifies executable metadata before signing without minting an activation capability (187.3195ms)\n[stdout] ✔ publisher rejects stale native bundle hashes and never leaves a partial package (110.395042ms)\n[stdout] ✔ Linux browser host producer has no native helpers or external pins and authenticates its full supervisor entry set (287.419791ms)\n[stdout] ✔ signed Linux x64 archive stages only its authenticated browser-host profile without desktop native identity (303.631458ms)\n[stdout] ✔ publisher never includes .env or untracked mode metadata (28.724167ms)\n[stdout] ✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (216.269ms)\n[stdout] ✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (229.5765ms)\n[stdout] ✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (191.885ms)\n[stdout] ✔ an abandoned private extraction tree is never treated as a runnable retained release (132.584291ms)\n[stdout] ✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (138.059ms)\n[stdout] ✔ mode drift on a retained executable is rejected rather than silently repaired (137.193833ms)\n[stdout] ✔ only inventoried internal node_modules file links are materialized (131.067958ms)\n[stdout] ✔ new enrollment provisions verified account/device-bound updater trust with no permissions or code-root changes (256.664625ms)\n[stdout] ✔ existing enrollment, existing bootstrap or prior watermark are never rewritten or announced (117.212667ms)\n[stdout] ✔ an already running executor, observed worker or active owner stop prevents session supersession (140.77ms)\n[stdout] ✔ a globally untrusted signer, other device audience or stale installed tree cannot configure initial selection (431.997625ms)\n[stdout] ✔ a lost fresh announce resumes the same durable device/root/session without repeating enrollment (240.06575ms)\n[stdout] ✔ fresh resume is bound to its original package, trust, connection and absence of a running worker (114.5475ms)\n[stdout] ✔ a committed bootstrap with a lost final local receipt reconciles without another announce or release selection (171.535167ms)\n[stdout] ✔ bundled updater trust rejects private keys, changed service origins and accidental owner credentials (0.606042ms)\n[stdout] ✔ one signed release selects its exact Mac or Windows package and retains immutable metadata (3.878ms)\n[stdout] ✔ unknown signer, signature corruption and unsigned instructions are rejected (0.878833ms)\n[stdout] ✔ release context rejects incompatible accountId (0.561417ms)\n[stdout] ✔ release context rejects incompatible deviceIds (0.419875ms)\n[stdout] ✔ release context rejects incompatible channel (0.412875ms)\n[stdout] ✔ release context rejects incompatible protocolVersion (0.685042ms)\n[stdout] ✔ release context rejects incompatible stateVersion (0.606ms)\n[stdout] ✔ expiration, future issue time, rollback and equal-sequence equivocation are rejected (1.629542ms)\n[stdout] ✔ remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture (3.454083ms)\n[stdout] ✔ verified artifact bytes stage without execution, redirect following or replacement (50.618708ms)\n[stdout] ✔ artifact oversize leaves no staged or partial files (10.38275ms)\n[stdout] ✔ artifact corrupt leaves no staged or partial files (13.974875ms)\n[stdout] ✔ artifact unavailable leaves no staged or partial files (4.991375ms)\n[stdout] ✔ a caller-fabricated frozen accepted value cannot stage or verify an executable tree (6.476292ms)\n[stdout] ✔ expiry during download refuses publication and cleans the partial file (23.445875ms)\n[stdout] ✔ interrupted streaming download cleans partial state and a verified retry can stage normally (14.387208ms)\n[stdout] ✔ staged tree source and inventory must match the signed package before child selection (27.78475ms)\n[stdout] ✔ retained rollback permits only the exact previously qualified offer without lowering a watermark (4.8875ms)\n[stdout] ✔ real health exposes bounded shadow readiness without counting its own observation or acquiring browser authority (53.995542ms)\n[stdout] ✔ live handler lifetime and queued conflicting work are observed; the snapshot never waits for or cancels them (84.346125ms)\n[stdout] ✔ real background download remains busy after its dispatch returns with no inflight request (123.086667ms)\n[stdout] ✔ retained process/terminal, human browser, browser uncertainty, maintenance, and routines block even with no inflight requests (27.479917ms)\n[stdout] ✔ durable task/effect/document/browser/download records defer after active maps are empty; observation changes no bytes (95.595917ms)\n[stdout] ✔ hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers (26.571708ms)\n[stdout] ✔ persisted maintenance requires a bound terminal receipt; unconfirmed protected work and malformed receipts defer (35.078875ms)\n[stdout] ✔ corrupt, unknown, oversized, or symlinked state never becomes idle and never leaks diagnostic content (30.605333ms)\n[stdout] ✔ Stop, safety hold, Private Human and connection pause defer without clearing owner markers (58.445708ms)\n[stdout] ✔ bounded journal scans and a concurrent invocation during sampling fail closed (129.326ms)\n[stdout] ℹ tests 52\n[stdout] ℹ suites 0\n[stdout] ℹ pass 52\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 2541.04475",
+  "timedOut": false,
+  "sessionId": "fb777501-32ae-4f7f-a048-5d322ae676a3",
+  "startedAt": "2026-10-30T10:57:54.178Z",
+  "truncated": false,
+  "durationMs": 2624,
+  "executable": "node",
+  "nextOffset": 60,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 5587,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 5587
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110320",
+  "requestState": "completed"
+}

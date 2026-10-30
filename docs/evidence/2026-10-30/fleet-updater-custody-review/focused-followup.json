@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "previousEvidence": "../fleet-updater-release-profile/qualification.json",
+  "mac": {
+    "node": "26.7.0",
+    "installedHost": {
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "receipt": "mac-host-and-supervisor-sql-original-red.json",
+      "cases": [
+        "Single real OS authority and authenticated client continuity across child update",
+        "Human/AI actor kind and privacy boundaries",
+        "Exact retained clean restart and missing-receipt block",
+        "Actual parent IPC disconnection retaining inherited TCP custody while real Node process finishes",
+        "Pre-aborted RPC no filesystem effect",
+        "Authenticated Mesh receipt/tombstone separation",
+        "Busy close keeps updater/transport alive until issued effect finishes",
+        "Explicit orphan retirement stops ingress and claims until active work drains"
+      ]
+    },
+    "mcpLiveCatalog": {
+      "passed": 1,
+      "failed": 0
+    },
+    "custodyCleanupFailure": {
+      "passed": 1,
+      "failed": 0
+    },
+    "supervisorSql": {
+      "originalRed": "New 20261030102606 migration had an unterminated SQL string caused by JS String.replace interpreting dollar-apostrophe replacement expansion. No production migration applied by this reviewer.",
+      "fixedSha256": "311e58e4057472d9886d1684ab17f1abb139a2a5d683c8fabd49ef0c75a8bd1d",
+      "fixedTests": 7,
+      "fixedPassed": 7,
+      "receipt": "mac-supervisor-sql-fixed-green.json",
+      "firstMigrationUnchanged": true
+    },
+    "executableProducerAdditiveExport": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "receipt": "mac-producer-export-green.json",
+      "moduleSha256": "8fb6345d2eb668e3d3306e56969f2b3e9f286bd08264d5c76bea20f7ea92b39a",
+      "testSha256": "5cb0461b2a2559ab29176bbe4bc026e814cb3101e77a78cd8e96eb64e5252847"
+    }
+  },
+  "windowsProducerExport": {
+    "node": "24.15.0",
+    "tests": 12,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 2,
+    "reasons": [
+      "POSIX mode semantics unavailable on Windows",
+      "File symlink creation EPERM; no security-policy change"
+    ]
+  },
+  "monitorReview": {
+    "status": "pending new actual IPC-disconnect watcher qualification",
+    "finding": "The explicit retireOrphanedSupervisor method was tested but no production monitor-disconnect caller was wired. Full supervisor could remain polling after monitor loss; device OS lease still excludes duplicate execution. Root assigned cloud_releases to add a real parent-watch/startup guard and actual fork test.",
+    "otherReview": "No additional reproducible finding in signed selection, exact handoff receipt binding or OS-exit-before-launch source pass."
+  },
+  "installedMacUnchanged": {
+    "processId": 80162,
+    "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "mode": "full",
+    "stop": false,
+    "ownerTrust": true,
+    "connected": true
+  },
+  "windows10Touched": false,
+  "productionDatabaseTouchedByThisReviewer": false
+}

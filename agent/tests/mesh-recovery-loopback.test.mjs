@@ -188,3 +188,26 @@ test('initial cloud announce failure retries without ending the local recovery p
  await runAnnouncedWorker({worker,announce:async()=>{attempts++;if(attempts<3)throw Object.assign(Error('unavailable'),{code:'DEVICE_DATABASE_UNAVAILABLE'});calls.push(['announce']);},afterAnnounce:async()=>calls.push(['credential']),pause:async()=>{}});
  assert.equal(attempts,3);assert.deepEqual(calls.map(x=>x[0]),['status','status','announce','credential','run']);
 });
+
+test('supervisor handoff waits for receive, disconnected effects, durable tombstone and socket drain',async t=>{
+ const c=await tempConfig(),credential=token(),file=path.join(c.__root,'owned-handoff-effect.txt');
+ let enterEffect,releaseEffect,enterJournal,releaseJournal,effects=0;
+ const effectEntered=new Promise(resolve=>enterEffect=resolve),effectGate=new Promise(resolve=>releaseEffect=resolve),journalEntered=new Promise(resolve=>enterJournal=resolve),journalGate=new Promise(resolve=>releaseJournal=resolve);
+ const runtime={agent:{closed:false,registry:new Map([['owned.write',{meta:{sideEffect:true},inputSchema:{properties:{}}}]])},call:async()=>{effects++;enterEffect();await effectGate;await fs.writeFile(file,'once');return {ok:true};}};
+ const originalRename=fs.rename.bind(fs);t.mock.method(fs,'rename',async(from,to)=>{if(String(to).startsWith(path.join(c.stateDir,'mesh-recovery-requests'))){enterJournal();await journalGate;}return originalRename(from,to);});
+ const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await listener.start();
+ const request=signed(credential,'owned.write'),encoded=Buffer.from(JSON.stringify(request)+'\n'),socket=net.connect(listener.address().port,'127.0.0.1');socket.on('error',()=>{});
+ const until=async condition=>{for(let i=0;i<200;i++){if(condition())return;await new Promise(resolve=>setTimeout(resolve,5));}assert.fail('owned listener did not reach expected bounded state');};
+ try{
+  await new Promise(resolve=>socket.once('connect',resolve));socket.write(encoded.subarray(0,7));await until(()=>listener.handoffStatus().sockets===1);
+  assert.equal(listener.pauseForHandoff().decision,'defer');assert.equal(effects,0);
+  socket.write(encoded.subarray(7));await effectEntered;assert.equal(listener.pauseForHandoff().decision,'defer');
+  socket.destroy();await until(()=>listener.handoffStatus().sockets===0);assert.equal(listener.handoffStatus().operations,1);assert.equal(listener.pauseForHandoff().decision,'defer');
+  releaseEffect();await journalEntered;assert.equal(await fs.readFile(file,'utf8'),'once');assert.equal(listener.pauseForHandoff().decision,'defer');
+  releaseJournal();await until(()=>listener.handoffStatus().operations===0);
+  const lease=listener.pauseForHandoff();assert.equal(lease.decision,'quiesced');
+  await assert.rejects(rpc(listener.address().port,signed(credential,'owned.write')));assert.equal(effects,1);
+  const tombstone=JSON.parse(await fs.readFile(path.join(c.stateDir,'mesh-recovery-requests',createHash('sha256').update(request.requestId).digest('hex')+'.json'),'utf8'));assert.equal(tombstone.state,'completed');
+  lease.resume();assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');assert.equal(effects,1);
+ }finally{socket.destroy();releaseEffect();releaseJournal();await listener.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});

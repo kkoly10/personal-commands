@@ -21,6 +21,14 @@ test('cloud and endpoint agree on the signed immutable release wire format',()=>
   const candidate=signed(manifest(change));assert.throws(()=>verifyFleetEnvelope(candidate,context));assert.throws(()=>verifyReleaseOffer(candidate,{...context,deviceId,platform:'win32',arch:'x64'}));
  }
 });
+
+test('a signed Linux browser artifact has the same wire verification and truthful compatibility status',async()=>{
+ const linux=manifest({artifacts:[{...manifest().artifacts[0],platform:'linux',arch:'x64'}]}),approved=template(linux);
+ const cloud=verifyFleetEnvelope(approved.envelope,context),endpoint=verifyReleaseOffer(approved.envelope,{...context,deviceId,platform:'linux',arch:'x64'});assert.equal(cloud.digest,endpoint.digest);
+ assert.throws(()=>verifyFleetEnvelope(signed({...linux,artifacts:[{...linux.artifacts[0],arch:'arm64'}]}),context),{code:'RELEASE_ARTIFACT_INVALID'});
+ const service=new FleetReleases({store:{releaseRpc:async()=>({template:approved,devices:[{platform:'linux',desiredDigest:approved.digest,compatibility:'RELEASE_PLATFORM_UNSUPPORTED'},{platform:'darwin',desiredDigest:null}]})},...context,now:()=>now});
+ const status=await service.status('stable');assert.equal(status.devices[0].compatibility,'compatible');assert.equal(status.devices[1].compatibility,'RELEASE_PLATFORM_UNSUPPORTED');
+});
 test('release service refuses tampering, unknown signer and noncanonical signed payloads',()=>{
  const original=signed(manifest());assert.throws(()=>verifyFleetEnvelope({...original,signature:'A'.repeat(88)},context),{code:'RELEASE_SIGNATURE_INVALID'});
  assert.throws(()=>verifyFleetEnvelope({...original,keyId:'unknown'},context),{code:'RELEASE_SIGNER_UNTRUSTED'});

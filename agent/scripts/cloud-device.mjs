@@ -18,6 +18,8 @@ import {readMeshRecoveryKey,provisionMeshRecoveryKey} from '../src/devices/mesh-
 import {createMeshRecoveryLoopback} from '../src/devices/mesh-recovery-loopback.mjs';
 import {runAnnouncedWorker} from '../src/devices/announced-worker.mjs';
 import {createMeshRecoveryLifecycle} from '../src/devices/mesh-recovery-lifecycle.mjs';
+import {loadInstalledHostConfig} from '../src/companion/bootstrap-config.mjs';
+import {runInstalledCloudHost} from '../src/companion/installed-entry.mjs';
 const mac=process.platform==='darwin';
 const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),mac?'.komlan-agent/devices/cloud':'.personal-commands-device');
 await fs.mkdir(dir,{recursive:true});
@@ -40,10 +42,13 @@ if(mac){
 }else{
  Object.assign(process.env,windowsOwnerEnvironment(path.join(dir,'runtime')));
  const config=await loadConfig();if(!config.release)config.controlBasis='owner_selected_windows_install';config.deviceConnectionStateDir=dir;config.protectedRoots.push(dir,fileURLToPath(new URL('../',import.meta.url)));
- let agent;if(process.argv[2]==='run'){const connection=await readSecret('device');runtime=windowsCloudRuntime(config,{deviceToken:connection.token,capabilityProviders:windowsProviders(config)});agent=runtime.agent;await agent.init();}
+ const bootstrap=process.argv[2]==='run'?await loadInstalledHostConfig(config,{readConnection:()=>readSecret('device')}):null;
+ if(bootstrap){const result=await runInstalledCloudHost(config,bootstrap);process.exitCode=result.exitCode;}
+ let agent;if(bootstrap)runtime=null;
+ else if(process.argv[2]==='run'){const connection=await readSecret('device');runtime=windowsCloudRuntime(config,{deviceToken:connection.token,capabilityProviders:windowsProviders(config)});agent=runtime.agent;await agent.init();}
  else{agent=new AgentRuntime(config,{capabilityProviders:windowsProviders(config)});runtime={call:(...args)=>dispatchRuntime(agent,...args),close:()=>agent.close()};}
- statusMetadata=async()=>{const effective=await effectiveAuthorizationConfig(config,agent.ownerAuthority),selection=await readLocalControl(config.stateDir);return {control:{configuredMode:config.mode,effectiveMode:effective.mode,selectionReason:selection.reasonCode,sourceCommit:config.release?.sourceCommit??null}};};
- tools=[...agent.listTools().filter(t=>t.availability.supported),...extraCatalog];capabilities=tools.map(t=>t.name);
+ if(agent){statusMetadata=async()=>{const effective=await effectiveAuthorizationConfig(config,agent.ownerAuthority),selection=await readLocalControl(config.stateDir);return {control:{configuredMode:config.mode,effectiveMode:effective.mode,selectionReason:selection.reasonCode,sourceCommit:config.release?.sourceCommit??null}};};
+ tools=[...agent.listTools().filter(t=>t.availability.supported),...extraCatalog];capabilities=tools.map(t=>t.name);}
 }
 const action=process.argv[2];
 if(action==='enroll'){
@@ -53,7 +58,7 @@ if(action==='enroll'){
  const invitation=await hubRequest({url,token:owner.token??owner.owner},'/admin/invite',{body:{label:mac?'Komlan’s Mac':'Komlan’s Windows PC',platform:process.platform}});
  const enrollment=await hubRequest({url,token:'pairing'},'/enroll',{body:{...invitation,platform:process.platform,hostname:os.hostname(),capabilities,tools}});
  await writeConnection({url,...enrollment});console.log(JSON.stringify({enrolled:true,deviceId:enrollment.deviceId,capabilities:capabilities.length}));await runtime.close?.();
-}else if(action==='run'){
+}else if(action==='run'&&runtime){
  const connection=await readSecret('device');const worker=new DeviceWorker({config:connection,runtime,stateDir:dir,statusMetadata,heartbeat:session=>hubRequest(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}})});
  const recovery=mac?null:createMeshRecoveryLifecycle({
   readCached:()=>readMeshRecoveryKey({stateDir:dir,deviceId:connection.deviceId}),
@@ -71,4 +76,4 @@ if(action==='enroll'){
   });
   if(!mac)process.exitCode=terminalWorkerExitCode(worker.terminalReason);
  }finally{await recovery?.close();await runtime.close?.();}
-}else throw Error('Use cloud-device.mjs enroll [url] or run');
+}else if(action!=='run')throw Error('Use cloud-device.mjs enroll [url] or run');

@@ -1,5 +1,30 @@
 param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent",[string]$ConnectionFile,[string]$StateDir,[string]$TaskName='Personal Commands Device',[switch]$NoShortcut,[switch]$StageOnly)
 $ErrorActionPreference = 'Stop'
+function Get-PcEnrollmentFailureMessage {
+ param([object[]]$Lines,[string]$NodePath,[string]$EnrollmentScript)
+ foreach($line in $Lines){
+  try{$receipt=ConvertFrom-Json -InputObject ([string]$line) -ErrorAction Stop}catch{continue}
+  if($receipt.enrollmentConfirmed -eq $true -and $receipt.invitationRetryAllowed -eq $false -and [string]$receipt.deviceId -match '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){
+   $resume="& '"+$NodePath.Replace("'","''")+"' '"+$EnrollmentScript.Replace("'","''")+"' --resume-fleet-bootstrap"
+   return ('Pairing is saved for device '+[string]$receipt.deviceId+'. Fleet updater setup did not complete. Do not choose another connection file or consume another invitation. Resume the saved setup with: '+$resume+'. The previous task is unchanged.')
+  }
+ }
+ return 'Pairing did not complete. Retain the pairing diagnostics; do not blindly retry a consumed invitation. The previous task is unchanged.'
+}
+function Invoke-PcEnrollmentCommand {
+ param([string]$NodePath,[string]$EnrollmentScript,[string]$ConnectionFile)
+ $preference=$ErrorActionPreference;$lines=@();$exitCode=$null;$launchFailed=$false
+ try{
+  # Windows PowerShell can turn native stderr into ErrorRecords. Collect the
+  # sanitized receipt before restoring the surrounding fail-fast preference.
+  $ErrorActionPreference='Continue'
+  $lines=@(& $NodePath $EnrollmentScript $ConnectionFile 2>&1)
+  $exitCode=$LASTEXITCODE
+ }catch{$lines=@($_);$launchFailed=$true}
+ finally{$ErrorActionPreference=$preference}
+ $launchFailed=$launchFailed -or (@($lines | Where-Object {$_ -is [System.Management.Automation.ErrorRecord] -and $_.FullyQualifiedErrorId -notin @('NativeCommandError','NativeCommandErrorMessage')}).Count -gt 0)
+ [pscustomobject]@{Lines=$lines;ExitCode=$exitCode;LaunchFailed=$launchFailed}
+}
 if($TaskName -notmatch '^[A-Za-z0-9 ._-]{1,120}$'){throw 'Invalid task name.'}
 $installMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
 $mutexOwned=$false
@@ -51,8 +76,11 @@ if($bundled){
 if($StageOnly){Write-Output 'Personal Commands bundle staged and verified. No connection, task or shortcut was changed.';return}
 New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
 if($ConnectionFile){
- & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') $ConnectionFile
- if($LASTEXITCODE -ne 0){throw 'Pairing did not complete. Retain the pairing diagnostics; do not blindly retry a consumed invitation. The previous task is unchanged.'}
+ $enrollmentScript=Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs'
+ $enrollmentAttempt=Invoke-PcEnrollmentCommand -NodePath $nodePath -EnrollmentScript $enrollmentScript -ConnectionFile $ConnectionFile
+ $enrollmentLines=$enrollmentAttempt.Lines;$enrollmentExit=$enrollmentAttempt.ExitCode
+ foreach($line in $enrollmentLines){Write-Output ([string]$line)}
+ if($enrollmentAttempt.LaunchFailed -or $enrollmentExit -ne 0 -or $null -eq $enrollmentExit){throw (Get-PcEnrollmentFailureMessage -Lines $enrollmentLines -NodePath $nodePath -EnrollmentScript $enrollmentScript)}
 }elseif(Test-Path -LiteralPath (Join-Path $StateDir 'cloud-connection.dpapi')){
  & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') --check
  if($LASTEXITCODE -ne 0){throw 'Saved connection could not be read. The previous task is unchanged; inspect local connection diagnostics.'}

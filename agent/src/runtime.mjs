@@ -35,10 +35,12 @@ import {watch as watchState} from 'node:fs';
 export class AgentRuntime {
   #principals=new WeakMap();
   #updateAdmission={held:false,active:0,permit:null};
-  constructor(config,{ownerAuthority=null,targetResolver=null,authenticateClient=null,registryFactory=buildRegistry,capabilityProviders=[]}={}){
+  constructor(config,{ownerAuthority=null,targetResolver=null,authenticateClient=null,registryFactory=buildRegistry,capabilityProviders=[],deviceAuthority=null}={}){
     this.config=config;this.authenticateClient=authenticateClient;this.liveClients=new Map();this.activeTasks=new Map();
     this.updateReadinessActivity={generation:0,active:new Map()};
-    this.authority=new DeviceAuthority(config);
+    // Only the installed host's private IPC adapter supplies a delegated lease.
+    // This cannot be selected through config, a tool argument or client metadata.
+    this.authority=deviceAuthority??new DeviceAuthority(config);
     this.ownerAuthority=ownerAuthority??new LocalConsentAuthority({stateDir:config.stateDir});
     this.profilePolicy=new ProfilePolicyGate(config,{ownerAuthority:this.ownerAuthority,targetResolver:targetResolver??new VerifiedTargetRegistry(config.trustedTargets??[])});
     this.coordinator=new ResourceArbiter();this.processManager=new ProcessManager(config);
@@ -98,7 +100,7 @@ export class AgentRuntime {
     },100);this.killWatcher.unref();return this;
   }
   async _stopDownloads({includeHuman=false}={}){this.registry.maintenance?.cancelAll({includeHuman});this.registry.admin?.cancelAll({includeHuman});this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.updateControlWatcher?.close();this.registry.maintenance?.close();this.registry.admin?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const preserveBrowsers=process.platform==='darwin'&&(this.config.platform??process.platform)==='darwin'&&this.config.managedBrowserHeadless!==true;const browsersClosed=preserveBrowsers?Promise.resolve().then(()=>this.registry.browserSessions?.shutdown({preserveBrowsers:true})):Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));const pending=[this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed];return this.closing=preserveBrowsers?Promise.allSettled(pending).then(async results=>{const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason);try{await this.authority.release();}catch(error){failures.push(error);}if(failures.length)throw new AggregateError(failures,'Agent teardown incomplete');}):Promise.all(pending).then(()=>this.authority.release());}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.updateControlWatcher?.close();this.registry.maintenance?.close();this.registry.admin?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const preserveBrowsers=process.platform==='darwin'&&(this.config.platform??process.platform)==='darwin'&&this.config.managedBrowserHeadless!==true;const browsersClosed=preserveBrowsers?Promise.resolve().then(()=>this.registry.browserSessions?.shutdown({preserveBrowsers:true})):Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));const pending=[this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed];return this.closing=preserveBrowsers?Promise.allSettled(pending).then(async results=>{const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason);if(failures.length)throw new AggregateError(failures,'Agent teardown incomplete');await this.authority.release();}):Promise.all(pending).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   updateReadinessSnapshot(){return runtimeUpdateReadiness(this);}
   async tryQuiesceForUpdate(){
@@ -129,7 +131,7 @@ export class AgentRuntime {
     admission.permit=null;
     // close() terminates managed resources. It is reached only after the real
     // runtime proved all resources idle while new admission remained held.
-    await this.close();return {decision:'retired'};
+    this.authority.markCleanRetirement?.();await this.close();return {decision:'retired'};
   }
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
   async describeTools(){const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);return this.listTools().map(t=>({...t,readiness:policyReadiness(effective,this.registry.get(t.name).meta,t.availability)}));}
@@ -358,12 +360,16 @@ export class AgentRuntime {
       if(genericReceipt)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
-        const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic'].map(key=>[key,effective[key]])):{};
+        const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic','allowUnlistedExecutables'].map(key=>[key,effective[key]])):{};
         const localConsent=await readLocalControl(this.config.stateDir);
         const runtimeProvenance=this.config.runtimeProvenanceRoot?await readRuntimeProvenance(this.config.runtimeProvenanceRoot):this.config.runtimeProvenance??{state:'unrecorded',sourceVerified:false,nativeVerified:false,immutableRelease:false,publisherAuthenticated:false};
         const updateReadiness=toolName==='system.health'?await this.updateReadinessSnapshot():null;
+        // Parent provenance is distinct from this execution child's release.
+        // Only the verified installed supervisor injects this immutable config;
+        // ordinary startup and incomplete metadata report no parent provenance.
+        const supervisor=/^[a-f0-9]{40}$/.test(this.config.supervisorSourceCommit??'')&&/^[a-f0-9]{64}$/.test(this.config.supervisorReleaseDigest??'')&&/^[a-f0-9]{64}$/.test(this.config.supervisorTreeDigest??'')?{sourceCommit:this.config.supervisorSourceCommit,releaseDigest:this.config.supervisorReleaseDigest,treeDigest:this.config.supervisorTreeDigest,processId:Number.isSafeInteger(this.config.supervisorProcessId)&&this.config.supervisorProcessId>0?this.config.supervisorProcessId:null}:null;
         await fence();
-        return {...result,...flags,...(updateReadiness?{updateReadiness}:{}),...(toolName==='policy.status'?{toolReadiness:Object.fromEntries(this.listTools().map(t=>[t.name,policyReadiness(effective,this.registry.get(t.name).meta,t.availability)])),transportLimits:{local:{maxReadBytes:this.config.maxReadBytes,maxWriteBytes:this.config.maxWriteBytes,maxToolOutputBytes:this.config.maxToolOutputBytes},cloud:{maximumArgumentsBytes:65536,maximumResponseBytes:4194304,largeTextStrategy:'Write bounded chunks to a new owned staging file, verify its hash, then publish by filesystem.move; do not append blindly after a lost response.'}}}:{}),controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',localConsentStatus:localConsent.reasonCode,release:this.config.release??null,runtimeProvenance,processId:process.pid};
+        return {...result,...flags,...(updateReadiness?{updateReadiness}:{}),...(toolName==='policy.status'?{allowedExecutables:[...(effective.allowedExecutables??[])].sort(),toolReadiness:Object.fromEntries(this.listTools().map(t=>[t.name,policyReadiness(effective,this.registry.get(t.name).meta,t.availability)])),transportLimits:{local:{maxReadBytes:this.config.maxReadBytes,maxWriteBytes:this.config.maxWriteBytes,maxToolOutputBytes:this.config.maxToolOutputBytes},cloud:{maximumArgumentsBytes:65536,maximumResponseBytes:4194304,largeTextStrategy:'Write bounded chunks to a new owned staging file, verify its hash, then publish by filesystem.move; do not append blindly after a lost response.'}}}:{}),controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',localConsentStatus:localConsent.reasonCode,release:this.config.release??null,runtimeProvenance,supervisor,processId:process.pid};
       }
       return result;
     }catch(e){

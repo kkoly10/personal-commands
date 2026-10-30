@@ -25,6 +25,7 @@ export class DeviceWorker {
   constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
     this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
+    this.pollingPaused=false;this.inFlightPolls=0;this.inFlightAnnouncements=0;this.pollingWaiters=new Set();
   }
   status(status,extra={}){
     // Telemetry is not command execution. A Windows reader/virus scanner can
@@ -50,6 +51,9 @@ export class DeviceWorker {
     return this.statusWrites;
   }
   async once({background=false}={}){
+    if(this.pollingPaused)return {paused:true};
+    this.inFlightPolls++;
+    try{
     const {job}=await this.request(this.config,`/devices/${this.config.deviceId}/poll?session=${this.session}`,{timeoutMs:30000});
     this.failures=0;await this.status('connected');if(!job)return;
     if(!background)return this.execute(job);
@@ -61,6 +65,7 @@ export class DeviceWorker {
       await this.status('reconnecting',{reasonCode:error.code??'NETWORK_UNAVAILABLE',resultDeliveryUncertain:true}).catch(()=>{});
     }).finally(()=>this.activeJobs.delete(job.id));
     this.activeJobs.set(job.id,pending);
+    }finally{this.inFlightPolls--;}
   }
   async execute(job){
     let result;let beating=false;const timer=this.heartbeat?setInterval(async()=>{if(beating)return;beating=true;try{await this.heartbeat(this.session);await this.status('working');}catch(e){if(terminalReasons.has(e.code))this.stop(e.code);}finally{beating=false;}},10000):null;
@@ -95,7 +100,8 @@ export class DeviceWorker {
       // Announcement is repeatable metadata for this SAME session, not a
       // command. A temporary TLS/network failure must not crash bootstrap or
       // permit polling before identity/catalog publication is acknowledged.
-      if(this.announce&&!this.announced){await this.announce(this.session);this.announced=true;}
+      if(this.pollingPaused){await new Promise(resolve=>this.pollingWaiters.add(resolve));continue;}
+      if(this.announce&&!this.announced){this.inFlightAnnouncements++;try{await this.announce(this.session);this.announced=true;}finally{this.inFlightAnnouncements--;}}
       if(this.stopped||this.isStopped())break;
       if(this.activeJobs.size>=this.maxConcurrent){await Promise.race(this.activeJobs.values());continue;}
       // The existing AgentRuntime arbitrates conflicting resources. Dispatch
@@ -111,5 +117,8 @@ export class DeviceWorker {
     if(this.terminalReason)await this.status('reconnecting');
     await this.statusWrites;
   }
-  stop(reason){if(terminalReasons.has(reason))this.terminalReason??=reason;this.stopped=true;}
+  pausePolling(){this.pollingPaused=true;return this.drainState();}
+  resumePolling(){this.pollingPaused=false;for(const resolve of this.pollingWaiters)resolve();this.pollingWaiters.clear();}
+  drainState(){return {paused:this.pollingPaused,inFlightPolls:this.inFlightPolls,inFlightAnnouncements:this.inFlightAnnouncements,activeJobs:this.activeJobs.size,drained:this.inFlightPolls===0&&this.inFlightAnnouncements===0&&this.activeJobs.size===0};}
+  stop(reason){if(terminalReasons.has(reason))this.terminalReason??=reason;this.stopped=true;this.resumePolling();}
 }

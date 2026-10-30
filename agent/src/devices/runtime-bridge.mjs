@@ -19,9 +19,9 @@ export function runtimeChildEnvironment(environment=process.env){return Object.f
 // The existing DeviceWorker remains the sole cloud transport and session owner.
 export class RuntimeBridge {
   #stages=new WeakMap();
-  constructor({config,deviceToken,stateDir,verifyRelease,spawnChild=fork,controlTimeoutMs=10000,onRuntimeActivated=async()=>{},assertHostAuthority=()=>{},beforeRuntimeEnable=async()=>{}}){
+  constructor({config,deviceToken,stateDir,verifyRelease,spawnChild=fork,controlTimeoutMs=10000,onRuntimeActivated=async()=>{},assertHostAuthority=()=>{},beforeRuntimeEnable=async()=>{},hosted=null,authorityCustody=null,custodyDirectory=null}){
     if(typeof verifyRelease!=='function'||typeof onRuntimeActivated!=='function'||typeof assertHostAuthority!=='function'||typeof beforeRuntimeEnable!=='function'||typeof stateDir!=='string'||!path.isAbsolute(stateDir)||typeof deviceToken!=='string'||deviceToken.length<24||!Number.isSafeInteger(controlTimeoutMs)||controlTimeoutMs<1||controlTimeoutMs>60000)throw fail('RUNTIME_BRIDGE_CONFIGURATION_INVALID');
-    this.config=config;this.deviceToken=deviceToken;this.stateDir=stateDir;this.verifyRelease=verifyRelease;this.spawnChild=spawnChild;this.controlTimeoutMs=controlTimeoutMs;this.onRuntimeActivated=onRuntimeActivated;this.assertHostAuthority=assertHostAuthority;this.beforeRuntimeEnable=beforeRuntimeEnable;
+    this.config=config;this.deviceToken=deviceToken;this.stateDir=stateDir;this.verifyRelease=verifyRelease;this.spawnChild=spawnChild;this.controlTimeoutMs=controlTimeoutMs;this.onRuntimeActivated=onRuntimeActivated;this.assertHostAuthority=assertHostAuthority;this.beforeRuntimeEnable=beforeRuntimeEnable;this.hosted=hosted;this.authorityCustody=authorityCustody;this.custodyDirectory=custodyDirectory;
     this.generation=0;this.active=null;this.ownedPeers=new Set();this.verifiedRuntimeRoots=new Set();this.pendingJobs=new Set();this.awaitingDelivery=new Map();this.unknownJobs=new Set();this.transition=null;this.unavailable=false;
   }
   async init(){
@@ -62,10 +62,14 @@ export class RuntimeBridge {
   }
   #child(childPath,releaseDigest,releaseInput,verified={}){
     if(verified.runtimeRoot)this.verifiedRuntimeRoots.add(path.resolve(verified.runtimeRoot));
-    const child=this.spawnChild(childPath,[],{stdio:['ignore','ignore','ignore','ipc'],serialization:'advanced',windowsHide:true,env:runtimeChildEnvironment(),execArgv:[]});
-    const peer={child,generation:++this.generation,nonce:randomBytes(32).toString('hex'),sequence:0,pending:new Map(),releaseDigest,releaseInput,childPath,verified:structuredClone(verified),dead:false,state:'preflight',initializationStarted:false};
+    const custody=this.authorityCustody?.(),authorityFd=custody?.lockFile?.fd;
+    const child=this.spawnChild(childPath,[],{stdio:['ignore','ignore','ignore','ipc',...(Number.isInteger(authorityFd)&&authorityFd>=0?[authorityFd]:[])],serialization:'advanced',windowsHide:true,env:runtimeChildEnvironment(),execArgv:[]});
+    const peer={child,generation:++this.generation,nonce:randomBytes(32).toString('hex'),custodyId:randomUUID(),sequence:0,pending:new Map(),releaseDigest,releaseInput,childPath,verified:structuredClone(verified),dead:false,state:'preflight',initializationStarted:false,authorityFd:Number.isInteger(authorityFd)&&authorityFd>=0};
     this.ownedPeers.add(peer);
-    peer.exited=new Promise(resolve=>child.once('close',()=>{peer.dead=true;this.ownedPeers.delete(peer);resolve();for(const entry of peer.pending.values())entry.reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));peer.pending.clear();}));
+    // IPC server-handle custody can keep Node's parent-side 'close' bookkeeping
+    // alive after the actual child exited. Stdout/stderr are ignored; process
+    // 'exit' is the OS retirement observation used here, never a guessed PID.
+    peer.exited=new Promise(resolve=>child.once('exit',()=>{peer.dead=true;this.ownedPeers.delete(peer);resolve();for(const entry of peer.pending.values())entry.reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));peer.pending.clear();}));
     child.on('error',()=>{for(const entry of peer.pending.values())entry.reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));peer.pending.clear();});
     child.on('message',message=>{
       if(!message||message.protocol!==1||message.generation!==peer.generation||message.nonce!==peer.nonce||!Number.isSafeInteger(message.sequence))return;
@@ -78,14 +82,14 @@ export class RuntimeBridge {
     });
     return peer;
   }
-  #rpc(peer,type,body={},timeoutMs=this.controlTimeoutMs){
+  #rpc(peer,type,body={},timeoutMs=this.controlTimeoutMs,sendHandle=undefined){
     if(peer.dead||!peer.child.connected)return Promise.reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));
     const sequence=++peer.sequence;
     return new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>{peer.pending.delete(sequence);reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));},Math.max(1,timeoutMs));
       const done=fn=>value=>{clearTimeout(timer);fn(value);};
       peer.pending.set(sequence,{resolve:done(resolve),reject:done(reject),accepted:false});
-      peer.child.send({protocol:1,generation:peer.generation,nonce:peer.nonce,sequence,type,...body},error=>{if(error){peer.pending.delete(sequence);clearTimeout(timer);reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));}});
+      peer.child.send({protocol:1,generation:peer.generation,nonce:peer.nonce,sequence,type,...body},sendHandle,error=>{if(error){peer.pending.delete(sequence);clearTimeout(timer);reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));}});
     });
   }
   async stageVerifiedRelease(input){
@@ -178,12 +182,13 @@ export class RuntimeBridge {
   }
   async #activatePeer(peer,controlEpoch,purpose='activation'){
     this.assertHostAuthority();
-    peer.state='activating';peer.initializationStarted=true;const result=await this.#rpc(peer,'activate',{config:this.#activationConfig(peer),deviceToken:this.deviceToken});
+    const custody=this.authorityCustody?.();
+    peer.state='activating';peer.initializationStarted=true;const result=await this.#rpc(peer,'activate',{config:this.#activationConfig(peer),deviceToken:this.deviceToken,...(this.hosted?{hosted:{...this.hosted,authorityFd:peer.authorityFd,custodyFile:path.join(this.custodyDirectory,peer.custodyId+'.json'),custodyId:peer.custodyId,releaseDigest:peer.releaseDigest}}:{})},this.controlTimeoutMs,custody?.server);
     if(result?.state!=='prepared')throw fail('RUNTIME_ACTIVATION_UNCONFIRMED');peer.state='prepared';
     try{
       await this.#revalidate(peer,purpose);this.assertHostAuthority();
       if(this.controlFaulted||controlEpoch!==this.controlEpoch)throw fail('RUNTIME_OWNER_CONTROLS_CHANGED');
-      await this.beforeRuntimeEnable(structuredClone({...peer.verified,releaseDigest:peer.releaseDigest,input:peer.releaseInput,pid:peer.child.pid,generation:peer.generation}),{purpose});
+      await this.beforeRuntimeEnable(structuredClone({...peer.verified,releaseDigest:peer.releaseDigest,input:peer.releaseInput,pid:peer.child.pid,generation:peer.generation,...(this.hosted?{custodyId:peer.custodyId}:{})}),{purpose});
       this.assertHostAuthority();
       if(this.controlFaulted||controlEpoch!==this.controlEpoch)throw fail('RUNTIME_OWNER_CONTROLS_CHANGED');
     }catch(error){await this.#rpc(peer,'stopPrepared');await this.#waitExit(peer);throw error;}
@@ -195,6 +200,7 @@ export class RuntimeBridge {
     const {requestId,deadline,principal}=invocation.deviceJob??{};
     if(typeof requestId!=='string'||!requestId||requestId.length>256||!Number.isSafeInteger(deadline)||!hash.test(principal??'')||invocation.clientId!=='hub-'+principal)throw fail('RUNTIME_JOB_METADATA_INVALID');
     if(Date.now()>=deadline)throw fail('DEVICE_COMMAND_EXPIRED');
+    if(invocation.signal?.aborted)throw fail('ACTION_CANCELLED');
     if(this.unavailable||!this.active||this.active.dead)throw fail('RUNTIME_BRIDGE_UNAVAILABLE');
     const peer=this.active,jobSha256=sha(requestId),row={version:1,jobSha256,dispatchSha256:sha(jsonStable({tool,args,requestId,deadline,principal,...(invocation.adminJob?{adminJob:invocation.adminJob}:{})})),generation:peer.generation,state:'intent'};
     // Reserve synchronously from the caller's perspective before any fs await;
@@ -205,7 +211,10 @@ export class RuntimeBridge {
       try{await this.#writeIntent(row,{reserve:true});}catch(error){if(error.code==='EEXIST')throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');throw error;}
       try{
         this.assertHostAuthority();
-        const result=await this.#rpc(peer,'call',{tool,args,invocation:{clientId:invocation.clientId,deviceJob:{requestId,deadline,principal},...(invocation.adminJob?{adminJob:invocation.adminJob}:{})}},deadline-Date.now());
+        const cancel=()=>{void this.#rpc(peer,'cancelOperation',{requestId}).catch(()=>{});};
+        invocation.signal?.addEventListener('abort',cancel,{once:true});
+        let result;try{const pending=this.#rpc(peer,'call',{tool,args,invocation:{clientId:invocation.clientId,deviceJob:{requestId,deadline,principal},...(invocation.adminJob?{adminJob:invocation.adminJob}:{})}},deadline-Date.now());if(invocation.signal?.aborted)cancel();result=await pending;}
+        finally{invocation.signal?.removeEventListener('abort',cancel);}
         const completed={...row,state:invocation.deviceJob.deliveryTracked===true?'awaiting_delivery':'completed',resultSha256:sha(jsonStable(result))};
         await this.#writeIntent(completed);if(completed.state==='awaiting_delivery')this.awaitingDelivery.set(jobSha256,completed);return result;
       }catch(error){
@@ -223,6 +232,15 @@ export class RuntimeBridge {
   get cleanupPending(){return [...this.ownedPeers].some(peer=>peer!==this.active&&(peer.state==='cleanup_pending'||peer.initializationStarted));}
   ownedRuntimeProcesses(){return [...this.ownedPeers].map(peer=>({pid:peer.child.pid??null,generation:peer.generation,state:peer.state,releaseDigest:peer.releaseDigest,initializationStarted:peer.initializationStarted,active:peer===this.active}));}
   activeRuntimeMetadata(){if(!this.active)return null;return structuredClone({...this.active.metadata,pid:this.active.child.pid,generation:this.active.generation,releaseDigest:this.active.releaseDigest});}
+  async controlStatus(){
+    if(this.transition)await this.transition;
+    this.assertHostAuthority();const peer=this.active;
+    if(this.unavailable||!peer||peer.dead)throw fail('RUNTIME_BRIDGE_UNAVAILABLE');
+    const value=await this.#rpc(peer,'controlStatus',{},Math.min(3000,this.controlTimeoutMs));
+    this.assertHostAuthority();
+    if(peer!==this.active||!value||Object.keys(value).sort().join(',')!=='configuredMode,effectiveMode,selectionReason,sourceCommit'||!['observe','developer','full'].includes(value.configuredMode)||!['observe','developer','full'].includes(value.effectiveMode)||!/^[A-Z][A-Z0-9_]{0,95}$/.test(value.selectionReason??'')||value.sourceCommit!==null&&!/^[a-f0-9]{40}$/.test(value.sourceCommit??''))throw fail('RUNTIME_CONTROL_STATUS_INVALID');
+    return value;
+  }
   async #publishActiveMetadata(){try{await this.onRuntimeActivated(this.activeRuntimeMetadata());this.metadataPublicationPending=false;return 'confirmed';}catch{this.metadataPublicationPending=true;return 'pending';}}
   refreshActiveRuntimeMetadata(){
     if(this.transition)return this.transition.then(()=>this.refreshActiveRuntimeMetadata());
@@ -236,6 +254,33 @@ export class RuntimeBridge {
     try{await this.#writeIntent({...row,state:confirmed===true?'completed':'unknown'});}
     catch(error){this.unknownJobs.add(key);throw error;}
     finally{this.awaitingDelivery.delete(key);}
+  }
+  // Trusted installed-host ingress only. Identity is verified by the parent
+  // registry and restored again by the child; caller-selected deviceJob fields
+  // cannot reach this path. It shares the replacement fence and durable unknown
+  // outcome hold with cloud dispatch without inventing cloud delivery ACKs.
+  async hostOperation(operation,{identity,requestId=randomUUID(),deadline=Date.now()+30*60_000,signal}={}){
+    if(!this.hosted)throw fail('RUNTIME_HOST_OPERATION_UNAVAILABLE');
+    if(this.transition)await this.transition;
+    this.assertHostAuthority();
+    if(this.unavailable||!this.active||this.active.dead)throw fail('RUNTIME_BRIDGE_UNAVAILABLE');
+    if(typeof requestId!=='string'||!requestId||requestId.length>200||!Number.isSafeInteger(deadline)||Date.now()>=deadline)throw fail('RUNTIME_HOST_OPERATION_INVALID');
+    if(signal?.aborted)throw fail('ACTION_CANCELLED');
+    const peer=this.active,jobSha256=sha('host:'+requestId),row={version:1,jobSha256,dispatchSha256:sha(jsonStable({operation,identity,requestId,deadline})),generation:peer.generation,state:'intent'};
+    if(this.pendingJobs.has(jobSha256))throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');
+    this.pendingJobs.add(jobSha256);
+    try{
+      try{await this.#writeIntent(row,{reserve:true});}catch(error){if(error.code==='EEXIST')throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');throw error;}
+      try{
+        this.assertHostAuthority();const cancel=()=>{void this.#rpc(peer,'cancelOperation',{requestId}).catch(()=>{});};signal?.addEventListener('abort',cancel,{once:true});
+        let result;try{const pending=this.#rpc(peer,'hostOperation',{requestId,deadline,identity,operation},deadline-Date.now());if(signal?.aborted)cancel();result=await pending;}
+        finally{signal?.removeEventListener('abort',cancel);}
+        await this.#writeIntent({...row,state:'completed',resultSha256:sha(jsonStable(result))});return result;
+      }catch(error){
+        if(error.runtimeResponseConfirmed===true){try{await this.#writeIntent({...row,state:'completed',resultSha256:sha(jsonStable({error:{code:error.code}}))});}catch(persistenceError){this.unknownJobs.add(jobSha256);throw persistenceError;}throw error;}
+        this.unknownJobs.add(jobSha256);try{this.assertHostAuthority();await this.#writeIntent({...row,state:'unknown'});}catch{}throw error;
+      }
+    }finally{this.pendingJobs.delete(jobSha256);}
   }
   async discardStage(handle){const peer=this.#stages.get(handle);if(!peer||peer.initializationStarted)throw fail('RUNTIME_STAGE_INVALID');await this.#disposeDormant(peer);this.#stages.delete(handle);}
   async cleanupDormantCandidates(){

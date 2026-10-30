@@ -1,15 +1,28 @@
 // A narrow lexical exception for source inspection. This is not a shell
 // parser or containment boundary. Unknown syntax keeps the original policy.
 function staticWords(source){
- if(typeof source!=='string'||source.length>65536||/[\0\r\n;$\x60|&<>(){}]/.test(source))return null;
- const words=[];let remaining=source.trim();
+ // This recognizes wholly quoted or simple unquoted words, never shell
+ // evaluation. Expansion syntax stays unsupported even inside quotes.
+ if(typeof source!=='string'||source.length>65536||/[\0-\x08\x0a-\x1f\x7f$\x60]/.test(source))return null;
+ const words=[];let remaining=source.replace(/^[ \t]+|[ \t]+$/g,'');
  while(remaining){
-  const match=/^(?:"([^"]*)"|'([^']*)'|([^'"\s]+))(?:\s+|$)/.exec(remaining);
+  const match=/^(?:"([^"]*)"|'([^']*)'|([^'" \t]+))(?:[ \t]+|$)/.exec(remaining);
   if(!match)return null;
   const value=match[1]??match[2]??match[3];
-  // A shell glob can expand into additional options. Quoted globs remain
-  // literal data for the reader (for example rg --glob "playwright*").
-  if(match[3]!==undefined&&/[*?\[\]]/.test(value))return null;
+  // Backslashes in these PowerShell cmdlets' operands are literal Windows
+  // path separators, not shell escapes. The command word itself must still
+  // be exact; PowerShell's backtick escape remains unsupported above.
+  const powershellOperand=words.length>0&&/^(?:get-content|select-string)$/i.test(words[0]);
+  // Embedded opposite quotes can be reparsed by a native Windows argument
+  // boundary. Keep every accepted word free of quote concatenation.
+  if(/['"]/.test(value))return null;
+  // Operators and globs in complete quoted words are literal patterns/paths.
+  // Unquoted escapes could disguise an execution option (for example
+  // \\--open-files-in-pager), so they never earn the inspection exception.
+  if(match[3]!==undefined&&(/[;|&<>(){}*?\[\]#!]/.test(value)||!powershellOperand&&value.includes('\\')))return null;
+  // Do not reinterpret escaped quotes/backslashes or interactive history in
+  // double quotes. In single quotes, backslashes are literal data.
+  if(match[1]!==undefined&&(/!/.test(value)||!powershellOperand&&(/\\(?:["\\]|[ \t])/.test(value)||value.endsWith('\\'))))return null;
   words.push(value);remaining=remaining.slice(match[0].length);
  }
  return words;
@@ -42,6 +55,16 @@ export function isDataInspectionCommand(source){
   attached:[/^-[ABC]\d+$/]
  });
  else if(name==='git'||name==='git.exe'){
+  const grepArgs=args[0]==='--no-pager'?args.slice(1):args;
+  if(grepArgs[0]==='grep'){
+   // Patterns and paths are data. Do not admit options that can launch a
+   // pager, external grep, textconv helper or an arbitrary Git configuration.
+   return !!inspectArguments(grepArgs.slice(1),{
+    flags:['-n','--line-number','-i','--ignore-case','-I','-a','--text','-E','--extended-regexp','-G','--basic-regexp','-F','--fixed-strings','-w','--word-regexp','-v','--invert-match','-l','--files-with-matches','-L','--files-without-match','-c','--count','-q','--quiet','-h','--no-filename','-H','--with-filename','--full-name','-z','--null','--cached','--untracked','--no-index','--no-textconv','--no-color'],
+    values:{'-e':nonempty,'-f':nonempty,'-A':count,'--after-context':count,'-B':count,'--before-context':count,'-C':count,'--context':count,'--color':value=>['never','auto','always'].includes(value)},
+    attached:[/^-[ABC]\d+$/]
+   });
+  }
   if(args[0]!=='diff')return false;
   result=inspectArguments(args.slice(1),{flags:['--no-ext-diff','--no-textconv','--stat','--name-only','--name-status','--numstat','--shortstat','--patch','--raw','--check','--cached','--staged','--no-color','--no-renames','--minimal','-p'],values:{'--unified':count},attached:[/^-U\d+$/]});
   // git diff may otherwise execute configured external diff/textconv helpers.

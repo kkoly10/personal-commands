@@ -12,6 +12,8 @@ import {verifyCompanion} from '../src/companion/package.mjs';
 import {installDevelopmentCompanion,rollbackDevelopmentCompanion,recoverDevelopmentInstallation,developmentInstallationStatus} from '../src/companion/install.mjs';
 import {expandHome} from '../src/utils.mjs';
 import {windowsProviders} from '../src/platform/windows.mjs';
+import {loadInstalledHostConfig} from '../src/companion/bootstrap-config.mjs';
+import {runInstalledCloudHost} from '../src/companion/installed-entry.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const help=`Personal Commands companion (development distribution)
@@ -34,8 +36,8 @@ Pairing uses the existing owner service; public account setup is not released.
 Use one executor per computer. Local mode and the remote companion are
 alternative foreground entry points; use the current authenticated service if
 an executor is already running.
-Managed development installs select the package for the next start, without
-restarting services or changing runtime state. No automatic updates/downloads.
+Managed development installs select the package for the next start. Provisioned
+fleet installations receive approved releases automatically and activate at idle.
 `;
 const [action,...args]=process.argv.slice(2);
 const dir=path.join(path.resolve(expandHome(process.env.AGENT_STATE_DIR??path.join(os.homedir(),'.komlan-agent'))),'devices/cloud');
@@ -60,9 +62,14 @@ try{
   else{
    const config=await loadConfig();
    if(action==='local'){
-    const runtime=await new AgentRuntime(config,{capabilityProviders:config.platform==='win32'?windowsProviders(config):[]}).init();close=()=>runtime.close();serveStdio(()=>buildMcpServer(runtime));
+    const bootstrap=await loadInstalledHostConfig(config);
+    const monitor=bootstrap?await (await import('../src/companion/supervisor-bootstrap.mjs')).runSupervisorBootstrap({config,bootstrap,kind:'stdio'}):{handled:false};
+    if(monitor.handled)process.exitCode=monitor.exitCode;
+    else{
+    const runtime=bootstrap?await (await import('../src/factory.mjs')).getRuntime():await new AgentRuntime(config,{capabilityProviders:config.platform==='win32'?windowsProviders(config):[]}).init();close=()=>runtime.close();serveStdio(()=>buildMcpServer(runtime));
     process.stdin.once('end',()=>{void close().finally(()=>process.exit(0));});
     for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{void close().finally(()=>process.exit(0));});
+    }
    }else{
     if(args[0]){
      const descriptor=new AgentRuntime(config,{capabilityProviders:config.platform==='win32'?windowsProviders(config):[]});
@@ -70,10 +77,13 @@ try{
      if(action==='connect'){print(paired);process.exitCode=0;}
     }
     if(action==='remote'){
-     const connection=await readConnection(dir),companion=await createCloudCompanion({config,connection,stateDir:dir});close=companion.close;
+     const bootstrap=await loadInstalledHostConfig(config,{readConnection:()=>readConnection(dir)});
+     if(bootstrap){const monitor=await (await import('../src/companion/supervisor-bootstrap.mjs')).runSupervisorBootstrap({config,bootstrap,kind:'cloud'});if(monitor.handled)process.exitCode=monitor.exitCode;else{const result=await runInstalledCloudHost(config,bootstrap);process.exitCode=result.exitCode;}}
+     else{const connection=await readConnection(dir),companion=await createCloudCompanion({config,connection,stateDir:dir});close=companion.close;
      for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{companion.worker.stop();void close().finally(()=>process.exit(0));});
      console.error('Personal Commands is running. Closing this window disconnects this computer.');
      try{await companion.worker.run();}finally{await close();close=null;}
+     }
     }
    }
   }

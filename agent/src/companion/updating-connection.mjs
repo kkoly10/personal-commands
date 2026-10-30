@@ -8,40 +8,57 @@ import {atomicPrivateWrite} from '../installation/release-kit.mjs';
 import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
 import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
 import {createReleaseTreeVerifier,verifyReleaseOffer,verifyRetainedReleaseOffer} from '../updates/release-offer.mjs';
+import {setTimeout as delay} from 'node:timers/promises';
 
 const fail=code=>{throw updateError(code);};
 // Explicit opt-in composition. Enrollment, installed startup and publisher trust
 // provisioning remain separate. This class never changes permissions or keys.
 export class UpdatingCloudCompanion {
- constructor({config,connection,stateDir,releaseTrust,verifyTree,request=hubRequest}){
+ constructor({config,connection,stateDir,releaseTrust,verifyTree,request=hubRequest,hosted=null,onRuntimeActivated=async()=>{}}){
   if(!config||!connection||typeof stateDir!=='string'||!path.isAbsolute(stateDir)||!releaseTrust?.keys||typeof releaseTrust.accountId!=='string')fail('UPDATE_CONNECTION_CONFIGURATION_INVALID');
   this.config={...config,protectedRoots:[...new Set([...(config.protectedRoots??[]),stateDir])]};this.connection=connection;this.stateDir=stateDir;this.releaseTrust=releaseTrust;this.request=request;
-  this.stateFile=path.join(stateDir,'release-channel.json');this.state=null;this.stages=new Map();this.byDigest=new Map();this.serial=Promise.resolve();this.initialized=false;this.closed=false;this.closing=false;this.stateFault=false;this.activationFence=null;
-  this.authority=new DeviceAuthority({stateDir});
+  this.stateFile=path.join(stateDir,'release-channel.json');this.custodyDirectory=path.join(stateDir,'runtime-custody');this.hosted=hosted;this.state=null;this.stages=new Map();this.byDigest=new Map();this.serial=Promise.resolve();this.initialized=false;this.closed=false;this.closing=false;this.stateFault=false;this.activationFence=null;
+  this.authority=new DeviceAuthority(hosted?this.config:{stateDir});
   const verifier=verifyTree??createReleaseTreeVerifier(()=>this.context());
-  this.bridge=new RuntimeBridge({config:this.config,deviceToken:connection.token,stateDir:path.join(stateDir,'runtime-dispatch'),verifyRelease:async(input,verification)=>{
+  this.bridge=new RuntimeBridge({config:this.config,deviceToken:connection.token,stateDir:path.join(stateDir,'runtime-dispatch'),hosted,custodyDirectory:this.custodyDirectory,authorityCustody:hosted?()=>this.authority:null,verifyRelease:async(input,verification)=>{
    const digest=sha256(Buffer.from(input.envelope.payload,'base64'));
    if(this.restoringDigest===digest&&this.state?.selected?.digest===digest)verification={purpose:'rollback',expectedReleaseDigest:digest};
    this.authority.assertHeld();const verified=await verifier(input,verification);this.authority.assertHeld();return verified;
   },assertHostAuthority:()=>this.authority.assertHeld(),beforeRuntimeEnable:async(descriptor,{purpose})=>{
+   if(this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
    this.authority.assertHeld();
    const transition=this.state?.transition,expected=purpose==='rollback'?transition?.from:transition?.to;
    if(!expected||expected.digest!==descriptor.releaseDigest)fail('UPDATE_SELECTION_COMMIT_INVALID');
    // Selection is durable before the child's routine poller or RPC admission
    // starts. The transition remains a recovery marker until enable is confirmed;
    // failure to clear it cannot turn new effects into old-source effects.
-   await this.persist({...this.state,selected:{input:descriptor.input,digest:descriptor.releaseDigest},transition:{...transition,phase:purpose==='rollback'?'rollback_prepared':'prepared'}});
+   await this.persist({...this.state,selected:{input:descriptor.input,digest:descriptor.releaseDigest,...(descriptor.custodyId?{custodyId:descriptor.custodyId}:{})},transition:{...transition,phase:purpose==='rollback'?'rollback_prepared':'prepared'}});
   },onRuntimeActivated:async metadata=>{
    this.authority.assertHeld();
    if(!metadata?.tools?.length)fail('UPDATE_RUNTIME_CATALOG_INVALID');
+   await onRuntimeActivated(metadata);
    this.worker.announced=false;
    await this.request(this.connection,`/devices/${this.connection.deviceId}/announce`,{body:{hostname:this.config.hostname,capabilities:metadata.tools.map(t=>t.name),tools:metadata.tools,session:this.worker.session}});this.authority.assertHeld();this.worker.announced=true;
   }});
   const runtime={call:async(...args)=>{if(this.activationFence)await this.activationFence;this.authority.assertHeld();if(this.stateFault)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');return this.bridge.call(...args);},noteDeviceJobDelivery:(...args)=>{this.authority.assertHeld();return this.bridge.noteDeviceJobDelivery(...args);}};
-  this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,isStopped:()=>this.closed,heartbeat:session=>request(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}}),announce:async()=>{
+  this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,isStopped:()=>this.closed,statusMetadata:async()=>{
+   try{return {control:await this.bridge.controlStatus()};}
+   catch{return {control:{configuredMode:'unknown',effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE',sourceCommit:null}};}
+  },heartbeat:session=>request(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}}),announce:async()=>{
    const result=await this.bridge.refreshActiveRuntimeMetadata();if(result.metadataPublication!=='confirmed')fail('UPDATE_CATALOG_PUBLICATION_PENDING');
   }});
  }
+ async #accept(envelope){
+  this.authority.assertHeld();if(!this.initialized||this.closed||this.closing||this.stateFault||this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
+  const accepted=verifyReleaseOffer(structuredClone(envelope),this.context());
+  if(accepted.manifest.sequence===this.state.highestSequence&&accepted.digest===this.state.highestDigest)return accepted;
+  try{await this.persist({...this.state,highestSequence:accepted.manifest.sequence,highestDigest:accepted.digest});}catch(error){this.stateFault=true;throw error;}
+  return accepted;
+ }
+ // The watermark is committed before a downloader or archive parser sees an
+ // accepted offer. This returns the module-private verified capability.
+ acceptOffer(envelope){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#accept(envelope));}
+ async withHostDispatch(fn){if(this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');if(this.activationFence)await this.activationFence;if(this.closeFence)await this.closeFence;this.authority.assertHeld();if(this.stateFault||this.closed||this.closing||this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');return fn();}
  context(){return {...this.releaseTrust,deviceId:this.connection.deviceId,platform:this.config.platform??process.platform,arch:process.arch,highestSequence:this.state?.highestSequence??0,highestDigest:this.state?.highestDigest??null};}
  work(fn){const pending=this.serial.then(fn);this.serial=pending.catch(()=>{});return pending;}
  async persist(next=this.state){this.authority.assertHeld();const value={...next};delete value.checksum;const text=JSON.stringify({...value,checksum:sha256(canonical(value))})+'\n';await atomicPrivateWrite(this.stateFile,text);await syncDirectory(this.stateDir);this.authority.assertHeld();this.state=next;}
@@ -57,9 +74,23 @@ export class UpdatingCloudCompanion {
   catch(error){if(error.code!=='ENOENT')throw error;}
   this.state=saved??{schemaVersion:1,accountId:this.releaseTrust.accountId,deviceId:this.connection.deviceId,channel:this.releaseTrust.channel,highestSequence:0,highestDigest:null,selected:null,transition:null};
   if(this.state.schemaVersion!==1||this.state.accountId!==this.releaseTrust.accountId||this.state.deviceId!==this.connection.deviceId||this.state.channel!==this.releaseTrust.channel||!Number.isSafeInteger(this.state.highestSequence)||this.state.highestSequence<0||this.state.highestSequence>0&&!/^[a-f0-9]{64}$/.test(this.state.highestDigest??''))fail('UPDATE_CHANNEL_STATE_INVALID');
-  this.authority.assertHeld();if(this.state.transition){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+  await fs.mkdir(this.custodyDirectory,{recursive:true,mode:0o700});const custody=await fs.lstat(this.custodyDirectory);if(!custody.isDirectory()||custody.isSymbolicLink()||!ownerModeMatches(custody))fail('UPDATE_CHANNEL_STATE_INVALID');
+  this.authority.assertHeld();
+  if(this.state.transition||this.hosted&&this.state.selected?.custodyId){
+   if(!this.hosted){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+   // Acquiring the same OS mutex excludes a still-live inherited custody holder.
+   // Its exact clean receipt additionally proves that it drained all resources,
+   // rather than being killed with an external operation still outstanding.
+   for(const selected of [this.state.selected,this.state.transition?.from].filter(Boolean)){
+    if(!/^[a-f0-9-]{36}$/.test(selected.custodyId??'')){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+    let receipt;try{const file=path.join(this.custodyDirectory,selected.custodyId+'.json'),st=await fs.lstat(file);if(!st.isFile()||st.isSymbolicLink()||st.size>2048||!ownerModeMatches(st))throw Error();receipt=JSON.parse(await fs.readFile(file,'utf8'));}catch{this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+    if(receipt.version!==1||receipt.clean!==true||receipt.custodyId!==selected.custodyId||receipt.releaseDigest!==selected.digest){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+   }
+   if(!this.state.selected){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+   this.state={...this.state,transition:null};
+  }
   if(this.state.selected){const retained=verifyRetainedReleaseOffer(this.state.selected.input?.envelope,this.context(),this.state.selected.digest);if(retained.manifest.sequence>this.state.highestSequence)fail('UPDATE_CHANNEL_STATE_INVALID');this.restoringDigest=this.state.selected.digest;}
-  await this.persist();await this.bridge.init();this.initialized=true;
+  await this.bridge.init();if(this.hosted&&this.bridge.unknownJobs.size){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}await this.persist();this.initialized=true;
   try{
    const input=this.state.selected?.input??initialInput;if(!input)fail('UPDATE_INITIAL_RELEASE_REQUIRED');
    const handle=await this.#stage(input,{restoring:Boolean(this.restoringDigest)});if(handle)this.initialResult=await this.#activate(handle);else this.initialResult={decision:'already_active'};
@@ -69,7 +100,7 @@ export class UpdatingCloudCompanion {
   finally{this.initializing=false;settled();}
  }
  async #stage(input,{restoring=false}={}){
-  this.authority.assertHeld();if(!this.initialized||this.closed||this.closing||this.stateFault)fail('UPDATE_CHANNEL_UNAVAILABLE');
+  this.authority.assertHeld();if(!this.initialized||this.closed||this.closing||this.stateFault||this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
   const captured=structuredClone({root:input?.root,envelope:input?.envelope}),accepted=restoring?verifyRetainedReleaseOffer(captured.envelope,this.context(),this.state.selected.digest):verifyReleaseOffer(captured.envelope,this.context());
   if(this.bridge.activeRuntimeMetadata()?.releaseDigest===accepted.digest)return null;
   const cached=this.byDigest.get(accepted.digest);if(cached)return cached;
@@ -80,7 +111,7 @@ export class UpdatingCloudCompanion {
  }
  stageRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#stage(input));}
  async #activate(handle){
-  this.authority.assertHeld();if(this.closed||this.closing)fail('UPDATE_CHANNEL_UNAVAILABLE');
+  this.authority.assertHeld();if(this.closed||this.closing||this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
   const staged=this.stages.get(handle);if(!staged)fail('UPDATE_STAGE_INVALID');
   if(!this.restoringDigest&&staged.accepted.digest!==this.state.highestDigest)fail('UPDATE_STAGE_SUPERSEDED');
   if(this.stateFault||this.state.transition)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');
@@ -98,12 +129,16 @@ export class UpdatingCloudCompanion {
  activateStaged(handle){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#activate(handle));}
  applyRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(async()=>{const handle=await this.#stage(input);return handle?this.#activate(handle):{decision:'already_active',releaseDigest:this.state.selected?.digest};});}
  status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending)};}
- run(){this.authority.assertHeld();if(!this.initialized||this.closing||this.stateFault||!this.bridge.activeRuntimeMetadata())fail('UPDATE_CHANNEL_UNAVAILABLE');return this.worker.run();}
- close(){if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;return this.work(async()=>{try{
+ run(){this.authority.assertHeld();if(!this.initialized||this.closing||this.stateFault||this.orphaned||!this.bridge.activeRuntimeMetadata())fail('UPDATE_CHANNEL_UNAVAILABLE');return this.worker.run();}
+ close({resumeOnDefer=true}={}){if(this.closed)return Promise.resolve({closed:true});if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;let release;this.closeFence=new Promise(resolve=>{release=resolve;});this.worker.pausePolling();return this.work(async()=>{try{
   if(this.initializationSettled)await this.initializationSettled;
+  // A previously issued long poll may still claim a job. Pause future polls,
+  // let that exact claim finish/register normally, and never lose or replay it.
+  const deadline=Date.now()+35000;
+  while(!this.worker.drainState().drained){if(this.worker.activeJobs.size||Date.now()>=deadline)return {closed:false,decision:'defer',reason:'DEVICE_TRANSPORT_BUSY'};await delay(20);}
   const cleanup=await this.bridge.cleanupDormantCandidates();if(cleanup.cleanupPending)return {closed:false,decision:'defer',reason:'RUNTIME_CANDIDATE_CLEANUP_PENDING',cleanupPending:true};
   for(const [handle] of this.stages){await this.bridge.discardStage(handle);this.stages.delete(handle);}this.byDigest.clear();
   const result=await this.bridge.retire();if(result.decision!=='retired')return {closed:false,...result};
   this.closed=true;this.worker.stop();await this.worker.statusWrites;await this.authority.release();return {closed:true};
- }finally{this.closing=false;}});}
+ }finally{this.closing=false;this.closeFence=null;release();if(!this.closed&&resumeOnDefer&&!this.orphaned)this.worker.resumePolling();}});}
 }

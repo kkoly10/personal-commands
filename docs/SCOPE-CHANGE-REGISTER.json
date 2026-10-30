@@ -1480,6 +1480,21 @@
       "acceptance": "One approved immutable source is assigned to all compatible enrolled devices, including later enrollment and offline catch-up. Verify signed exact-audience offers, durable watermarks before download, executable/native identity, safe busy deferral, actual installed versions, updater-supervisor self-update and closed-loop fleet status without changing owner controls or interrupting active work.",
       "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
       "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-079",
+      "title": "Preserve the installed Mac's local Full standing delegation and inspection repairs",
+      "origin": "Reconcile newer Mac implementation d1cbc14 into the shared fleet release without downgrading working owner capabilities.",
+      "reason": "The installed Mac contains authorization, literal-command inspection and value-free browser login metadata fixes absent from the updater branch.",
+      "workstreams": ["AUTH-01", "AUTH-03", "SEC-01", "FS-5", "QA-01"],
+      "displaces": [],
+      "status": "THREE_WAY_SOURCE_RECONCILED_FOCUSED_TESTS_PASSED_GLOBAL_ROLLOUT_PENDING",
+      "acceptance": "Preserve verified local Full, explicit owner scopes, Stop/privacy/revocation and secret/authentication boundaries while bringing the newer ordinary executable, command-data and browser inspection behavior into the same source as the updater. Retain runtime admission, custody and release hooks during reconciliation and qualify the composed release separately.",
+      "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
+      "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
+      "historicalBranchScope": "SCOPE-077 on the separate Mac repair branch; mapped to079 because global077 already identifies the preserved updater prototype.",
+      "installedOnOwnerComputers": false,
+      "installationScope": "The original d1cbc14 implementation is already running on the Mac; this record does not claim the new composed fleet release is installed."
     }
   ]
 }

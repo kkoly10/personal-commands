@@ -2,17 +2,18 @@ import fs from 'node:fs/promises';
 import {constants} from 'node:fs';
 import path from 'node:path';
 import {AgentError} from '../errors.mjs';
+import {retainedNativeEnvironment} from '../updates/native-paths.mjs';
 
 // Document codecs use one independently installed Python environment. These
 // variables belong to other interpreters/UNO sessions, not to the chosen one.
 const foreignRuntimeVariable=name=>/^(?:PYTHON|DYLD_)/i.test(name)||/^(?:UNO_PATH|URE_.*|LD_LIBRARY_PATH|LD_PRELOAD)$/i.test(name);
 export function documentEnvironment(inherited=process.env){
- const env={...inherited};for(const key of Object.keys(env))if(foreignRuntimeVariable(key))delete env[key];return env;
+ const env={...inherited};for(const key of Object.keys(env))if(foreignRuntimeVariable(key))delete env[key];delete env.PC_RETAINED_NATIVE_PINS;return {...env,...retainedNativeEnvironment()};
 }
 // ProcessManager merges overrides into its parent environment. Undefined is
 // intentional: Node omits these keys when constructing the child's environment.
 export function documentEnvironmentOverrides(inherited=process.env){
- return Object.fromEntries(Object.keys(inherited).filter(foreignRuntimeVariable).map(key=>[key,undefined]));
+ return {...Object.fromEntries(Object.keys(inherited).filter(foreignRuntimeVariable).map(key=>[key,undefined])),...retainedNativeEnvironment()};
 }
 
 const privateHelper=executable=>{

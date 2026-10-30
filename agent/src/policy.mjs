@@ -9,6 +9,7 @@ import {windowsPowerShellProcessSource} from './platform/windows-powershell-proc
 import {isDataInspectionCommand} from './authorization/data-inspection-command.mjs';
 import {isSourceFileLabelClick} from './authorization/source-file-label.mjs';
 import {isNpmTestSelectorCommand} from './authorization/npm-test-selector-command.mjs';
+import {classifyDirectProcess} from './authorization/direct-process-classification.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -30,7 +31,14 @@ const PRIVILEGED = /(^|\s)sudo(\s|$)/i;
 
 export function classifyCommand(command) {
   const text = String(command ?? '');
-  if (HUMAN_VERIFICATION_AUTOMATION.test(text)&&!isDataInspectionCommand(text)&&!isNpmTestSelectorCommand(text)) return { level: 'human_verification', reason: 'human-verification automation is not permitted' };
+  // A recognized standalone source reader treats its patterns and paths as
+  // data. Keywords in those operands do not invoke sudo, reboot or a network
+  // client. The narrow parser rejects compound commands and expansion syntax.
+  if (isDataInspectionCommand(text)) return { level: 'normal', reason: 'recognized standalone data inspection' };
+  // The exact npm test-selector grammar likewise treats test names and file
+  // paths as data. This remains side-effecting test execution under Full mode.
+  if (isNpmTestSelectorCommand(text)) return { level: 'normal', reason: 'recognized npm test-selector invocation' };
+  if (HUMAN_VERIFICATION_AUTOMATION.test(text)) return { level: 'human_verification', reason: 'human-verification automation is not permitted' };
   if (CATASTROPHIC.some((r) => r.test(text))) return { level: 'catastrophic', reason: 'catastrophic system command pattern' };
   if (PRIVILEGED.test(text)) return { level: 'privileged', reason: 'privilege escalation' };
   if (/\bgit\s+push\b/i.test(text)) return { level: 'external', reason: 'git push changes a remote repository' };
@@ -216,7 +224,11 @@ export async function authorize(config, meta, args = {}, context = {}) {
 
   if (meta.capability === 'process' && meta.rawProcess) {
     const executable = executableIdentity(args.executable);
-    if (![...config.allowedExecutables].some(x=>executableIdentity(x)===executable)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
+    const allowlisted=[...config.allowedExecutables].some(x=>executableIdentity(x)===executable);
+    if (!allowlisted && !(config.mode==='full' && config.allowUnlistedExecutables===true)) throw new PolicyError(`Executable not in ALLOWED_EXECUTABLES: ${executable}`, 'EXECUTABLE_DENIED');
+    const direct=classifyDirectProcess(args.executable,args.args,{cwd:args.cwd,platform:config.platform??process.platform});
+    if(direct.level==='catastrophic'&&!config.allowCatastrophic)throw new PolicyError('Catastrophic direct process operation is disabled.','CATASTROPHIC_DISABLED');
+    if(direct.level==='privileged'&&!config.allowCatastrophic)throw new PolicyError('Privileged direct process operation is disabled.','PRIVILEGED_DISABLED');
     if (SHELL_EXECUTABLES.has(executable)) {
       if(executable!=='powershell')throw new PolicyError(`General-purpose shell denied from process tools: ${executable}`, 'EXECUTABLE_DENIED');
       const command=await windowsPowerShellProcessSource(config,args);

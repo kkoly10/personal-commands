@@ -230,10 +230,10 @@ test('owner-approved Git target is exact to workspace, push URL and branch', asy
     const call=branch=>registry.resolve({tool:'git.push',meta:{sideEffect:true},
       args:{cwd:c.__root,remote:'origin',branch}});
     assert.equal((await call('feature/approved')).verifiedExternalTarget,true);
-    assert.deepEqual(await call('feature/unapproved'),{});
-    assert.deepEqual(await call('main'),{});
+    assert.deepEqual(await call('feature/unapproved'),{ownerScopeRestricted:true});
+    assert.deepEqual(await call('main'),{ownerScopeRestricted:true});
     git(['remote','set-url','origin','https://github.com/example/lookalike.git']);
-    assert.deepEqual(await call('feature/approved'),{});
+    assert.deepEqual(await call('feature/approved'),{ownerScopeRestricted:true});
   } finally {
     await fs.rm(c.__root,{recursive:true,force:true});
   }

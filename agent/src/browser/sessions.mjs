@@ -210,13 +210,40 @@ export class BrowserSessions{
     await this.fence(c);const s=this.session(args,c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');
     await this.window(s);
     const generation=s.documentGeneration,viewportGeneration=s.viewportGeneration;
-    const result=await s.send('Accessibility.getFullAXTree',{depth:12});const id=randomUUID(),refs=new Map(),nodes=[];
-    for(const n of result.nodes){if(n.ignored||!n.backendDOMNodeId)continue;const role=n.role?.value??'',name=String(n.name?.value??'').slice(0,500);if(!name&&!['textbox','combobox','checkbox','radio','button','link'].includes(role))continue;const ref='e'+(nodes.length+1);refs.set(ref,n.backendDOMNodeId);nodes.push({ref,role,name,...(n.value?.value!==undefined?{value:String(n.value.value).slice(0,2000)}:{})});if(nodes.length>=300)break;}
+    const result=await s.send('Accessibility.getFullAXTree',{depth:12});const id=randomUUID(),refs=new Map(),axRefs=new Map(),nodes=[];
+    for(const n of result.nodes){if(n.ignored||!n.backendDOMNodeId)continue;const role=n.role?.value??'',name=String(n.name?.value??'').slice(0,500);if(!name&&!['textbox','combobox','checkbox','radio','button','link'].includes(role))continue;const ref='e'+(nodes.length+1);refs.set(ref,n.backendDOMNodeId);axRefs.set(ref,n.nodeId);nodes.push({ref,role,name,...(n.value?.value!==undefined?{value:String(n.value.value).slice(0,2000)}:{})});if(nodes.length>=300)break;}
+    // AX roles alone do not identify password inputs. Bind the native DOM
+    // metadata to the same backend node before returning any input values.
+    // On a password form, expose controls and labels without field values;
+    // this also excludes a revealed sibling beside a masked confirmation.
+    let passwordForm=false;const fieldAxIds=new Set();
+    for(const node of nodes){
+      if(!['textbox','combobox'].includes(node.role)&&node.value===undefined)continue;
+      const described=await s.send('DOM.describeNode',{backendNodeId:refs.get(node.ref),depth:0});
+      if(['INPUT','TEXTAREA'].includes(String(described.node?.nodeName).toUpperCase()))fieldAxIds.add(axRefs.get(node.ref));
+      const attributes=described.node?.attributes??[];let inputType='';
+      for(let i=0;i<attributes.length;i+=2)if(String(attributes[i]).toLowerCase()==='type')inputType=String(attributes[i+1]).toLowerCase();
+      if(String(described.node?.nodeName).toUpperCase()==='INPUT'&&inputType==='password'){
+        node.password=true;node.secureInput=true;delete node.value;passwordForm=true;
+      }
+    }
+    if(passwordForm){
+      const tree=new Map(result.nodes.map(node=>[node.nodeId,node])),fieldContent=new Set();
+      const pending=[...fieldAxIds].flatMap(nodeId=>tree.get(nodeId)?.childIds??[]);
+      while(pending.length){const nodeId=pending.pop();if(fieldContent.has(nodeId))continue;fieldContent.add(nodeId);pending.push(...(tree.get(nodeId)?.childIds??[]));}
+      // Chromium also repeats text-input contents as named AX descendants.
+      // Remove those content nodes and their action references, not just value.
+      for(let i=nodes.length-1;i>=0;i--){
+        const node=nodes[i];delete node.value;
+        if(fieldContent.has(axRefs.get(node.ref))){refs.delete(node.ref);nodes.splice(i,1);}
+      }
+    }
     const viewport=await this.evaluate(s,'({width:innerWidth,height:innerHeight,url:location.href,title:document.title})');await this.fence(c);
-    if(c.actorKind!=='human')assertNativeSnapshotSafe({action:'snapshot'},{window:viewport.title,document:viewport.url,elements:nodes});
+    const includeValues=nodes.some(node=>node.value!==undefined&&node.value!==''&&node.value!=='[REDACTED]');
+    if(c.actorKind!=='human')assertNativeSnapshotSafe({action:'snapshot',includeValues},{app:'Chromium',window:viewport.title,document:viewport.url,elements:nodes});
     if(generation!==s.documentGeneration||viewportGeneration!==s.viewportGeneration)throw browserError('BROWSER_OBSERVATION_STALE');
     s.observations.set(id,{generation,viewportGeneration,refs,at:Date.now()});while(s.observations.size>8)s.observations.delete(s.observations.keys().next().value);
-    await this.navigationState(s);return {...this.summary(s),...await this.pageCatalog(s),observationId:id,viewport,nodes,truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
+    await this.navigationState(s);return {...this.summary(s),...await this.pageCatalog(s),observationId:id,viewport,nodes,...(passwordForm?{valuesOmitted:true}:{}),truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
   }
   enqueue(s,fn){const promise=s.tail.then(fn);s.tail=promise.catch(()=>{});return promise;}
   assertBinding(s,args){const o=s.observations.get(args.observationId);if(!o||o.generation!==s.documentGeneration||o.viewportGeneration!==s.viewportGeneration||Date.now()-o.at>60000)throw browserError('BROWSER_OBSERVATION_STALE');return o;}
@@ -296,7 +323,12 @@ export class BrowserSessions{
   }
   async capture(args,c={}){
     await this.fence(c);const s=this.session(args,c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');const generation=s.documentGeneration,vg=s.viewportGeneration;
-    if(c.actorKind!=='human')await this.observe(args,c);
+    if(c.actorKind!=='human'){
+      const observation=await this.observe(args,c);
+      // Value-free control metadata does not establish that the page pixels
+      // exclude a revealed password. Keep that separate image boundary.
+      if(observation.valuesOmitted)throw browserError('SENSITIVE_UI_BLOCKED');
+    }
     const bounds=await this.evaluate(s,'({width:innerWidth,height:innerHeight})');const result=await s.send('Page.captureScreenshot',{format:'jpeg',quality:65,captureBeyondViewport:false});await this.fence(c);
     if(generation!==s.documentGeneration||vg!==s.viewportGeneration)throw browserError('BROWSER_INPUT_STALE');
     return {sessionId:s.id,pageId:s.pageId,documentGeneration:generation,viewportGeneration:vg,coordinateSpace:'page_viewport',mimeType:'image/jpeg',...bounds,bytes:Buffer.from(result.data,'base64')};

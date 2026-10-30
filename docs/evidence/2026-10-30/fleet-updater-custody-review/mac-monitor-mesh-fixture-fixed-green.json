@@ -1,0 +1,206 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27729,
+  "args": [
+    "--test",
+    "agent/tests/supervisor-handoff.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (23.562917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (27.429416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (19.150416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (0.988791ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ loss of the monitor is detected before retiring a working full host (1.359292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ actual OS child exits before a new selected supervisor is verified and launched (130.823875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (0.37625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.258917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ selected supervisor is bound to durable account/device/HWM and an independently retained digest (3.803042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (77.479459ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✔ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (1786.899375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "ℹ tests 11",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "ℹ pass 11",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 2138.138042",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:48:43.396Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793357323392,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 19,
+  "rendered": "[stdout] ✔ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (23.562917ms)\n[stdout] ✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (27.429416ms)\n[stdout] ✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (19.150416ms)\n[stdout] ✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (0.988791ms)\n[stdout] ✔ loss of the monitor is detected before retiring a working full host (1.359292ms)\n[stdout] ✔ actual OS child exits before a new selected supervisor is verified and launched (130.823875ms)\n[stdout] ✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (0.37625ms)\n[stdout] ✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.258917ms)\n[stdout] ✔ selected supervisor is bound to durable account/device/HWM and an independently retained digest (3.803042ms)\n[stdout] ✔ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (77.479459ms)\n[stdout] ✔ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (1786.899375ms)\n[stdout] ℹ tests 11\n[stdout] ℹ suites 0\n[stdout] ℹ pass 11\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 2138.138042",
+  "timedOut": false,
+  "sessionId": "d0518db8-b4d9-4114-9919-6947543326e2",
+  "startedAt": "2026-10-30T10:48:41.187Z",
+  "truncated": false,
+  "durationMs": 2218,
+  "executable": "node",
+  "nextOffset": 19,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 1360,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 1360
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110272",
+  "requestState": "completed"
+}

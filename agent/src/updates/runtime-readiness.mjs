@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {killSwitchStatus} from '../policy.mjs';
 import {ownerModeMatches} from '../state-file-platform.mjs';
 import {validCommandOutcome} from '../command-outcome.mjs';
+import {browserHostedToolNames} from '../devices/browser-hosted-runtime.mjs';
 
 const BYTE_LIMIT=1024*1024;
 const pendingTask=new Set(['queued','running','committing','paused','uncertain']);
@@ -66,6 +67,10 @@ async function receiptRows(file,maxRecordBytes=BYTE_LIMIT){
 export async function runtimeUpdateReadiness(runtime){
  const reasons=new Set(), unknown=new Set(),unsampled=new Set(), counts=Object.fromEntries(['processes','inflight','documents','queued','resourceLeases','activeTasks','taskWrites','idempotency','terminalUnconfirmed','downloads','searches','maintenance','admin','browsers','humanBrowsers','browserEffects','browserDownloads','humanSessions','humanPairings','routines','taskJournal','idempotencyJournal','downloadJournal','browserJournal','documentJournal','maintenanceJournal'].map(k=>[k,null]));
  const read=regular;
+ // This role deliberately does not construct desktop download/search managers.
+ // Treat them as unsupported only while the actual registry is exactly the
+ // browser-only allowlist. A leaked tool or malformed manager stays unknown.
+ const browserOnly=runtime.config.runtimeRole==='browser-only-worker'&&runtime.config.platform==='linux'&&runtime.registry instanceof Map&&runtime.registry.size===browserHostedToolNames.length&&browserHostedToolNames.every(name=>runtime.registry.get(name)?.name===name);
  const json=async(file,maxBytes)=>JSON.parse((await read(file,maxBytes)).toString('utf8'));
  const unavailable=name=>{unknown.add(name);};
  const count=(name,value)=>{if(!Number.isSafeInteger(value)||value<0){unavailable(name);counts[name]=null;}else counts[name]=value;};
@@ -88,8 +93,8 @@ export async function runtimeUpdateReadiness(runtime){
  inspect('taskWrites',()=>count('taskWrites',map(runtime.tasks.queue).size));
  inspect('idempotency',()=>count('idempotency',states(runtime.idempotency.entries,'status',receiptStates,new Set(['reserved','failed_or_uncertain']))));
  inspect('terminalUnconfirmed',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(r.tool==='terminal.app_run'&&(r.status!=='completed'||!r.executionOutcome||r.executionOutcome.pending||r.executionOutcome.status==='running'||r.executionOutcome.exitCode===null))n++;count('terminalUnconfirmed',n);});
- inspect('downloads',()=>count('downloads',states(runtime.registry.downloadManager.jobs,'status',downloadStates,new Set(['running','interrupted']))));
- inspect('searches',()=>{let n=0;for(const s of map(runtime.registry.searches.sessions).values()){if(!['running','completed','limited','failed','timed_out','cancelled'].includes(s.status))throw Error();if(s.status==='running'||s.workerStopped!==true)n++;}count('searches',n);});
+ inspect('downloads',()=>{if(browserOnly&&runtime.registry.downloadManager===undefined){count('downloads',0);return;}count('downloads',states(runtime.registry.downloadManager.jobs,'status',downloadStates,new Set(['running','interrupted'])));});
+ inspect('searches',()=>{if(browserOnly&&runtime.registry.searches===undefined){count('searches',0);return;}let n=0;for(const s of map(runtime.registry.searches.sessions).values()){if(!['running','completed','limited','failed','timed_out','cancelled'].includes(s.status))throw Error();if(s.status==='running'||s.workerStopped!==true)n++;}count('searches',n);});
  for(const key of ['maintenance','admin'])inspect(key,()=>{
   const manager=runtime.registry[key];if(!manager&&(runtime.config.platform??process.platform)!=='win32'){count(key,0);return;}
   count(key,map(manager.active).size);
@@ -123,7 +128,7 @@ export async function runtimeUpdateReadiness(runtime){
  });
  await disk('downloadJournal',async()=>{
   const d=await directory(runtime.config.stateDir,['downloads']);let n=0;
-  if(d)for await(const name of d.names){if(!/^[a-f0-9-]{36}\.json$/.test(name))throw Error();const live=runtime.registry.downloadManager.jobs.get(name.slice(0,-5));if(live&&!['completed','failed','cancelled'].includes(live.status)){unsampled.add('downloadJournal');continue;}const r=await json(path.join(d.dir,name));if(r.id+'.json'!==name||!downloadStates.has(r.status))throw Error();if(['running','interrupted'].includes(r.status)&&!runtime.registry.downloadManager.jobs.has(r.id))n++;}count('downloadJournal',n);
+  if(d)for await(const name of d.names){if(!/^[a-f0-9-]{36}\.json$/.test(name))throw Error();const jobs=runtime.registry.downloadManager?.jobs,live=jobs?.get(name.slice(0,-5));if(live&&!['completed','failed','cancelled'].includes(live.status)){unsampled.add('downloadJournal');continue;}const r=await json(path.join(d.dir,name));if(r.id+'.json'!==name||!downloadStates.has(r.status))throw Error();if(['running','interrupted'].includes(r.status)&&!jobs?.has(r.id))n++;}count('downloadJournal',n);
  });
  await disk('browserJournal',async()=>{
   const d=await directory(runtime.config.stateDir,['managed-browser','receipts']);let n=0;

@@ -1,0 +1,265 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27780,
+  "args": [
+    "--test",
+    "agent/tests/fleet-release-publication.test.mjs",
+    "agent/tests/fresh-fleet-bootstrap.test.mjs",
+    "agent/tests/browser-hosted-runtime.test.mjs",
+    "agent/tests/fleet-updater-adversarial.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ the trusted Linux role exposes exactly browser tools and health without host or administrator capability creep (7.779708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ an offered role string, desktop platform, non-headless browser or disabled browser cannot select the Linux service registry (0.2395ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ one prepared publication binds both executable profiles, exact archives and one source without leaking local paths (634.994334ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ a missing platform, unknown origin or mismatched local qualification cannot reach signing/publication (361.930334ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ untrusted hub and mismatched owner refuse before a network call or intent write (434.970333ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ a protected broker or maintenance patch cannot silently leave an enrolled administrator component behind (397.353042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ a lost publication acknowledgement reconciles the exact envelope/digest and never signs a new sequence (438.750542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ when a receipt query cannot prove publication, retry uses the identical envelope and immutable sequence (469.953ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ new head with no device offer clears obsolete desired digest before the next observation (67.846333ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ definitive obsolete-report refusal reconciles that receipt before a fresh feed and report (111.884ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✔ a cached archive directory junction cannot redirect trusted storage outside its owned root (41.533209ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "✔ an existing content-addressed archive is rehashed rather than trusted by filename (26.125042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "✔ restart restores only the independently recorded selected digest, even when bootstrap metadata expired (21.63425ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✔ fresh provisioning cannot reuse expired bootstrap metadata and damaged selection cannot grant retention (30.499209ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "✔ new enrollment provisions verified account/device-bound updater trust with no permissions or code-root changes (209.425375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "✔ existing enrollment, existing bootstrap or prior watermark are never rewritten or announced (130.943542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "✔ an already running executor, observed worker or active owner stop prevents session supersession (68.853167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "✔ a globally untrusted signer, other device audience or stale installed tree cannot configure initial selection (129.633416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "✔ bundled updater trust rejects private keys, changed service origins and accidental owner credentials (0.619709ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "ℹ tests 19",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "ℹ pass 19",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 2810.886458",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:50:11.739Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793357411737,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 27,
+  "rendered": "[stdout] ✔ the trusted Linux role exposes exactly browser tools and health without host or administrator capability creep (7.779708ms)\n[stdout] ✔ an offered role string, desktop platform, non-headless browser or disabled browser cannot select the Linux service registry (0.2395ms)\n[stdout] ✔ one prepared publication binds both executable profiles, exact archives and one source without leaking local paths (634.994334ms)\n[stdout] ✔ a missing platform, unknown origin or mismatched local qualification cannot reach signing/publication (361.930334ms)\n[stdout] ✔ untrusted hub and mismatched owner refuse before a network call or intent write (434.970333ms)\n[stdout] ✔ a protected broker or maintenance patch cannot silently leave an enrolled administrator component behind (397.353042ms)\n[stdout] ✔ a lost publication acknowledgement reconciles the exact envelope/digest and never signs a new sequence (438.750542ms)\n[stdout] ✔ when a receipt query cannot prove publication, retry uses the identical envelope and immutable sequence (469.953ms)\n[stdout] ✔ new head with no device offer clears obsolete desired digest before the next observation (67.846333ms)\n[stdout] ✔ definitive obsolete-report refusal reconciles that receipt before a fresh feed and report (111.884ms)\n[stdout] ✔ a cached archive directory junction cannot redirect trusted storage outside its owned root (41.533209ms)\n[stdout] ✔ an existing content-addressed archive is rehashed rather than trusted by filename (26.125042ms)\n[stdout] ✔ restart restores only the independently recorded selected digest, even when bootstrap metadata expired (21.63425ms)\n[stdout] ✔ fresh provisioning cannot reuse expired bootstrap metadata and damaged selection cannot grant retention (30.499209ms)\n[stdout] ✔ new enrollment provisions verified account/device-bound updater trust with no permissions or code-root changes (209.425375ms)\n[stdout] ✔ existing enrollment, existing bootstrap or prior watermark are never rewritten or announced (130.943542ms)\n[stdout] ✔ an already running executor, observed worker or active owner stop prevents session supersession (68.853167ms)\n[stdout] ✔ a globally untrusted signer, other device audience or stale installed tree cannot configure initial selection (129.633416ms)\n[stdout] ✔ bundled updater trust rejects private keys, changed service origins and accidental owner credentials (0.619709ms)\n[stdout] ℹ tests 19\n[stdout] ℹ suites 0\n[stdout] ℹ pass 19\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 2810.886458",
+  "timedOut": false,
+  "sessionId": "0a3a5f1a-1263-4741-b64b-d4281731d94e",
+  "startedAt": "2026-10-30T10:50:08.847Z",
+  "truncated": false,
+  "durationMs": 2917,
+  "executable": "node",
+  "nextOffset": 27,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 2371,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 2371
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110290",
+  "requestState": "completed"
+}

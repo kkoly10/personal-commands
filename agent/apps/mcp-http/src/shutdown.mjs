@@ -17,9 +17,16 @@ export function createHttpShutdown({runtime,server,exit=code=>process.exit(code)
    if(exitCode!==0)try{report('[komlan-agent] '+JSON.stringify(outcome));}catch{}
    try{exit(exitCode);}catch(error){reject(error);return;}resolve(outcome);
   };
-  const timer=setTimeout(()=>finish(1,'HTTP_SHUTDOWN_TIMEOUT'),timeoutMs);
+  const installedHost=runtime.installedHost;
+  const timer=setTimeout(()=>{
+   // An installed host can still own an active command or browser. A deadline
+   // is telemetry, never authority to kill it or report a completed retirement.
+   if(installedHost){try{report('[komlan-agent] '+JSON.stringify({reasonCode:'HTTP_SHUTDOWN_WAITING_FOR_IDLE',stages:{...stages}}));}catch{}return;}
+   finish(1,'HTTP_SHUTDOWN_TIMEOUT');
+  },timeoutMs);
   const observe=(name,fn)=>Promise.resolve().then(fn).then(()=>{stages[name]='fulfilled';},()=>{stages[name]='rejected';});
   const closeHttp=()=>new Promise((done,fail)=>{try{server.close(error=>error?fail(error):done());}catch(error){fail(error);}});
-  Promise.all([observe('http',closeHttp),observe('runtime',()=>runtime.close())]).then(()=>finish(Object.values(stages).includes('rejected')?1:0,Object.values(stages).includes('rejected')?'HTTP_SHUTDOWN_FAILED':'HTTP_SHUTDOWN_COMPLETE'));
+  const closeRuntime=async()=>{const result=await (installedHost?installedHost.retireOrphanedSupervisor():runtime.close());if(result?.closed===false||installedHost&&result?.closed!==true)throw Error('Runtime retirement is unconfirmed.');};
+  Promise.all([observe('http',closeHttp),observe('runtime',closeRuntime)]).then(()=>finish(Object.values(stages).includes('rejected')?1:0,Object.values(stages).includes('rejected')?'HTTP_SHUTDOWN_FAILED':'HTTP_SHUTDOWN_COMPLETE'));
  }));
 }
