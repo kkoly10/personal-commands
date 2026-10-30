@@ -9,7 +9,7 @@ import {signReleaseOffer,verifyReleaseOffer} from '../src/updates/release-offer.
 import {sha256} from '../src/updates/prototype-manifest.mjs';
 
 async function fixture(t){
- const storageDir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-fleet-poller-'));t.after(()=>fs.rm(storageDir,{recursive:true,force:true}));
+ const storageDir=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-fleet-poller-')));t.after(()=>fs.rm(storageDir,{recursive:true,force:true}));
  const {publicKey,privateKey}=generateKeyPairSync('ed25519'),deviceId='08808a32-c2cc-40f3-b94b-f1efad99ea75';
  const releaseTrust={keys:new Map([['qa',publicKey]]),accountId:'a'.repeat(64),channel:'stable',artifactOrigins:['https://releases.example']};
  const bytes=Buffer.from('authenticated synthetic archive');

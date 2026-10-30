@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "0174bb0c839b899ba10c7fc0976390ca9b5475a7",
+  "originalRun": "windows-0174-full.log",
+  "originalFailureLine": 876,
+  "originalDurationMs": 1869.7881,
+  "case": "reply timeout marks the outcome unknown and never replays an in-flight effect",
+  "originalAssertionDetail": "At tests/mesh-recovery-loopback.test.mjs:172 actual MESH_RECOVERY_OUTCOME_UNKNOWN; expected MESH_RECOVERY_RESULT_ALREADY_RECORDED, after an approximately one-second completion poll.",
+  "frozenTestSha256": "7a8d3a15bf736d76dcf96761eb7bc92c05dea374c98c265a6c1d70d9a5e550eb",
+  "frozenShippingSha256": "4d058e3fa7af58b5c89e3d4be3e5aebfb7b5e7c5e95f12f8dc0ad605b6fa4fc8",
+  "matchingFrozenQA": true,
+  "isolatedRuns": [
+    "windows-0174-mesh-timeout-isolated.tap",
+    "windows-0174-mesh-timeout-repeat-1.tap",
+    "windows-0174-mesh-timeout-repeat-2.tap",
+    "windows-0174-mesh-timeout-repeat-3.tap"
+  ],
+  "isolatedResults": "4 passed; 0 failed; original whole-suite failure remains open",
+  "shippingChanges": false,
+  "frozenQAChanges": false,
+  "fullSuiteTerminated": false,
+  "originalFullSuiteResult": "1745 total; 1584 passed; 2 failed; 159 skipped; no hang; separate native helper policy refusal diagnosed by root.",
+  "fixtureCorrection": "Controlled post-effect return barrier proves file existence before enclosing Mesh receipt completion. Wait on listener operations drain, verify completed durable tombstone fingerprint, then confirm replay refusal with ordinary observation budget. Actual original pending/failed post-effect step remains unobserved.",
+  "correctedTestSha256": "6e169493994ec68f0991abf9f73877d47d2af64b8d792efe7701f922ca408687",
+  "correctedFocus": "windows-mesh-completion-barrier-focus.tap: 24 passed; 0 failed; 0 skipped; includes controlled completionOracleProof"
+}

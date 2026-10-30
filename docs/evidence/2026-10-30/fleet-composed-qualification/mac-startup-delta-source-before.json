@@ -1,0 +1,34 @@
+[
+  {
+    "path": "agent/src/companion/supervisor-entry.mjs",
+    "sha256": "351d5c4af74c2c0ed557f1360e09187b4a952009065bd84eb3817341f2611f6e"
+  },
+  {
+    "path": "agent/src/companion/package.mjs",
+    "sha256": "bfa3cc7716661c928e2af1515d1d1e33af4b067f195d1cbf1ae2b25b732ed47d"
+  },
+  {
+    "path": "agent/tests/companion-package.test.mjs",
+    "sha256": "f5b6c50e4e9beb3c3367009aeba94d619b9bef8bd1e34e5302bc2b41304c2a31"
+  },
+  {
+    "path": "agent/tests/supervisor-entry-package.test.mjs",
+    "sha256": "a1781340af7cb53706d6346e0b2b13b2d50b4c05f2056d170d0b72812ee9247b"
+  },
+  {
+    "path": "agent/tests/fleet-bootstrap.test.mjs",
+    "sha256": "6ccb35fe8bcdd260242d1a4583b3f0625b38b3f64fd0da761a527c28ee91f8ea"
+  },
+  {
+    "path": "agent/tests/fleet-updater.test.mjs",
+    "sha256": "b1a8480fe07be117268e18121bef5b6585d901ddacec970b42bb1d31d4b18b0e"
+  },
+  {
+    "path": "agent/scripts/adopt-existing-fleet.mjs",
+    "sha256": "3b5f748118e52be4e80c84e256fd3de85e74693ab8eb3b1e968fef7d8a9069da"
+  },
+  {
+    "path": "agent/src/companion/existing-fleet-bootstrap.mjs",
+    "sha256": "28c7e1b912f4ebc65e9e09e222c8854e2c15291e06438d62941b990fe900cbbe"
+  }
+]

@@ -49,10 +49,19 @@ test('tunnel LaunchAgent uses explicit zsh and secret store never passes key in 
  assert.match(runner,/LOG_LEVEL=warn LOG_FORMAT=json/);
 });
 
-test('standalone stdio is usable without an existing device authority and fails closed otherwise',async()=>{
+test('standalone stdio is usable without an existing device authority and fails closed otherwise',async t=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'tunnel-stdio-'));
+ const home=path.join(temp,'home'),state=path.join(temp,'state');await fs.mkdir(home);await fs.mkdir(state);
  const child=spawn(process.execPath,[path.join(root,'apps/mcp-stdio/src/index.mjs')],{
-   cwd:root,env:{...process.env,AGENT_STATE_DIR:temp},stdio:['pipe','pipe','pipe']
+   // No installed .env, owner profile, explicit state path or Keychain selector
+   // belongs to this disposable stdio fixture. In particular HOME also binds
+   // the production authority key; changing only AGENT_STATE_DIR is not enough.
+   cwd:temp,env:{...process.env,HOME:home,USERPROFILE:home,AGENT_STATE_DIR:state,
+    KILL_SWITCH_FILE:path.join(state,'KILL_SWITCH'),AUDIT_LOG_FILE:path.join(state,'audit.jsonl'),
+    IDEMPOTENCY_FILE:path.join(state,'idempotency.jsonl'),HUMAN_VERIFICATION_GUARD_FILE:path.join(state,'HUMAN_VERIFICATION_REQUIRED.json'),
+    ACCESS_SCOPE:'custom',ALLOWED_ROOTS:home,AGENT_MODE:'developer',POLICY_PROFILE:'developer',
+    LOCAL_MCP_TOKEN:'',LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE:'',LOCAL_MCP_TOKEN_KEYCHAIN_ACCOUNT:'',
+    PC_BROWSER_RELAY_URL:'',PC_DEVICE_STATE:path.join(state,'device'),ENABLE_BROWSER_CONTROL:'false',ENABLE_UI_AUTOMATION:'false',ENABLE_CREDENTIAL_BROKER:'false'},stdio:['pipe','pipe','pipe']
  });
  let buffer='',stderr='',next=0,exitStatus=null;
  const pending=new Map();
@@ -104,15 +113,27 @@ test('standalone stdio is usable without an existing device authority and fails 
    }
    assert.ok(init.result?.serverInfo);
    child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
-   const listed=await rpc('tools/list');assert.equal(listed.result?.tools.length,JSON.parse(await fs.readFile(new URL('../../docs/CAPABILITY-REGISTRY.json',import.meta.url),'utf8')).mcpTools.length);
+   const listed=await rpc('tools/list'),actual=listed.result?.tools?.map(tool=>tool.name);
+   assert.ok(Array.isArray(actual));assert.equal(new Set(actual).size,actual.length,'a stdio tool name must occur exactly once');
+   // The roadmap registry is the union of native and cloud-connection sources;
+   // it is not the local MCP surface. The source-qualified native catalog omits
+   // local routing wrappers and the Windows-only signed administrator tools.
+   const native=JSON.parse(await fs.readFile(new URL('../../cloud/connection/tool-catalog.json',import.meta.url),'utf8')).map(tool=>tool.name);
+   const localRouting=['devices.list','devices.select','devices.capabilities','devices.call'];
+   const windowsAdmin=process.platform==='win32'?['system.admin.exec','system.admin.status','system.admin.cancel']:[];
+   const expected=[...native,...localRouting,...windowsAdmin];assert.equal(new Set(expected).size,expected.length,'native and local wrapper catalogs must not shadow each other');
+   assert.deepEqual([...actual].sort(),expected.sort(),'the complete native stdio surface must match by name, not only count');
+   const cloudOnly=['devices.add','devices.receipt','remote.desktop.observe','remote.desktop.act','mesh.recovery.inspect','mesh.recovery.call','browser.workspace','browser.viewer.renew','browser.workspace.executors','browser.workspace.profiles','browser.workspace.recover'];
+   for(const name of cloudOnly)assert.equal(actual.includes(name),false,name+' belongs to the authenticated cloud connection, not local stdio');
+   t.diagnostic(JSON.stringify({localStdioCatalog:{platform:process.platform,native:native.length,localRouting:localRouting.length,windowsAdmin:windowsAdmin.length,total:actual.length,duplicates:0,cloudOnlyAbsent:cloudOnly.length}}));
    const health=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!health.result?.isError);
-   await fs.writeFile(path.join(temp,'PRIVATE_HUMAN'),'private');
+   await fs.writeFile(path.join(state,'PRIVATE_HUMAN'),'private');
    for(const name of ['policy.status','agent.capabilities']){
      const denied=await rpc('tools/call',{name,arguments:{}});
      assert.equal(denied.result?.isError,true);assert.match(JSON.stringify(denied),/PRIVATE_HUMAN_ACTIVE/);
    }
    const privateHealth=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!privateHealth.result?.isError);
-   await fs.unlink(path.join(temp,'PRIVATE_HUMAN'));
+   await fs.unlink(path.join(state,'PRIVATE_HUMAN'));
    const restored=await rpc('tools/call',{name:'system.health',arguments:{}});assert.ok(!restored.result?.isError);
  }finally{
    if(!exitStatus){

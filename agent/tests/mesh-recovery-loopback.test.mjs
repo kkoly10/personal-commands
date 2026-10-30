@@ -155,22 +155,40 @@ test('a privacy transition during one in-flight request suppresses the result',a
  }finally{release();await listener.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });
 
-test('reply timeout marks the outcome unknown and never replays an in-flight effect',async()=>{
- const c=await tempConfig({mode:'full'}),credential=token();let enter,release;
- const entered=new Promise(r=>enter=r),waiting=new Promise(r=>release=r),file=path.join(c.__root,'timeout.txt');
- const runtime=windowsCloudRuntime(c,{deviceToken:token(),capabilityProviders:[{tool:'filesystem.write',platform:process.platform,execute:async(_args,context)=>{enter();await waiting;await context.assertActive();await fs.writeFile(file,'once');return {ok:true};}}]});
+test('reply timeout marks the outcome unknown and never replays an in-flight effect',async t=>{
+ const c=await tempConfig({mode:'full'}),credential=token();let enter,release,enterReturn,releaseReturn,dispatches=0,effects=0;
+ const entered=new Promise(r=>enter=r),waiting=new Promise(r=>release=r),returnEntered=new Promise(r=>enterReturn=r),returnGate=new Promise(r=>releaseReturn=r),file=path.join(c.__root,'timeout.txt');
+ const runtime=windowsCloudRuntime(c,{deviceToken:token(),capabilityProviders:[{tool:'filesystem.write',platform:process.platform,execute:async(_args,context)=>{effects++;enter();await waiting;await context.assertActive();await fs.writeFile(file,'once');return {ok:true};}}]});
+ // A file effect is not completion of its enclosing dispatch or durable Mesh
+ // receipt. Hold that distinction explicitly instead of assuming all remaining
+ // policy/audit/journal work finishes within 100 ten-millisecond polls.
+ const call=runtime.call.bind(runtime);t.mock.method(runtime,'call',async(...args)=>{dispatches++;const result=await call(...args);enterReturn();await returnGate;return result;});
+ const within=async(promise,label)=>{let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Owned Mesh fixture did not reach '+label)),10000);})]);}finally{clearTimeout(timer);}};
  await runtime.agent.init();const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0,replyMs:35});await listener.start();
+ // Only the deliberately blocked first response has the short reply deadline.
+ // Duplicate observations use the ordinary budget and the same durable store.
+ const observer=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await observer.start();
+ const idle=async()=>{while(listener.handoffStatus().operations)await new Promise(r=>setTimeout(r,10));};
+ let request,phase='first-dispatch';
  try{
-  const request=signed(credential,'filesystem.write',{path:file,content:'once',operationId:'mesh-timeout-01'});
-  const pending=rpc(listener.address().port,request);await entered;
+  request=signed(credential,'filesystem.write',{path:file,content:'once',operationId:'mesh-timeout-01'});
+  const pending=rpc(listener.address().port,request);await within(entered,'effect admission');
   const timedOut=await pending;assert.equal(timedOut.error.code,'MESH_RECOVERY_REPLY_TIMEOUT');assert.equal(timedOut.effectOutcome,'unknown');
-  assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN');
-  release();
-  for(let i=0;i<100;i++){if(await fs.readFile(file,'utf8').catch(()=>null)==='once')break;await new Promise(r=>setTimeout(r,10));}
+  assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN');
+  phase='awaiting-runtime-return';release();await within(returnEntered,'completed runtime call');
   assert.equal(await fs.readFile(file,'utf8'),'once');
-  for(let i=0;i<100;i++){const replay=await rpc(listener.address().port,request);if(replay.error.code==='MESH_RECOVERY_RESULT_ALREADY_RECORDED')break;await new Promise(r=>setTimeout(r,10));}
-  assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');
- }finally{release();await listener.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
+  assert.equal(listener.handoffStatus().operations,1);
+  assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN','visible file bytes cannot complete the still-pending transport receipt');
+  t.diagnostic(JSON.stringify({completionOracleProof:{fileEffectObserved:true,meshOperations:1,receiptStillUnknown:true,dispatches,effects}}));
+  phase='awaiting-mesh-completion';releaseReturn();await within(idle(),'durable request completion');
+  const tombstone=JSON.parse(await fs.readFile(path.join(c.stateDir,'mesh-recovery-requests',createHash('sha256').update(request.requestId).digest('hex')+'.json'),'utf8'));
+  const canonicalRequest=JSON.stringify({args:{content:'once',operationId:'mesh-timeout-01',path:file},deviceId,principal,tool:'filesystem.write'});
+  assert.equal(tombstone.state,'completed');assert.equal(tombstone.fingerprint,createHash('sha256').update(canonicalRequest).digest('hex'));
+  phase='completed-replay-check';assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');assert.equal(dispatches,1);assert.equal(effects,1);
+ }catch(error){
+  let receiptState='unavailable';if(request)try{receiptState=JSON.parse(await fs.readFile(path.join(c.stateDir,'mesh-recovery-requests',createHash('sha256').update(request.requestId).digest('hex')+'.json'),'utf8')).state;}catch{}
+  t.diagnostic(JSON.stringify({ownedMeshTimeoutFixture:{phase,dispatches,effects,receiptState,listener:listener.handoffStatus(),errorCode:error.code??error.name}}));throw error;
+ }finally{release();releaseReturn();await within(idle(),'owned cleanup');await listener.close();await observer.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });
 
 test('recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route',async()=>{

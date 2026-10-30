@@ -9,7 +9,7 @@ import {canonical,sha256} from '../src/updates/prototype-manifest.mjs';
 import {signReleaseOffer} from '../src/updates/release-offer.mjs';
 
 async function fixture(t){
- const stateDir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-fleet-bootstrap-'));t.after(()=>fs.rm(stateDir,{recursive:true,force:true}));
+ const stateDir=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-fleet-bootstrap-')));t.after(()=>fs.rm(stateDir,{recursive:true,force:true}));
  const config={stateDir,platform:'win32',arch:'x64',deviceConnectionStateDir:path.join(stateDir,'connection')};await fs.mkdir(config.deviceConnectionStateDir,{mode:0o700});
  const connection={deviceId:'faf59894-0a66-48d4-80bc-1b1972ef3a6c',token:'t'.repeat(32),url:'https://hub.example'};
  const {publicKey,privateKey}=generateKeyPairSync('ed25519');

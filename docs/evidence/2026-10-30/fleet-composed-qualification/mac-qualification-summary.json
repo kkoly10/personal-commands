@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "commit": "0174bb0c839b899ba10c7fc0976390ca9b5475a7",
+    "node": "24.19.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "agent": {
+      "tests": 1740,
+      "pass": 1480,
+      "fail": 38,
+      "skip": 222,
+      "cancelled": 0
+    },
+    "cloud": {
+      "tests": 455,
+      "pass": 440,
+      "fail": 3,
+      "skip": 12,
+      "cancelled": 0
+    },
+    "sourceManifest": {
+      "files": 3074,
+      "rawBytes": 855721,
+      "rawSha256": "655ba6cc9ce99bd4958198218ef5a84445d2796f0250e1df00ede5b41f0c1d7e",
+      "beforeAfterIdentical": true,
+      "retainedCompressed": "mac-0174-source-manifest-before-and-after.json.gz",
+      "gzipSha256": "a0a8dde20d396bb686fc09c26f4f16b6c08cf0371b2715372b098b0fd5d95bdd"
+    },
+    "failureClassification": {
+      "browserFailures": 26,
+      "bootstrapUpdaterTempAliasFixtures": 9,
+      "nativePinsTempAliasFixture": 1,
+      "missingQaLocalControlBuild": 1,
+      "standaloneCatalogCount": 1
+    },
+    "cleanup": {
+      "onlyExactOwnedStalledChild": 32664,
+      "signal": "SIGTERM",
+      "receipt": "mac-0174-managed-browser-http-hang.json",
+      "baselineStillFailed": true
+    },
+    "browserEvidence": {
+      "firstObservedCode": "BROWSER_COMMAND_OUTCOME_UNCERTAIN",
+      "nativeAuthenticationDialogPid": 33010,
+      "nativeAuthenticationDialogInteracted": false,
+      "causeNotAssigned": true,
+      "noFurtherAuthBrowserRuns": true
+    },
+    "limitations": [
+      "Full Mac baseline is not green.",
+      "Original Mac installed source d1cbc and PID80162 were not restarted or updated.",
+      "Mac local Control app and its build manifest were not provisioned in the fresh QA source; ENOENT metadata retained.",
+      "Actual browser acceptance remains pending while the owner is away from the Mac authentication dialog.",
+      "No final release artifact built from this old-runtime baseline.",
+      "Actual installed Mac retained-native9 path/hash acceptance is pending the reviewed adoption verifier during authorized maintenance. Public Git/build mirrors prove package/profile byte agreement only; they do not prove installed TCC/native acceptance. No Mac activation while the owner is away."
+    ]
+  },
+  "startupCorrection": {
+    "node": "24.22.2",
+    "baseCommit": "0174bb0c839b899ba10c7fc0976390ca9b5475a7",
+    "deltaSourceHashes": "mac-startup-delta-source-before.json",
+    "deltaSourceUnchanged": true,
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "skip": 0,
+    "log": "mac-startup-delta-node24.22.2.txt",
+    "behavior": "Actual Mac packaged supervisor enters shipped CLI remote; private binding argv removed. Actual Win route retains scripts/cloud-device.mjs run. Actual TLS-authenticated hosted runtime performs one owned filesystem effect, verifies readback, and retires on IPC disconnect with clean custody receipt.",
+    "isolatedQaCopyFailure": {
+      "code": "RELEASE_LINK_ESCAPE",
+      "cause": "fs.cp rewrote dependency links to absolute source targets in disposable delta copy",
+      "remedy": "npm ci --ignore-scripts from unchanged locked dependencies in disposable delta only",
+      "productChange": false
+    },
+    "retainedNativeFixture": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "stdout": "✔ trusted native identity retains exact path and refuses changed bytes instead of relocating (47.070541ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 115.587916"
+    }
+  },
+  "vendor": {
+    "url": "https://nodejs.org/dist/v24.22.2/node-v24.22.2-darwin-arm64.tar.gz",
+    "bytes": 53068959,
+    "sha256": "aa9549349e47dffaa42dcf95d6e06ade8c4bdafc980979883b88767670df385a",
+    "officialManifestPgpVerifiedByParent": true,
+    "securityPoliciesChanged": false,
+    "metadata": [
+      {
+        "path": "vendor/node-v24.22.2-darwin-arm64/bin/node",
+        "size": 122564432,
+        "sha256": "b6fb419f0f43bb2fbca273700294dd2f3b685a64b60e8417c295f47646a70e4a"
+      },
+      {
+        "path": "vendor/node-v24.22.2-darwin-arm64/LICENSE",
+        "size": 157609,
+        "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+      }
+    ]
+  },
+  "observations": {
+    "at": "2026-10-30T12:03:05.179Z",
+    "metadata": [
+      {
+        "path": "agent/bin/local-control-build.json",
+        "exists": false,
+        "code": "ENOENT"
+      },
+      {
+        "path": "agent/bin/Personal Commands Control.app",
+        "exists": false,
+        "code": "ENOENT"
+      },
+      {
+        "path": "agent/native/PersonalControlPanel.swift",
+        "exists": true,
+        "file": true,
+        "directory": false,
+        "size": 58218
+      }
+    ],
+    "vendor": [
+      {
+        "path": "vendor/node-v24.22.2-darwin-arm64/bin/node",
+        "size": 122564432,
+        "sha256": "b6fb419f0f43bb2fbca273700294dd2f3b685a64b60e8417c295f47646a70e4a"
+      },
+      {
+        "path": "vendor/node-v24.22.2-darwin-arm64/LICENSE",
+        "size": 157609,
+        "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+      }
+    ],
+    "ownedRemainingProcesses": []
+  },
+  "shippingSourceHashes": [
+    {
+      "path": "agent/src/companion/supervisor-entry.mjs",
+      "sha256": "351d5c4af74c2c0ed557f1360e09187b4a952009065bd84eb3817341f2611f6e"
+    },
+    {
+      "path": "agent/tests/companion-package.test.mjs",
+      "sha256": "f5b6c50e4e9beb3c3367009aeba94d619b9bef8bd1e34e5302bc2b41304c2a31"
+    },
+    {
+      "path": "agent/tests/supervisor-entry-package.test.mjs",
+      "sha256": "a1781340af7cb53706d6346e0b2b13b2d50b4c05f2056d170d0b72812ee9247b"
+    },
+    {
+      "path": "agent/tests/fleet-bootstrap.test.mjs",
+      "sha256": "6ccb35fe8bcdd260242d1a4583b3f0625b38b3f64fd0da761a527c28ee91f8ea"
+    },
+    {
+      "path": "agent/tests/fleet-updater.test.mjs",
+      "sha256": "b1a8480fe07be117268e18121bef5b6585d901ddacec970b42bb1d31d4b18b0e"
+    },
+    {
+      "path": "agent/tests/retained-native-paths.test.mjs",
+      "sha256": "33839e9d71ba90c31a45a9a0296ab52227aacc1b2e525a75eaba317c9dbd19da"
+    }
+  ],
+  "rawLogs": [
+    {
+      "path": "mac-0174-agent-full.txt",
+      "bytes": 220399,
+      "sha256": "27e920195d0fe7841619848a9b5a0cc1a7cb41e5e9e1433d13053ff1d8d679de"
+    },
+    {
+      "path": "mac-0174-cloud-full.txt",
+      "bytes": 53331,
+      "sha256": "17ebbdfddaefc4572a8fdff939996280a4a8afa1ba3a2e0d2449340fb935c5c1"
+    },
+    {
+      "path": "mac-0174-qualification-result.json",
+      "bytes": 1589,
+      "sha256": "c3627698f4b38b8520c88d892f3f25892e3691e706b154957a7d72f82cbf0a86"
+    },
+    {
+      "path": "mac-0174-managed-browser-http-hang.json",
+      "bytes": 1530,
+      "sha256": "3d9193b3999152b9c78d6079e9bc1212fc91b3f417ba29f77d7fe7bc66082119"
+    },
+    {
+      "path": "mac-startup-delta-node24.22.2.txt",
+      "bytes": 2668,
+      "sha256": "c087adf314d6853143300ce79d7b55ba9947e9a2c792aa242997c7a2417e7a7f"
+    },
+    {
+      "path": "mac-startup-delta-qualification-result.json",
+      "bytes": 248,
+      "sha256": "8d1990799fb0a8437aa6ba2a8aa0e4bb81d1f719c702aca89a6e3fa0fcc329fe"
+    },
+    {
+      "path": "mac-startup-delta-source-before.json",
+      "bytes": 1160,
+      "sha256": "97f1f8220bc0806ca80b62be271878974b2d6f4369caa8c471afcb5db90bd210"
+    },
+    {
+      "path": "mac-startup-delta-source-after.json",
+      "bytes": 1160,
+      "sha256": "97f1f8220bc0806ca80b62be271878974b2d6f4369caa8c471afcb5db90bd210"
+    }
+  ]
+}

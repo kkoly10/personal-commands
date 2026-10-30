@@ -1,0 +1,32 @@
+✔ packaging refuses source-contained output before copying or building (3.617458ms)
+▶ actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary
+  ✔ launcher and doctor work from another directory with only system shell tools (2550.835875ms)
+  ✔ package omits credentials, QA, source checkout and unnecessary setup scripts (46.467041ms)
+  ✔ archive excludes AppleDouble metadata, reopens correctly and preserves output collisions (7840.409541ms)
+  ✔ actual distributed authenticated runtime writes a real owned file, preserving independent readback (202.281917ms)
+  ✔ the actual packaged Mac supervisor starts remote through its shipped CLI and completes one TLS-authenticated effect (27543.712375ms)
+  ✔ managed installation launches actual MCP, preserves durable effects on restart and returns stable client config (7551.255667ms)
+  ✔ tampered source, unexpected configuration and missing executable bits fail verification (933.111792ms)
+  ✔ output collisions preserve unrelated files, with no staging residue (1.016209ms)
+✔ actual relocatable Mac package needs no recipient Node/npm/Git/Swift and preserves its runtime boundary (50246.393791ms)
+ℹ Owned package fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-companion-package-xAjx4Q
+ℹ Owned runtime fixture: /private/var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/komlan-agent-test-KjnGLe
+✔ unprovisioned startup stays legacy without reading credentials (4.803916ms)
+✔ valid local trust loads existing exact-device credentials without exporting them into bootstrap (4.032042ms)
+✔ configured corrupt trust refuses startup rather than falling back to old execution (2.679833ms)
+✔ different device connection and untrusted artifact origins cannot inherit provisioning (3.451125ms)
+✔ private or non-Ed25519 keys cannot be imported as endpoint release trust (2.030584ms)
+✔ persisted acceptance precedes download; idle activation and actual provenance are reported (169.636042ms)
+✔ busy device stages once, keeps actual old version, and activates same staged handle when idle (308.386041ms)
+✔ uncertain report is reconciled with the identical UUID/counter/body after restart (194.304833ms)
+✔ invalid signed offer never downloads or stages executable bytes (58.027125ms)
+✔ tampered local poller journal fails closed before a feed request (17.681709ms)
+✔ the packaged supervisor uses its platform entry and strips private binding arguments from the application command line (40.229416ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51420.279542

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-existing-fleet-adoption-and-legacy-retirement-focused-check",
+  "baseSourceCommit": "0174bb0c839b899ba10c7fc0976390ca9b5475a7",
+  "dirtySource": true,
+  "machine": "DESKTOP-GK1O0VJ",
+  "platform": "win32",
+  "observedAt": "2026-10-30T11:54:23.4851421Z",
+  "runs": [
+    {
+      "command": "node --test agent/tests/existing-fleet-bootstrap.test.mjs agent/tests/fresh-fleet-bootstrap.test.mjs",
+      "exitCode": 0,
+      "tests": 21,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "POSIX owner/mode check; Windows does not claim ACL qualification"
+    },
+    {
+      "command": "node --test cloud/connection/tests/windows-bootstrap-retirement.test.mjs cloud/connection/tests/windows-download.test.mjs",
+      "exitCode": 0,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "protectedComponentBaselinePath": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-release-readiness-20261030\\win11-protected-components-1e73dad2.json",
+  "protectedComponentBaselineSha256": "42ceee36f01ebaa05c839fef6898a74bd442120a85ecbabfe42fca9d61d8ae63",
+  "protectedComponentHashesRechecked": 11,
+  "liveAgentChanged": false,
+  "canonicalNewInstallerPromoted": false,
+  "sourceFiles": [
+    {
+      "path": "agent/src/companion/existing-fleet-bootstrap.mjs",
+      "sha256": "28c7e1b912f4ebc65e9e09e222c8854e2c15291e06438d62941b990fe900cbbe",
+      "size": 9523
+    },
+    {
+      "path": "agent/scripts/adopt-existing-fleet.mjs",
+      "sha256": "3b5f748118e52be4e80c84e256fd3de85e74693ab8eb3b1e968fef7d8a9069da",
+      "size": 4051
+    },
+    {
+      "path": "agent/tests/existing-fleet-bootstrap.test.mjs",
+      "sha256": "321da10436fd09f0577ad8570fb385fa9e519923527fd3fdbde193b7a6e1b271",
+      "size": 20797
+    },
+    {
+      "path": "cloud/connection/installer/Install.ps1",
+      "sha256": "b921cf286982b0f2b74c2e2a82e6692385a011951fcedc09ab89d0e3da5ad4ac",
+      "size": 704
+    },
+    {
+      "path": "cloud/connection/public/setup/Install.ps1",
+      "sha256": "b921cf286982b0f2b74c2e2a82e6692385a011951fcedc09ab89d0e3da5ad4ac",
+      "size": 704
+    },
+    {
+      "path": "cloud/connection/public/setup/windows-release.json",
+      "sha256": "d12b77e536ec3505d0463d2166a76eb853e233181f0a3509be679f5d50fd7ed1",
+      "size": 221
+    },
+    {
+      "path": "cloud/connection/scripts/build-windows-package.ps1",
+      "sha256": "9399ec8c4d7e2d2778026e0b7d7addb98573e804ecffb6e4167da29ef7f89fc0",
+      "size": 1070
+    },
+    {
+      "path": "cloud/connection/tests/windows-bootstrap-retirement.test.mjs",
+      "sha256": "8c17fd90b0ed73a0fdd7281224f428971855a8b4cfb9f94e2eb18a916c44a695",
+      "size": 5676
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "installed-protected-components-v1",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+  "files": [
+    {
+      "path": "bin/windows/ProcessHost.exe",
+      "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef",
+      "size": 9728
+    },
+    {
+      "path": "src/platform/windows-maintenance.ps1",
+      "sha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+      "size": 15997
+    },
+    {
+      "path": "src/platform/windows-maintenance-broker.ps1",
+      "sha256": "f7ee48ec52b9a59b8efddbb82efdd77a2b9219ad3416a9ea4c5721d110b786e8",
+      "size": 18139
+    },
+    {
+      "path": "src/platform/windows-maintenance-readiness.ps1",
+      "sha256": "e8363985341157e2e3a73eda0dbe99383904f3c047196d330212db5fc4996027",
+      "size": 15255
+    },
+    {
+      "path": "src/platform/windows-portable-os.ps1",
+      "sha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+      "size": 3877
+    },
+    {
+      "path": "src/platform/windows-signed-driver.ps1",
+      "sha256": "c3715306cb35bd8da38a88c4ad42b440016bc9518ef7e1c6ac0c2b0617e1dea2",
+      "size": 13118
+    },
+    {
+      "path": "src/platform/windows-driver-update.ps1",
+      "sha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+      "size": 2259
+    },
+    {
+      "path": "src/platform/windows-upgrade-evidence.ps1",
+      "sha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+      "size": 10951
+    },
+    {
+      "path": "src/platform/windows-admin-operations.ps1",
+      "sha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+      "size": 21149
+    },
+    {
+      "path": "src/platform/windows-admin-ticket.ps1",
+      "sha256": "2f7866d8976833076beed0a550ea1ab6f2704f673f7d992b1ff792f98ab2262e",
+      "size": 11819
+    },
+    {
+      "path": "src/platform/windows-admin-exec.ps1",
+      "sha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+      "size": 7922
+    }
+  ]
+}

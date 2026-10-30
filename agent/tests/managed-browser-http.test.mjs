@@ -11,12 +11,17 @@ import {tempConfig} from './helpers.mjs';
 test('real registry credentials gate HTTP viewer frames, controls, input and revocation',{timeout:60000},async t=>{
   const aiToken=randomBytes(32).toString('base64url'),humanToken=randomBytes(32).toString('base64url');
   const config=await tempConfig({mode:'full',enableBrowserControl:true,managedBrowserHeadless:true,localMcpToken:aiToken});
+  let runtime,app,api;
+  t.after(async()=>{
+    try{
+      for(const server of [api,app])if(server){server.closeAllConnections();if(server.listening)await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));}
+    }finally{try{await runtime?.close();}finally{await fs.rm(config.__root,{recursive:true,force:true});}}
+  });
   const registry=new ClientRegistry(config).init();registry.enroll({clientId:'owned-viewer',kind:'human',digest:tokenDigest(humanToken)});
-  const runtime=await new AgentRuntime(config,{authenticateClient:token=>registry.authenticate(token)}).init();runtime.clientRegistry=registry;
-  const app=http.createServer((_req,res)=>res.end('<title>Owned authenticated viewer fixture</title><label>Note <input autofocus></label>'));await new Promise(r=>app.listen(0,'127.0.0.1',r));
+  runtime=new AgentRuntime(config,{authenticateClient:token=>registry.authenticate(token)});await runtime.init();runtime.clientRegistry=registry;
+  app=http.createServer((_req,res)=>res.end('<title>Owned authenticated viewer fixture</title><label>Note <input autofocus></label>'));await new Promise(r=>app.listen(0,'127.0.0.1',r));
   const client=await runtime.connectClient(aiToken),opened=await client.call('browser.session.open',{profileId:'http',operationId:'http-open-owned',url:'http://127.0.0.1:'+app.address().port}),binding={sessionId:opened.sessionId};
-  const api=http.createServer(createClientHttpHandler(runtime));await new Promise(r=>api.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+api.address().port;
-  t.after(async()=>{api.closeAllConnections();app.closeAllConnections();await Promise.all([new Promise(r=>api.close(r)),new Promise(r=>app.close(r))]);await runtime.close();await fs.rm(config.__root,{recursive:true,force:true});});
+  api=http.createServer(createClientHttpHandler(runtime));await new Promise(r=>api.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+api.address().port;
   const framePath='/personal/browser/frame?sessionId='+opened.sessionId;
   assert.equal((await fetch(origin+framePath)).status,401);
   assert.equal((await fetch(origin+framePath,{headers:{authorization:'Bearer '+aiToken}})).status,403);

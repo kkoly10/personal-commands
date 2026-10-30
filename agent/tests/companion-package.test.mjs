@@ -4,12 +4,17 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {execFileSync} from 'node:child_process';
-import {createHash} from 'node:crypto';
+import {execFileSync,fork} from 'node:child_process';
+import {createHash,generateKeyPairSync,randomUUID} from 'node:crypto';
+import https from 'node:https';
+import {setTimeout as delay} from 'node:timers/promises';
 import {buildCompanion,verifyCompanion,archiveCompanion} from '../src/companion/package.mjs';
 import {tempConfig} from './helpers.mjs';
 import {installDevelopmentCompanion,developmentInstallationStatus} from '../src/companion/install.mjs';
 import {withStdioFixture} from './stdio-client-fixture.mjs';
+import {prepareExecutableReleasePackage} from '../src/updates/executable-release.mjs';
+import {signReleaseOffer} from '../src/updates/release-offer.mjs';
+import {canonical,sha256} from '../src/updates/prototype-manifest.mjs';
 
 test('packaging refuses source-contained output before copying or building',{skip:process.platform!=='darwin'},async t=>{
  const owned=await fs.mkdtemp(path.join(os.tmpdir(),'pc-bundle-path-'));t.after(()=>fs.rm(owned,{recursive:true,force:true}));
@@ -37,7 +42,8 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
  await t.test('package omits credentials, QA, source checkout and unnecessary setup scripts',async()=>{
   const inventory=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));assert.ok(!inventory.files.some(f=>/(^|\/)__pycache__(\/|$)|\.py[co]$/i.test(f.path)));
   const release=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));
-  assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));assert(!release.files.some(f=>f.path.startsWith('scripts/')));
+  assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));
+  assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs']);
   const source=await fs.readFile(fileURLToPath(new URL('../src/runtime.mjs',import.meta.url)));const copied=await fs.readFile(path.join(root,'src/runtime.mjs'));assert.deepEqual(copied,source);
   const {loadConfig}=await import(pathToFileURL(path.join(root,'src/config.mjs'))),config=await loadConfig();assert.equal(config.controlBasis,'restricted');assert(config.protectedRoots.includes(await fs.realpath(root)));
  });
@@ -55,6 +61,45 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   const request=async(_c,route,{body}={})=>route.includes('/poll')?{job}:route.endsWith('/result')?(result=body,job=null,{ok:true}):{};
   const companion=await createCloudCompanion({config:c,connection:{url:'https://fixture.example.test',deviceId:'11111111-1111-4111-8111-111111111111',token:'synthetic-token-'.repeat(4)},stateDir:path.join(c.stateDir,'connection'),request});
   try{await companion.worker.once();assert(!result.result.error);assert.equal(await fs.readFile(file,'utf8'),'actual relocated package café 🧪');}finally{await companion.close();await fs.rm(c.__root,{recursive:true,force:true});}
+ });
+ await t.test('the actual packaged Mac supervisor starts remote through its shipped CLI and completes one TLS-authenticated effect',async sub=>{
+  const stages=path.join(owned,'owned-fleet-packages');await fs.mkdir(stages,{mode:0o700});
+  const prepared=await prepareExecutableReleasePackage(root,{directory:stages,sourceCommit:built.sourceCommit,platform:'darwin',arch:process.arch});
+  const profile=JSON.parse(await fs.readFile(path.join(prepared.root,'EXECUTABLE.json'),'utf8'));
+  const state=path.join(owned,'remote-runtime-state'),home=path.join(owned,'remote-runtime-home'),connectionDir=path.join(state,'devices/cloud');await fs.mkdir(connectionDir,{recursive:true,mode:0o700});await fs.mkdir(home,{mode:0o700});
+  const effect=path.join(owned,'remote-runtime-effect.txt'),deviceId=randomUUID(),token='d'.repeat(43),principal=sha256('owned-packaged-remote-principal'),jobId=randomUUID();let delivered=false,announcedSession,complete,rejectComplete;
+  const completed=new Promise((resolve,reject)=>{complete=resolve;rejectComplete=reject;});
+  // Public repository fixture CA/key only. Trust is pinned to this owned server;
+  // no OS certificate store or TLS verification setting is changed.
+  const cert=await fs.readFile(new URL('./fixtures/device-tls/test.crt',import.meta.url),'utf8'),key=await fs.readFile(new URL('./fixtures/device-tls/test.key',import.meta.url),'utf8');
+  const server=https.createServer({cert,key},async(req,res)=>{
+   try{
+    assert.equal(req.headers.authorization,'Bearer '+token);let text='';for await(const chunk of req){text+=chunk;if(Buffer.byteLength(text)>2*1024*1024)throw Error('Owned hub request exceeded fixture bound');}
+    const body=text?JSON.parse(text):null,url=new URL(req.url,'https://fixture.invalid');res.setHeader('content-type','application/json');
+    if(url.pathname.endsWith('/announce')){announcedSession=body.session;assert(body.capabilities.includes('filesystem.write'));res.end('{}');}
+    else if(url.pathname.endsWith('/poll')){assert.equal(url.searchParams.get('session'),announcedSession);if(!delivered){delivered=true;res.end(JSON.stringify({job:{id:jobId,principal,tool:'filesystem.write',args:{path:effect,content:'one packaged remote effect',operationId:'owned-packaged-remote-effect'},deadline:Date.now()+15000}}));}else{await delay(25);res.end('{"job":null}');}}
+    else if(url.pathname.endsWith('/result')){assert.equal(body.id,jobId);assert.equal(body.session,announcedSession);assert(!body.result?.error,JSON.stringify(body.result));res.end('{}');complete(body);}
+    else if(url.pathname.endsWith('/release'))res.end('{"assigned":false,"digest":null,"reason":"RELEASE_CHANNEL_UNPUBLISHED"}');
+    else res.end('{}');
+   }catch(error){res.statusCode=500;res.end('{"error":{"code":"OWNED_HUB_ASSERTION"}}');rejectComplete(error);}
+  });await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  let child,exited,timer,stderr='';
+  const waitForExit=async()=>{let bound;try{return await Promise.race([exited,new Promise((_,reject)=>{bound=setTimeout(()=>reject(Error('Owned packaged runtime did not drain: '+stderr)),12000);})]);}finally{clearTimeout(bound);}};
+  sub.after(async()=>{clearTimeout(timer);try{if(child&&child.exitCode===null&&child.signalCode===null){if(child.connected)child.disconnect();await waitForExit();}}finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}});
+  const connection={url:'https://127.0.0.1:'+server.address().port,deviceId,token,ca:cert};await fs.writeFile(path.join(connectionDir,'device.json'),JSON.stringify(connection),{mode:0o600});
+  const {publicKey,privateKey}=generateKeyPairSync('ed25519'),accountId=sha256('owned-packaged-remote-account'),now=Date.now();
+  const envelope=signReleaseOffer({schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'owned-packaged-remote',sourceCommit:built.sourceCommit,sequence:1,channel:'stable',accountId,deviceIds:[deviceId],issuedAt:now-1000,expiresAt:now+120000,protocolVersion:1,stateVersion:1,artifacts:[{platform:'darwin',arch:process.arch,format:'tar.gz',url:'https://release.invalid/owned.tar.gz',bytes:1,sha256:'a'.repeat(64),treeDigest:prepared.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}]},{keyId:'fixture',privateKey});
+  const bootstrap={schemaVersion:1,accountId,deviceId,channel:'stable',keys:{fixture:publicKey.export({format:'pem',type:'spki'})},artifactOrigins:['https://release.invalid'],initialRelease:{root:prepared.root,envelope},nativePins:{root:prepared.root,files:profile.native},pollIntervalMs:15000};
+  await fs.mkdir(path.join(state,'fleet-updater'),{mode:0o700});await fs.writeFile(path.join(state,'fleet-updater/bootstrap.json'),JSON.stringify({...bootstrap,checksum:sha256(canonical(bootstrap))}),{mode:0o600});
+  const childEnv={...process.env,HOME:home,AGENT_STATE_DIR:state,ACCESS_SCOPE:'custom',ALLOWED_ROOTS:owned,AGENT_MODE:'developer',POLICY_PROFILE:'developer',ENFORCE_AUTHORIZATION_PROFILE:'false',LOCAL_MCP_TOKEN:'',LOCAL_MCP_TOKEN_KEYCHAIN_SERVICE:'',KILL_SWITCH_FILE:path.join(state,'KILL_SWITCH'),AUDIT_LOG_FILE:path.join(state,'audit.jsonl'),IDEMPOTENCY_FILE:path.join(state,'idempotency.jsonl'),HUMAN_VERIFICATION_GUARD_FILE:path.join(state,'HUMAN_VERIFICATION_REQUIRED.json')};
+  child=fork(path.join(prepared.root,'src/companion/supervisor-entry.mjs'),['cloud','a'.repeat(64),built.sourceCommit,sha256(Buffer.from(envelope.payload,'base64')),deviceId,prepared.treeDigest],{execPath:path.join(prepared.root,'runtime/node'),execArgv:[],env:childEnv,stdio:['ignore','ignore','pipe','ipc'],serialization:'advanced'});child.stderr.on('data',bytes=>stderr=(stderr+bytes).slice(-8192));
+  exited=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));child.once('exit',()=>rejectComplete(Error('Packaged runtime exited before its effect: '+stderr)));
+  const result=await Promise.race([completed,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Packaged remote effect missing: '+stderr)),20000);})]);clearTimeout(timer);
+  assert.equal(result.id,jobId);assert.equal(await fs.readFile(effect,'utf8'),'one packaged remote effect');
+  child.disconnect();assert.deepEqual(await waitForExit(),{code:1,signal:null},stderr);
+  const selected=JSON.parse(await fs.readFile(path.join(connectionDir,'release-channel.json'),'utf8')).selected;
+  const receipt=JSON.parse(await fs.readFile(path.join(connectionDir,'runtime-custody',selected.custodyId+'.json'),'utf8'));assert.equal(receipt.clean,true);assert.equal(receipt.releaseDigest,selected.digest);
+  assert.equal(await fs.readFile(effect,'utf8'),'one packaged remote effect');
  });
  await t.test('managed installation launches actual MCP, preserves durable effects on restart and returns stable client config',async()=>{
   const destination=path.join(owned,'Managed installation café 🧪'),installed=await installDevelopmentCompanion({source:root,destination});
