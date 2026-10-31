@@ -121,3 +121,20 @@ The ASUS had ~684.8 GiB remaining in that snapshot. A separate network sample at
 **DeepSeek7B diagnosis extended:** A direct hybrid llama.cpp attempt with eight GPU layers reached the loading phase but did not become healthy within the observed window. That does not establish a completed inference. A CPU-only llama.cpp load attempt was launched at **02:56:41 UTC** to separate CUDA-memory errors from model load/runtime compatibility. Final CPU-only outcome was not yet observed at this snapshot. Neither run is scored for intelligence.
 
 These status samples supersede older process-state statements but not previously preserved evidence. **Release decision remains NO-GO.**
+
+## Verified large-model downloads — October 31, 2026 03:02 UTC
+
+**The ASUS fallback succeeded.** Exact model names, full SHA-256 model digests and sizes were independently verified in the ASUS Ollama /api/tags registry and its completed JSONL pull receipts. Both download processes exited with status **0**.
+
+| Installed model on ASUS | Complete model digest | Exact Ollama size (bytes) | Pull duration | Evidence |
+| --- | --- | ---: | ---: | --- |
+| Qwen3.8 27B (qwen3.8:27b) | aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813 | 17,741,872,154 | 823.3 sec | download-stage/qwen38-27b-asus-fallback.jsonl, tag and receipt |
+| GLM-4.7-Flash Q4 (glm-4.7-flash:q4_K_M) | 4475827791a269b02c8ec49b1c3bc1abb5846bacf3fae015b75d33986322d8f6 | 19,019,270,897 | 1,598.2 sec | download-stage/adp-pulls.jsonl, tag and receipt |
+
+Qwen fallback began **2026-10-31T02:48:26.640Z**, completed **03:02:14.145Z**. GLM began **02:35:32.291Z**, completed **03:02:13.875Z**. ASUS free disk was ~675.3 GiB after both. The ASUS has ~8GB RAM: **download success is not inference qualification**. Desktop's old resumable Qwen27B partial files were preserved.
+
+**Remaining ASUS staged queue:** following GLM, it started DeepSeek-R1 7B at **03:02:16.145Z**, with GPT-OSS 20B, DeepSeek-R1 32B and Qwen3.5 9B queued after that. These remain **unverified pending** until they each receive observed exact installed tags/digests and successful pull receipts. Running processes are not future delivery promises.
+
+**Desktop DeepSeek7B inference still unavailable:** default Ollama 8K native generated HTTP500 with a ~3.49 GiB GPU allocation failure; 12 GPU layers gave a ~2.66 GiB CUDA-host allocation failure; direct llama.cpp 8-layer and CPU-only starts remained unready and were stopped. None produced valid answers. Classify as backend/memory compatibility faults, **not reasoning scores**.
+
+**ADP release review remains NO-GO:** Qwen3.5 4B is a promising tested candidate on the 16GB desktop (three tool-call trials per scenario) but no qualified general standalone consumer model or centrally operated Kocre AI Technician has been selected. Next test broader repeated valid function calls, independent task postconditions, strong hosted baselines for Kocre, and model commercial-redistribution licenses. Avoid relying on tiny pilot rankings or on model-generated claims of completed work.
