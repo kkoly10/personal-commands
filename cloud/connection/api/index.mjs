@@ -1,5 +1,6 @@
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {ConnectionStore} from '../src/store.mjs';
+import {connectionBackendOptions} from '../src/backend-config.mjs';
 import {connectionMcpHandler} from '../src/mcp.mjs';
 import {connectionFailure} from '../src/errors.mjs';
 import {boundMcpHandler} from '../src/bound-mcp.mjs';
@@ -55,8 +56,8 @@ export default async function handler(req,res){
    webHubStore??=new WebHubStore({url:process.env.PC_WEB_UPSTREAM_URL,ownerToken:process.env.PC_OWNER_TOKEN});
    return await handleWebApp(req,res,{store:webHubStore,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??process.env.PC_WEB_UPSTREAM_URL,webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:remoteControlConfigForWeb()});
   }
-  if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
-  store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT,adminTicketPrivateKey:process.env.PC_ADMIN_TICKET_PRIVATE_KEY??null});
+  if(!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
+  store??=new ConnectionStore({...connectionBackendOptions(process.env),adminTicketPrivateKey:process.env.PC_ADMIN_TICKET_PRIVATE_KEY??null});
   if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:remoteControlConfigForWeb()});
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));

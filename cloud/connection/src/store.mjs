@@ -6,19 +6,26 @@ const digest=x=>createHash('sha256').update(String(x)).digest('hex');
 const fail=code=>Object.assign(Error(code),{code});
 const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
 export class ConnectionStore {
- constructor({url,key,transport,fetchImpl=fetch,wait=delay,adminTicketPrivateKey=null}){this.url=url;this.key=key;this.transport=transport;this.fetch=fetchImpl;this.wait=wait;this.adminTicketPrivateKey=adminTicketPrivateKey;}
+ constructor({url,key,transport,broker=null,fetchImpl=fetch,wait=delay,adminTicketPrivateKey=null}){this.url=url;this.key=key;this.transport=transport;this.broker=broker;this.fetch=fetchImpl;this.wait=wait;this.adminTicketPrivateKey=adminTicketPrivateKey;}
  async rpc(action,body={}){
   let r,result;
+  const broker=!!this.broker;
   try{
-   r=await this.fetch(this.url+'/rest/v1/rpc/pc_connection_dispatch',{method:'POST',headers:{apikey:this.key,'content-type':'application/json'},body:JSON.stringify({p_transport:this.transport,p_action:action,p_body:body}),signal:AbortSignal.timeout(10000)});
+   r=await this.fetch(broker?this.broker.origin+'/v1/dispatch':this.url+'/rest/v1/rpc/pc_connection_dispatch',{
+    method:'POST',headers:broker?{'authorization':'Bearer '+this.broker.token,'content-type':'application/json'}:{apikey:this.key,'content-type':'application/json'},
+    body:JSON.stringify(broker?{action,body}:{p_transport:this.transport,p_action:action,p_body:body}),
+    signal:AbortSignal.timeout(10000)
+   });
    result=await r.json();
   }catch(error){
-   // DOMException TimeoutError.code is the number 23, not a useful connection
-   // diagnosis. A failed response does not prove a mutation failed to commit.
-   // Do not retry here: callers reconcile the durable request receipt.
-   throw fail(error?.name==='TimeoutError'?'CONNECTION_DATABASE_TIMEOUT':'CONNECTION_DATABASE_UNAVAILABLE');
+   // A failed response does not prove a mutation failed to commit. The caller
+   // must reconcile its exact durable receipt; never reissue a changed job.
+   throw fail(error?.name==='TimeoutError'?(broker?'CONNECTION_BROKER_TIMEOUT':'CONNECTION_DATABASE_TIMEOUT'):(broker?'CONNECTION_BROKER_UNAVAILABLE':'CONNECTION_DATABASE_UNAVAILABLE'));
   }
-  if(!r.ok)throw fail(typeof result?.message==='string'&&/^[A-Z_]+$/.test(result.message)?result.message:'CONNECTION_DATABASE_UNAVAILABLE');return result;
+  const code=broker?result?.error?.code:result?.message;
+  if(!r.ok)throw fail(typeof code==='string'&&/^[A-Z][A-Z0-9_]{1,79}$/.test(code)?code:(broker?'CONNECTION_BROKER_UNAVAILABLE':'CONNECTION_DATABASE_UNAVAILABLE'));
+  if(broker&&result===undefined)throw fail('CONNECTION_BROKER_INVALID_RESPONSE');
+  return result;
  }
  list(){return this.rpc('list');}
  async invite({label,platform,ttlMs=86400000}){
@@ -39,6 +46,7 @@ export class ConnectionStore {
  receipt(deviceId,id,principal){return this.rpc('result',{deviceId,id,principal});}
  async poll(deviceId,token,session,{signal}={}){
   if(typeof session!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(session))throw fail('DEVICE_SESSION_INVALID');
+  if(this.broker)return this.brokerWait(deviceId,token,session,{signal});
   const until=Date.now()+20000;let presence=true,emptyChecks=0;
   do{
    if(signal?.aborted)return null;
@@ -53,6 +61,24 @@ export class ConnectionStore {
    try{await this.wait(pause,undefined,{signal});}catch(e){if(signal?.aborted)return null;throw e;}
   }while(Date.now()<until);
   return null;
+ }
+ async brokerWait(deviceId,token,session,{signal}={}){
+  if(signal?.aborted)return null;
+  let response,data;
+  try{
+   response=await this.fetch(this.broker.origin+'/v1/wait',{
+    method:'POST',headers:{authorization:'Bearer '+this.broker.token,'content-type':'application/json'},
+    body:JSON.stringify({deviceId,tokenHash:digest(token),session}),
+    signal:signal?AbortSignal.any([signal,AbortSignal.timeout(25000)]):AbortSignal.timeout(25000)
+   });
+   data=await response.json();
+  }catch(error){
+   if(signal?.aborted)return null;
+   throw fail(error?.name==='TimeoutError'?'CONNECTION_BROKER_TIMEOUT':'CONNECTION_BROKER_UNAVAILABLE');
+  }
+  if(!response.ok){const code=data?.error?.code;throw fail(typeof code==='string'&&/^[A-Z][A-Z0-9_]{1,79}$/.test(code)?code:'CONNECTION_BROKER_UNAVAILABLE');}
+  if(!data||!Object.hasOwn(data,'job'))throw fail('CONNECTION_BROKER_INVALID_RESPONSE');
+  return data.job;
  }
  complete(deviceId,token,body){return this.rpc('complete',{...body,deviceId,tokenHash:digest(token)});}
  async call({deviceId,tool,args={},principal,requestId}){
@@ -78,7 +104,7 @@ export class ConnectionStore {
    if(['queued','dispatched'].includes(receipt.state))return {requestId:id,requestState:receipt.state,pending:true,instruction:'The computer is still working. Check devices.receipt with this deviceId and requestId. Do not replay the action.'};
    return {...receipt.result,requestId:id,requestState:receipt.state};
   }catch(error){
-   if(['CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE','ADMIN_TICKET_STORAGE_UNCONFIRMED'].includes(error?.code))Object.assign(error,{requestId:id,deviceId,effectOutcome:'unknown'});
+   if(['CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE','CONNECTION_BROKER_TIMEOUT','CONNECTION_BROKER_UNAVAILABLE','CONNECTION_BROKER_INVALID_RESPONSE','CONNECTION_BROKER_STORAGE_UNAVAILABLE','ADMIN_TICKET_STORAGE_UNCONFIRMED'].includes(error?.code))Object.assign(error,{requestId:id,deviceId,effectOutcome:'unknown'});
    throw error;
   }
  }

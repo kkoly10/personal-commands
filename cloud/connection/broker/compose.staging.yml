@@ -1,0 +1,39 @@
+# Stage on an isolated Docker network; no device cutover or publicly bound port.
+services:
+  pc-transport-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: personal_commands
+      POSTGRES_USER: pc_broker
+      POSTGRES_PASSWORD: ${PC_POSTGRES_PASSWORD:?Set strong isolated database password}
+    volumes:
+      - pc_broker_data:/var/lib/postgresql/data
+    networks: [pc_transport]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pc_broker -d personal_commands"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  pc-broker:
+    build:
+      context: ..
+      dockerfile: broker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      pc-transport-db:
+        condition: service_healthy
+    environment:
+      PC_BROKER_BIND: 0.0.0.0
+      PC_BROKER_PORT: 4310
+      PC_DATABASE_URL: ${PC_DATABASE_URL:?Set private connection string for pc-transport-db}
+      PC_DB_TRANSPORT: ${PC_DB_TRANSPORT:?Set transport credential only on broker}
+      PC_BROKER_TOKEN: ${PC_BROKER_TOKEN:?Set separate high-entropy broker credential}
+    ports:
+      - 127.0.0.1:4310:4310
+    networks: [pc_transport]
+networks:
+  pc_transport:
+    internal: true
+volumes:
+  pc_broker_data:
