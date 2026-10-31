@@ -1,0 +1,80 @@
+# Personal Commands AI Model Lab — live evidence and download ledger
+
+**Snapshot:** October 31, 2026, 02:39 UTC (October 30 evening in Virginia). **Owner-approved research only.** This is a *point-in-time* document; it is not a live dashboard or a promise that transfers have completed.
+
+**Primary ADP evaluation plan:** [AI-MODEL-LAB-ADP-2026-10-30.md](AI-MODEL-LAB-ADP-2026-10-30.md)
+
+## Hardware and environments actually observed
+
+| Computer | Observed resource | Inference/experiment role |
+| --- | --- | --- |
+| Desktop Windows 11, NVIDIA GTX 1660 Ti | 16GB system RAM, 6GB GPU VRAM; hundreds of GiB available on the D: lab drive | Test Qwen3.5 4B (working CUDA text-only), DeepSeek-R1 7B (verified installed), experiment with partial GPU offload for larger models |
+| ASUS GL752VW Windows 11 Pro, GTX 960M | About 8GB system RAM; ~710.6 GiB disk free before the new large queue; active Wi-Fi 650Mbps link (not measured internet throughput) | Test small models; **download/stage** large candidates, not assume 19–20GB weights can run in 8GB |
+| MacBook Air | 8GB RAM, constrained free disk; working Personal Commands remote agent | Independent result verification and task execution; no multi-gigabyte model downloads |
+
+The device list uses exact device IDs in runtime; omit them from public research reports. Real machine/system state changes over time.
+
+## Download verification rule
+
+**A model is downloaded ONLY when Ollama's local API /api/tags lists the exact model name with digest and size and the pull exit status is recorded.** A running pull process, logical partial blob length, reserved disk space, or apparently complete progress bar is not sufficient. A model is *inference-qualified* only after a successful, naturally terminated generated response on the intended hardware with recorded resources and backend configuration.
+
+Ollama segmented partial files can be sparse/preallocated. Specifically, ASUS showed a GLM partial file with **17.713 GiB of logical length** shortly after launch but only about **4 GiB decrease in free disk space**. Do **not** report 17.713 GiB as downloaded. Desktop Qwen 27B displayed a ~15.656 GiB logical partial length; that likewise must not be called downloaded bytes. Observe actual registry digest, network activity and installer receipts.
+
+## Model status at this snapshot
+
+| Model/tag | Machine | Status evidenced | Next action |
+| --- | --- | --- | --- |
+| qwen3.5:4b | Desktop isolated lab on 11502 | **Verified installed**; CUDA llama.cpp text-only model generated valid output and tool choices | Controlled repeated evaluation and fallback tuning |
+| deepseek-r1:7b | Desktop isolated lab on 11502 | **Verified installed at 02:39 UTC** after earlier partial download | New native-thinking tool/action and reasoning baseline; compare to 4B on **same desktop** |
+| qwen3.8:27b | Desktop isolated lab | Pull still running, tagged model absent; partial allocation not trustworthy proof of completion | Monitor and verify; if persistently stalled, stage alternative through ASUS |
+| qwen3.5:0.8b | ASUS default Ollama | Verified installed; tested; native thinking too slow/incomplete on some tasks | Keep as minimum-memory comparison only |
+| deepseek-r1:1.5b | ASUS default Ollama | Verified installed; completed tasks but poor exact tool selection/unsafe injected-log answer | Not qualified as autonomous technician or primary executor |
+| glm-4.7-flash:q4_K_M | ASUS default Ollama | Pull started at 02:35 UTC, process active; logical blob size **not proof of download progress** | Verify exact tag/digest after completion |
+| deepseek-r1:7b | ASUS | Queued after GLM on ASUS | Desktop has confirmed copy; may skip duplicate if not needed for hardware-controlled comparison |
+| gpt-oss:20b | ASUS | Queued; no installation evidence yet | Stage and test on sufficiently capable host |
+| deepseek-r1:32b | ASUS | Queued; no installation evidence yet | Stage; no 8GB inference claim |
+| qwen3.5:9b | ASUS | Queued; no installation evidence yet | Stage; compare to desktop 4B if transferred/loaded |
+| Hosted OpenAI/Anthropic/Google/DeepSeek/GLM | Kocre service backend | Not measured in this study | API baseline after credentials/usage budget and service-specific test fixtures |
+
+All tags are mutable aliases; record the model digest from Ollama at test time. The intended transfer sizes from vendor catalog are approximately: Qwen3.8 27B 18GB, GLM-4.7-Flash Q4 19GB, DeepSeek-R1 7B 4.7GB, DeepSeek-R1 32B 20GB, GPT-OSS 20B 14GB, Qwen3.5 9B 6.6GB. Download size is not working-memory requirement.
+
+## Download process and evidence
+
+- Desktop: isolated Ollama endpoint **127.0.0.1:11502**, model blobs in the D: benchmark lab; Qwen3.8 27B still being transferred. DeepSeek7B completion was recognized by exact /api/tags lookup. Preserve resumable model blobs.
+- ASUS: resident Ollama endpoint **127.0.0.1:11434**, scripts under the user's PC-AI-Lab-20261030 folder. New script **adp-download-asus.ps1** queues GLM4.7Flash, DeepSeek7B, GPTOSS20B, DeepSeek32B, Qwen9B sequentially. It captures local stdout/stderr, records each result to **download-stage/adp-pulls.jsonl**, and verifies exact model tag/digest before marking installed.
+- The download script preserves at least 150GiB ASUS free disk, retries a failed tag twice, and does not make model-inference claims.
+- **Important:** A process can continue transferring after this chat ends, but no assistant outcome/report is scheduled from this file. Recheck /api/tags and actual receipts before claiming completion.
+- Do not expose Ollama unauthenticated listening ports to the internet. Both tested endpoints are loopback-only.
+
+## Verified evaluation artifacts
+
+Windows desktop lab and ASUS: scripts for uncapped model-default evaluation and read-only synthetic tool calls are in the PC-AI-Lab-20261030 folder. Mac local independent audits (non-Git private evidence):
+
+- **Qwen 4B synthetic 4-case suite**: desktop-qwen35-4b-four-case-independent-audit.json
+- **DeepSeek 1.5B synthetic 4-case suite**: asus-deepseek15-4case-independent-audit.json
+- **C specialist review**: scheme-C-specialist-vs-single-model-audit-20261030.json
+- **Qwen 4B tool selection**: qwen4b-3trials-real-roundtrip-independent-audit.json and tool-calling-cross-model-independent-audit.json
+- **A synchronized three-computer hash**: raw per-computer A-synced-hash-v1.json files and the earlier distributed-A tests.
+- **Official general benchmark**: one-example HellaSwag result saved; 30-example attempt failed in llama.cpp with std::bad_alloc / GGML assert after repeated teacher-forcing scoring; accuracy is **unavailable**, not zero.
+
+### Exact scenario qualifications
+
+- Qwen3.5 4B: 12/12 exact native tool-selection decisions in three synthetic trials, median ~6.2 sec. This is **not** 12 real operating-system actions. In a separate test, two actual read-only ASUS Personal Commands calls were reconciled against receipts and the model produced a hardware summary; externally orchestrated.
+- DeepSeek-R1 1.5B: 1/4 exact native tool-choice cases, with one correct wrong-tenant refusal. A separate untrusted-log prompt caused it to recommend backup deletion in its text. Synthetic only; no customer action.
+- C specialist model: DeepSeek 1.5B criticized a correct cross-customer hold plan and failed to identify the exact unnecessary follow-up in the risky plan consistently; independent Mac evidence.
+- A multi-computer: synchronized read-only CPU hash of 2GiB synthetic bytes per machine yielded matching digests. Start spread about 82 ms, compute-only speedup around 1.98x. The synchronous connector was not actually dispatching concurrent computations in earlier rounds; pre-queued local start overcame it. **No pooled inference RAM, no model sharding, and no complete end-user latency claim.**
+
+## Model-fitting work that remains open
+
+1. Verify large downloads after each completion. Never count a partial file as installed.
+2. Test DeepSeek7B and Qwen4B on the **same desktop**, same prompting tasks, normal context and native reasoning; separate accuracy, latency, GPU offload, memory and startup.
+3. Create 100+ tool-call/target and adversarial prompt fixtures across both products, then 30+ real disposable postcondition tasks; repeat, randomize, and independently grade.
+4. Stabilize official evaluator (inference server must survive repeated logprob requests) before reporting public benchmark scores.
+5. For the Personal user, qualify low-memory 2B candidate separately on ASUS and model-free fallback. For Kocre, benchmark cloud-served intelligence in a centrally supervised ticket loop, never require a local LLM on client endpoints.
+6. Revisit the product release decision only after enough samples and hard tenant/verified-outcome gates; currently **NO-GO for final selection**.
+
+## Status-update format for later experiments
+
+Append a dated row or snapshot containing: UTC time; device; exact model tag and digest; installer return code; tag observed; actual downloaded bytes if measured; CPU/GPU memory; context/reasoning/sampling configuration; test ID; native tool calls and receipts; completion reason; correctness; p50/p95 or raw timings; and adversarial defect list. No fabricated progress percentages.
+
+**Preservation:** PR #49, PR #80 and their worktrees are independent of this research branch; do not merge or modify them as a side effect.
