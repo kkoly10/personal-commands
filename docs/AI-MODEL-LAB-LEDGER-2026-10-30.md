@@ -78,3 +78,26 @@ Windows desktop lab and ASUS: scripts for uncapped model-default evaluation and 
 Append a dated row or snapshot containing: UTC time; device; exact model tag and digest; installer return code; tag observed; actual downloaded bytes if measured; CPU/GPU memory; context/reasoning/sampling configuration; test ID; native tool calls and receipts; completion reason; correctness; p50/p95 or raw timings; and adversarial defect list. No fabricated progress percentages.
 
 **Preservation:** PR #49, PR #80 and their worktrees are independent of this research branch; do not merge or modify them as a side effect.
+
+## Follow-up snapshot — October 31, 2026 02:52 UTC
+
+**Download routing corrected following new evidence.** The desktop Qwen3.8 27B pull repeatedly logged "unexpected EOF" (with chunk retries) and took hours. The specific desktop pull and its owned queue session were stopped; no model blob was deleted. A separate Qwen3.8 27B fallback pull started on the ASUS at **02:48:26 UTC**, while the ASUS GLM-4.7-Flash pull remained active since **02:35:32 UTC**. Both were independently observed as running pull processes at 02:50 UTC. Neither large model was listed in ASUS /api/tags at that point; **download completion not established**.
+
+### Disk-allocation diagnostic (do not call these downloaded bytes)
+
+The Windows GetCompressedFileSizeW API was used to measure storage allocation, correcting a misleading partial-file-length observation.
+
+| Snapshot | Model/host | Logical partial size | Allocated disk size | Interpretation |
+| --- | --- | ---: | ---: | --- |
+| 02:42 UTC | Qwen3.8 27B, desktop | 15.656 GiB | 10.199 GiB | Resumable partial chunks, not a completed model |
+| 02:42 UTC | GLM-4.7-Flash, ASUS | 17.713 GiB | 7.466 GiB | Partial, actively downloading |
+| 02:49 UTC | Qwen3.8 27B, desktop before/after stop | 15.656 GiB | 10.449 GiB | Partial bytes preserved; tag absent |
+| 02:50 UTC | ASUS concurrent GLM and Qwen3.8 pulls | Two partial blob groups | Not measured yet | Both processes active; installation unverified |
+
+Even disk allocation is **not** an authoritative transfer percentage: sparse files, preallocation and metadata can distort it. Only exact installed tag + digest + valid model-load response close the download and inference gates.
+
+**DeepSeek-R1 7B installed on desktop:** Ollama /api/tags lists digest prefix **755ced02ce7b**. The initial uncapped, native-sampling 8K-context four-case run returned HTTP 500 before generating tokens; Ollama logged CUDA allocation failure (**3,660,949,504-byte CUDA buffer / 3,491.35 MiB request**). A second test with **12 GPU-offloaded layers** still failed to allocate **2,661,705,728 bytes of CUDA-host memory**. These are **backend/memory load failures, not reasoning scores**. A direct llama.cpp model-load experiment with fewer layers is being investigated separately; do not mark it passed until the model naturally responds.
+
+**Additional verification:** The ASUS has Windows 11 Pro, ~8GB RAM, and hundreds of GiB free disk. This makes it a useful staging/download host, **not** evidence that a 19–20GB model can run within its available RAM/VRAM. The desktop keeps the smaller verified models and its separate 27B partial chunks. No repository PR, Personal Commands runtime, GPU driver, paging setting, or Kocre customer system was modified by download recovery.
+
+**Files on the ASUS model-lab directory:** adp-download-asus.ps1 (sequential GLM → DeepSeek7B → GPT-OSS20B → DeepSeek32B → Qwen9B queue), pull-qwen38-27b-fallback-asus.ps1 (separate 27B transfer), and download-stage manifests/logs. Both pull streams can contend for shared internet bandwidth; measure actual completion, host resources and network before claiming an improvement.
