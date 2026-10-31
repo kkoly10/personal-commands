@@ -101,3 +101,23 @@ Even disk allocation is **not** an authoritative transfer percentage: sparse fil
 **Additional verification:** The ASUS has Windows 11 Pro, ~8GB RAM, and hundreds of GiB free disk. This makes it a useful staging/download host, **not** evidence that a 19–20GB model can run within its available RAM/VRAM. The desktop keeps the smaller verified models and its separate 27B partial chunks. No repository PR, Personal Commands runtime, GPU driver, paging setting, or Kocre customer system was modified by download recovery.
 
 **Files on the ASUS model-lab directory:** adp-download-asus.ps1 (sequential GLM → DeepSeek7B → GPT-OSS20B → DeepSeek32B → Qwen9B queue), pull-qwen38-27b-fallback-asus.ps1 (separate 27B transfer), and download-stage manifests/logs. Both pull streams can contend for shared internet bandwidth; measure actual completion, host resources and network before claiming an improvement.
+
+## Follow-up snapshot — October 31, 2026 02:56 UTC
+
+**The aggressive download fallback is active.** The desktop Qwen3.8 27B pull was stopped after repeated unexpected EOF chunk errors; its partial data was not removed. The ASUS started a fresh Qwen3.8 27B pull at **02:48:26 UTC**, concurrent with GLM-4.7-Flash started at **02:35:32 UTC**.
+
+**New read-only ASUS status reporter:** PC-AI-Lab-20261030/adp-download-status.ps1. It queries exact local Ollama installed tags/digests, running download process arguments, true Windows file allocation via GetCompressedFileSizeW, partial-file modification timestamps, and remaining disk. Each invocation appends a timestamped JSONL record in download-stage/adp-status-snapshots.jsonl; it does not guess progress percentages, restart services, or change machines.
+
+At **02:55:28 UTC** that script confirmed the following:
+
+| Host | Model | Allocated partial disk | Logical partial length | Installed tag? |
+| --- | --- | ---: | ---: | --- |
+| ASUS | GLM-4.7-Flash Q4 | 16.317 GiB | 17.713 GiB | No |
+| ASUS | Qwen3.8 27B | 8.274 GiB | 15.656 GiB | No |
+| Desktop | Qwen3.8 27B (preserved at previous stop) | 10.449 GiB | 15.656 GiB | No |
+
+The ASUS had ~684.8 GiB remaining in that snapshot. A separate network sample at **02:53 UTC** saw ~27.18 MiB/sec received at the active ASUS Wi-Fi interface; that is a short aggregate network observation, **not guaranteed model download rate**.
+
+**DeepSeek7B diagnosis extended:** A direct hybrid llama.cpp attempt with eight GPU layers reached the loading phase but did not become healthy within the observed window. That does not establish a completed inference. A CPU-only llama.cpp load attempt was launched at **02:56:41 UTC** to separate CUDA-memory errors from model load/runtime compatibility. Final CPU-only outcome was not yet observed at this snapshot. Neither run is scored for intelligence.
+
+These status samples supersede older process-state statements but not previously preserved evidence. **Release decision remains NO-GO.**
