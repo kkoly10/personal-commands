@@ -1471,6 +1471,7 @@
     },
     {
       "id": "SCOPE-078",
+      "dormantUiCheckpointReport": "docs/SHARED-FLEET-G3-2026-11-02.md",
       "initialMigrationCorrectionReport": "docs/FLEET-INITIAL-MIGRATION-CORRECTIONS-2026-10-30.md",
       "title": "Automatic shared fleet release delivery and installed capability parity",
       "origin": "October30 owner explicitly authorized rolling out the shared fleet updater so fixes and releases reach every enrolled agent.",

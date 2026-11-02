@@ -15,14 +15,22 @@ const fail=()=>{throw Object.assign(Error('FROZEN_TASK_CHECKPOINT_UNAVAILABLE'),
 // Current tasks, processes, invocations, leases and reservations remain separate
 // mandatory blockers in runtimeUpdateReadiness and its atomic admission fence.
 export function frozenUncertainProcessCheckpoint(record,receipts){
- if(!record||Object.keys(record).some(k=>!allowed.has(k))||record.version!==1||!/^[a-f0-9]{64}$/.test(record.id??'')||!/^[a-f0-9]{64}$/.test(record.fingerprint??'')||record.status!=='uncertain'||!['TASK_RECONCILIATION_REQUIRED','TASK_STEP_FAILED','TASK_CANCELLED'].includes(record.reasonCode))return false;
+ if(!record||Object.keys(record).some(k=>!allowed.has(k))||record.version!==1||!/^[a-f0-9]{64}$/.test(record.id??'')||!/^[a-f0-9]{64}$/.test(record.fingerprint??'')||record.status!=='uncertain')return false;
  const step=record.inFlight;
- if(!exact(step,['index','tool','sideEffect','uncertainOutcome'])||step.tool!=='process.exec'||step.sideEffect!==true||step.uncertainOutcome!==true||!Number.isSafeInteger(record.steps)||record.steps<1||record.steps>100||!Number.isSafeInteger(record.completedSteps)||record.completedSteps<0||record.completedSteps>=record.steps||step.index!==record.completedSteps)return false;
+ const legacyUi=['ui.click_coordinates','ui.type'].includes(step?.tool);
+ if(legacyUi){
+  // Legacy native input errors can leave an uncertain side-effect checkpoint
+  // without the newer uncertainOutcome field. The task runner never starts
+  // these records automatically; deliberate resume still requires the exact
+  // prior committed effect receipt. Do not add a flag or rewrite its outcome.
+  if(!/^[A-Z][A-Z0-9_]{0,95}$/.test(record.reasonCode??'')||!(exact(step,['index','tool','sideEffect'])||exact(step,['index','tool','sideEffect','uncertainOutcome'])&&step.uncertainOutcome===true))return false;
+ }else if(!['TASK_RECONCILIATION_REQUIRED','TASK_STEP_FAILED','TASK_CANCELLED'].includes(record.reasonCode)||!exact(step,['index','tool','sideEffect','uncertainOutcome'])||step.tool!=='process.exec'||step.uncertainOutcome!==true)return false;
+ if(step.sideEffect!==true||!Number.isSafeInteger(record.steps)||record.steps<1||record.steps>100||!Number.isSafeInteger(record.completedSteps)||record.completedSteps<0||record.completedSteps>=record.steps||step.index!==record.completedSteps)return false;
  // Modern timeout/signal/pending evidence does not unfreeze this task either.
  // Validate its exact existing contract and step binding without converting a
  // historical process snapshot into proof that a process has ended.
  const f=record.failure;
- if(f!==undefined&&(!validTaskFailure(f)||f.tool!==step.tool||f.stepIndex!==step.index||!Number.isFinite(Date.parse(f.observedAt))||f.recovery&&f.recovery.args.sessionId!==f.process?.sessionId))return false;
+ if(f!==undefined&&(!validTaskFailure(f)||f.tool!==step.tool||f.stepIndex!==step.index||!Number.isFinite(Date.parse(f.observedAt))||f.recovery&&f.recovery.args.sessionId!==f.process?.sessionId||legacyUi&&(f.process!==undefined||f.recovery!==undefined)))return false;
  if(record.receipts!==undefined&&(!Array.isArray(record.receipts)||record.receipts.length>100)||record.stepKeyStrategy!==undefined&&record.stepKeyStrategy!=='explicit-or-derived-v1')return false;
  if(!(receipts instanceof Map))return false;
  for(const row of receipts.values()){
