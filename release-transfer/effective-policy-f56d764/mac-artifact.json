@@ -1,0 +1,70 @@
+{
+  "sourceCommit": "f56d7647345cfd60fbb690f9a26938627d87af77",
+  "preparedRoot": "/Users/komlankouhikocrecyolympe/Documents/PC-Effective-Policy-Fleet-20261101-artifacts/prepared/pc-executable-build-v8zYJD",
+  "nativePins": {
+    "root": "/Users/komlankouhikocrecyolympe/Documents/PC-Effective-Policy-Fleet-20261101-artifacts/native-reference",
+    "files": [
+      {
+        "path": "bin/komlan-ax",
+        "sha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236",
+        "size": 203792
+      },
+      {
+        "path": "bin/native-build.json",
+        "sha256": "d5b316b5dea74b86631ad097987dffb5757778b742733c3f45d2cb5cf275607e",
+        "size": 165
+      },
+      {
+        "path": "native/Accessibility.swift",
+        "sha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+        "size": 28974
+      },
+      {
+        "path": "bin/komlan-dialogs",
+        "sha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177",
+        "size": 144368
+      },
+      {
+        "path": "bin/system-dialog-build.json",
+        "sha256": "5d1d275c1ea529d1ecae7441e61d442f303aa7b8200ad7dfba269dd57cebbf02",
+        "size": 166
+      },
+      {
+        "path": "native/SystemDialogs.swift",
+        "sha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+        "size": 9421
+      },
+      {
+        "path": "bin/pc-document-ocr",
+        "sha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87",
+        "size": 110912
+      },
+      {
+        "path": "bin/document-ocr-build.json",
+        "sha256": "5130af9dae0cd35d23c8a00421c0fc1cf35fe34ab4e5de34ac6349c83e7cf300",
+        "size": 177
+      },
+      {
+        "path": "native/DocumentOCR.swift",
+        "sha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+        "size": 3554
+      }
+    ]
+  },
+  "archive": {
+    "archive": "/Users/komlankouhikocrecyolympe/Documents/PC-Effective-Policy-Fleet-20261101-artifacts/personal-commands-f56d7647345c-macos-arm64.tar.gz",
+    "bytes": 43954587,
+    "sha256": "bb21ab7cca68acdeca94a25c416f625f65564561e6f8349b42ea9fc7847c8770",
+    "sourceCommit": "f56d7647345cfd60fbb690f9a26938627d87af77",
+    "treeDigest": "4f6bb8b827dcf08bc2e1aa6a8ff82d2b2e0e35fa4e6f8fb0c19aa33a591db952",
+    "publisherAuthenticated": false
+  },
+  "node": "v24.22.2",
+  "qualification": {
+    "tests": 175,
+    "pass": 175,
+    "fail": 0,
+    "skip": 0
+  },
+  "installed": false
+}
