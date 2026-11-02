@@ -6557,12 +6557,19 @@
   },
   "macBrowserDiscoveryP020261102": {
     "scope": "SCOPE-078",
-    "status": "SOURCE_CORRECTED_EXISTING_CHROME_NATIVE_READS_VERIFIED_ACTIVATION_PENDING",
+    "status": "MAC_INSTALLED_EXISTING_CHROME_ACCEPTANCE_PASSED_OS_RECOVERY_CAUSE_UNESTABLISHED",
     "report": "docs/MAC-BROWSER-DISCOVERY-P0-2026-11-02.md",
-    "installed": false,
+    "installed": true,
     "nativeAppleEventsOnExistingChromeVerified": true,
     "accessibilityReadOnlyOnExistingChromeVerified": true,
-    "fourStaleSessionsRetired": false,
-    "existingDevelopmentServerPreserved": true
+    "fourStaleSessionsRetired": true,
+    "existingDevelopmentServerPreserved": false,
+    "installedDeviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "installedSourceCommit": "880a69a4b70f8b1389d331191210e752063ca418",
+    "ownerAuthorizedPayrollServerStop": true,
+    "otherApplicationInterruptionObserved": false,
+    "installedEvidence": "docs/evidence/2026-11-02/mac-browser-p0/installed-acceptance.json",
+    "publicPublisherSigningQualified": false,
+    "windowsReleaseInstalled": false
   }
 }

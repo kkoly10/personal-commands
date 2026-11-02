@@ -16,7 +16,8 @@
       "Google Gemini",
       "Connecting GitHub Repositories to Gemini - Google Gemini"
     ],
-    "inactiveUrlsAvailable": false
+    "inactiveUrlsAvailable": false,
+    "observationPhase": "INITIAL_FAILURE_BEFORE_RELEASE; see installed-acceptance.json for fresh titles and URLs"
   },
   "nativeFailure": {
     "code": "BROWSER_AUTOMATION_PERMISSION_DENIED",
@@ -43,8 +44,8 @@
     "provider": "ACCESSIBILITY",
     "readOnly": true,
     "snapshotContinuityVerified": false,
-    "nativeControl": "READS_VERIFIED; INSTALLED_CANDIDATE_ACTION_ACCEPTANCE_PENDING",
-    "installedAcceptanceComplete": false,
+    "nativeControl": "INSTALLED_EXISTING_CHROME_ACTION_ACCEPTANCE_PASSED",
+    "installedAcceptanceComplete": true,
     "latestProvider": "APPLE_EVENTS",
     "latestComplete": true,
     "latestTotalTabs": 2
@@ -137,27 +138,19 @@
       "note": "Two ambiguous-metadata guard cases and the newly recognized provider challenge location."
     }
   },
-  "currentInstalledStaleClose": {
-    "code": "HUMAN_VERIFICATION_REQUIRES_HUMAN",
-    "requestId": "279d3199-6a21-437b-b3ad-f91096405d7a",
-    "guardProcessId": 87749,
-    "guardTitle": "Product Builder @ BioRender",
-    "historicalChallengeConfirmed": false,
-    "guardPreserved": true,
-    "fourSessionsClosed": false
-  },
   "release": {
-    "status": "ACTIVATION_PENDING",
-    "preserveServer": {
-      "pid": 42425,
-      "sessionId": "b1c691a3-cd83-4c80-ab98-3dc627316418",
-      "port": 4193,
-      "reason": "Current AgentRuntime.close() kills managed host processes; no-interruption constraint prevents normal rollout while this session runs."
-    },
+    "status": "MAC_INSTALLED_ACCEPTANCE_PASSED",
+    "installedSource": "880a69a4b70f8b1389d331191210e752063ca418",
+    "releaseRoot": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/880a69a4b70f8b1389d331191210e752063ca418",
+    "treeDigest": "5839e630e10e4d49fa8f35f6162167aa1cf2519d378cee32ef4d9f335a52ca3c",
+    "activationRequestId": "6c20b923-802e-4efa-8bbf-171402b0f71d",
+    "ownerAuthorizedPayrollServerStop": true,
+    "oldPayrollServerStopped": true,
     "tccDatabaseModified": false,
     "protectionsDisabled": false,
     "profilesDeleted": false,
-    "cloudBrowserUsed": false
+    "cloudBrowserUsed": false,
+    "publisherAuthenticated": false
   },
   "nativeRecovery": {
     "observed": true,
@@ -175,5 +168,22 @@
     ],
     "causeOfRecovery": "UNESTABLISHED; no TCC change, protection change or existing Chrome restart performed by this agent",
     "permanentOsRepairClaimed": false
-  }
+  },
+  "installedOldReleaseStaleClose": {
+    "code": "HUMAN_VERIFICATION_REQUIRES_HUMAN",
+    "requestId": "279d3199-6a21-437b-b3ad-f91096405d7a",
+    "guardProcessId": 87749,
+    "guardTitle": "Product Builder @ BioRender",
+    "historicalChallengeConfirmed": false,
+    "guardPreserved": true,
+    "fourSessionsClosed": false
+  },
+  "installedCurrentStaleClose": {
+    "fourSessionsClosed": true,
+    "profilesPreserved": true,
+    "replacementLaunched": false,
+    "verificationBasis": "RECORDED_PROCESS_EXITED",
+    "evidence": "installed-acceptance.json"
+  },
+  "installedAcceptanceEvidence": "installed-acceptance.json"
 }
