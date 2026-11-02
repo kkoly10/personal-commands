@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-28",
+  "asOf": "2026-11-02",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -1475,7 +1475,10 @@
       "title": "Automatic shared fleet release delivery and installed capability parity",
       "origin": "October30 owner explicitly authorized rolling out the shared fleet updater so fixes and releases reach every enrolled agent.",
       "reason": "The repaired prototype lacks authenticated release delivery, installed host composition and a supervisor update path; source pushes do not update running devices.",
-      "workstreams": ["FS-3", "QA-02"],
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
       "displaces": [],
       "status": "WINDOWS11_AND_LINUX_D_ACTIVE_WINDOWS_RETAINED_LIFETIME_REPAIR_IN_PROGRESS_OTHER_DEVICES_HELD",
       "acceptance": "One approved immutable source is assigned to all compatible enrolled devices, including later enrollment and offline catch-up. Verify signed exact-audience offers, durable watermarks before download, executable/native identity, safe busy deferral, actual installed versions, updater-supervisor self-update and closed-loop fleet status without changing owner controls or interrupting active work.",
@@ -1489,7 +1492,13 @@
       "title": "Preserve the installed Mac's local Full standing delegation and inspection repairs",
       "origin": "Reconcile newer Mac implementation d1cbc14 into the shared fleet release without downgrading working owner capabilities.",
       "reason": "The installed Mac contains authorization, literal-command inspection and value-free browser login metadata fixes absent from the updater branch.",
-      "workstreams": ["AUTH-01", "AUTH-03", "SEC-01", "FS-5", "QA-01"],
+      "workstreams": [
+        "AUTH-01",
+        "AUTH-03",
+        "SEC-01",
+        "FS-5",
+        "QA-01"
+      ],
       "displaces": [],
       "status": "THREE_WAY_SOURCE_RECONCILED_FOCUSED_TESTS_PASSED_GLOBAL_ROLLOUT_PENDING",
       "acceptance": "Preserve verified local Full, explicit owner scopes, Stop/privacy/revocation and secret/authentication boundaries while bringing the newer ordinary executable, command-data and browser inspection behavior into the same source as the updater. Retain runtime admission, custody and release hooks during reconciliation and qualify the composed release separately.",
@@ -1497,7 +1506,30 @@
       "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
       "historicalBranchScope": "SCOPE-077 on the separate Mac repair branch; mapped to079 because global077 already identifies the preserved updater prototype.",
       "installedOnOwnerComputers": false,
-      "installationScope": "The original d1cbc14 implementation is already running on the Mac; this record does not claim the new composed fleet release is installed."
+      "installationScope": "The original d1cbc14 implementation is already running on the Mac; this record does not claim the new composed fleet release is installed.",
+      "existingMacAcceptance": {
+        "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+        "evidence": "docs/evidence/2026-10-29/owner-full-delegation/installed-acceptance.json",
+        "status": "MAC_INSTALLED_AND_LIVE_SUPABASE_VERIFIED_WINDOWS_SOURCE_QUALIFIED",
+        "originScopeId": "SCOPE-077"
+      }
+    },
+    {
+      "id": "SCOPE-080",
+      "title": "macOS browser discovery failure, native diagnostics and safe stale-session retirement",
+      "origin": "2026-11-02 owner P0 browser incident and complete adversarial protocol",
+      "reason": "Visible authenticated Chrome was unavailable through Apple Events; failed enumeration still exposed a numeric zero, and a historical guard from an exited managed browser blocked unrelated operations.",
+      "workstreams": [
+        "FS-5",
+        "SEC-01",
+        "AUTH-03",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "SOURCE_CORRECTED_EXISTING_CHROME_NATIVE_READS_VERIFIED_ACTIVATION_PENDING",
+      "acceptance": "Preserve exact PID/lifetime and native window/tab IDs; distinguish native permission, stale identity, process and timeout failures; partial AX observations never authorize native mutations or verified zero totals. Preserve genuine live verification, profiles and existing user tabs. Prove owned no-page retirement, full local tests, real existing Chrome behavior and installed release identity.",
+      "report": "docs/MAC-BROWSER-DISCOVERY-P0-2026-11-02.md",
+      "historicalBranchScope": "SCOPE-078 on PR85; mapped to080 because global078 already tracks the shared fleet."
     }
   ]
 }

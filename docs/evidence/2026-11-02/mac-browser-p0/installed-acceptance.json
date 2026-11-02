@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-078",
+  "observedAt": "2026-11-02T11:53:17.730Z",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "release": {
+    "sourceCommit": "880a69a4b70f8b1389d331191210e752063ca418",
+    "root": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/880a69a4b70f8b1389d331191210e752063ca418",
+    "treeDigest": "5839e630e10e4d49fa8f35f6162167aa1cf2519d378cee32ef4d9f335a52ca3c",
+    "processId": 74529,
+    "rolloutPhase": "verified",
+    "activationRequestId": "6c20b923-802e-4efa-8bbf-171402b0f71d",
+    "ownerAuthorizedPayrollServerStop": true,
+    "privateAdHocSignaturesVerified": true,
+    "publisherAuthenticated": false
+  },
+  "originalChrome": {
+    "processId": 58832,
+    "processStart": "1793448103.932256",
+    "nativeWindowId": "1118042683",
+    "accessibilityWindowNumber": 11544,
+    "profileBasis": "EXISTING_DEFAULT_PROFILE_SINGLETON_LOCK_AND_LOCAL_STATE; FRESH_AX_SIGNED_IN_GOOGLE_ACCOUNT_CONTROL",
+    "restartedByAgent": false
+  },
+  "nativeBeforeTest": {
+    "tabs": [
+      {
+        "url": "https://gemini.google.com/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE",
+        "tabId": "1118042724",
+        "title": "Google Gemini",
+        "tabIndex": 1,
+        "windowId": "1118042683",
+        "processId": 58832,
+        "windowIndex": 1,
+        "processStart": "1793448103.932256",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      {
+        "url": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+        "tabId": "1118042719",
+        "title": "Google Gemini",
+        "tabIndex": 2,
+        "windowId": "1118042683",
+        "processId": 58832,
+        "windowIndex": 1,
+        "processStart": "1793448103.932256",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      }
+    ],
+    "count": 2,
+    "offset": 0,
+    "browser": "Google Chrome",
+    "complete": true,
+    "instances": [
+      {
+        "app": "Google Chrome",
+        "active": true,
+        "hidden": false,
+        "status": "observed",
+        "bundleId": "com.google.Chrome",
+        "complete": true,
+        "provider": "APPLE_EVENTS",
+        "processId": 58832,
+        "totalTabs": 2,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "observedTabs": 2,
+        "processStart": "1793448103.932256",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      }
+    ],
+    "totalTabs": 2,
+    "truncated": false,
+    "nextOffset": null,
+    "totalBasis": "VERIFIED_ENUMERATION",
+    "observedTabs": 2,
+    "availableTabs": 2,
+    "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+    "moreAvailable": false,
+    "snapshotSha256": "bb8396b8b6d36895afe7b839bb5c9212d4dcf2cc8cefc67bce2a709e766493a0",
+    "processIdentityComplete": true,
+    "snapshotContinuityVerified": true,
+    "requestId": "a586bea1-0f10-40cd-b813-5e650630a24e",
+    "requestState": "completed"
+  },
+  "frontUrl": {
+    "requestId": "70214d53-0bdb-47f8-964f-8d4b0bc5fd23",
+    "provider": "APPLE_EVENTS",
+    "title": "Google Gemini",
+    "url": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+    "tabId": "1118042719",
+    "windowId": "1118042683",
+    "processId": 58832,
+    "processStart": "1793448103.932256",
+    "targetIdentityBound": true
+  },
+  "frontTitle": {
+    "requestId": "bf5020f1-3c8b-4544-9f2f-918e8095aaac",
+    "provider": "APPLE_EVENTS",
+    "title": "Google Gemini",
+    "url": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+    "tabId": "1118042719",
+    "windowId": "1118042683",
+    "processId": 58832,
+    "processStart": "1793448103.932256",
+    "targetIdentityBound": true
+  },
+  "accessibilityBefore": {
+    "requestId": "1d2bdbd4-5b11-43f0-b6a6-0219a6e6284f",
+    "app": "Google Chrome",
+    "pid": 58832,
+    "window": "Google Gemini - Google Chrome",
+    "document": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+    "tabControls": [
+      "Google Gemini - Inactive tab - 243 MB freed up",
+      "Google Gemini - Memory usage - 319 MB"
+    ],
+    "signedInGoogleAccountControlPresent": true,
+    "truncated": true,
+    "scope": {
+      "limit": 100,
+      "scope": "PROVIDER_ACCESSIBILITY_TREE_FOR_ONE_WINDOW",
+      "atLimit": true,
+      "completeApplicationData": false
+    }
+  },
+  "canary": {
+    "server": {
+      "pid": 74671,
+      "sessionId": "584c7d0f-b7a4-40c0-accb-074a8a25233a",
+      "url": "http://127.0.0.1:65515"
+    },
+    "open": {
+      "url": "http://127.0.0.1:65515/initial",
+      "tabId": "1118042726",
+      "title": "PC Installed Acceptance 880a69a initial",
+      "opened": true,
+      "browser": "Google Chrome",
+      "created": true,
+      "instance": {
+        "app": "Google Chrome",
+        "active": true,
+        "hidden": false,
+        "bundleId": "com.google.Chrome",
+        "processId": 58832,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1793448103.932256",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      "tabIndex": 3,
+      "verified": true,
+      "windowId": "1118042683",
+      "activeUrl": "http://127.0.0.1:65515/initial",
+      "processId": 58832,
+      "activeTabId": "1118042726",
+      "windowIndex": 1,
+      "processStart": "1793448103.932256",
+      "effectOutcome": "observed",
+      "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+      "pageReadiness": "NOT_PROBED",
+      "targetIdentityBound": true,
+      "requestId": "bd500788-4914-4679-8ddb-d468dbd17ebf",
+      "requestState": "completed"
+    },
+    "click": {
+      "app": "Google Chrome",
+      "acted": true,
+      "activationMethod": "focused-space",
+      "requestId": "ae0139f8-c345-4bf7-9bd3-7e938aa2c5e6",
+      "requestState": "completed"
+    },
+    "stateAfterClick": {
+      "ok": true,
+      "url": "http://127.0.0.1:65515/state",
+      "text": "{\"pid\":74671,\"initial\":1,\"changed\":0,\"clicks\":1,\"port\":65515}",
+      "bytes": 61,
+      "status": 200,
+      "contentType": "application/json",
+      "requestId": "dc4826c4-b475-4d76-9c6f-83bb6f76e3bb",
+      "requestState": "completed"
+    },
+    "staleTargetRejection": {
+      "error": {
+        "code": "BROWSER_TAB_STALE",
+        "message": "The selected application instance could not be verified."
+      },
+      "requestId": "4fef8568-0099-4705-be55-550e887462b9",
+      "requestState": "completed"
+    },
+    "stateAfterRejection": {
+      "ok": true,
+      "url": "http://127.0.0.1:65515/state",
+      "text": "{\"pid\":74671,\"initial\":1,\"changed\":0,\"clicks\":1,\"port\":65515}",
+      "bytes": 61,
+      "status": 200,
+      "contentType": "application/json",
+      "requestId": "4236a690-6a69-41fd-a82e-6d54999e3413",
+      "requestState": "completed"
+    },
+    "navigate": {
+      "url": "http://127.0.0.1:65515/changed",
+      "tabId": "1118042726",
+      "title": "PC Installed Acceptance 880a69a changed",
+      "browser": "Google Chrome",
+      "instance": {
+        "app": "Google Chrome",
+        "active": true,
+        "hidden": false,
+        "bundleId": "com.google.Chrome",
+        "processId": 58832,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1793448103.932256",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      "tabIndex": 3,
+      "verified": true,
+      "windowId": "1118042683",
+      "activeUrl": "http://127.0.0.1:65515/changed",
+      "navigated": true,
+      "processId": 58832,
+      "activeTabId": "1118042726",
+      "windowIndex": 1,
+      "processStart": "1793448103.932256",
+      "effectOutcome": "observed",
+      "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+      "pageReadiness": "NOT_PROBED",
+      "targetIdentityBound": true,
+      "requestId": "18032340-4b07-4282-aead-3df8c31cd92c",
+      "requestState": "completed"
+    },
+    "independentFinalState": {
+      "ok": true,
+      "url": "http://127.0.0.1:65515/state",
+      "text": "{\"pid\":74671,\"initial\":1,\"changed\":1,\"clicks\":1,\"port\":65515}",
+      "bytes": 61,
+      "status": 200,
+      "contentType": "application/json",
+      "requestId": "4604b701-cf4f-44bc-aa25-feb9b3aebe27",
+      "requestState": "completed"
+    },
+    "duringTest": {
+      "tabs": [
+        {
+          "url": "https://gemini.google.com/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE",
+          "tabId": "1118042724",
+          "title": "Google Gemini",
+          "tabIndex": 1,
+          "windowId": "1118042683",
+          "processId": 58832,
+          "windowIndex": 1,
+          "processStart": "1793448103.932256",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+        },
+        {
+          "url": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+          "tabId": "1118042719",
+          "title": "Google Gemini",
+          "tabIndex": 2,
+          "windowId": "1118042683",
+          "processId": 58832,
+          "windowIndex": 1,
+          "processStart": "1793448103.932256",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+        },
+        {
+          "url": "http://127.0.0.1:65515/changed",
+          "tabId": "1118042726",
+          "title": "PC Installed Acceptance 880a69a changed",
+          "tabIndex": 3,
+          "windowId": "1118042683",
+          "processId": 58832,
+          "windowIndex": 1,
+          "processStart": "1793448103.932256",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+        }
+      ],
+      "count": 3,
+      "offset": 0,
+      "browser": "Google Chrome",
+      "complete": true,
+      "instances": [
+        {
+          "app": "Google Chrome",
+          "active": true,
+          "hidden": false,
+          "status": "observed",
+          "bundleId": "com.google.Chrome",
+          "complete": true,
+          "provider": "APPLE_EVENTS",
+          "processId": 58832,
+          "totalTabs": 3,
+          "bundlePath": "/Applications/Google Chrome.app",
+          "terminated": false,
+          "observedTabs": 3,
+          "processStart": "1793448103.932256",
+          "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+        }
+      ],
+      "totalTabs": 3,
+      "truncated": false,
+      "nextOffset": null,
+      "totalBasis": "VERIFIED_ENUMERATION",
+      "observedTabs": 3,
+      "availableTabs": 3,
+      "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+      "moreAvailable": false,
+      "snapshotSha256": "2323570f05de06696c451921c2cb042a4ad457e6582cb016db59e30e450b4e01",
+      "processIdentityComplete": true,
+      "snapshotContinuityVerified": true,
+      "requestId": "ce2eaac7-739c-4b84-afa9-7306236611c3",
+      "requestState": "completed"
+    },
+    "accessibilityDuring": {
+      "requestId": "6beeb482-4789-4e1f-b13c-f06d66f8fa2c",
+      "app": "Google Chrome",
+      "pid": 58832,
+      "window": "PC Installed Acceptance 880a69a changed - Google Chrome",
+      "document": "http://127.0.0.1:65515/changed",
+      "tabControls": [
+        "Google Gemini - Memory usage - 297 MB",
+        "Google Gemini - Memory usage - 309 MB",
+        "PC Installed Acceptance 880a69a changed - Memory usage - 24.3 MB"
+      ],
+      "signedInGoogleAccountControlPresent": false,
+      "truncated": false,
+      "scope": {
+        "limit": 100,
+        "scope": "PROVIDER_ACCESSIBILITY_TREE_FOR_ONE_WINDOW",
+        "atLimit": false,
+        "completeApplicationData": false
+      }
+    },
+    "physicalWindowDuring": {
+      "app": "Google Chrome",
+      "pid": 58832,
+      "window": "PC Installed Acceptance 880a69a changed - Google Chrome",
+      "windowNumber": 11544,
+      "requestId": "a0f535a7-03d8-4bae-8bbb-63c5762a37b6",
+      "requestState": "completed"
+    },
+    "closeRequestId": "70b5c989-d0d7-4b43-88d9-015e8c9c7082",
+    "originalTabIdsAndFullUrlsUnchanged": true,
+    "originalActiveTabRestored": true,
+    "serverCleanup": {
+      "rootExited": true,
+      "exitCode": 0
+    }
+  },
+  "nativeAfterTest": {
+    "tabs": [
+      {
+        "url": "https://gemini.google.com/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE",
+        "tabId": "1118042724",
+        "title": "Google Gemini",
+        "tabIndex": 1,
+        "windowId": "1118042683",
+        "processId": 58832,
+        "windowIndex": 1,
+        "processStart": "1793448103.932256",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      {
+        "url": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+        "tabId": "1118042719",
+        "title": "Google Gemini",
+        "tabIndex": 2,
+        "windowId": "1118042683",
+        "processId": 58832,
+        "windowIndex": 1,
+        "processStart": "1793448103.932256",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      }
+    ],
+    "count": 2,
+    "offset": 0,
+    "browser": "Google Chrome",
+    "complete": true,
+    "instances": [
+      {
+        "app": "Google Chrome",
+        "active": true,
+        "hidden": false,
+        "status": "observed",
+        "bundleId": "com.google.Chrome",
+        "complete": true,
+        "provider": "APPLE_EVENTS",
+        "processId": 58832,
+        "totalTabs": 2,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "observedTabs": 2,
+        "processStart": "1793448103.932256",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      }
+    ],
+    "totalTabs": 2,
+    "truncated": false,
+    "nextOffset": null,
+    "totalBasis": "VERIFIED_ENUMERATION",
+    "observedTabs": 2,
+    "availableTabs": 2,
+    "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+    "moreAvailable": false,
+    "snapshotSha256": "bb8396b8b6d36895afe7b839bb5c9212d4dcf2cc8cefc67bce2a709e766493a0",
+    "processIdentityComplete": true,
+    "snapshotContinuityVerified": true,
+    "requestId": "3b799dd4-442f-47ba-8115-78bdeb422fd8",
+    "requestState": "completed"
+  },
+  "accessibilityAfter": {
+    "requestId": "affee525-6e73-4a7f-bfea-3715bcd5373d",
+    "app": "Google Chrome",
+    "pid": 58832,
+    "window": "Google Gemini - Google Chrome",
+    "document": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+    "tabControls": [
+      "Google Gemini - Memory usage - 297 MB",
+      "Google Gemini - Memory usage - 309 MB"
+    ],
+    "signedInGoogleAccountControlPresent": true,
+    "truncated": true,
+    "scope": {
+      "limit": 100,
+      "scope": "PROVIDER_ACCESSIBILITY_TREE_FOR_ONE_WINDOW",
+      "atLimit": true,
+      "completeApplicationData": false
+    }
+  },
+  "activeAfter": {
+    "requestId": "d9979827-1509-46f0-bea8-d94d9a321e8b",
+    "provider": "APPLE_EVENTS",
+    "title": "Google Gemini",
+    "url": "https://gemini.google.com/u/1/app?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+    "tabId": "1118042719",
+    "windowId": "1118042683",
+    "processId": 58832,
+    "processStart": "1793448103.932256",
+    "targetIdentityBound": true
+  },
+  "staleSessionRetirements": [
+    {
+      "pages": [
+        {
+          "pageId": "5A24C3B32B1B990D1479D275860D24AA"
+        }
+      ],
+      "runId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "state": "closed",
+      "pageId": "5A24C3B32B1B990D1479D275860D24AA",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "cost-chat-20261024",
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "controller": "human",
+      "leaseEpoch": 31,
+      "retirement": {
+        "retired": true,
+        "livePages": 0,
+        "processId": 45532,
+        "profilePreserved": true,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "replacementLaunched": false
+      },
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "documentGeneration": 43,
+      "viewportGeneration": 23,
+      "requestId": "3aa68213-de2a-4634-873b-540fe65d8f81",
+      "requestState": "completed"
+    },
+    {
+      "pages": [
+        {
+          "pageId": "19C05FDEADB13B036A7A1D8DD79F457A"
+        }
+      ],
+      "runId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+      "state": "closed",
+      "pageId": "19C05FDEADB13B036A7A1D8DD79F457A",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "vercel-admin-chat-20261028",
+      "sessionId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+      "controller": "agent",
+      "leaseEpoch": 13,
+      "retirement": {
+        "retired": true,
+        "livePages": 0,
+        "processId": 98841,
+        "profilePreserved": true,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "replacementLaunched": false
+      },
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "documentGeneration": 15,
+      "viewportGeneration": 12,
+      "requestId": "fc0d72ad-8249-4901-86cd-b00cb566c037",
+      "requestState": "completed"
+    },
+    {
+      "pages": [
+        {
+          "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A"
+        }
+      ],
+      "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "state": "closed",
+      "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "controller": "agent",
+      "leaseEpoch": 24,
+      "retirement": {
+        "retired": true,
+        "livePages": 0,
+        "processId": 13057,
+        "profilePreserved": true,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "replacementLaunched": false
+      },
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "documentGeneration": 35,
+      "viewportGeneration": 23,
+      "requestId": "67afeb57-f2cb-48af-9cbb-bc9428c1749f",
+      "requestState": "completed"
+    },
+    {
+      "pages": [
+        {
+          "pageId": "FF60833A7AAD3F2A3D31C8FF10141511"
+        }
+      ],
+      "runId": "cc7e50ac-5e9e-49b1-9837-fd855ce615ae",
+      "state": "closed",
+      "pageId": "FF60833A7AAD3F2A3D31C8FF10141511",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "remote-jobs-20261101-novideo",
+      "sessionId": "cc7e50ac-5e9e-49b1-9837-fd855ce615ae",
+      "controller": "agent",
+      "leaseEpoch": 6,
+      "retirement": {
+        "retired": true,
+        "livePages": 0,
+        "processId": 87749,
+        "profilePreserved": true,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "replacementLaunched": false
+      },
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "documentGeneration": 13,
+      "viewportGeneration": 9,
+      "requestId": "25d1e822-4a50-45e2-9b58-89e1dd11972c",
+      "requestState": "completed"
+    }
+  ],
+  "staleSessionDiskReadback": [
+    {
+      "id": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "profileId": "cost-chat-20261024",
+      "receiptState": "closed",
+      "sessionState": "closed",
+      "profileDirectoryPreserved": true,
+      "processRecordPresent": false,
+      "retirement": {
+        "retired": true,
+        "processId": 45532,
+        "livePages": 0,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "profilePreserved": true,
+        "replacementLaunched": false
+      }
+    },
+    {
+      "id": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+      "profileId": "vercel-admin-chat-20261028",
+      "receiptState": "closed",
+      "sessionState": "closed",
+      "profileDirectoryPreserved": true,
+      "processRecordPresent": false,
+      "retirement": {
+        "retired": true,
+        "processId": 98841,
+        "livePages": 0,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "profilePreserved": true,
+        "replacementLaunched": false
+      }
+    },
+    {
+      "id": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "receiptState": "closed",
+      "sessionState": "closed",
+      "profileDirectoryPreserved": true,
+      "processRecordPresent": false,
+      "retirement": {
+        "retired": true,
+        "processId": 13057,
+        "livePages": 0,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "profilePreserved": true,
+        "replacementLaunched": false
+      }
+    },
+    {
+      "id": "cc7e50ac-5e9e-49b1-9837-fd855ce615ae",
+      "profileId": "remote-jobs-20261101-novideo",
+      "receiptState": "closed",
+      "sessionState": "closed",
+      "profileDirectoryPreserved": true,
+      "processRecordPresent": false,
+      "retirement": {
+        "retired": true,
+        "processId": 87749,
+        "livePages": 0,
+        "verificationBasis": "RECORDED_PROCESS_EXITED",
+        "profilePreserved": true,
+        "replacementLaunched": false
+      }
+    }
+  ],
+  "connection": {
+    "ok": true,
+    "mode": "full",
+    "ownerTrustActive": true,
+    "stopActive": false,
+    "diagnostics": {
+      "state": "observed",
+      "source": "fixed_first_party_lifecycle_fields",
+      "status": {
+        "state": "connected",
+        "failures": 0,
+        "processId": 74529,
+        "telemetry": {
+          "failedWrites": 0
+        },
+        "updatedAt": "2026-11-02T11:53:17.720Z",
+        "ageSeconds": 0,
+        "activeCommands": 0,
+        "matchesCurrentProcess": true
+      },
+      "supervisor": {
+        "state": "absent",
+        "events": [],
+        "malformedRows": 0,
+        "historyLimited": false
+      },
+      "interpretation": "Historical records are evidence, not proof of the current process cause. A stale or unreadable telemetry file alone does not establish that the connected agent is offline.",
+      "lastWorkerFailure": {
+        "state": "absent"
+      }
+    }
+  },
+  "limits": {
+    "nativeOsRecoveryCauseEstablished": false,
+    "publicNotarizedInstallerQualified": false,
+    "entitlementOrTccChanges": false,
+    "otherBrowsersLiveTested": false,
+    "windowsReleaseInstalled": false,
+    "remainingBroadWindowsFailures": 5,
+    "applicationContinuity": "Original Chrome lifetime unchanged; rollout stops its old agent-owned payroll server with owner exception. Final listener inventory found only normal system listeners and the new agent; no other application/server interruption was observed."
+  },
+  "staleSessionFreshStatuses": [
+    {
+      "pages": [],
+      "runId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "state": "closed",
+      "pageId": "5A24C3B32B1B990D1479D275860D24AA",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "cost-chat-20261024",
+      "sessionId": "3bbb92eb-25bb-4141-a9c2-10660cc696b2",
+      "controller": "human",
+      "leaseEpoch": 31,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 43,
+      "viewportGeneration": 23,
+      "requestId": "82ccccf9-22c7-49ef-8b28-332a747328ba",
+      "requestState": "completed"
+    },
+    {
+      "pages": [],
+      "runId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+      "state": "closed",
+      "pageId": "19C05FDEADB13B036A7A1D8DD79F457A",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "vercel-admin-chat-20261028",
+      "sessionId": "62f1b852-a8c6-4c40-be4c-666c679c867f",
+      "controller": "agent",
+      "leaseEpoch": 13,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 15,
+      "viewportGeneration": 12,
+      "requestId": "c0f0a1f0-808c-4be5-b429-ca27407e7b1e",
+      "requestState": "completed"
+    },
+    {
+      "pages": [],
+      "runId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "state": "closed",
+      "pageId": "0CB81A15C4A39A5D37B319EB42B9CA0A",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "pc-supabase-crecy-audit-20261026",
+      "sessionId": "9b84b742-515b-4d30-ac4d-8502ad43077f",
+      "controller": "agent",
+      "leaseEpoch": 24,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 35,
+      "viewportGeneration": 23,
+      "requestId": "f472d025-cca9-464e-94aa-647f265a771c",
+      "requestState": "completed"
+    },
+    {
+      "pages": [],
+      "runId": "cc7e50ac-5e9e-49b1-9837-fd855ce615ae",
+      "state": "closed",
+      "pageId": "FF60833A7AAD3F2A3D31C8FF10141511",
+      "artifacts": [],
+      "execution": "local",
+      "profileId": "remote-jobs-20261101-novideo",
+      "sessionId": "cc7e50ac-5e9e-49b1-9837-fd855ce615ae",
+      "controller": "agent",
+      "leaseEpoch": 6,
+      "capabilities": {
+        "uploads": true,
+        "semantic": true,
+        "downloads": true,
+        "navigation": true,
+        "localViewer": true,
+        "wholeDesktop": false,
+        "cloudRecovery": false,
+        "localRecovery": true,
+        "mainFrameOnly": true,
+        "viewportCapture": true
+      },
+      "pagesTruncated": false,
+      "documentGeneration": 13,
+      "viewportGeneration": 9,
+      "requestId": "e5262639-1300-4ee2-84ee-15066be95736",
+      "requestState": "completed"
+    }
+  ],
+  "applicationSourceFreeze": {
+    "files": 215,
+    "drift": 0
+  }
+}

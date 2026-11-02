@@ -212,6 +212,14 @@ Chromium blocker. These checks changed no installed helper, permission or browse
 
 ## Delivery evidence
 
+On November 2 a fresh authenticated fleet-status read returned HTTP 404.
+Vercel alias inspection showed production deployment
+`dpl_AVjYrnTymJ3enX2Ag1fQnri7ukUX` at merged main source `acd9fe4` (PR85).
+That branch did not contain the unmerged shared release service or its immutable
+fleet assets. The integration now preserves both latest main and the staged
+fleet branch before cloud restoration. Deployment and restored API/artifact
+readback remain separate from the source merge and native agent acceptance.
+
 The preceding sequence-5 release is independently observed active on the other
 Windows 11 computer and the Linux browser worker. Windows deferred while an inert
 owned command ran, then changed both runtime and supervisor after that command's

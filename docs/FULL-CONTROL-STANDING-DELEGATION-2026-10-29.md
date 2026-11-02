@@ -2,13 +2,14 @@
 
 ## Status and source boundary
 
-**Source qualified on Mac and Windows; installed acceptance remains open.** This source report is not an installation receipt.
+**Installed and live-verified on the Mac.** The qualified runtime source is `d1cbc14a6e406b89dd1461590e91ba0f7a910ee5`. Windows qualification is recorded separately and does not claim a Windows runtime update.
 
 - Original request: “I want you to remove the authorization layer so that agents can fully carry out tasks.”
 - Subsequent scope: investigate the other internal blockers, including actual Supabase inspection, rather than fixing only one error message.
 - Isolated branch: `fix/full-control-authorization-20261029`.
 - Base: `f64df466b4961e5940b128533e28c7def395e397`.
-- Observed installed Mac source: `72479b0ece43cf2a8a63e100e8862df1315aa0f2`, with Full Control and local owner consent already active. Candidate installation is pending.
+- Previous Mac source: `72479b0ece43cf2a8a63e100e8862df1315aa0f2`, with Full Control and local owner consent already active.
+- Installed Mac source: `d1cbc14a6e406b89dd1461590e91ba0f7a910ee5`; immutable staging, isolated preflight and rollback-capable activation all completed. The active connected worker reports that exact source.
 - Final source inventory: **26** files. Final module/syntax inventory: **515 JavaScript modules; pinned dependencies**.
 
 Existing worktrees, installed owner preferences, and unrelated repairs were preserved. Source qualification, Git publication, native builds, installation, and live tool acceptance are separate evidence.
@@ -82,4 +83,20 @@ The Mac module check passed for all 515 JavaScript modules with exactly pinned d
 
 Evidence: [qualification.json](evidence/2026-10-29/owner-full-delegation/qualification.json), [complete Mac output](evidence/2026-10-29/owner-full-delegation/mac-final-suite.txt), [Windows focused output](evidence/2026-10-29/owner-full-delegation/windows-focused-suite.txt), and [original regressions](evidence/2026-10-29/owner-full-delegation/original-regressions.json).
 
-Run roadmap validation before committing. Use immutable staging, isolated preflight, and rollback-capable activation; retain existing Full consent and the already granted Accessibility helper identity. Record installed source, health, ordinary command execution and actual Supabase inspection separately after activation. No live cloud mutation, account credential extraction or Windows installation is claimed at this source checkpoint.
+The roadmap validator passed before the source commit. The supported staging and preflight checks passed, and activation reached its verified journal phase with the exact Mac cloud connection and existing Full consent preserved.
+
+## Installed acceptance
+
+The [installed acceptance receipt](evidence/2026-10-29/owner-full-delegation/installed-acceptance.json) records the active source, preflight, rollout journal and actual tool outcomes:
+
+- The formerly rejected `supabase db --help` completed with exit code 0 and returned the database command help.
+- `/usr/bin/printf`, outside the old configured executable list, executed and returned the expected marker with exit code 0. Live policy reports the derived unlisted-executable permission as true.
+- Native inspection returned 138 Supabase sign-in elements, including the masked field and Show password control, with values omitted. Verification reported no human challenge and no automation pause.
+- Continue with GitHub reused the existing signed-in session, without new credentials or a consent prompt, and reached the authenticated Organizations dashboard.
+- A subsequent organization Projects page returned 256 elements and four project cards, again through the installed native inspection path.
+
+One initial native focus query timed out. Independent foreground and PID/lifetime observations confirmed the correct target, so the mutation was not repeated. OAuth added a `method=github` query parameter; a stale-URL verification request was rejected, fresh tab discovery recovered the exact URL, and verification then succeeded. These transient observations are retained in the receipt rather than hidden.
+
+No account credentials or raw browser snapshots were committed. No cloud resources were changed. Windows 11 remains source/native-process qualified, and the Windows 10 device under separate repair was untouched. Existing Stop, privacy, revocation and explicit narrower owner choices remain effective. This evidence does not promise that external service authentication, paused projects, account permissions or network failures can never interrupt future work.
+
+This documentary follow-up records installation of the qualified source commit above; it does not change runtime source or require a second installation.

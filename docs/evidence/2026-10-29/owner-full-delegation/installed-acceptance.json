@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-29T17:56:00.111Z",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+  "baseInstalledSource": "72479b0ece43cf2a8a63e100e8862df1315aa0f2",
+  "release": {
+    "ok": true,
+    "phase": "staged",
+    "releaseRoot": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "treeDigest": "8908809b12a6ed9a19c4fa7a68a6c99bf80ed6ddb12f3709c843571e4d64f867",
+    "createdAt": "2026-10-29T17:51:44.738Z",
+    "fileCount": 1968,
+    "serviceChanged": false,
+    "ownerEnabled": false
+  },
+  "preflight": {
+    "schemaVersion": 1,
+    "at": "2026-10-29T17:52:00.111Z",
+    "ok": true,
+    "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "checks": {
+      "releaseIntegrity": true,
+      "existingJournalCompatible": true,
+      "isolatedRuntimeHealthy": true,
+      "disposableFilesystem": true,
+      "nodeExecution": true,
+      "unenrolledShellDenied": true,
+      "localControlBuilt": true,
+      "restrictedByDefault": true
+    },
+    "localControlStatus": {
+      "enabled": false,
+      "mode": "restricted",
+      "reasonCode": "LOCAL_CONTROL_NOT_SELECTED"
+    },
+    "liveServiceChanged": false,
+    "realCloudOperations": 0
+  },
+  "rollout": {
+    "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "at": "2026-10-29T17:52:15.701Z",
+    "phase": "verified",
+    "result": {
+      "ok": true,
+      "mode": "full",
+      "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+      "ownerTrustActive": true,
+      "cloudConnection": {
+        "configured": true,
+        "verified": true,
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+      },
+      "desktopShortcut": "updated",
+      "legacyShortcut": "already_absent"
+    },
+    "history": [
+      {
+        "at": "2026-10-29T17:52:11.030Z",
+        "phase": "applying"
+      },
+      {
+        "at": "2026-10-29T17:52:15.701Z",
+        "phase": "verified",
+        "result": {
+          "ok": true,
+          "mode": "full",
+          "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+          "ownerTrustActive": true,
+          "cloudConnection": {
+            "configured": true,
+            "verified": true,
+            "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5"
+          },
+          "desktopShortcut": "updated",
+          "legacyShortcut": "already_absent"
+        }
+      }
+    ]
+  },
+  "activeRuntime": {
+    "processId": 80162,
+    "mode": "full",
+    "configuredMode": "developer",
+    "ownerTrustActive": true,
+    "authorizationBasis": "local_user_consent",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "allowUnlistedExecutables": true,
+    "killSwitchActive": false,
+    "safetyHoldActive": false,
+    "connectionState": "connected",
+    "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "healthRequestId": "c5fdab5d-0d06-472b-a927-7cab0894774a"
+  },
+  "acceptance": {
+    "supabaseCli": {
+      "command": [
+        "supabase",
+        "db",
+        "--help"
+      ],
+      "exitCode": 0,
+      "observedDescription": "Manage Postgres databases.",
+      "requestId": "4b6eba13-1931-4035-96a9-fd01c964d70e",
+      "priorFailure": "AUTHORIZATION_REQUIRED"
+    },
+    "unlistedExecutable": {
+      "command": [
+        "/usr/bin/printf",
+        "PC_FULL_REMOTE_EXECUTION_OK\\n"
+      ],
+      "exitCode": 0,
+      "stdout": "PC_FULL_REMOTE_EXECUTION_OK",
+      "requestId": "2e8db924-76f3-4e4f-90d0-9f8945195214"
+    },
+    "nativeLoginInspection": {
+      "ok": true,
+      "processId": 946,
+      "elementCount": 138,
+      "truncated": false,
+      "includeValues": false,
+      "ordinaryVisibilityControlObserved": true,
+      "secureFieldObserved": true,
+      "requestId": "6447052a-0291-4725-8a66-2b082af7d6ac",
+      "priorFailure": "SENSITIVE_UI_BLOCKED"
+    },
+    "loginVerification": {
+      "browser": "Google Chrome",
+      "complete": true,
+      "detected": false,
+      "processId": 946,
+      "processStart": "1793223974.811706",
+      "humanRequired": false,
+      "automationPaused": false,
+      "requestId": "54ffcc8e-8b92-4829-9b45-fccdb6706ae5",
+      "requestState": "completed"
+    },
+    "existingGithubSession": {
+      "action": "Continue with GitHub",
+      "requestId": "21491b67-b09a-485b-a696-5be388fba354",
+      "signedInDashboardObserved": true,
+      "newCredentialEntry": false,
+      "additionalConsentPromptObserved": false,
+      "organizationCardsObserved": 3,
+      "organizationSnapshotRequestId": "9990bc7a-a698-4dd6-96fa-2261a6a0feac"
+    },
+    "dashboardVerification": {
+      "browser": "Google Chrome",
+      "complete": true,
+      "detected": false,
+      "processId": 946,
+      "processStart": "1793223974.811706",
+      "humanRequired": false,
+      "automationPaused": false,
+      "requestId": "7da8bd04-e41c-4374-8efc-eb3293266e07",
+      "requestState": "completed"
+    },
+    "projectPageInspection": {
+      "ok": true,
+      "processId": 946,
+      "elementCount": 256,
+      "truncated": false,
+      "projectCardsObserved": 4,
+      "includeValues": false,
+      "requestId": "fadb981b-e877-43cf-a8b0-89dbb5b62513"
+    },
+    "recoveredObservations": [
+      {
+        "code": "BROWSER_COMMAND_TIMEOUT",
+        "operation": "ui.focus_app",
+        "resolution": "Independent ui.frontmost and exact PID/lifetime tab discovery confirmed the intended Chrome process and Supabase window; focus was not repeated."
+      },
+      {
+        "code": "BROWSER_TAB_STALE",
+        "operation": "browser.verification_status",
+        "resolution": "OAuth added a method=github query parameter. Fresh exact tab discovery supplied the full URL; verification then completed without a human-verification hold."
+      }
+    ]
+  },
+  "ownerSettingsChanged": false,
+  "windowsRuntimeUpdated": false,
+  "windows10RepairDeviceTouched": false,
+  "cloudResourceWrites": 0,
+  "limits": [
+    "Live verification covers the Mac; Windows shared/native process qualification is recorded separately.",
+    "This is not a guarantee against external service sign-in, project state, account permissions, network failures or explicit owner restrictions.",
+    "Raw browser snapshots, organization identifiers and unrelated tab details are omitted from this repository evidence."
+  ]
+}

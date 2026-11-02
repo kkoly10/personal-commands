@@ -1,0 +1,76 @@
+{
+  "scope": "Shared handler effective-policy propagation; no new owner grants or policy-engine bypass",
+  "branch": "fix/effective-policy-propagation-20261101",
+  "baseCommit": "51251b0",
+  "sourceWorktreePreserved": "/Users/komlankouhikocrecyolympe/Documents/PC-Full-Control-Authorization-20261029",
+  "runtimeFiles": [
+    "agent/src/search-manager.mjs",
+    "agent/src/tools/filesystem.mjs",
+    "agent/src/tools/git.mjs",
+    "agent/src/tools/process.mjs",
+    "agent/src/tools/shell.mjs",
+    "agent/src/tools/terminal.mjs"
+  ],
+  "initialRegression": {
+    "requestId": "5b95cc16-a2ec-412e-9b74-fb8e3da06cf6",
+    "tests": 10,
+    "passed": 2,
+    "failed": 8,
+    "skipped": 0,
+    "cause": "Handlers used startup policy instead of the supplied private runtime policy; both valid operations and narrower-scope rejection were reproduced."
+  },
+  "correctedFocusedRegression": {
+    "requestId": "7009d2c1-0319-4a0f-a0b0-e334a7298c1d",
+    "tests": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0
+  },
+  "firstFullRun": {
+    "requestId": "70ce16a9-cedb-4de0-88ac-81e3889843fc",
+    "tests": 1513,
+    "passed": 1293,
+    "failed": 1,
+    "skipped": 219,
+    "failure": "ERR_MODULE_NOT_FOUND: zod absent from the new checkout's cloud/connection dependencies",
+    "correction": "Copied existing cloud test dependencies only after verifying identical package-lock.json; no runtime source or test assertions changed."
+  },
+  "failedSelectionRetest": {
+    "requestId": "831424ec-f603-4f0f-9ccc-c4a178b6f7d6",
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "staticCheck": {
+    "modules": 516,
+    "passed": true,
+    "dependenciesExactlyPinned": true
+  },
+  "nativeComposition": {
+    "sourceFilesMatched": 26,
+    "nativeBuildVerified": true,
+    "controlBuildVerified": true,
+    "ocrBuildVerified": true
+  },
+  "roadmapIntegrityPassed": true,
+  "fullFinalOutput": "mac-full-regression.txt",
+  "deployment": {
+    "installedAtInspection": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+    "activation": "not_performed",
+    "reason": "Existing payroll preview and another managed interactive shell are running; do not terminate unrelated owner work to install this patch.",
+    "windowsInstalled": false,
+    "cloudChanged": false,
+    "browserVerificationChanged": false,
+    "ownerPermissionsChanged": false
+  },
+  "finalFullRegression": {
+    "tests": 1514,
+    "passed": 1295,
+    "failed": 0,
+    "skipped": 219,
+    "cancelled": 0,
+    "requestId": "3ac35258-1574-4a58-a6e3-249964fa5d31",
+    "sha256": "b6c4e394f1d132cf9cda388a2d9f382e06db45b0b8e919c9084ae5869941c6b1"
+  }
+}

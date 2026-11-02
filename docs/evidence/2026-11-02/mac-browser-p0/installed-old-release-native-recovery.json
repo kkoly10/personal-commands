@@ -1,0 +1,125 @@
+{
+  "installedSource": "2fdeeb454bf7c3ba9bab8905ce40e289e8ed7fc7",
+  "candidateInstalled": false,
+  "observations": {
+    "browser.list_tabs": {
+      "tabs": [
+        {
+          "url": "https://gemini.google.com/app",
+          "tabId": "1118042684",
+          "title": "Google Gemini",
+          "tabIndex": 1,
+          "windowId": "1118042683",
+          "processId": 58832,
+          "windowIndex": 1,
+          "processStart": "1793448103.932256",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+        },
+        {
+          "url": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+          "tabId": "1118042719",
+          "title": "Connecting GitHub Repositories to Gemini - Google Gemini",
+          "tabIndex": 2,
+          "windowId": "1118042683",
+          "processId": 58832,
+          "windowIndex": 1,
+          "processStart": "1793448103.932256",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+        }
+      ],
+      "count": 2,
+      "offset": 0,
+      "browser": "Google Chrome",
+      "complete": true,
+      "instances": [
+        {
+          "app": "Google Chrome",
+          "active": true,
+          "hidden": false,
+          "status": "observed",
+          "bundleId": "com.google.Chrome",
+          "complete": true,
+          "processId": 58832,
+          "totalTabs": 2,
+          "bundlePath": "/Applications/Google Chrome.app",
+          "terminated": false,
+          "processStart": "1793448103.932256",
+          "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+        }
+      ],
+      "totalTabs": 2,
+      "truncated": false,
+      "nextOffset": null,
+      "totalBasis": "OBSERVED_INSTANCES_ONLY",
+      "availableTabs": 2,
+      "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+      "moreAvailable": false,
+      "snapshotSha256": "2fb3ef1cc795f656fd7f1fd9633effb6676e244b33662bcf71db7e96516824da",
+      "processIdentityComplete": true,
+      "snapshotContinuityVerified": true,
+      "requestId": "78836475-dd8c-4cba-a918-68ac987ff529",
+      "requestState": "completed"
+    },
+    "browser.front_url": {
+      "url": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+      "tabId": "1118042719",
+      "title": "Connecting GitHub Repositories to Gemini - Google Gemini",
+      "browser": "Google Chrome",
+      "instance": {
+        "app": "Google Chrome",
+        "active": true,
+        "hidden": false,
+        "bundleId": "com.google.Chrome",
+        "processId": 58832,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1793448103.932256",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      "tabIndex": 2,
+      "windowId": "1118042683",
+      "activeUrl": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+      "processId": 58832,
+      "activeTabId": "1118042719",
+      "windowIndex": 1,
+      "processStart": "1793448103.932256",
+      "effectOutcome": "not_started",
+      "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+      "targetIdentityBound": true,
+      "requestId": "e12c6bfe-08f0-4f11-a48e-e26217738ed6",
+      "requestState": "completed"
+    },
+    "browser.front_title": {
+      "url": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+      "tabId": "1118042719",
+      "title": "Connecting GitHub Repositories to Gemini - Google Gemini",
+      "browser": "Google Chrome",
+      "instance": {
+        "app": "Google Chrome",
+        "active": true,
+        "hidden": false,
+        "bundleId": "com.google.Chrome",
+        "processId": 58832,
+        "bundlePath": "/Applications/Google Chrome.app",
+        "terminated": false,
+        "processStart": "1793448103.932256",
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+      },
+      "tabIndex": 2,
+      "windowId": "1118042683",
+      "activeUrl": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+      "processId": 58832,
+      "activeTabId": "1118042719",
+      "windowIndex": 1,
+      "processStart": "1793448103.932256",
+      "effectOutcome": "not_started",
+      "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+      "targetIdentityBound": true,
+      "requestId": "0ae1507e-7fdd-4041-856c-398210679e44",
+      "requestState": "completed"
+    }
+  }
+}

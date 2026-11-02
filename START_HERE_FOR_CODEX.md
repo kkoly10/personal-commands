@@ -1,3 +1,8 @@
+# Current core policy — read before implementing any Personal Commands authorization
+
+**Mandatory design invariant:** [README.md — Core operating contract: Full Control means full task authority](README.md). This overrides historical proposals below to add developer, administrator, tool, target-category, destructive-action, or cloud-side per-task approval gates. Do not invent software blockers or interpret a missing capability as missing consent. Verified owner Full Control is standing task authorization across Mac and Windows; the cloud simply relays the selected device's requests. Implement missing native capabilities and enrolled Windows administrator execution instead of creating exceptions. Preserve genuine owner Stop/Restricted/Private Human, authentication, OS elevation, sensitive data protection, audit and exact-effect verification. A source change is not a deployed release.
+
+---
 # Primary direction — read before all historical checkpoints
 
 > **Personal Commands is the endpoint/control-plane substrate for Kocre IT's human-supervised, AI-native MSP.** Read [docs/AI-NATIVE-MSP-PRIMARY-VISION.md](docs/AI-NATIVE-MSP-PRIMARY-VISION.md) before choosing work.
