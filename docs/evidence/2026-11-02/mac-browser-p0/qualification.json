@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCOPE-078",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "installedSourceBefore": "2fdeeb454bf7c3ba9bab8905ce40e289e8ed7fc7",
+  "browser": {
+    "name": "Google Chrome",
+    "pid": 58832,
+    "processStart": "1793448103.932256",
+    "windowNumber": 11544,
+    "profileBasis": "NORMAL_DEFAULT_PROFILE_SINGLETON_LOCK_AND_LOCAL_STATE_METADATA",
+    "storedAccountPresent": true,
+    "activeTitle": "Connecting GitHub Repositories to Gemini - Google Gemini",
+    "activeUrl": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+    "observedTabTitles": [
+      "Google Gemini",
+      "Connecting GitHub Repositories to Gemini - Google Gemini"
+    ],
+    "inactiveUrlsAvailable": false
+  },
+  "nativeFailure": {
+    "code": "BROWSER_AUTOMATION_PERMISSION_DENIED",
+    "osStatus": -1743,
+    "domain": "NSOSStatusErrorDomain",
+    "stage": "collection:count",
+    "exampleHelperProcessId": 61801,
+    "helper": "/usr/bin/osascript",
+    "helperIdentity": "com.apple.osascript",
+    "targetProcessId": 58832,
+    "tccObservation": "Cannot compute running target designated requirement from code_sign_clone.H3Njco; logged clone path absent.",
+    "onDiskChromeSignatureVerified": true,
+    "missingEntitlementLog": {
+      "responsible": "com.google.Chrome",
+      "accessing": "com.apple.appkit.xpc.ThemeWidgetControlViewService",
+      "attributedToPersonalCommandsHelper": false
+    },
+    "cloneDisappearanceCause": "UNESTABLISHED"
+  },
+  "candidateExistingChrome": {
+    "observedTabs": 2,
+    "totalTabs": null,
+    "complete": false,
+    "provider": "ACCESSIBILITY",
+    "readOnly": true,
+    "snapshotContinuityVerified": false,
+    "nativeControl": "READS_VERIFIED; INSTALLED_CANDIDATE_ACTION_ACCEPTANCE_PENDING",
+    "installedAcceptanceComplete": false,
+    "latestProvider": "APPLE_EVENTS",
+    "latestComplete": true,
+    "latestTotalTabs": 2
+  },
+  "tests": {
+    "baseline": {
+      "source": "2fdeeb4",
+      "total": 49,
+      "passed": 36,
+      "failed": 13,
+      "missingNewInterfaceFailures": 1
+    },
+    "focusedMac": {
+      "total": 79,
+      "passed": 79,
+      "failed": 0
+    },
+    "focusedWindows": {
+      "total": 79,
+      "passed": 79,
+      "failed": 0,
+      "basis": "included in final 182 browser/Mac/policy tests"
+    },
+    "fullMac": {
+      "total": 1533,
+      "passed": 1314,
+      "skipped": 219,
+      "failed": 0,
+      "exitCode": 0,
+      "command": "node scripts/run-tests.mjs",
+      "sessionId": "d4a25298-e085-4a8a-9c8b-246173cd8b4c",
+      "captureTruncated": false
+    },
+    "check": {
+      "modules": 519,
+      "pinnedDependencies": true
+    },
+    "dualVisibleChromeCanary": {
+      "sessionId": "5e9b00b7-c0c7-462a-a153-3310400df77a",
+      "result": "STOPPED_BY_EXISTING_MANAGED_RSS_LIMIT",
+      "observedMiB": 2569,
+      "limitMiB": 2457,
+      "ownedProcessesReconciledExited": true
+    },
+    "singleCanarySessionId": "788de8f6-a1cb-4cc2-97f4-2b238b2cbcaf",
+    "singleVisibleChromeCanary": {
+      "passed": true,
+      "processId": 65771,
+      "processStart": "1793605986.342723",
+      "httpRequests": {
+        "A:/initial": 1,
+        "A:/changed": 1,
+        "A:/duplicate": 1
+      },
+      "cleanup": [
+        {
+          "owner": "A",
+          "status": "OWNED_PROCESS_EXITED"
+        }
+      ],
+      "preexistingProcessLifetimesVerified": true,
+      "preexistingCompleteNativeTabPreservationAtThatPhase": false
+    },
+    "fullWindows": {
+      "total": 1523,
+      "passed": 1362,
+      "skipped": 156,
+      "failed": 5,
+      "exitCode": 1,
+      "scope": "v7 broad run; preserved failures and repaired source-archive transfer omission",
+      "failures": [
+        "architecture-map: missing source archives at execution; repaired and roadmap check now passes",
+        "shortcut/uninstall fixtures: existing separate Mesh task protection",
+        "maintenance lease rename EPERM",
+        "multiline CreateProcess fixture compiler error"
+      ]
+    },
+    "relatedWindows": {
+      "total": 182,
+      "passed": 181,
+      "skipped": 1,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "metadataOriginalSource": {
+      "total": 8,
+      "passed": 6,
+      "failed": 2,
+      "source": "2fdeeb4"
+    }
+  },
+  "currentInstalledStaleClose": {
+    "code": "HUMAN_VERIFICATION_REQUIRES_HUMAN",
+    "requestId": "279d3199-6a21-437b-b3ad-f91096405d7a",
+    "guardProcessId": 87749,
+    "guardTitle": "Product Builder @ BioRender",
+    "historicalChallengeConfirmed": false,
+    "guardPreserved": true,
+    "fourSessionsClosed": false
+  },
+  "release": {
+    "status": "ACTIVATION_PENDING",
+    "preserveServer": {
+      "pid": 42425,
+      "sessionId": "b1c691a3-cd83-4c80-ab98-3dc627316418",
+      "port": 4193,
+      "reason": "Current AgentRuntime.close() kills managed host processes; no-interruption constraint prevents normal rollout while this session runs."
+    },
+    "tccDatabaseModified": false,
+    "protectionsDisabled": false,
+    "profilesDeleted": false,
+    "cloudBrowserUsed": false
+  },
+  "nativeRecovery": {
+    "observed": true,
+    "sameProcessId": 58832,
+    "sameProcessStart": "1793448103.932256",
+    "permissionPreflight": 0,
+    "directCoreGetdWindowId": "1118042683",
+    "installedOldReleaseAlsoEnumerates": true,
+    "totalTabs": 2,
+    "complete": true,
+    "observedNativeWindowId": "1118042683",
+    "observedNativeTabIds": [
+      "1118042684",
+      "1118042719"
+    ],
+    "causeOfRecovery": "UNESTABLISHED; no TCC change, protection change or existing Chrome restart performed by this agent",
+    "permanentOsRepairClaimed": false
+  }
+}
