@@ -10,6 +10,7 @@ import {AgentRuntime} from '../src/runtime.mjs';
 import {DeviceAuthority} from '../src/device-authority.mjs';
 import {DeviceWorker} from '../src/devices/worker.mjs';
 import {RuntimeBridge,currentRuntimeChild,runtimeChildEnvironment} from '../src/devices/runtime-bridge.mjs';
+import {UpdatingCloudCompanion} from '../src/companion/updating-connection.mjs';
 import {tempConfig} from './helpers.mjs';
 
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -18,16 +19,23 @@ const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});retur
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const metadata=(id=randomUUID(),deadline=Date.now()+30000)=>({clientId:'hub-'+principal,deviceJob:{requestId:id,deadline,principal}});
 
+test('production companion selects bounded readiness budget independently of ordinary control and process-exit watchdogs',()=>{
+ const stateDir=path.resolve('owned-no-start-fixture'),config={stateDir,killSwitchFile:path.join(stateDir,'KILL_SWITCH')},connection={deviceId:randomUUID(),token:deviceToken};
+ const companion=new UpdatingCloudCompanion({config,connection,stateDir:path.join(stateDir,'transport'),releaseTrust:{keys:new Map(),accountId:'owned-fixture',channel:'owner-development'}});
+ assert.equal(companion.bridge.controlTimeoutMs,10000);assert.equal(companion.bridge.readinessTimeoutMs,30000);
+ for(const readinessTimeoutMs of[0,-1,1.5,60001,Infinity,'30000'])assert.throws(()=>new RuntimeBridge({config,deviceToken,stateDir,verifyRelease:async()=>{},readinessTimeoutMs}),{code:'RUNTIME_BRIDGE_CONFIGURATION_INVALID'});
+});
+
 test('preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables',()=>{
   const env=runtimeChildEnvironment({Path:'fixture-path',HOME:'fixture-home',SystemRoot:'fixture-system',TEMP:'fixture-temp',OPENAI_API_KEY:'private-provider',DATABASE_URL:'private-database',RELEASE_SIGNER_KEY:'private-signer',NODE_OPTIONS:'--require private-module',NODE_PATH:'private-loader',SSH_AUTH_SOCK:'private-agent'});
   assert.deepEqual(env,{Path:'fixture-path',HOME:'fixture-home',SystemRoot:'fixture-system',TEMP:'fixture-temp'});
 });
 
-async function fixture(t,{spawnChild,config:overrides={}}={}){
+async function fixture(t,{spawnChild,config:overrides={},bridgeOptions={}}={}){
   const config=await tempConfig(overrides),children=[];
   const launch=(...args)=>{const child=(spawnChild??fork)(...args);children.push(child);return child;};
   const verifyRelease=async input=>{assert.equal(input,'isolated-reviewed-fixture');return {childPath:currentRuntimeChild,releaseDigest:digest(await fs.readFile(currentRuntimeChild))};};
-  const bridge=await new RuntimeBridge({config,deviceToken,stateDir:path.join(config.__root,'dispatch-intents'),verifyRelease,spawnChild:launch}).init();
+  const bridge=await new RuntimeBridge({config,deviceToken,stateDir:path.join(config.__root,'dispatch-intents'),verifyRelease,spawnChild:launch,...bridgeOptions}).init();
   const stages=[];
   const stage=async()=>{const handle=await bridge.stageVerifiedRelease('isolated-reviewed-fixture');stages.push(handle);return handle;};
   t.after(async()=>{
@@ -66,6 +74,24 @@ test('candidate preflight touches no runtime profile; real DeviceWorker keeps on
   assert.equal(intents.length,2);assert.ok(intents.every(text=>JSON.parse(text).state==='completed'));
   assert.ok(!intents.join('').includes('private-payload'));assert.ok(!intents.join('').includes('original-job'));assert.ok(!intents.join('').includes(target));assert.ok(!intents.join('').includes(deviceToken));
   assert.equal((await bridge.retire()).decision,'retired');
+});
+
+test('real IPC readiness can exceed the general control budget across enable, metadata, replacement and final retirement',async t=>{
+ const seen=[],spawnChild=(...args)=>{const child=fork(...args),send=child.send.bind(child);child.send=(message,...rest)=>{if(['enable','metadata','quiesce','retire'].includes(message.type)){seen.push(message.type);setTimeout(()=>send(message,...rest),2400);return true;}return send(message,...rest);};return child;};
+ const {bridge,stage,config}=await fixture(t,{spawnChild,bridgeOptions:{controlTimeoutMs:2000,readinessTimeoutMs:8000}});
+ assert.equal(bridge.controlTimeoutMs,2000);assert.equal(bridge.readinessTimeoutMs,8000);await bridge.activateVerifiedRelease(await stage());const old=bridge.childPid,requestId=randomUUID(),target=path.join(config.__root,'readiness-budget-effect.txt');
+ await bridge.call('filesystem.write',{path:target,content:'exactly-once',operationId:'readiness-budget-original-effect'},metadata(requestId));
+ await bridge.refreshActiveRuntimeMetadata();assert.equal((await bridge.activateVerifiedRelease(await stage())).decision,'activated');assert.notEqual(bridge.childPid,old);
+ await assert.rejects(bridge.call('filesystem.write',{path:target,content:'replay'},metadata(requestId)),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});assert.equal(await fs.readFile(target,'utf8'),'exactly-once');assert.equal((await bridge.retire()).decision,'retired');
+ assert(seen.filter(x=>x==='enable').length>=2);assert(seen.includes('metadata'));assert.equal(seen.filter(x=>x==='quiesce').length,2);assert.equal(seen.filter(x=>x==='retire').length,2);
+});
+
+test('short explicit readiness timeout resumes the live IPC child without early retirement or replay',async t=>{
+ let delay=false;const spawnChild=(...args)=>{const child=fork(...args),send=child.send.bind(child);child.send=(message,...rest)=>{if(delay&&message.type==='quiesce'){setTimeout(()=>send(message,...rest),1500);return true;}return send(message,...rest);};return child;};
+ const {bridge,stage,config}=await fixture(t,{spawnChild,bridgeOptions:{controlTimeoutMs:2000,readinessTimeoutMs:500}});await bridge.activateVerifiedRelease(await stage());const pid=bridge.childPid,target=path.join(config.__root,'readiness-timeout-effect.txt'),requestId=randomUUID();
+ await bridge.call('filesystem.write',{path:target,content:'preserved',operationId:'readiness-timeout-original-effect'},metadata(requestId));const candidate=await stage();delay=true;
+ await assert.rejects(bridge.activateVerifiedRelease(candidate),{code:'RUNTIME_CHILD_OUTCOME_UNKNOWN'});assert.equal(bridge.childPid,pid);assert.equal(bridge.unavailable,false);await pause(1700);assert.equal(bridge.childPid,pid);
+ await assert.rejects(bridge.call('filesystem.write',{path:target,content:'replay'},metadata(requestId)),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});assert.equal(await fs.readFile(target,'utf8'),'preserved');delay=false;assert.equal((await bridge.retire()).decision,'retired');
 });
 
 test('actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID',async t=>{

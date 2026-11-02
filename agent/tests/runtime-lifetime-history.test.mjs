@@ -1,14 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
-import {fork} from 'node:child_process';
+import {fork,spawn} from 'node:child_process';
 import {randomUUID,createHash} from 'node:crypto';
 import {AgentRuntime} from '../src/runtime.mjs';
 import {RuntimeBridge,currentRuntimeChild} from '../src/devices/runtime-bridge.mjs';
 import {DeviceWorker} from '../src/devices/worker.mjs';
 import {readIdempotencyHistory,idempotencyBlocksUpdate,taskBlocksUpdate,runtimeUpdateReadiness,terminalAppExecutionUnconfirmed} from '../src/updates/runtime-readiness.mjs';
 import {tempConfig} from './helpers.mjs';
+import {jsonStable} from '../src/utils.mjs';
 
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -64,9 +66,10 @@ test('protected completion observer is bound and observational; local completed 
 });
 
 test('real child replacement preserves failed effect and terminal failed-task history while deferring an actual live process',{timeout:45000},async t=>{
- const config=await tempConfig({mode:'full'}),children=[],principal='a'.repeat(64),receipts=[];
+ const config=await tempConfig({mode:'full'}),children=[],principal='a'.repeat(64),receipts=[],cleanupGates=[],cleanupChildren=[];
+ if(process.platform!=='win32')await fs.chmod(config.stateDir,0o700);
  const bridge=await new RuntimeBridge({config,deviceToken:'owned-lifetime-fixture-token-123456',stateDir:path.join(config.__root,'dispatch-intents'),spawnChild:(...args)=>{const child=fork(...args);children.push(child);return child;},verifyRelease:async version=>({childPath:currentRuntimeChild,runtimeRoot:path.resolve('src'),releaseDigest:sha('lifetime-fixture-'+version),sourceCommit:String(version).repeat(40),treeDigest:sha('fixture-tree-'+version)})}).init();
- t.after(async()=>{bridge.controlWatcher?.close();for(const child of children)if(child.exitCode===null&&child.signalCode===null)child.kill();await Promise.all(children.map(child=>child.exitCode!==null||child.signalCode!==null?Promise.resolve():new Promise(resolve=>child.once('exit',resolve))));await fs.rm(config.__root,{recursive:true,force:true});});
+ t.after(async()=>{for(const file of cleanupGates){assert(path.dirname(file)===config.__root);await fs.writeFile(file,'owned fixture cleanup').catch(()=>{});}await sleep(100);for(const owned of cleanupChildren){if(owned.child.exitCode===null&&owned.child.signalCode===null){await Promise.race([owned.exited,sleep(2000)]);if(owned.child.exitCode===null&&owned.child.signalCode===null)owned.child.kill();}await owned.exited;}bridge.controlWatcher?.close();for(const child of children)if(child.exitCode===null&&child.signalCode===null)child.kill();await Promise.all(children.map(child=>child.exitCode!==null||child.signalCode!==null?Promise.resolve():new Promise(resolve=>child.once('exit',resolve))));assert(path.basename(config.__root).startsWith('komlan-agent-test-')&&path.dirname(config.__root)===await fs.realpath(os.tmpdir()));await fs.rm(config.__root,{recursive:true,force:true});});
  assert.equal((await bridge.activateVerifiedRelease(await bridge.stageVerifiedRelease(1))).decision,'activated');const firstPid=bridge.childPid;
  const worker=new DeviceWorker({config:{deviceId:randomUUID()},runtime:bridge,stateDir:config.__root,request:async(_c,_u,o)=>{receipts.push(o.body);return {};}}),session=worker.session;
  const run=async(id,tool,args)=>{await worker.execute({id,principal,deadline:Date.now()+30000,tool,args});return receipts.at(-1).result;};
@@ -77,13 +80,48 @@ test('real child replacement preserves failed effect and terminal failed-task hi
  assert.equal((await run('failed-task-before','task.run',task)).error.code,'TASK_STEP_FAILED');assert.equal(await fs.readFile(marker,'utf8'),'once');await assert.rejects(fs.stat(never),{code:'ENOENT'});
  const taskFiles=await fs.readdir(path.join(config.stateDir,'tasks')),taskFile=path.join(config.stateDir,'tasks',taskFiles[0]);const taskBeforeCancel=JSON.parse(await fs.readFile(taskFile));assert.equal(taskBeforeCancel.status,'uncertain');assert.equal(taskBeforeCancel.failure.reasonCode,'NONZERO_EXIT');assert.equal(taskBeforeCancel.failure.process.exitCode,7);
  const cancellation=await run('cancel-ended-task','task.cancel',{operationId:task.operationId});assert.equal(cancellation.status,'uncertain');assert.equal(cancellation.reasonCode,'TASK_CANCELLED');assert.deepEqual(cancellation.failure,taskBeforeCancel.failure);assert.deepEqual(cancellation.inFlight,taskBeforeCancel.inFlight);assert.equal(cancellation.completedSteps,taskBeforeCancel.completedSteps);const taskBytes=await fs.readFile(taskFile);
+ const frozenMarker=path.join(config.__root,'frozen-step-must-not-execute'),frozenTask={operationId:'legacy-frozen-task',steps:[{tool:'process.exec',args:{executable:process.execPath,args:['-e','require("fs").writeFileSync(process.argv[1],"unexpected",{flag:"wx"})',frozenMarker],cwd:config.__root}}]};
+ const frozenId=sha('hub-'+principal+'\0'+frozenTask.operationId),frozenFile=path.join(config.stateDir,'tasks',frozenId+'.json'),frozenBytes=Buffer.from(JSON.stringify({version:1,id:frozenId,fingerprint:sha(jsonStable(frozenTask.steps)),status:'uncertain',steps:1,completedSteps:0,createdAt:'2026-10-25T16:13:54.100Z',updatedAt:'2026-10-25T16:13:54.100Z',reasonCode:'TASK_RECONCILIATION_REQUIRED',inFlight:{index:0,tool:'process.exec',sideEffect:true,uncertainOutcome:true}}));
+ await fs.writeFile(frozenFile,frozenBytes,{mode:0o600});
+ // A modern timeout is also replay-fenced business uncertainty. Its retained
+ // running/timeout snapshot must not become a permanent update blocker after
+ // the current ProcessManager has independently observed the child exit.
+ const timeoutMarker=path.join(config.__root,'timeout-command-once'),timeoutTask={operationId:'modern-timeout-task',steps:[{tool:'process.exec',args:{executable:process.execPath,args:['-e','require("fs").writeFileSync(process.argv[1],"once",{flag:"wx"});setInterval(()=>{},100)',timeoutMarker],cwd:config.__root,timeoutMs:1500}}]};
+ assert.equal((await run('modern-timeout-before','task.run',timeoutTask)).error.code,'TASK_STEP_FAILED');
+ assert.equal(await fs.readFile(timeoutMarker,'utf8'),'once');
+ const timeoutFile=path.join(config.stateDir,'tasks',sha('hub-'+principal+'\0'+timeoutTask.operationId)+'.json'),timeoutBytes=await fs.readFile(timeoutFile),timeoutRecord=JSON.parse(timeoutBytes);
+ assert.equal(timeoutRecord.failure.reasonCode,'TIMED_OUT');assert.equal(timeoutRecord.inFlight.uncertainOutcome,true);
+ const timeoutExitLimit=Date.now()+10000;let timeoutProcess;
+ do{timeoutProcess=await run('read-timeout-'+randomUUID(),'process.read',{sessionId:timeoutRecord.failure.process.sessionId});if(timeoutProcess.status==='exited')break;assert(Date.now()<timeoutExitLimit);await sleep(20);}while(true);
+ // This owned fixture represents an older detached process outside the active
+ // runtime. Software retirement must preserve it and its uncertain outcome,
+ // without pretending that it exited or adopting it into the new executor.
+ const detachedGate=path.join(config.__root,'release-detached'),detachedReady=path.join(config.__root,'detached-ready'),detachedBeat=path.join(config.__root,'detached-beat');
+ const detached=spawn(process.execPath,['-e','const f=require("fs");f.writeFileSync(process.argv[1],"ready");let n=0;const t=setInterval(()=>{f.writeFileSync(process.argv[2],String(++n));if(f.existsSync(process.argv[3])){clearInterval(t);process.exit(0)}},10)',detachedReady,detachedBeat,detachedGate],{cwd:config.__root,stdio:'ignore'});
+ const detachedExit=new Promise(resolve=>{detached.once('exit',(code,signal)=>resolve({code,signal}));detached.once('error',error=>resolve({error:error.code}));});cleanupChildren.push({child:detached,exited:detachedExit});cleanupGates.push(detachedGate);
+ const detachedLimit=Date.now()+10000;while(!(await fs.stat(detachedReady).then(()=>true,()=>false))){assert(Date.now()<detachedLimit);await sleep(10);}
+ const oldPending={operationId:'legacy-delivered-pending-process',tool:'process.exec',fingerprint:sha('legacy-pending-args'),status:'completed',ts:new Date().toISOString(),resultHash:sha('legacy-delivered-pending-result'),executionOutcome:{version:1,successful:false,status:'running',exitCode:null,pending:false,timedOut:true,signal:'SIGTERM',sessionId:randomUUID()}};
+ await fs.appendFile(config.idempotencyFile,JSON.stringify(oldPending)+'\n');
  const entered=path.join(config.__root,'live-entered'),gate=path.join(config.__root,'release-live'),done=path.join(config.__root,'live-finished');
- const live=run('live-process','process.exec',{executable:process.execPath,cwd:config.__root,args:['-e','const f=require("fs");f.writeFileSync(process.argv[1],"entered");const t=setInterval(()=>{if(f.existsSync(process.argv[2])){clearInterval(t);f.writeFileSync(process.argv[3],"finished")}},10)',entered,gate,done],timeoutMs:20000,operationId:'real-live-process'});
+ cleanupGates.push(gate);
+ const live=await run('live-process','process.start',{executable:process.execPath,cwd:config.__root,args:['-e','const f=require("fs");f.writeFileSync(process.argv[1],"entered");const t=setInterval(()=>{if(f.existsSync(process.argv[2])){clearInterval(t);f.writeFileSync(process.argv[3],"finished")}},10)',entered,gate,done],operationId:'real-live-process'});assert(live.sessionId);
  const limit=Date.now()+10000;while(!(await fs.stat(entered).then(()=>true,()=>false))){assert.ok(Date.now()<limit,'owned process entered');await sleep(10);}
- const stage=await bridge.stageVerifiedRelease(2);assert.equal((await bridge.activateVerifiedRelease(stage)).decision,'defer');assert.equal(bridge.childPid,firstPid);
- await fs.writeFile(gate,'release');assert.equal((await live).exitCode,0);assert.equal(await fs.readFile(done,'utf8'),'finished');
+ const stage=await bridge.stageVerifiedRelease(2),busy=await bridge.activateVerifiedRelease(stage);assert.equal(busy.decision,'defer');assert.equal(bridge.childPid,firstPid);assert.equal(busy.readiness.counts.processes,1);assert.equal(busy.readiness.counts.taskJournal,0);
+ await fs.writeFile(gate,'release');let observed;const exitLimit=Date.now()+10000;do{observed=await run('read-live-'+randomUUID(),'process.read',{sessionId:live.sessionId});if(observed.status==='exited')break;assert(Date.now()<exitLimit);await sleep(20);}while(true);assert.equal(observed.exitCode,0);assert.equal(await fs.readFile(done,'utf8'),'finished');
  const historyBytes=await fs.readFile(config.idempotencyFile);
  assert.equal((await bridge.activateVerifiedRelease(stage)).decision,'activated');assert.notEqual(bridge.childPid,firstPid);assert.equal(worker.session,session);
+ assert.equal(detached.exitCode,null);assert.equal(detached.signalCode,null);const beat=Number(await fs.readFile(detachedBeat,'utf8')),beatLimit=Date.now()+10000;
+ do{if(Number(await fs.readFile(detachedBeat,'utf8'))>beat)break;assert.ok(Date.now()<beatLimit,'owned detached process heartbeat advanced');await sleep(20);}while(true);
+ assert.deepEqual(await fs.readFile(frozenFile),frozenBytes);
+ assert.deepEqual(await fs.readFile(timeoutFile),timeoutBytes);
+ assert.equal((await run('modern-timeout-run-after','task.run',timeoutTask)).error.code,'TASK_RECONCILIATION_REQUIRED');
+ assert.equal((await run('modern-timeout-resume-after','task.resume',timeoutTask)).error.code,'TASK_RECONCILIATION_REQUIRED');
+ const timeoutAfter=JSON.parse(await fs.readFile(timeoutFile)),timeoutOriginal=JSON.parse(timeoutBytes);
+ assert.equal(timeoutAfter.reasonCode,'TASK_RECONCILIATION_REQUIRED');assert.equal(timeoutOriginal.reasonCode,'TASK_STEP_FAILED');
+ assert(Number.isFinite(Date.parse(timeoutAfter.updatedAt)));delete timeoutAfter.updatedAt;delete timeoutOriginal.updatedAt;delete timeoutAfter.reasonCode;delete timeoutOriginal.reasonCode;
+ assert.deepEqual(timeoutAfter,timeoutOriginal);assert.equal(await fs.readFile(timeoutMarker,'utf8'),'once');
  assert.equal((await run('failed-after','filesystem.write',unknown)).error.code,'IDEMPOTENCY_UNCERTAIN');assert.equal((await run('conflict-after','filesystem.write',{...unknown,content:'different'})).error.code,'IDEMPOTENCY_CONFLICT');
- assert.equal((await run('task-after','task.run',task)).error.code,'TASK_RECONCILIATION_REQUIRED');assert.deepEqual(await fs.readFile(taskFile),taskBytes);assert.deepEqual(await fs.readFile(config.idempotencyFile),historyBytes);assert.equal(await fs.readFile(marker,'utf8'),'once');await assert.rejects(fs.stat(never),{code:'ENOENT'});assert.equal((await bridge.retire()).decision,'retired');
+ assert.equal((await run('task-after','task.run',task)).error.code,'TASK_RECONCILIATION_REQUIRED');assert.equal((await run('frozen-run-after','task.run',frozenTask)).error.code,'TASK_RECONCILIATION_REQUIRED');assert.equal((await run('frozen-resume-after','task.resume',frozenTask)).error.code,'TASK_RECONCILIATION_REQUIRED');assert.deepEqual(await fs.readFile(taskFile),taskBytes);assert.deepEqual(await fs.readFile(config.idempotencyFile),historyBytes);assert.equal(await fs.readFile(marker,'utf8'),'once');await assert.rejects(fs.stat(never),{code:'ENOENT'});assert.equal((await bridge.retire()).decision,'retired');
+ const frozenAfterResume=JSON.parse(await fs.readFile(frozenFile)),frozenOriginal=JSON.parse(frozenBytes);assert(Number.isFinite(Date.parse(frozenAfterResume.updatedAt)));delete frozenAfterResume.updatedAt;delete frozenOriginal.updatedAt;assert.deepEqual(frozenAfterResume,frozenOriginal);await assert.rejects(fs.stat(frozenMarker),{code:'ENOENT'});
+ const retainedPending=(await readIdempotencyHistory(config.idempotencyFile)).get(oldPending.operationId);assert.deepEqual(retainedPending,oldPending);assert.equal(detached.exitCode,null);await fs.writeFile(detachedGate,'release');assert.deepEqual(await detachedExit,{code:0,signal:null});
 });

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {createBrowserTools} from '../src/tools/browser.mjs';
+import {createBrowserTools as makeBrowserTools} from '../src/tools/browser.mjs';
+const createBrowserTools=(config,options)=>makeBrowserTools(config,{processExists:()=>true,...options});
 
 const instance={app:'Google Chrome',processId:10,processStart:'1792994003.000001',
   processIdentityBasis:'PROC_PIDTBSDINFO_START_TIME',bundleId:'com.google.Chrome',
@@ -69,17 +70,17 @@ test('provider attribution and explicit documentation/legal links do not pause o
   assert.equal(f.state.queries.some(request=>request.action!=='instances'&&request.action!=='read'),false);
 });
 
-test('real prompts and unknown CAPTCHA surfaces still pause and create a bound guard',async t=>{
+test('confirmed challenge controls and prompts pause and create a bound guard',async t=>{
   const f=await fixture(t);
   for(const element of [
     {role:'AXCheckBox',name:"I'm not a robot",value:''},
     {role:'AXButton',name:'Verify you are human'},
+    {role:'AXCheckBox',name:'Security check: Verify you are human'},
+    {role:'AXButton',name:'Verify you are human. See guide'},
+    {role:'AXCheckBox',name:'Security check: Verify that you’re human'},
     {role:'AXStaticText',name:'Checking your browser'},
     {role:'AXGroup',name:'CAPTCHA'},
-    {role:'AXLink',name:'reCAPTCHA'},
-    {role:'AXStaticText',name:'CAPTCHA completed'},
     {role:'AXCheckBox',name:'reCAPTCHA Privacy Policy'},
-    {name:'This site is protected by reCAPTCHA'}
   ]){
     f.state.elements=[footer,docs,element];
     const result=await f.check();
@@ -96,6 +97,19 @@ test('real prompts and unknown CAPTCHA surfaces still pause and create a bound g
   }
 });
 
+test('provider logos, completed notices and documentary mentions never create a live challenge guard',async t=>{
+ const f=await fixture(t);
+ for(const element of [{role:'AXLink',name:'reCAPTCHA'},{role:'AXStaticText',name:'CAPTCHA completed'},{name:'This site is protected by reCAPTCHA'},{role:'AXButton',name:'View CAPTCHA documentation'},{role:'AXButton',name:'View CAPTCHA verification documentation'},{role:'AXStaticText',name:'This tutorial explains CAPTCHA and human verification.'}]){
+  f.state.elements=[element];const result=await f.check();assert.equal(result.detected,null,element.name);assert.equal(result.humanRequired,null);assert.equal(result.complete,false);assert.equal(result.guardCreated,false);await assert.rejects(fs.stat(f.guard),{code:'ENOENT'});
+ }
+ f.state.tab.url='https://example.invalid/docs/recaptcha';f.state.elements=[];assert.equal((await f.check()).detected,null);await assert.rejects(fs.stat(f.guard),{code:'ENOENT'});
+ f.state.tab.title='CAPTCHA verification tutorial';f.state.elements=[{role:'AXStaticText',name:f.state.tab.title}];assert.equal((await f.check()).detected,null);await assert.rejects(fs.stat(f.guard),{code:'ENOENT'});
+});
+
+test('ambiguous verification metadata never clears a previously confirmed challenge',async t=>{
+ const f=await fixture(t);f.state.elements=[{role:'AXCheckBox',name:"I'm not a robot"}];await f.check();const original=await fs.readFile(f.guard,'utf8');f.state.elements=[{role:'AXLink',name:'reCAPTCHA'}];assert.equal((await f.check()).detected,null);assert.equal(await fs.readFile(f.guard,'utf8'),original);
+});
+
 test('benign names cannot hide challenge descriptions, suffixes or split challenge prompts',async t=>{
   const f=await fixture(t);
   for(const element of [
@@ -103,7 +117,6 @@ test('benign names cannot hide challenge descriptions, suffixes or split challen
     {role:'AXStaticText',name:'This site is protected by hCaptcha. Complete the challenge.'},
     {role:'AXLink',name:'hCaptcha Privacy Policy',description:'CAPTCHA challenge'},
     {role:'AXStaticText',name:'Checking your',description:'browser'},
-    {role:'AXButton',name:'View CAPTCHA documentation'}
   ]){
     f.state.elements=[element];
     assert.equal((await f.check()).detected,true);
@@ -117,7 +130,7 @@ test('challenge-bearing document URL and title remain conservative',async t=>{
   f.state.tab.title='CAPTCHA verification';
   assert.equal((await f.check()).detected,true);
   f.state.tab.title='Owned sign-in fixture';
-  f.state.tab.url='https://example.invalid/captcha-challenge';
+  f.state.tab.url='https://www.google.com/sorry/index';
   assert.equal((await f.check()).detected,true);
 });
 

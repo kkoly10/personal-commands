@@ -11,6 +11,7 @@ import {validCommandOutcome} from '../command-outcome.mjs';
 import {validTaskFailure} from '../tasks/task-execution-evidence.mjs';
 import {browserHostedToolNames} from '../devices/browser-hosted-runtime.mjs';
 import {observeProtectedMaintenance} from '../platform/windows-maintenance-observer.mjs';
+import {observeFrozenTaskCheckpoint,recheckFrozenTaskCheckpoints} from './frozen-task-checkpoint.mjs';
 
 const BYTE_LIMIT=1024*1024;
 const pendingTask=new Set(['queued','running','committing','paused','uncertain']);
@@ -146,16 +147,16 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
  inspect('routines',()=>{if(runtime.routines.fault||!Array.isArray(runtime.routines.state.runs))throw Error();const runs=runtime.routines.state.runs;if(runs.length>10000)throw Error();let n=runtime.routines.ticking?1:0;for(const r of runs){if(!['queued','running','submitted','completed','failed','uncertain'].includes(r.status))throw Error();if(['queued','running','submitted','uncertain'].includes(r.status))n++;}count('routines',n);});
  // Inspect durable metadata without calling status handlers (some reconcile or
  // create state). Unknown/oversized/symlinked journals always defer.
- let durableReceipts;
+ let durableReceipts,durableReceiptsVerified=false;const frozenTaskCheckpoints=[];
  await disk('idempotencyJournal',async()=>{
   if(counts.inflight>0||[...runtime.idempotency.entries.values()].some(row=>row.status==='reserved')){unsampled.add('idempotencyJournal');count('idempotencyJournal',0);return;}
   let rows;try{rows=await readIdempotencyHistory(runtime.config.idempotencyFile,Math.max(BYTE_LIMIT,(runtime.config.maxToolOutputBytes??0)+65536));}catch(e){if(e.code==='ENOENT'&&runtime.idempotency.entries.size===0){durableReceipts=new Map();count('idempotencyJournal',0);return;}throw e;}
   if(rows.size!==runtime.idempotency.entries.size)throw Error();
-  let n=0;for(const [id,row] of rows){const live=runtime.idempotency.entries.get(id);if(!live||receiptLifetimeMetadata(live)!==receiptLifetimeMetadata(row))throw Error();if(idempotencyBlocksUpdate(row)||terminalAppExecutionUnconfirmed(row))n++;}durableReceipts=rows;count('idempotencyJournal',n);
+  let n=0;for(const [id,row] of rows){const live=runtime.idempotency.entries.get(id);if(!live||receiptLifetimeMetadata(live)!==receiptLifetimeMetadata(row))throw Error();if(idempotencyBlocksUpdate(row)||terminalAppExecutionUnconfirmed(row))n++;}durableReceipts=rows;durableReceiptsVerified=true;count('idempotencyJournal',n);
  });
  await disk('taskJournal',async()=>{
   const d=await directory(runtime.config.stateDir,['tasks']);if(!d)throw Error();let n=0;
-  if(d)for await(const name of d.names){if(!/^[a-f0-9]{64}\.json$/.test(name))throw Error();const key=name.slice(0,-5);if(runtime.tasks.queue.has(key)||runtime.activeTasks.has(key)){unsampled.add('taskJournal');continue;}const r=await runtime.tasks._read(key,{bytes:await read(path.join(d.dir,name))});if(!r||!taskStates.has(r.status))throw Error();if(!durableReceipts){if(pendingTask.has(r.status))n++;}else if(taskBlocksUpdate(r,durableReceipts))n++;}
+  if(d)for await(const name of d.names){if(!/^[a-f0-9]{64}\.json$/.test(name))throw Error();const key=name.slice(0,-5);if(runtime.tasks.queue.has(key)||runtime.activeTasks.has(key)){unsampled.add('taskJournal');continue;}const file=path.join(d.dir,name),bytes=await read(file),r=await runtime.tasks._read(key,{bytes});if(!r||!taskStates.has(r.status))throw Error();const blocked=!durableReceipts?pendingTask.has(r.status):taskBlocksUpdate(r,durableReceipts);if(blocked){const checkpoint=durableReceiptsVerified?observeFrozenTaskCheckpoint({file,stateDir:runtime.config.stateDir,bytes,receipts:durableReceipts}):null;if(checkpoint)frozenTaskCheckpoints.push(checkpoint);else n++;}}
   count('taskJournal',n);
  });
  await disk('downloadJournal',async()=>{
@@ -207,6 +208,7 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
   count('maintenanceJournal',n);
  });
  try{await fs.lstat(path.join(runtime.config.stateDir,'CONNECTION_PAUSED'));controls.connectionPaused=true;reasons.add('CONNECTION_PAUSED');}catch(e){if(e.code==='ENOENT')controls.connectionPaused=false;else unavailable('controls');}
+ if(frozenTaskCheckpoints.length)try{recheckFrozenTaskCheckpoints(frozenTaskCheckpoints);}catch{unavailable('taskJournal');counts.taskJournal=null;}
  // Refresh the safe control metadata again after asynchronous disk observation.
  try{const s=await killSwitchStatus(runtime.config);controls.stop=s.ownerEmergencyStopActive;controls.safetyHold=s.safetyHoldActive;if(s.active)reasons.add('STOP_OR_SAFETY_HOLD');const p=runtime.privacy.refresh();controls.privateHuman=p.privateHuman;if(p.privateHuman)reasons.add('PRIVATE_HUMAN');if(runtime.privacy.faulted)unavailable('controls');}catch{unavailable('controls');}
  if(!Number.isSafeInteger(before)||activity?.generation!==before||admissionBefore!==runtime.coordinator?.nextId||controlBefore!==runtime.updateControlEpoch||privacyBefore!==runtime.privacy?.generation)reasons.add('OBSERVATION_CHANGED');

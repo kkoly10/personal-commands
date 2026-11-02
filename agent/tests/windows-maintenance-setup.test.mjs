@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {windowsPowerShellChildEnv} from '../src/platform/windows-powershell-environment.mjs';
 
 const agent=fileURLToPath(new URL('../',import.meta.url));
 const read=relative=>fs.readFile(path.join(agent,relative),'utf8');
@@ -35,7 +36,7 @@ test('local maintenance view and setup script do not mutate disposable state und
  const state=await fs.mkdtemp(path.join(os.tmpdir(),'pc-maintenance-setup-'));
  t.after(()=>fs.rm(state,{recursive:true,force:true,maxRetries:10,retryDelay:100}));
  const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
- const run=source=>spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from("$ErrorActionPreference='Stop';"+source,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000});
+ const run=source=>spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from("$ErrorActionPreference='Stop';"+source,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000,env:windowsPowerShellChildEnv(ps)});
  const view=run(`. ${quote(path.join(agent,'native/windows/maintenance-setup.ps1'))};function Test-PcExistingMaintenanceSetup {return $false};Get-PcMaintenanceSetupView -StateDir ${quote(state)} -AgentRoot ${quote(agent)}|ConvertTo-Json -Compress`);
  assert.equal(view.status,0,view.stderr||view.stdout);
  const parsed=JSON.parse(view.stdout.trim());assert.equal(parsed.ready,false);assert.equal(parsed.available,true);
@@ -84,7 +85,7 @@ $record.state='pending';Write-Record
 . ${quote(path.join(agent,'src/platform/windows-maintenance-readiness.ps1'))}
 $unprotected=Test-PcPendingProtectedMaintenanceUpdate -StateDir $state -ExpectedRoot $root -Sid $sid
 [pscustomobject]@{positive=$positive;wrongOwner=$wrongOwner;wrongTask=$wrongTask;notPending=$notPending;unprotected=$unprotected}|ConvertTo-Json -Compress`;
- const result=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(source,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000});
+ const result=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(source,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000,env:windowsPowerShellChildEnv(ps)});
  assert.equal(result.status,0,result.stderr||result.stdout);
  assert.deepEqual(JSON.parse(result.stdout.trim()),{positive:true,wrongOwner:false,wrongTask:false,notPending:false,unprotected:false});
 });

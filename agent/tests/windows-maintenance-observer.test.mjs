@@ -31,10 +31,10 @@ test('exact fixed PowerShell observer validates broker v1/v2 formats with all st
  const file=path.join(dir,'fixture.ps1');await fs.writeFile(file,String.raw`
 $ErrorActionPreference='Stop'
 $tokens=$null;$errors=$null;$ast=[Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$tokens,[ref]$errors);if($errors.Count){throw 'PARSE_FAILED'}
-foreach($name in @('Read-ObservationProtectedJson','Read-CompletedMaintenanceLifetime')){$found=$ast.Find({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true);if(-not $found){throw 'FUNCTION_MISSING'};Invoke-Expression $found.Extent.Text}
+foreach($found in $ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)){Invoke-Expression $found.Extent.Text}
 function Assert-MaintenanceCanonicalPath {if($script:reparse){throw 'MAINTENANCE_LIFETIME_UNAVAILABLE'}}
 function Test-AdministratorOwnedPath {return -not $script:unprotected}
-function Test-Path {param([string]$LiteralPath) if($script:absent -eq 'job' -and $LiteralPath -notmatch '\.json$'){return $false};if($script:absent -eq 'result' -and $LiteralPath.EndsWith('result.json')){return $false};return $true}
+function Test-Path {param([string]$LiteralPath) if($LiteralPath.EndsWith('lifetime.json')){return $false};if($script:absent -eq 'job' -and $LiteralPath -notmatch '\.json$'){return $false};if($script:absent -eq 'result' -and $LiteralPath.EndsWith('result.json')){return $false};return $true}
 function Read-MaintenanceBytes {return ,$script:localBytes}
 function Get-MaintenanceBytesHash([byte[]]$Bytes){$h=[Security.Cryptography.SHA256]::Create();try{return ([BitConverter]::ToString($h.ComputeHash($Bytes))).Replace('-','').ToLowerInvariant()}finally{$h.Dispose()}}
 function Read-MaintenanceJson([string]$Path){if($Path.EndsWith('request.json')){return $script:protectedRequest};return $script:result}
@@ -66,6 +66,6 @@ foreach($plan in $plans.Keys){Reset-Fixture;$local=[ordered]@{version=1;id=$id;o
 if(@($checks|Where-Object {-not $_.passed}).Count){exit 1}
 `);
  const ps=path.join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe');
- const output=execFileSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-File',file,fileURLToPath(new URL('../src/platform/windows-maintenance-observer.ps1',import.meta.url))],{windowsHide:true,timeout:10000,maxBuffer:65536,encoding:'utf8',env:windowsPowerShellChildEnv(ps)});
+ const output=execFileSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-File',file,fileURLToPath(new URL('../src/platform/windows-maintenance-lifetime.ps1',import.meta.url))],{windowsHide:true,timeout:10000,maxBuffer:65536,encoding:'utf8',env:windowsPowerShellChildEnv(ps)});
  const result=JSON.parse(output.replace(/^\uFEFF/,''));assert.equal(result.failed,0,output);assert.equal(result.passed,42);assert.equal(result.deviceStateRead,false);
 });

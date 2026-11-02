@@ -1471,6 +1471,7 @@
     },
     {
       "id": "SCOPE-078",
+      "initialMigrationCorrectionReport": "docs/FLEET-INITIAL-MIGRATION-CORRECTIONS-2026-10-30.md",
       "title": "Automatic shared fleet release delivery and installed capability parity",
       "origin": "October30 owner explicitly authorized rolling out the shared fleet updater so fixes and releases reach every enrolled agent.",
       "reason": "The repaired prototype lacks authenticated release delivery, installed host composition and a supervisor update path; source pushes do not update running devices.",

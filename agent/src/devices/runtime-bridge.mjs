@@ -19,9 +19,9 @@ export function runtimeChildEnvironment(environment=process.env){return Object.f
 // The existing DeviceWorker remains the sole cloud transport and session owner.
 export class RuntimeBridge {
   #stages=new WeakMap();
-  constructor({config,deviceToken,stateDir,verifyRelease,spawnChild=fork,controlTimeoutMs=10000,onRuntimeActivated=async()=>{},assertHostAuthority=()=>{},beforeRuntimeEnable=async()=>{},hosted=null,authorityCustody=null,custodyDirectory=null}){
-    if(typeof verifyRelease!=='function'||typeof onRuntimeActivated!=='function'||typeof assertHostAuthority!=='function'||typeof beforeRuntimeEnable!=='function'||typeof stateDir!=='string'||!path.isAbsolute(stateDir)||typeof deviceToken!=='string'||deviceToken.length<24||!Number.isSafeInteger(controlTimeoutMs)||controlTimeoutMs<1||controlTimeoutMs>60000)throw fail('RUNTIME_BRIDGE_CONFIGURATION_INVALID');
-    this.config=config;this.deviceToken=deviceToken;this.stateDir=stateDir;this.verifyRelease=verifyRelease;this.spawnChild=spawnChild;this.controlTimeoutMs=controlTimeoutMs;this.onRuntimeActivated=onRuntimeActivated;this.assertHostAuthority=assertHostAuthority;this.beforeRuntimeEnable=beforeRuntimeEnable;this.hosted=hosted;this.authorityCustody=authorityCustody;this.custodyDirectory=custodyDirectory;
+  constructor({config,deviceToken,stateDir,verifyRelease,spawnChild=fork,controlTimeoutMs=10000,readinessTimeoutMs=30000,onRuntimeActivated=async()=>{},assertHostAuthority=()=>{},beforeRuntimeEnable=async()=>{},hosted=null,authorityCustody=null,custodyDirectory=null}){
+    if(typeof verifyRelease!=='function'||typeof onRuntimeActivated!=='function'||typeof assertHostAuthority!=='function'||typeof beforeRuntimeEnable!=='function'||typeof stateDir!=='string'||!path.isAbsolute(stateDir)||typeof deviceToken!=='string'||deviceToken.length<24||!Number.isSafeInteger(controlTimeoutMs)||controlTimeoutMs<1||controlTimeoutMs>60000||!Number.isSafeInteger(readinessTimeoutMs)||readinessTimeoutMs<1||readinessTimeoutMs>60000)throw fail('RUNTIME_BRIDGE_CONFIGURATION_INVALID');
+    this.config=config;this.deviceToken=deviceToken;this.stateDir=stateDir;this.verifyRelease=verifyRelease;this.spawnChild=spawnChild;this.controlTimeoutMs=controlTimeoutMs;this.readinessTimeoutMs=readinessTimeoutMs;this.onRuntimeActivated=onRuntimeActivated;this.assertHostAuthority=assertHostAuthority;this.beforeRuntimeEnable=beforeRuntimeEnable;this.hosted=hosted;this.authorityCustody=authorityCustody;this.custodyDirectory=custodyDirectory;
     this.generation=0;this.active=null;this.ownedPeers=new Set();this.verifiedRuntimeRoots=new Set();this.pendingJobs=new Set();this.awaitingDelivery=new Map();this.unknownJobs=new Set();this.transition=null;this.unavailable=false;
   }
   async init(){
@@ -82,7 +82,10 @@ export class RuntimeBridge {
     });
     return peer;
   }
-  #rpc(peer,type,body={},timeoutMs=this.controlTimeoutMs,sendHandle=undefined){
+  // These operations sample durable readiness (including the bounded native
+  // maintenance observer). Other controls, exit waits and job deadlines retain
+  // their existing independent budgets.
+  #rpc(peer,type,body={},timeoutMs=['enable','metadata','quiesce','retire'].includes(type)?this.readinessTimeoutMs:this.controlTimeoutMs,sendHandle=undefined){
     if(peer.dead||!peer.child.connected)return Promise.reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));
     const sequence=++peer.sequence;
     return new Promise((resolve,reject)=>{

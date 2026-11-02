@@ -1,0 +1,479 @@
+TAP version 13
+# Subtest: actual unfrozen candidate cannot authorize an arm or effect
+ok 1 - actual unfrozen candidate cannot authorize an arm or effect
+  ---
+  duration_ms: 3.942
+  type: 'test'
+  ...
+# Subtest: only exact completed initiating job plus retired generations and held mutex can pass
+ok 2 - only exact completed initiating job plus retired generations and held mutex can pass
+  ---
+  duration_ms: 11.1449
+  type: 'test'
+  ...
+# Subtest: signed issue time controls TTL; file/go expiry cannot extend it
+ok 3 - signed issue time controls TTL; file/go expiry cannot extend it
+  ---
+  duration_ms: 4.4234
+  type: 'test'
+  ...
+# Subtest: wrong device/control/history and source hash refuse before consumption
+ok 4 - wrong device/control/history and source hash refuse before consumption
+  ---
+  duration_ms: 7.8882
+  type: 'test'
+  ...
+# Subtest: GO content/hash/nonce and initiator result hash remain bound
+ok 5 - GO content/hash/nonce and initiator result hash remain bound
+  ---
+  duration_ms: 4.8799
+  type: 'test'
+  ...
+# Subtest: concurrent durable one-use consumers permit exactly one effect; unknown ACK cannot retry
+ok 6 - concurrent durable one-use consumers permit exactly one effect; unknown ACK cannot retry
+  ---
+  duration_ms: 59.343
+  type: 'test'
+  ...
+# Subtest: fixed task has same owner Highest only, no arbitrary action/env or retry trigger
+ok 7 - fixed task has same owner Highest only, no arbitrary action/env or retry trigger
+  ---
+  duration_ms: 1.6851
+  type: 'test'
+  ...
+# Subtest: all four operator sources parse in actual Windows PowerShell5.1 without invoking native actions
+ok 8 - all four operator sources parse in actual Windows PowerShell5.1 without invoking native actions
+  ---
+  duration_ms: 772.4733
+  type: 'test'
+  ...
+# Subtest: each unfrozen effect entry point fails before target/native access with no enabling switch
+ok 9 - each unfrozen effect entry point fails before target/native access with no enabling switch
+  ---
+  duration_ms: 2424.9145
+  type: 'test'
+  ...
+# Subtest: real PS5.1 nested ampersand script retains thread, recursive mutex hold and parent lock variables
+ok 10 - real PS5.1 nested ampersand script retains thread, recursive mutex hold and parent lock variables
+  ---
+  duration_ms: 1220.8992
+  type: 'test'
+  ...
+# Subtest: actual PS5.1 final-admission gate refuses expiry or changed controls after a slow scan
+ok 11 - actual PS5.1 final-admission gate refuses expiry or changed controls after a slow scan
+  ---
+  duration_ms: 802.0725
+  type: 'test'
+  ...
+# Subtest: actual PS5.1 task/browser inventories preserve tombstone bytes and refuse drift, omission or aliases
+ok 12 - actual PS5.1 task/browser inventories preserve tombstone bytes and refuse drift, omission or aliases
+  ---
+  duration_ms: 1863.928
+  type: 'test'
+  ...
+# Subtest: finite native ordering admits before Stop and releases outer broker hold before updater readiness
+ok 13 - finite native ordering admits before Stop and releases outer broker hold before updater readiness
+  ---
+  duration_ms: 2.5365
+  type: 'test'
+  ...
+# Subtest: actual MRO signed-arm grammar refuses altered command before any protected staging
+ok 14 - actual MRO signed-arm grammar refuses altered command before any protected staging
+  ---
+  duration_ms: 853.9072
+  type: 'test'
+  ...
+# Subtest: actual MRO native11 mapping requires unique exact package hashes and sizes before admission
+ok 15 - actual MRO native11 mapping requires unique exact package hashes and sizes before admission
+  ---
+  duration_ms: 1255.1397
+  type: 'test'
+  ...
+# Subtest: actual PS5.1 bounded attempts and terminal availability intent prevent native-install reentry and repeated fallback after exhaustion
+ok 16 - actual PS5.1 bounded attempts and terminal availability intent prevent native-install reentry and repeated fallback after exhaustion
+  ---
+  duration_ms: 2063.9123
+  type: 'test'
+  ...
+# Subtest: production companion selects bounded readiness budget independently of ordinary control and process-exit watchdogs
+ok 17 - production companion selects bounded readiness budget independently of ordinary control and process-exit watchdogs
+  ---
+  duration_ms: 6.719
+  type: 'test'
+  ...
+# Subtest: preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables
+ok 18 - preflight environment carries only OS/runtime values and excludes provider, signer, database and Node injection variables
+  ---
+  duration_ms: 1.7035
+  type: 'test'
+  ...
+# Subtest: candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement
+ok 19 - candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement
+  ---
+  duration_ms: 3072.1363
+  type: 'test'
+  ...
+# Subtest: real IPC readiness can exceed the general control budget across enable, metadata, replacement and final retirement
+ok 20 - real IPC readiness can exceed the general control budget across enable, metadata, replacement and final retirement
+  ---
+  duration_ms: 18796.9497
+  type: 'test'
+  ...
+# Subtest: short explicit readiness timeout resumes the live IPC child without early retirement or replay
+ok 21 - short explicit readiness timeout resumes the live IPC child without early retirement or replay
+  ---
+  duration_ms: 3771.6742
+  type: 'test'
+  ...
+# Subtest: actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID
+ok 22 - actual retained process defers replacement after its dispatch returned; ordinary process exits normally with the same runtime PID
+  ---
+  duration_ms: 2567.859
+  type: 'test'
+  ...
+# Subtest: DeviceWorker heartbeat and result upload stay in the original parent session during actual long-running work and busy deferral
+ok 23 - DeviceWorker heartbeat and result upload stay in the original parent session during actual long-running work and busy deferral
+  ---
+  duration_ms: 12595.0521
+  type: 'test'
+  ...
+# Subtest: lost dispatch ACK and result stay unknown durably; duplicate job, restart and replacement never replay the file effect
+ok 24 - lost dispatch ACK and result stay unknown durably; duplicate job, restart and replacement never replay the file effect
+  ---
+  duration_ms: 1919.9552
+  type: 'test'
+  ...
+# Subtest: expired jobs and model-selected principal/actor overrides cannot cross the bridge
+ok 25 - expired jobs and model-selected principal/actor overrides cannot cross the bridge
+  ---
+  duration_ms: 913.6485
+  type: 'test'
+  ...
+# Subtest: parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay
+ok 26 - parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay
+  ---
+  duration_ms: 1659.1431
+  type: 'test'
+  ...
+# Subtest: stale generation and wrong-nonce IPC replies cannot complete an actual runtime job
+ok 27 - stale generation and wrong-nonce IPC replies cannot complete an actual runtime job
+  ---
+  duration_ms: 852.0031
+  type: 'test'
+  ...
+# Subtest: original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free
+ok 28 - original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free
+  ---
+  duration_ms: 2425.5137
+  type: 'test'
+  ...
+# {"deadlineCancellation":{"code":"RUNTIME_CHILD_OUTCOME_UNKNOWN","responseConfirmed":false,"receiptState":"unknown","unknownJobs":1,"blockerRootExited":true,"lateEffectAbsent":true,"duplicateRejected":true,"retirement":"defer"}}
+# Subtest: failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session
+ok 29 - failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session
+  ---
+  duration_ms: 1969.3193
+  type: 'test'
+  ...
+# Subtest: staged release verification runs again at activation; changed tree leaves original child PID and work intact
+ok 30 - staged release verification runs again at activation; changed tree leaves original child PID and work intact
+  ---
+  duration_ms: 1105.695
+  type: 'test'
+  ...
+# Subtest: confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates
+ok 31 - confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates
+  ---
+  duration_ms: 1391.8487
+  type: 'test'
+  ...
+# Subtest: confirmed side-effect failure preserves its replay fence without becoming permanently active work
+ok 32 - confirmed side-effect failure preserves its replay fence without becoming permanently active work
+  ---
+  duration_ms: 1515.1886
+  type: 'test'
+  ...
+# Subtest: actual AgentRuntime admission covers pre-lease task journal work and does not fail that ordinary task
+ok 33 - actual AgentRuntime admission covers pre-lease task journal work and does not fail that ordinary task
+  ---
+  duration_ms: 250.9355
+  type: 'test'
+  ...
+# Subtest: idle permit holds call/task/workflow/routine/human-session admission; polling pauses without claiming or failing ordinary work
+ok 34 - idle permit holds call/task/workflow/routine/human-session admission; polling pauses without claiming or failing ordinary work
+  ---
+  duration_ms: 108.6981
+  type: 'test'
+  ...
+# Subtest: unredeemed real human pairing token defers retirement and remains redeemable
+ok 35 - unredeemed real human pairing token defers retirement and remains redeemable
+  ---
+  duration_ms: 65.8774
+  type: 'test'
+  ...
+# Subtest: transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing
+ok 36 - transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing
+  ---
+  duration_ms: 295.2309
+  type: 'test'
+  ...
+# Subtest: host authority lost during verifier await prevents candidate fork and preserves active child
+ok 37 - host authority lost during verifier await prevents candidate fork and preserves active child
+  ---
+  duration_ms: 610.505
+  type: 'test'
+  ...
+# Subtest: host authority loss after durable intent prevents dispatch and retains an unknown nonreplayable receipt
+ok 38 - host authority loss after durable intent prevents dispatch and retains an unknown nonreplayable receipt
+  ---
+  duration_ms: 641.1936
+  type: 'test'
+  ...
+# Subtest: prepared candidate waits for trusted durable selection hook before enabling runtime and admitting jobs
+ok 39 - prepared candidate waits for trusted durable selection hook before enabling runtime and admitting jobs
+  ---
+  duration_ms: 818.1337
+  type: 'test'
+  ...
+# Subtest: failed pre-enable selection hook closes dormant candidate before exact old-source rollback hook
+ok 40 - failed pre-enable selection hook closes dormant candidate before exact old-source rollback hook
+  ---
+  duration_ms: 2063.2929
+  type: 'test'
+  ...
+# Subtest: unconfirmed dormant preflight cleanup retains the actual child and blocks replacement until confirmed exit
+ok 41 - unconfirmed dormant preflight cleanup retains the actual child and blocks replacement until confirmed exit
+  ---
+  duration_ms: 3831.5561
+  type: 'test'
+  ...
+# Subtest: failed rollback preflight keeps exact prior descriptor and child ownership instead of claiming retired
+ok 42 - failed rollback preflight keeps exact prior descriptor and child ownership instead of claiming retired
+  ---
+  duration_ms: 4737.9922
+  type: 'test'
+  ...
+# Subtest: three verified source activations keep every retained runtime root protected
+ok 43 - three verified source activations keep every retained runtime root protected
+  ---
+  duration_ms: 2293.4324
+  type: 'test'
+  ...
+# Subtest: only protected cold-boundary metadata allows truthful terminal/absent lifetime; caller dates or exemptions are rejected
+ok 44 - only protected cold-boundary metadata allows truthful terminal/absent lifetime; caller dates or exemptions are rejected
+  ---
+  duration_ms: 8.4913
+  type: 'test'
+  ...
+# Subtest: real Windows PowerShell executes committed cold graph and protected broker paths with explicit synthetic trust seams
+ok 45 - real Windows PowerShell executes committed cold graph and protected broker paths with explicit synthetic trust seams
+  ---
+  duration_ms: 41365.76
+  type: 'test'
+  ...
+# Subtest: ended-lifetime observation and replacement manager preserve original unknown result and refuse to replay the same operation
+ok 46 - ended-lifetime observation and replacement manager preserve original unknown result and refuse to replay the same operation
+  ---
+  duration_ms: 30.5015
+  type: 'test'
+  ...
+# Subtest: cold reader and protected broker use the same strict graph validator and preserve real driver ambiguity paths
+ok 47 - cold reader and protected broker use the same strict graph validator and preserve real driver ambiguity paths
+  ---
+  duration_ms: 6.6748
+  type: 'test'
+  ...
+# Subtest: cold writer and in-process kernel have no calendar eligibility or caller proof switches
+ok 48 - cold writer and in-process kernel have no calendar eligibility or caller proof switches
+  ---
+  duration_ms: 27.8162
+  type: 'test'
+  ...
+# Subtest: actual PS5.1 cold actor classifier rejects opaque, surviving, reused-PID and descendant actors
+ok 49 - actual PS5.1 cold actor classifier rejects opaque, surviving, reused-PID and descendant actors
+  ---
+  duration_ms: 2387.0949
+  type: 'test'
+  ...
+# Subtest: production CIM row conversion preserves exact slash-bearing argv before matching escaped interpreter payloads
+ok 50 - production CIM row conversion preserves exact slash-bearing argv before matching escaped interpreter payloads
+  ---
+  duration_ms: 1853.0293
+  type: 'test'
+  ...
+# Subtest: historical actor bindings require reviewed host/helper sources and cover typed driver leaves after launch-file deletion
+ok 51 - historical actor bindings require reviewed host/helper sources and cover typed driver leaves after launch-file deletion
+  ---
+  duration_ms: 1641.6375
+  type: 'test'
+  ...
+# Subtest: actual PS5.1 signed initiator grammar rejects changed command, arguments, input set or cwd
+ok 52 - actual PS5.1 signed initiator grammar rejects changed command, arguments, input set or cwd
+  ---
+  duration_ms: 1130.4393
+  type: 'test'
+  ...
+# Subtest: cold writer real-file publication success (explicit injected OS/authority backend)
+ok 53 - cold writer real-file publication success (explicit injected OS/authority backend)
+  ---
+  duration_ms: 12315.2133
+  type: 'test'
+  ...
+# Subtest: cold writer real-file publication kernel-refusal (explicit injected OS/authority backend)
+ok 54 - cold writer real-file publication kernel-refusal (explicit injected OS/authority backend)
+  ---
+  duration_ms: 3319.49
+  type: 'test'
+  ...
+# Subtest: cold writer real-file publication post-kernel-refusal (explicit injected OS/authority backend)
+ok 55 - cold writer real-file publication post-kernel-refusal (explicit injected OS/authority backend)
+  ---
+  duration_ms: 5755.3439
+  type: 'test'
+  ...
+# Subtest: cold writer real-file publication lost-ref-ack (explicit injected OS/authority backend)
+ok 56 - cold writer real-file publication lost-ref-ack (explicit injected OS/authority backend)
+  ---
+  duration_ms: 5276.9766
+  type: 'test'
+  ...
+# Subtest: cold writer real-file publication mutate-original-after-ref (explicit injected OS/authority backend)
+ok 57 - cold writer real-file publication mutate-original-after-ref (explicit injected OS/authority backend)
+  ---
+  duration_ms: 7411.3282
+  type: 'test'
+  ...
+# Subtest: cold writer real-file publication owner-control (explicit injected OS/authority backend)
+ok 58 - cold writer real-file publication owner-control (explicit injected OS/authority backend)
+  ---
+  duration_ms: 4193.6045
+  type: 'test'
+  ...
+# Subtest: G2 real-file recovery recover-first-ref (injected OS/authority only)
+ok 59 - G2 real-file recovery recover-first-ref (injected OS/authority only)
+  ---
+  duration_ms: 13826.9205
+  type: 'test'
+  ...
+# Subtest: G2 real-file recovery recover-body-ack (injected OS/authority only)
+ok 60 - G2 real-file recovery recover-body-ack (injected OS/authority only)
+  ---
+  duration_ms: 16106.88
+  type: 'test'
+  ...
+# Subtest: G2 real-file recovery recover-seal-ack (injected OS/authority only)
+ok 61 - G2 real-file recovery recover-seal-ack (injected OS/authority only)
+  ---
+  duration_ms: 12949.7739
+  type: 'test'
+  ...
+# Subtest: G2 real-file recovery recover-partial-body (injected OS/authority only)
+ok 62 - G2 real-file recovery recover-partial-body (injected OS/authority only)
+  ---
+  duration_ms: 10755.3153
+  type: 'test'
+  ...
+# Subtest: G2 real-file recovery canonical-conflict (injected OS/authority only)
+ok 63 - G2 real-file recovery canonical-conflict (injected OS/authority only)
+  ---
+  duration_ms: 12014.8268
+  type: 'test'
+  ...
+# Subtest: G2 real-file recovery claim-after-fence (injected OS/authority only)
+ok 64 - G2 real-file recovery claim-after-fence (injected OS/authority only)
+  ---
+  duration_ms: 3829.2102
+  type: 'test'
+  ...
+# Subtest: G2 native generation observation refuses its exact live process and never labels absent-generation evidence retained exit
+ok 65 - G2 native generation observation refuses its exact live process and never labels absent-generation evidence retained exit
+  ---
+  duration_ms: 701.813
+  type: 'test'
+  ...
+# Subtest: protected observer accepts exact bounded metadata and leaves noncompleted lifetime unconfirmed
+ok 66 - protected observer accepts exact bounded metadata and leaves noncompleted lifetime unconfirmed
+  ---
+  duration_ms: 5.42
+  type: 'test'
+  ...
+# Subtest: observer rejects mismatched, duplicate, unverified, unbounded or extra output metadata
+ok 67 - observer rejects mismatched, duplicate, unverified, unbounded or extra output metadata
+  ---
+  duration_ms: 3.6472
+  type: 'test'
+  ...
+# Subtest: exact fixed PowerShell observer validates broker v1/v2 formats with all storage dependencies stubbed
+ok 68 - exact fixed PowerShell observer validates broker v1/v2 formats with all storage dependencies stubbed
+  ---
+  duration_ms: 3904.854
+  type: 'test'
+  ...
+# Subtest: a transient Windows sharing denial retries only the receipt read
+ok 69 - a transient Windows sharing denial retries only the receipt read
+  ---
+  duration_ms: 34.6143
+  type: 'test'
+  ...
+# Subtest: a replacement between lstat and open is reconciled with a fresh complete snapshot
+ok 70 - a replacement between lstat and open is reconciled with a fresh complete snapshot
+  ---
+  duration_ms: 17.202
+  type: 'test'
+  ...
+# Subtest: adjacent Windows file identities above Number precision remain distinct
+ok 71 - adjacent Windows file identities above Number precision remain distinct
+  ---
+  duration_ms: 11.2232
+  type: 'test'
+  ...
+# Subtest: a permanent denial exhausts four reads and remains an error with bounded diagnostic codes
+ok 72 - a permanent denial exhausts four reads and remains an error with bounded diagnostic codes
+  ---
+  duration_ms: 22.2414
+  type: 'test'
+  ...
+# Subtest: malformed, oversized and nonregular receipts never become successful reads
+ok 73 - malformed, oversized and nonregular receipts never become successful reads
+  ---
+  duration_ms: 53.8162
+  type: 'test'
+  ...
+# Subtest: a missing receipt remains pending rather than cancelling a job or inventing completion
+ok 74 - a missing receipt remains pending rather than cancelling a job or inventing completion
+  ---
+  duration_ms: 12.7179
+  type: 'test'
+  ...
+# Subtest: monitor failure records its actual stage and code without changing the protected result claim
+ok 75 - monitor failure records its actual stage and code without changing the protected result claim
+  ---
+  duration_ms: 238.0043
+  type: 'test'
+  ...
+# Subtest: maintenance setup ships as a separate local administrator handoff, not an AI elevation tool
+ok 76 - maintenance setup ships as a separate local administrator handoff, not an AI elevation tool
+  ---
+  duration_ms: 30.4946
+  type: 'test'
+  ...
+# Subtest: local maintenance view and setup script do not mutate disposable state under a standard Windows token
+ok 77 - local maintenance view and setup script do not mutate disposable state under a standard Windows token
+  ---
+  duration_ms: 4240.3415
+  type: 'test'
+  ...
+# Subtest: an interrupted protected update remains eligible for local recovery only with owner-bound pending evidence
+ok 78 - an interrupted protected update remains eligible for local recovery only with owner-bound pending evidence
+  ---
+  duration_ms: 1424.2984
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115787.6252

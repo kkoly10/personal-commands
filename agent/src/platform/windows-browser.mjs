@@ -4,6 +4,7 @@ import {spawn} from 'node:child_process';
 import {randomUUID,createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {AgentError} from '../errors.mjs';
+import {recordVerification,resolveVerification,readVerificationRecords} from '../human-verification.mjs';
 
 const fail=code=>new AgentError(code.replaceAll('_',' ')+'.',code);
 const verification=/\b(hcaptcha|recaptcha|captcha|turnstile|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification|checking\s+your\s+browser)\b/i;
@@ -206,12 +207,17 @@ export class WindowsBrowser {
       if(method==='frontTitle')return {browser:name,title:target.title,tabId:target.tabId,windowIndex:target.windowIndex,tabIndex:target.tabIndex};
       if(method==='navigate')return {browser:name,...await this.navigate(connection,target,destination)};
       if(method==='verificationStatus'){
+        const observedRecords=await readVerificationRecords(this.config.humanVerificationGuardFile);
         const nodes=await this.attached(connection,target,session=>connection.send('Accessibility.getFullAXTree',{depth:8},session));
         const text=[target.url,target.title,...nodes.nodes.slice(0,args.maxElements??350).map(n=>n.name?.value??'')].join('\n');
-        const detected=verification.test(text),file=this.config.humanVerificationGuardFile;
-        if(detected){const temporary=file+'.'+randomUUID()+'.tmp';await fs.writeFile(temporary,JSON.stringify({detectedAt:new Date().toISOString(),browser:name,url:target.url,title:target.title}),{mode:0o600});await fs.rename(temporary,file);}
-        else{const existing=JSON.parse(await fs.readFile(file,'utf8').catch(e=>{if(e.code==='ENOENT')return 'null';throw e;}));if(existing&&existing.browser!==name)return {detected:false,humanRequired:true,automationPaused:true,browser:name};await fs.rm(file,{force:true});}
-        return {detected,humanRequired:detected,automationPaused:detected,browser:name,url:target.url,title:target.title};
+        const detected=verification.test(text),file=this.config.humanVerificationGuardFile,current={browser:name,provider:'CDP',processId:state.pid,browserSessionId:createHash('sha256').update(state.endpoint).digest('hex'),tabId:target.tabId};
+        let paused=detected;
+        if(detected)await recordVerification(file,{detectedAt:new Date().toISOString(),...current,url:target.url,title:target.title});
+        else{
+          if(nodes.nodes.length>=(args.maxElements??350))return {detected:null,humanRequired:null,automationPaused:true,complete:false,browser:name};
+          paused=(await resolveVerification(file,current,{observedRecords})).activeRecords.length>0;
+        }
+        return {detected,humanRequired:paused,automationPaused:paused,browser:name,url:target.url,title:target.title};
       }
       throw fail('BROWSER_METHOD_UNSUPPORTED');
     }finally{connection.close();}

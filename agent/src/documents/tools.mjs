@@ -8,7 +8,7 @@ import {authorize} from '../policy.mjs';
 import {AgentError} from '../errors.mjs';
 import {jsonStable} from '../utils.mjs';
 import {officeSpec} from './spec.mjs';
-import {assertDocumentPython,isolatedPythonArguments,documentEnvironmentOverrides} from './isolated-runtime.mjs';
+import {assertDocumentPython,isolatedPythonArguments,documentEnvironmentOverrides,documentWorkerNativeArgument} from './isolated-runtime.mjs';
 
 const declaredWordPatchProfile='Frozen direct block indices, exact text preconditions, paragraph replace/insert/delete and simple table cells in document/header/footer. Insertion styleId selects an existing source paragraph style; default follows a valid declared next paragraph style; inheritStyle=true deliberately copies the anchor. Untouched OOXML parts preserved; tracked/field/bound text refused.';
 const declaredWorkbookEditProfile='Typed rectangular literals and formulas; source package preserved with actual recalculated caches. Native chart-cache changes, pivots and advanced formula structures require separate qualification.';
@@ -121,7 +121,7 @@ export function createDocumentTools(config,manager,{workerFault='none'}={}){
     await immutable(path.join(job,'command.json'),Buffer.from(JSON.stringify(command)));
    }
    const raw=await regular(path.join(job,'command.json')),digest=sha256(raw);
-   const result=await processResult(options.node,[script('codecs/office-worker.mjs'),path.join(job,'command.json'),digest,JSON.stringify(options),workerFault],context,{frame:'PC_OFFICE_RESULT:',timeoutMs:spec.kind==='pdf_ocr'?180000:120000});
+   const result=await processResult(options.node,[script('codecs/office-worker.mjs'),path.join(job,'command.json'),digest,JSON.stringify(options),workerFault,documentWorkerNativeArgument()],context,{frame:'PC_OFFICE_RESULT:',timeoutMs:spec.kind==='pdf_ocr'?180000:120000});
    const actual=await observation(job,context);if(actual.state!=='published'||actual.artifact.sha256!==result.sha256)fail('DOCUMENT_READBACK_FAILED');
    await immutable(path.join(job,'confirmed.json'),Buffer.from(JSON.stringify({commandSha256:digest,artifact:actual.artifact})));
    return {...actual.artifact,...(actual.verificationCoverage?{verificationCoverage:actual.verificationCoverage}:{}),reconciled:true,evidenceLevel:'CODEC_READBACK_NOT_NATIVE_MICROSOFT'};
