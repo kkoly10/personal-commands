@@ -9,9 +9,10 @@ export function createProcessTools(config, processManager) {
     for (const arg of args) if (arg.includes('\u0000') || arg.length > 32_768) throw new AgentError('Invalid process argument.', 'INVALID_ARGUMENT');
   }
 
-  async function normalize(args) {
+  async function normalize(args,context={}) {
     validateArgs(args.args ?? []);
-    const cwd = await assertAllowedPath(args.cwd, config, { mustExist: true });
+    const policy=context.effectiveConfig??config;
+    const cwd = await assertAllowedPath(args.cwd, policy, { mustExist: true });
     const executable = String(args.executable ?? '');
     if(/[\0\r\n]/.test(executable)||(!path.isAbsolute(executable)&&/[\\/]/.test(executable)))throw new AgentError('Executable must be a name or absolute path.','INVALID_ARGUMENT');
     if (!executable) throw new AgentError('executable is required.', 'INVALID_ARGUMENT');
@@ -21,11 +22,11 @@ export function createProcessTools(config, processManager) {
 
   return {
     async exec(args, context={}) {
-      const normalized = await normalize(args);
+      const normalized = await normalize(args,context);
       return await processManager.exec({ ...normalized, timeoutMs: args.timeoutMs, ...context });
     },
     async start(args, context={}) {
-      const normalized = await normalize(args);
+      const normalized = await normalize(args,context);
       return processManager.start({ ...normalized, interactive: Boolean(args.interactive), ...context });
     },
     async read(args) { return processManager.read(String(args.sessionId), { offset: Number(args.offset ?? -100), limit: Number(args.limit ?? 200),...Object.fromEntries(['stream','byteOffset','byteLength','expectedSha256'].filter(k=>args[k]!==undefined).map(k=>[k,args[k]])) }); },
