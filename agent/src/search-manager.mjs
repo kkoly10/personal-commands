@@ -12,14 +12,15 @@ export class SearchManager{
  get(id,context={}){this.prune();const s=this.sessions.get(id);if(!s)fail('SEARCH_NOT_FOUND');if(s.owner!==this.owner(context)&&context.actorKind!=='human')fail('SEARCH_OWNER_MISMATCH');return s;}
  prune(){const now=Date.now();for(const [id,s]of this.sessions)if(s.status!=='running'&&now-s.finished>600000)this.sessions.delete(id);}
  async start(args,context={}){
+  const policy=context.effectiveConfig??this.config;
   this.prune();if([...this.sessions.values()].filter(s=>s.status==='running').length>=4)fail('SEARCH_CAPACITY','At most four live searches.');
   while(this.sessions.size>=32){const oldest=[...this.sessions.values()].filter(s=>s.status!=='running').sort((a,b)=>a.finished-b.finished)[0];if(!oldest)break;this.sessions.delete(oldest.id);}
-  const root=await assertAllowedPath(args.path,this.config,{mustExist:true});if(!(await fs.stat(root)).isDirectory())fail('SEARCH_DIRECTORY_REQUIRED');
+  const root=await assertAllowedPath(args.path,policy,{mustExist:true});if(!(await fs.stat(root)).isDirectory())fail('SEARCH_DIRECTORY_REQUIRED');
   const a={...args,path:root,mode:args.mode??'content',maxResults:args.maxResults??100};
   if(a.regex)try{new RegExp(a.pattern,a.caseSensitive?'u':'iu');}catch{fail('SEARCH_REGEX_INVALID');}
   const s={id:randomUUID(),owner:this.owner(context),actorKind:context.actorKind,status:'running',root,args:a,rows:[],bytes:0,filesScanned:0,skipped:{},started:Date.now()};
   s.done=new Promise(r=>{s.resolve=r;});this.sessions.set(s.id,s);
-  let worker;try{worker=new Worker(new URL('./search-worker.mjs',import.meta.url),{workerData:{args:a,config:{allowedRoots:this.config.allowedRoots,protectedRoots:this.config.protectedRoots,searchMaxFiles:this.config.searchMaxFiles,searchMaxFileBytes:this.config.searchMaxFileBytes}},resourceLimits:{maxOldGenerationSizeMb:96},execArgv:[]});}catch{this.sessions.delete(s.id);s.resolve();fail('SEARCH_WORKER_START_FAILED');}s.worker=worker;
+  let worker;try{worker=new Worker(new URL('./search-worker.mjs',import.meta.url),{workerData:{args:a,config:{allowedRoots:policy.allowedRoots,protectedRoots:policy.protectedRoots,searchMaxFiles:policy.searchMaxFiles,searchMaxFileBytes:policy.searchMaxFileBytes}},resourceLimits:{maxOldGenerationSizeMb:96},execArgv:[]});}catch{this.sessions.delete(s.id);s.resolve();fail('SEARCH_WORKER_START_FAILED');}s.worker=worker;
   const finish=(status,extra={})=>{if(s.status!=='running')return;s.status=status;Object.assign(s,extra);s.finished=Date.now();clearTimeout(s.timer);s.abortCleanup?.();s.termination=worker.terminate();s.termination.then(()=>{s.workerStopped=true;s.resolve();},()=>{s.workerStopped=false;s.terminationFailed=true;s.resolve();});};s.finish=finish;
   worker.on('message',m=>{
    if(s.status!=='running')return;

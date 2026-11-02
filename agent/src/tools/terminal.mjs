@@ -38,20 +38,22 @@ export function createTerminalTools(config, processManager, {
     if (process.platform !== 'darwin') throw new AgentError('Visible Terminal.app control currently requires macOS.', 'MACOS_REQUIRED');
   }
 
-  async function normalizeCwd(cwd) {
-    return cwd ? await assertAllowedPath(cwd, config, { mustExist: true }) : config.allowedRoots[0];
+  async function normalizeCwd(cwd,context={}) {
+    const policy=context.effectiveConfig??config;
+    return cwd ? await assertAllowedPath(cwd, policy, { mustExist: true }) : policy.allowedRoots[0];
   }
 
   return {
     async exec(args, context={}) {
-      const cwd = await normalizeCwd(args.cwd);
+      const policy=context.effectiveConfig??config;
+      const cwd = await normalizeCwd(args.cwd,context);
       const command = String(args.command ?? '').trim();
       if (!command) throw new AgentError('command is required.', 'INVALID_ARGUMENT');
-      return await executeHostShell(config,processManager,command,{cwd,timeoutMs:args.timeoutMs??config.processTimeoutMs,...context});
+      return await executeHostShell(policy,processManager,command,{cwd,timeoutMs:args.timeoutMs??policy.processTimeoutMs,...context});
     },
 
     async start(args, context={}) {
-      const cwd = await normalizeCwd(args.cwd);
+      const cwd = await normalizeCwd(args.cwd,context);
       const windows=(config.platform??process.platform)==='win32';
       const invocation=windows?shellInvocation('-', 'win32'):{executable:'/bin/zsh',args:['-l']};
       if(windows)invocation.args=invocation.args.filter(a=>a!=='-NonInteractive');
@@ -76,9 +78,9 @@ export function createTerminalTools(config, processManager, {
       return { sessions: processManager.list() };
     },
 
-    async appRun(args) {
+    async appRun(args,context={}) {
       requireMac();
-      const cwd=await normalizeCwd(args.cwd);
+      const cwd=await normalizeCwd(args.cwd,context);
       const command=String(args.command??'').trim();
       if(!command)throw new AgentError('command is required.','INVALID_ARGUMENT');
       const invoke=async (script,timeoutMs=5000)=>appRunner('/usr/bin/osascript',['-e',script],
