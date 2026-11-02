@@ -1,0 +1,9 @@
+{
+    "error":  {
+                  "code":  "ADOPTION_TRANSACTION_FAILED"
+              },
+    "phase":  "refused_before_old_task_mutation",
+    "newWorkerMayHaveStarted":  false,
+    "evidenceDirectory":  "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\windows11-adoption-14f95ab-145d18b518e4423e80fa0791ab59a132",
+    "noBlindRetry":  true
+}

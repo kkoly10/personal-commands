@@ -1,0 +1,17 @@
+{
+  "observedCompletedAt": "2026-10-30T15:44:11.619Z",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+      },
+      {
+        "type": "text",
+        "text": "{\"state\":\"completed\",\"stderr\":{\"text\":\"\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"truncated\":false},\"stdout\":{\"text\":\"\\r\\nGROUP INFORMATION\\r\\n-----------------\\r\\n\\r\\nGroup Name                                                    Type             SID          Attributes                                                     \\r\\n============================================================= ================ ============ ===============================================================\\r\\nEveryone                                                      Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group             \\r\\nNT AUTHORITY\\\\Local account and member of Administrators group Well-known group S-1-5-114    Mandatory group, Enabled by default, Enabled group             \\r\\nBUILTIN\\\\Administrators                                        Alias            S-1-5-32-544 Mandatory group, Enabled by default, Enabled group, Group owner\\r\\nBUILTIN\\\\Users                                                 Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group             \\r\\nNT AUTHORITY\\\\INTERACTIVE                                      Well-known group S-1-5-4      Mandatory group, Enabled by default, Enabled group             \\r\\nCONSOLE LOGON                                                 Well-known group S-1-2-1      Mandatory group, Enabled by default, Enabled group             \\r\\nNT AUTHORITY\\\\Authenticated Users                              Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group             \\r\\nNT AUTHORITY\\\\This Organization                                Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group             \\r\\nNT AUTHORITY\\\\Local account                                    Well-known group S-1-5-113    Mandatory group, Enabled by default, Enabled group             \\r\\nLOCAL                                                         Well-known group S-1-2-0      Mandatory group, Enabled by default, Enabled group             \\r\\nNT AUTHORITY\\\\NTLM Authentication                              Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group             \\r\\nMandatory Label\\\\High Mandatory Level                          Label            S-1-16-12288                                                                \\r\\n\",\"bytes\":2240,\"sha256\":\"8e50a0eaac75881d979ebbf508b7cb7b5a74846c2d6022cb337f0e07df6c6551\",\"truncated\":false},\"pending\":false,\"exitCode\":0,\"requestId\":\"adcd8909-4ff3-4e8e-9d4b-8fbdb405b72d\",\"reasonCode\":\"\",\"operationId\":\"win11-admin-parity-whoami-groups-20261030\",\"stderrSha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdoutSha256\":\"8e50a0eaac75881d979ebbf508b7cb7b5a74846c2d6022cb337f0e07df6c6551\",\"effectOutcome\":\"process_completed\",\"completionScope\":\"ADMIN_PROCESS_EXIT\",\"restartRequired\":false,\"requestedOutcomeVerified\":false,\"requestState\":\"completed\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

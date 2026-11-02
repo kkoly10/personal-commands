@@ -1,0 +1,17 @@
+{
+  "observedCompletedAt": "2026-10-30T15:41:42.800Z",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+      },
+      {
+        "type": "text",
+        "text": "{\"pid\":13236,\"url\":\"about:blank\",\"pages\":[{\"url\":\"about:blank\",\"pageId\":\"6263FB98707A0C6A1591F2E85A8E8BFA\"}],\"runId\":\"21d835d3-d72b-4fcb-a212-9006765b9bcf\",\"state\":\"closed\",\"pageId\":\"6263FB98707A0C6A1591F2E85A8E8BFA\",\"windowId\":1162781094,\"artifacts\":[],\"execution\":\"local\",\"profileId\":\"workspace\",\"sessionId\":\"21d835d3-d72b-4fcb-a212-9006765b9bcf\",\"controller\":\"transitioning\",\"leaseEpoch\":8,\"capabilities\":{\"uploads\":true,\"semantic\":true,\"downloads\":true,\"navigation\":true,\"localViewer\":true,\"wholeDesktop\":false,\"cloudRecovery\":false,\"localRecovery\":true,\"mainFrameOnly\":true,\"viewportCapture\":true},\"windowBounds\":{\"top\":10,\"left\":10,\"width\":1200,\"height\":800,\"windowState\":\"normal\"},\"documentGeneration\":13,\"viewportGeneration\":3,\"requestId\":\"79d0981a-c31f-48f9-b72f-a70eb9e4218d\",\"requestState\":\"completed\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

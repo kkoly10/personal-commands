@@ -1,0 +1,9 @@
+{
+    "error":  {
+                  "code":  "ADOPTION_WORKER_HAS_OWNED_CHILDREN"
+              },
+    "phase":  "refused_before_old_task_mutation",
+    "newWorkerMayHaveStarted":  false,
+    "evidenceDirectory":  "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\windows11-adoption-14f95ab-ecad8df2c34f41edb02de978c9258372",
+    "noBlindRetry":  true
+}
