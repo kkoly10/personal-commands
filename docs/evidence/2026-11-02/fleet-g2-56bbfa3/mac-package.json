@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 5,
+  "at": "2026-11-02T21:09:19.082Z",
+  "sourceCommit": "56bbfa3c6032e132e4f549ca64a855c8ca0b8107",
+  "artifact": {
+    "filename": "personal-commands-56bbfa3c6032-macos-arm64.tar.gz",
+    "file": "/Users/komlankouhikocrecyolympe/Documents/PC-G2-56bbfa3c-Composition-20261102/personal-commands-56bbfa3c6032-macos-arm64.tar.gz",
+    "bytes": 43996017,
+    "sha256": "243f96307eb04f596a4055267100f176424c955e421ca9b6cc2b7e1448ab022e",
+    "treeDigest": "eff6941acfada2f0b88f6b7b5ccdefe29729ef6b94fea0066f1e7d8f5e86b1a8"
+  },
+  "localArtifact": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\mac-F5-initial-adoption\\mac-G2-v5-56bbfa3-source-bound-20261102/personal-commands-56bbfa3c6032-macos-arm64.tar.gz",
+  "compositionExitCode": 0,
+  "counts": {
+    "tests": 116,
+    "pass": 116,
+    "fail": 0,
+    "skip": 0,
+    "cancelled": 0
+  },
+  "sourceFiles": 766,
+  "sourceInputBuildBeforeAfterSha256": "18b76c69e0a8d100c9b143fae15c8fa0739dd458d9a081b045eda38cc337fd7e",
+  "canonicalPackagedSourceFiles": 242,
+  "nativePackagedFiles": 9,
+  "profileNativePinsExactlyCurrent9": true,
+  "releaseInventoryTreeDigestRecomputed": true,
+  "independentLocalArchiveValidated": true,
+  "publicEvidenceBundleVerified": true,
+  "retainedNativeRoot": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/880a69a4b70f8b1389d331191210e752063ca418",
+  "installedGeneration": {
+    "pid": 74529,
+    "uid": 501,
+    "ppid": 1,
+    "startedAt": "Mon Nov  2 06:45:20 2026",
+    "executable": "/opt/homebrew/Cellar/node/26.7.0/bin/node",
+    "sourceCommit": "880a69a4b70f8b1389d331191210e752063ca418",
+    "entrypoint": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/880a69a4b70f8b1389d331191210e752063ca418/apps/mcp-http/src/index.mjs",
+    "commandSha256": "0771bf84962905a68ba6181d37e209100253e3089e16aa321629d1e9360871a6"
+  },
+  "posttransferHealthAt": "2026-11-02T21:06:52.285Z",
+  "posttransferNativeAt": "2026-11-02T21:06:53.919Z",
+  "installedSourceNativeProcessAndControlsUnchanged": true,
+  "compositionRunnableSha256": "c1153ac80a89e4782c5c224ab48353c9520ba7c689dd31e1b5c0fb2a4b2038eb",
+  "returnListenerExited": true,
+  "returnListenerEphemeralKeyDeleted": true,
+  "artifactPublished": false,
+  "offerSequenceBound": false,
+  "adoptionPerformed": false,
+  "postAdoptionNativeTccAcceptance": "PENDING",
+  "unboundCandidateFields": [
+    "accountId",
+    "channel",
+    "sequence",
+    "offerDigest",
+    "offerPath",
+    "stageDirectory",
+    "stagedRoot",
+    "nativePinsPath"
+  ],
+  "freshPrivateAdoptionCas": "UNBOUND_REQUIRED_IN_PARENT_TRANSACTION"
+}

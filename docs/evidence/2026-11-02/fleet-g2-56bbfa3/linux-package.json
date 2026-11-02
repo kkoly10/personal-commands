@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "Linux-G2-canonical-QA-and-producer-package-handoff",
+  "sourceCommit": "56bbfa3c6032e132e4f549ca64a855c8ca0b8107",
+  "device": {
+    "address": "142.93.12.231",
+    "uid": 999,
+    "gid": 988,
+    "user": "pc-browser",
+    "node": "v24.22.2",
+    "nodeSha256": "904a6d3484241d466989f9df9ba3aab822b1496191bdb28230eb491a55c32a52",
+    "independentPython": "3.12.3"
+  },
+  "qa": {
+    "receipt": "../fleet-updater-20261030/linux-56bbfa3-canonical-qa-20261102-v2/remote-receipts/qualification.json",
+    "rawTap": "../fleet-updater-20261030/linux-56bbfa3-canonical-qa-20261102-v2/remote-receipts/focused.stdout",
+    "sourceManifest": "../fleet-updater-20261030/linux-56bbfa3-canonical-qa-20261102-v2/source-manifest.json",
+    "tests": 76,
+    "passed": 75,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "visible Mac Terminal consumes its private context without a ReferenceError: platform is Linux",
+    "realIndependentPythonAcceptancePassed": true,
+    "canonicalGitBlobsVerifiedBeforeAndAfter": 801,
+    "durationMs": 10111.008042
+  },
+  "artifact": {
+    "filename": "personal-commands-56bbfa3c6032-linux-x64.tar.gz",
+    "bytes": 50170712,
+    "sha256": "2ca5631d61774470f54eb6f7df834c4c05ddca91ff28e955fe3345466b2c4474",
+    "treeDigest": "bcbfcb2fcb8e39d49bdb2eb4f06a5cc2c35247ae06ff31f8e6cc47f532fb4a4b",
+    "receipt": "remote-receipts/build-receipt.json",
+    "localDownloadProof": "local-artifact-receipt.json",
+    "shippingFilesMatchedCanonicalGitBlobs": 240,
+    "dependencyFilesMatchedLockedInstall": 1741,
+    "regularArchiveFilesVerified": 1987,
+    "normalizedDependencyLinks": 1,
+    "native": [],
+    "fullArchiveExtractionAndProfileReadbackPassed": true,
+    "extractedNodeNaturalExit": 0
+  },
+  "preservedFirstSetupRed": "../fleet-updater-20261030/linux-56bbfa3-canonical-qa-20261102/SETUP-RED.json",
+  "cleanupProof": "remote-receipts/postcheck.json",
+  "allThreeOwnedQaBuildRootsHaveNoRemainingProcesses": true,
+  "evidenceRetained": true,
+  "productionSourceEdited": false,
+  "privateStateRead": false,
+  "browserOrServiceCalled": false,
+  "installed": false,
+  "published": false,
+  "offersCreated": false,
+  "finalOfferQualificationPending": true
+}

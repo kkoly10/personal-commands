@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-shared-fleet-artifact-build-v1",
+  "sourceCommit": "56bbfa3c6032e132e4f549ca64a855c8ca0b8107",
+  "sourceRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\source",
+  "buildRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows",
+  "nodeVersion": "v24.22.2",
+  "platform": "win32",
+  "arch": "x64",
+  "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\prepared\\pc-executable-build-x2tpjz",
+  "treeDigest": "e02a3b7e46414acb96fcd1696d5b3501acaac63f44ad3cb82d14d548206c4a0a",
+  "archivePath": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\personal-commands-56bbfa3c6032-win32-x64.tar.gz",
+  "archive": {
+    "bytes": 39456957,
+    "sha256": "348f96a465e62744e1037aa9bc40fd2e50e34e3253989f57d7f9c176dccde54d",
+    "treeReadbackVerified": true
+  },
+  "installer": {
+    "schemaVersion": 1,
+    "sourceCommit": "56bbfa3c6032e132e4f549ca64a855c8ca0b8107",
+    "payloadTreeDigest": "e02a3b7e46414acb96fcd1696d5b3501acaac63f44ad3cb82d14d548206c4a0a",
+    "installer": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\installer\\PersonalCommands-Setup-56bbfa3c6032-x64.exe",
+    "bytes": 25618081,
+    "sha256": "fa78719252e8f9d32e23fae8cd247efb9c6c6d0c5d4cebcb35a4fe8374f49268",
+    "publisherAuthenticated": false,
+    "distribution": "development",
+    "recipientRequiresDeveloperTools": false,
+    "windows10Qualified": false,
+    "productionPublished": false,
+    "signatures": null
+  },
+  "componentBaseline": {
+    "schemaVersion": 1,
+    "kind": "installed-protected-components-v1",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+    "files": [
+      {
+        "path": "bin/windows/ProcessHost.exe",
+        "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef",
+        "size": 9728
+      },
+      {
+        "path": "src/platform/windows-maintenance.ps1",
+        "sha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+        "size": 15997
+      },
+      {
+        "path": "src/platform/windows-maintenance-broker.ps1",
+        "sha256": "f7ee48ec52b9a59b8efddbb82efdd77a2b9219ad3416a9ea4c5721d110b786e8",
+        "size": 18139
+      },
+      {
+        "path": "src/platform/windows-maintenance-readiness.ps1",
+        "sha256": "e8363985341157e2e3a73eda0dbe99383904f3c047196d330212db5fc4996027",
+        "size": 15255
+      },
+      {
+        "path": "src/platform/windows-portable-os.ps1",
+        "sha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+        "size": 3877
+      },
+      {
+        "path": "src/platform/windows-signed-driver.ps1",
+        "sha256": "c3715306cb35bd8da38a88c4ad42b440016bc9518ef7e1c6ac0c2b0617e1dea2",
+        "size": 13118
+      },
+      {
+        "path": "src/platform/windows-driver-update.ps1",
+        "sha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+        "size": 2259
+      },
+      {
+        "path": "src/platform/windows-upgrade-evidence.ps1",
+        "sha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+        "size": 10951
+      },
+      {
+        "path": "src/platform/windows-admin-operations.ps1",
+        "sha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+        "size": 21149
+      },
+      {
+        "path": "src/platform/windows-admin-ticket.ps1",
+        "sha256": "2f7866d8976833076beed0a550ea1ab6f2704f673f7d992b1ff792f98ab2262e",
+        "size": 11819
+      },
+      {
+        "path": "src/platform/windows-admin-exec.ps1",
+        "sha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+        "size": 7922
+      }
+    ]
+  },
+  "protectedComponentsMatched": 10,
+  "pendingProtectedUpgrade": [
+    {
+      "path": "src/platform/windows-maintenance-broker.ps1",
+      "baselineSha256": "f7ee48ec52b9a59b8efddbb82efdd77a2b9219ad3416a9ea4c5721d110b786e8",
+      "candidateSha256": "9b8e60c994977eb7abec4ced3dff11beb3317c6fca52cd29fcdbc20f4043f44a",
+      "nativeUpgradeVerified": false
+    }
+  ],
+  "sourceClean": true,
+  "lockedDependencies": true,
+  "executableProfileVerified": true,
+  "installerCompiledFromExactPreparedRoot": true,
+  "installerEmbeddedPayloadReadbackVerified": false,
+  "installed": false,
+  "published": false,
+  "localQualificationReceiptBound": false,
+  "commands": [
+    {
+      "executable": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+      "args": [
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\source\\agent\\scripts\\build-companion.mjs",
+        "--windows-service",
+        "--output",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\payload",
+        "--node",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+        "--node-license",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\LICENSE"
+      ],
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\source"
+    },
+    {
+      "executable": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+      "args": [
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\source\\cloud\\connection\\scripts\\build-windows-installer.mjs",
+        "--payload",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\prepared\\pc-executable-build-x2tpjz",
+        "--output",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\installer",
+        "--makensis",
+        "C:/Users/Komlan/PersonalCommands/qa/windows-installer-20261023/build-tools/nsis-3.13/makensis.exe"
+      ],
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-G2-windows\\source"
+    }
+  ],
+  "limits": [
+    "Protected broker upgrade is pending native qualification; this build does not authorize publication or installation.",
+    "Unsigned owner-development installer; publisherAuthenticated=false.",
+    "Compiled installer has not been run, staged or installed.",
+    "Embedded installer payload extraction/readback and native installation acceptance remain pending.",
+    "Full frozen-source local qualification is owned by separate root lanes."
+  ]
+}
