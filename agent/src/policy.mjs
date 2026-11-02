@@ -132,10 +132,14 @@ export async function assertAiAccess(config) {
   throw new PolicyError('Private Human mode blocks AI tool access. Resume locally on the Mac.', 'PRIVATE_HUMAN_ACTIVE');
 }
 
-async function verificationGuard(config) {
+export async function verificationGuard(config) {
   try {
     const raw = await fs.readFile(config.humanVerificationGuardFile, 'utf8');
-    return JSON.parse(raw);
+    const guard=JSON.parse(raw);
+    if(Number.isSafeInteger(guard?.processId)&&guard.processId>1){
+      try{process.kill(guard.processId,0);}catch(error){if(error.code==='ESRCH')return null;}
+    }
+    return guard;
   } catch(e) { if(e.code==='ENOENT')return null;return {reason:'Human-verification state could not be read; resolve it locally before browser automation.'}; }
 }
 
@@ -184,7 +188,8 @@ export async function authorize(config, meta, args = {}, context = {}) {
   if (meta.sideEffect && !meta.bypassVerificationGuard) {
     const guard = await verificationGuard(config);
     const targetApp = String(args.expectedApp ?? args.app ?? '');
-    if (guard && ((meta.capability === 'browser') || (['ui','credential'].includes(meta.capability) && BROWSER_APPS.has(targetApp)))) {
+    const differentNativeProcess=guard&&['browser.navigate','browser.switch_tab','browser.open_url'].includes(meta.toolName)&&Number.isSafeInteger(args.expectedPid)&&typeof args.expectedProcessStart==='string'&&Number.isSafeInteger(guard.processId)&&typeof guard.processStart==='string'&&(args.expectedPid!==guard.processId||args.expectedProcessStart!==guard.processStart||typeof args.windowId==='string'&&typeof args.tabId==='string'&&typeof guard.windowId==='string'&&typeof guard.tabId==='string'&&(args.windowId!==guard.windowId||args.tabId!==guard.tabId));
+    if (guard && !differentNativeProcess && ((meta.capability === 'browser') || (['ui','credential'].includes(meta.capability) && BROWSER_APPS.has(targetApp)))) {
       throw new PolicyError('Browser automation is paused because a human-verification challenge was detected. Complete it manually, then call browser.verification_status again.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN', guard);
     }
   }

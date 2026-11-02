@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-28",
+  "asOf": "2026-11-02",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -637,7 +637,7 @@
     {
       "id": "SCOPE-035",
       "title": "Finish chat-scope connection recovery and diagnose Windows worker restarts",
-      "origin": "Owner: Fix what is still open then test it, October 22–23, 2026",
+      "origin": "Owner: Fix what is still open then test it, October 22\u201323, 2026",
       "reason": "Repair reproduced status-publication, terminal worker and disconnected-browser cleanup defects while keeping host-owned metadata/display limits explicit.",
       "workstreams": [
         "CONN-01",
@@ -1421,7 +1421,9 @@
       "report": "docs/WINDOWS-AUTHORIZED-PASSWORD-INPUT-2026-10-28.md",
       "installedOnOwnerComputers": true,
       "installationScope": "Windows 10 DESKTOP-MROET3A only; Windows 11 signing remains open",
-      "installedOwnerDeviceIds": ["168acccf-016e-492c-8543-26b8b33c7049"]
+      "installedOwnerDeviceIds": [
+        "168acccf-016e-492c-8543-26b8b33c7049"
+      ]
     },
     {
       "id": "SCOPE-076",
@@ -1472,6 +1474,22 @@
       "installedMacSource": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
       "windowsRuntimeUpdated": false,
       "installedEvidence": "docs/evidence/2026-10-29/owner-full-delegation/installed-acceptance.json"
+    },
+    {
+      "id": "SCOPE-078",
+      "title": "macOS browser discovery failure, native diagnostics and safe stale-session retirement",
+      "origin": "2026-11-02 owner P0 browser incident and complete adversarial protocol",
+      "reason": "Visible authenticated Chrome was unavailable through Apple Events; failed enumeration still exposed a numeric zero, and a historical guard from an exited managed browser blocked unrelated operations.",
+      "workstreams": [
+        "FS-5",
+        "SEC-01",
+        "AUTH-03",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "SOURCE_CORRECTED_EXISTING_CHROME_NATIVE_READS_VERIFIED_ACTIVATION_PENDING",
+      "acceptance": "Preserve exact PID/lifetime and native window/tab IDs; distinguish native permission, stale identity, process and timeout failures; partial AX observations never authorize native mutations or verified zero totals. Preserve genuine live verification, profiles and existing user tabs. Prove owned no-page retirement, full local tests, real existing Chrome behavior and installed release identity.",
+      "report": "docs/MAC-BROWSER-DISCOVERY-P0-2026-11-02.md"
     }
   ]
 }

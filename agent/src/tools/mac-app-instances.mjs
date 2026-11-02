@@ -57,26 +57,31 @@ export function macInstanceQuery(q){
    check();ObjC.import('ScriptingBridge');var target=$.SBApplication.applicationWithProcessIdentifier(q.processId);
    if(!target)throw Error('BROWSER_SCRIPTING_UNAVAILABLE');target.setTimeout(90);return target;
   }
-  var lastErrorProbe=null;
+   var lastErrorProbe=null,nativeError=null;
+   function eventFailure(code,stage,domain){
+    nativeError={code:code,stage:stage||'apple_event',domain:domain||'NSOSStatusErrorDomain'};try{nativeError.helperProcessId=Number($.NSProcessInfo.processInfo.processIdentifier);}catch(_){}
+    throw Error(code===-1743?'BROWSER_AUTOMATION_PERMISSION_DENIED':code===-1744?'BROWSER_AUTOMATION_PERMISSION_REQUIRED':code===-1712?'BROWSER_COMMAND_TIMEOUT':code===-600||code===-609?'BROWSER_PROCESS_UNAVAILABLE':code===-1728?'BROWSER_TAB_STALE':'BROWSER_APPLE_EVENT_FAILED');
+   }
   function scriptingError(value,stage){
    if(!value)return;var error=value.lastError,unwrapped=ObjC.unwrap(error),nil=unwrapped===null||typeof unwrapped==='undefined',code=nil?null:Number(error.code),finite=code!==null&&Number.isFinite(code);
    lastErrorProbe={stage:stage||'lastError',nativeType:typeof error,unwrappedType:typeof unwrapped,nativeNullish:error===null||typeof error==='undefined',unwrappedNullish:nil,finiteCode:finite,codeZero:finite&&code===0,errorCode:finite&&Number.isSafeInteger(code)?code:null};
-   if(nil)return;if(!finite)throw Error('BROWSER_RESPONSE_INVALID');if(code!==0)throw Error('BROWSER_COMMAND_FAILED');
+   if(nil)return;if(!finite)throw Error('BROWSER_RESPONSE_INVALID');if(code!==0)eventFailure(code,stage,string(error.domain));
   }
-  function array(value){if(!value||!Number.isInteger(Number(value.count))||Number(value.count)<0)throw Error('BROWSER_RESPONSE_INVALID');scriptingError(target);return value;}
+   function collectionCount(value){if(!value)throw Error('BROWSER_RESPONSE_INVALID');var n=Number(value.count);scriptingError(target,'collection:count');if(!Number.isInteger(n)||n<0)throw Error('BROWSER_RESPONSE_INVALID');return n;}
+   function array(value){collectionCount(value);return value;}
   function get(value,key){var result=value.valueForKey(key);scriptingError(value,'get:'+key);return result;}
   function identifier(value){var native=get(value,'id'),scalar=ObjC.unwrap(native);if((typeof scalar!=='number'&&typeof scalar!=='string')||String(scalar)==='')throw Error('BROWSER_RESPONSE_INVALID');return {native:native,text:String(scalar)};}
   // An indexed SBObject is a live specifier. Preserve the native ID value and
   // rebind through SBElementArray so a reorder cannot retarget its mutation.
   function byId(values,id){var value=values.objectWithID(id.native);if(identifier(value).text!==id.text)throw Error('BROWSER_TAB_STALE');return value;}
-  function indexOfId(values,id){var found=0;for(var i=0;i<Number(values.count);i++)if(identifier(values.objectAtIndex(i)).text===id.text){if(found)throw Error('BROWSER_TAB_STALE');found=i+1;}if(!found)throw Error('BROWSER_TAB_STALE');return found;}
+  function indexOfId(values,id){var found=0;for(var i=0;i<collectionCount(values);i++)if(identifier(values.objectAtIndex(i)).text===id.text){if(found)throw Error('BROWSER_TAB_STALE');found=i+1;}if(!found)throw Error('BROWSER_TAB_STALE');return found;}
   var target=null,windows=null;
   if(q.action!=='focus'||q.windowId){target=scripting();windows=array(get(target,'windows'));}
   if(q.action==='list'){
    var tabs=[],identity=[],total=0,truncated=false;
-   if(Number(windows.count)>500)throw Error('BROWSER_RESPONSE_TOO_LARGE');
-   for(var wi=0;wi<Number(windows.count);wi++){
-    check();var windowIdentity=identifier(windows.objectAtIndex(wi)),w=byId(windows,windowIdentity),windowId=windowIdentity.text,items=array(get(w,'tabs')),count=Number(items.count);
+   if(collectionCount(windows)>500)throw Error('BROWSER_RESPONSE_TOO_LARGE');
+   for(var wi=0;wi<collectionCount(windows);wi++){
+    check();var windowIdentity=identifier(windows.objectAtIndex(wi)),w=byId(windows,windowIdentity),windowId=windowIdentity.text,items=array(get(w,'tabs')),count=collectionCount(items);
     total+=count;
     for(var ti=0;ti<count;ti++){
      if(tabs.length>=2000){truncated=true;break;}
@@ -85,11 +90,11 @@ export function macInstanceQuery(q){
      tabs.push({windowIndex:wi+1,tabIndex:ti+1,windowId:windowId,tabId:tabId,title:string(get(tab,q.browser==='Safari'?'name':'title')),url:string(get(tab,'URL'))});
     }
    }
-   check();return JSON.stringify({instance:original,tabs:tabs,total:total,identity:identity,complete:!truncated,...(q.probe===true?{nativeProbe:{lastError:lastErrorProbe}}:{})});
+    scriptingError(target,'list:complete');check();return JSON.stringify({instance:original,tabs:tabs,total:total,identity:identity,complete:!truncated,...(q.probe===true?{nativeProbe:{lastError:lastErrorProbe}}:{})});
   }
   var window=null,windowIdentity=null,windowIndex=0,tab=null,tabIdentity=null,tabIndex=0;
   if(windows){
-   for(var wi=0;wi<Number(windows.count);wi++){var w=windows.objectAtIndex(wi),id=identifier(w);if(q.windowId?id.text===String(q.windowId):wi===(q.windowIndex||1)-1){windowIdentity=id;windowIndex=wi+1;break;}}
+   for(var wi=0;wi<collectionCount(windows);wi++){var w=windows.objectAtIndex(wi),id=identifier(w);if(q.windowId?id.text===String(q.windowId):wi===(q.windowIndex||1)-1){windowIdentity=id;windowIndex=wi+1;break;}}
    if(!windowIdentity)throw Error('BROWSER_TAB_STALE');window=byId(windows,windowIdentity);
   }
   if(q.action==='focus'){
@@ -98,14 +103,14 @@ export function macInstanceQuery(q){
    check();started=true;selected.activateWithOptions(2);
    for(var i=0;i<60;i++){if(Number(workspace.frontmostApplication.processIdentifier)===q.processId)break;$.NSThread.sleepForTimeInterval(0.05);}
    check();var focused=Number(workspace.frontmostApplication.processIdentifier)===q.processId,windowOrdered=null;
-   if(window){var currentWindows=array(get(target,'windows'));windowOrdered=Number(currentWindows.count)>0&&identifier(currentWindows.objectAtIndex(0)).text===windowIdentity.text;}
+   if(window){var currentWindows=array(get(target,'windows'));windowOrdered=collectionCount(currentWindows)>0&&identifier(currentWindows.objectAtIndex(0)).text===windowIdentity.text;}
    return JSON.stringify({instance:original,focused:focused,foregroundVerified:focused,windowId:windowIdentity?windowIdentity.text:null,windowOrderVerified:windowOrdered,windowFocusVerification:window?'SCRIPTING_WINDOW_ORDER_ONLY':'NOT_REQUESTED',effectOutcome:focused?'observed':'unknown'});
   }
   var items=array(get(window,'tabs'));
   if(q.action==='open'){
    if(!original.processStart)throw Error('APP_PROCESS_IDENTITY_UNAVAILABLE');
    if(typeof q.url!=='string'||!q.url||q.browser==='Safari')throw Error('BROWSER_OPERATION_INVALID');
-   var priorIds=Object.create(null);for(var ti=0;ti<Number(items.count);ti++){var priorId=identifier(items.objectAtIndex(ti)).text;if(priorIds[priorId])throw Error('BROWSER_RESPONSE_INVALID');priorIds[priorId]=true;}
+   var priorIds=Object.create(null);for(var ti=0;ti<collectionCount(items);ti++){var priorId=identifier(items.objectAtIndex(ti)).text;if(priorIds[priorId])throw Error('BROWSER_RESPONSE_INVALID');priorIds[priorId]=true;}
    // Foundation's explicit process descriptor avoids both JXA Application(pid)
    // misaddressing observed with concurrent Chrome roots and SBObject's unsafe
    // constructor proxy. Only this fixed create-tab event is exposed.
@@ -133,7 +138,7 @@ export function macInstanceQuery(q){
     var reply=event.sendEventWithOptionsTimeoutError($.NSAppleEventSendWaitForReply|$.NSAppleEventSendNeverInteract,1.5,$());
     if(!nonnil(reply))throw Error('BROWSER_COMMAND_FAILED');
     var replyError=reply.paramDescriptorForKeyword(four('errn'));
-    if(nonnil(replyError)){if(!kind(replyError,'long'))throw Error('BROWSER_RESPONSE_INVALID');if(Number(replyError.int32Value)!==0)throw Error('BROWSER_COMMAND_FAILED');}
+     if(nonnil(replyError)){if(!kind(replyError,'long'))throw Error('BROWSER_RESPONSE_INVALID');if(Number(replyError.int32Value)!==0)eventFailure(Number(replyError.int32Value),operationStage);}
     check();var result=reply.paramDescriptorForKeyword(four('----'));if(!nonnil(result))throw Error('BROWSER_RESPONSE_INVALID');return result;
    }
    // An exact-window read validates the process address before any create. A
@@ -154,13 +159,13 @@ export function macInstanceQuery(q){
    if(priorIds[acknowledgedId])throw Error('BROWSER_TAB_STALE');
    operationStage='readback';check();
    window=byId(array(get(target,'windows')),windowIdentity);items=array(get(window,'tabs'));
-   for(var ti=0;ti<Number(items.count);ti++){var candidate=identifier(items.objectAtIndex(ti));if(candidate.text===acknowledgedId){if(tabIdentity)throw Error('BROWSER_TAB_STALE');tabIdentity=candidate;}}
+   for(var ti=0;ti<collectionCount(items);ti++){var candidate=identifier(items.objectAtIndex(ti));if(candidate.text===acknowledgedId){if(tabIdentity)throw Error('BROWSER_TAB_STALE');tabIdentity=candidate;}}
    if(!tabIdentity)throw Error('BROWSER_TAB_STALE');tab=byId(items,tabIdentity);tabIndex=indexOfId(items,tabIdentity);
   }
-  else if(q.tabId){for(var ti=0;ti<Number(items.count);ti++){var item=items.objectAtIndex(ti),id=identifier(item);if(id.text===String(q.tabId)){tabIdentity=id;tabIndex=ti+1;break;}}if(tabIdentity)tab=byId(items,tabIdentity);}
-  else if(q.tabIndex){tabIndex=q.tabIndex;if(tabIndex>=1&&tabIndex<=Number(items.count))tab=items.objectAtIndex(tabIndex-1);}
+  else if(q.tabId){for(var ti=0;ti<collectionCount(items);ti++){var item=items.objectAtIndex(ti),id=identifier(item);if(id.text===String(q.tabId)){tabIdentity=id;tabIndex=ti+1;break;}}if(tabIdentity)tab=byId(items,tabIdentity);}
+  else if(q.tabIndex){tabIndex=q.tabIndex;if(tabIndex>=1&&tabIndex<=collectionCount(items))tab=items.objectAtIndex(tabIndex-1);}
   else if(q.browser==='Safari'){tab=get(window,'currentTab');tabIndex=Number(ObjC.unwrap(get(tab,'index')))||1;}
-  else{tabIndex=Number(ObjC.unwrap(get(window,'activeTabIndex')));if(tabIndex>=1&&tabIndex<=Number(items.count))tab=items.objectAtIndex(tabIndex-1);}
+  else{tabIndex=Number(ObjC.unwrap(get(window,'activeTabIndex')));if(tabIndex>=1&&tabIndex<=collectionCount(items))tab=items.objectAtIndex(tabIndex-1);}
   if(!tab)throw Error('BROWSER_TAB_STALE');
   if(q.browser!=='Safari'){if(!tabIdentity)tabIdentity=identifier(tab);tab=byId(items,tabIdentity);}
   var before=string(get(tab,'URL'));
@@ -184,7 +189,7 @@ export function macInstanceQuery(q){
   if(q.action==='switch'&&(tabIdentity?result.activeTabId!==tabIdentity.text:result.activeUrl!==result.url))result.effectOutcome='unknown';
   if(q.action==='open'){result.opened=true;result.created=true;}
   check();return JSON.stringify(result);
- }catch(error){var code=String(error&&error.message||''),failure={error:/^(APP_INSTANCE_CHANGED|APP_PROCESS_IDENTITY_UNAVAILABLE|BROWSER_TAB_STALE|BROWSER_OPERATION_INVALID|BROWSER_RESPONSE_INVALID|BROWSER_RESPONSE_TOO_LARGE|BROWSER_SCRIPTING_UNAVAILABLE)$/.test(code)?code:'BROWSER_COMMAND_FAILED',effectOutcome:typeof started!=='undefined'&&started?'unknown':'not_started'};if(q.probe===true)failure.nativeProbe={name:String(error&&error.name||'Error').slice(0,40),message:code.replace(/\b[A-Za-z][A-Za-z0-9+.-]*:\/\/[^\s"'<>]+/g,'[URL]').slice(0,160),operationStage:operationStage,lastError:lastErrorProbe};return JSON.stringify(failure);}
+ }catch(error){var code=String(error&&error.message||''),failure={error:/^(APP_INSTANCE_CHANGED|APP_PROCESS_IDENTITY_UNAVAILABLE|BROWSER_TAB_STALE|BROWSER_OPERATION_INVALID|BROWSER_RESPONSE_INVALID|BROWSER_RESPONSE_TOO_LARGE|BROWSER_SCRIPTING_UNAVAILABLE|BROWSER_AUTOMATION_PERMISSION_DENIED|BROWSER_AUTOMATION_PERMISSION_REQUIRED|BROWSER_COMMAND_TIMEOUT|BROWSER_PROCESS_UNAVAILABLE|BROWSER_APPLE_EVENT_FAILED)$/.test(code)?code:'BROWSER_COMMAND_FAILED',effectOutcome:typeof started!=='undefined'&&started?'unknown':'not_started'};if(nativeError)failure.nativeError=nativeError;if(q.probe===true)failure.nativeProbe={name:String(error&&error.name||'Error').slice(0,40),message:code.replace(/\b[A-Za-z][A-Za-z0-9+.-]*:\/\/[^\s"'<>]+/g,'[URL]').slice(0,160),operationStage:operationStage,lastError:lastErrorProbe};return JSON.stringify(failure);}
 }
 
 export function createMacInstanceBridge(commandRunner){
@@ -194,10 +199,11 @@ export function createMacInstanceBridge(commandRunner){
   catch(error){
    const safeCode=value=>Number.isSafeInteger(value)?value:typeof value==='string'&&/^[A-Z0-9_+-]{1,80}$/.test(value)?value:null;
    const nativeProbe=query.probe===true?{operationStage:'transport',name:String(error?.name??'Error').slice(0,40),message:String(error?.message??'').replace(/\b[A-Za-z][A-Za-z0-9+.-]*:\/\/[^\s"'<>]+/g,'[URL]').slice(0,160),code:safeCode(error?.code),details:{code:safeCode(error?.details?.code),signal:safeCode(error?.details?.signal)}}:null;
-   throw new AgentError('The selected application instance could not be queried.',error.code==='BROWSER_COMMAND_TIMEOUT'||error.code==='MAC_COMMAND_TIMEOUT'?'BROWSER_COMMAND_TIMEOUT':'BROWSER_COMMAND_FAILED',{effectOutcome:mutation?'unknown':'not_started',processId:query.processId??null,...(nativeProbe?{nativeProbe}:{})});
+    const code=['BROWSER_COMMAND_TIMEOUT','MAC_COMMAND_TIMEOUT'].includes(error.code)?'BROWSER_COMMAND_TIMEOUT':['BROWSER_RESPONSE_TOO_LARGE','MAC_COMMAND_OUTPUT_LIMIT'].includes(error.code)?'BROWSER_RESPONSE_TOO_LARGE':error.code==='MAC_COMMAND_LAUNCH_FAILED'?'BROWSER_HELPER_UNAVAILABLE':'BROWSER_COMMAND_FAILED';
+    throw new AgentError('The selected application instance could not be queried.',code,{effectOutcome:mutation?'unknown':'not_started',processId:query.processId??null,transportFailure:{helper:'/usr/bin/osascript',code:safeCode(error.code),exitCode:safeCode(error.details?.code),signal:safeCode(error.details?.signal)},...(nativeProbe?{nativeProbe}:{})});
   }
   let result;try{result=JSON.parse(output);}catch{throw new AgentError('Application instance query returned invalid data.','BROWSER_RESPONSE_INVALID',{effectOutcome:mutation?'unknown':'not_started',processId:query.processId??null});}
-  if(result?.error)throw new AgentError('The selected application instance could not be verified.',result.error,{effectOutcome:result.effectOutcome??'unknown',processId:query.processId??null,...(query.probe===true&&result.nativeProbe?{nativeProbe:result.nativeProbe}:{})});
+   if(result?.error)throw new AgentError('The selected application instance could not be verified.',result.error,{effectOutcome:result.effectOutcome??'unknown',processId:query.processId??null,...(result.nativeError?{nativeError:result.nativeError}:{}),...(query.probe===true&&result.nativeProbe?{nativeProbe:result.nativeProbe}:{})});
   return result;
  };
 }

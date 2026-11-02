@@ -21,7 +21,7 @@ function harness(options={}){
    throw Error('unexpected key '+key);
   },setValueForKey(value,key){
    const item=resolve();effects.push({kind,id:item.id,key,value});
-   if(options.failMutation){target.lastError={code:-1743};return;}
+   if(options.failMutation){target.lastError={code:options.nativeErrorCode??-1743,domain:'NSOSStatusErrorDomain'};return;}
    if(key==='URL')item.url=value;
    else if(key==='activeTabIndex'){if(!options.ignoreSwitch)item.active=value;}
    else if(key==='index'){state.windows.splice(state.windows.indexOf(item),1);state.windows.unshift(item);}
@@ -30,14 +30,14 @@ function harness(options={}){
   }};
  }
  function collection(resolve,kind){
-  return {get count(){return resolve().length;},get lastError(){throw Error('SBElementArray has no lastError selector');},objectAtIndex(index){return element(()=>resolve()[index],kind,true);},objectWithID(id){
+   return {get count(){if(options.onCount){const injected=options.onCount(kind,state);if(injected){target.lastError={code:injected,domain:'NSOSStatusErrorDomain'};return 0;}}return resolve().length;},get lastError(){throw Error('SBElementArray has no lastError selector');},objectAtIndex(index){return element(()=>resolve()[index],kind,true);},objectWithID(id){
    assert.equal(typeof id,'object','native ID objects must be preserved');
    assert.equal(native(id.nativeId),id);
    if(options.wrongWindowBinding&&kind==='window')return element(()=>({...resolve()[0],id:102}),kind);
    return element(()=>resolve().find(item=>String(item.id)===id.nativeId),kind);
   },addObject(){forbiddenCalls.push('SBElementArray.addObject');throw Error('ScriptingBridge construction is forbidden after its native crash');}};
  }
- target={lastError:options.nativeNilLastError?{nativeNil:true}:options.malformedLastError?{code:'not-a-code'}:options.preexistingError?{code:-1743}:null,setTimeout(value){assert.equal(value,90);},valueForKey(key){if(key==='windows')return collection(()=>state.windows,'window');throw Error('unexpected target key');},classForScriptingClass(){throw Error('Dynamic ScriptingBridge class construction is forbidden');}};
+ target={lastError:options.nativeNilLastError?{nativeNil:true}:options.malformedLastError?{code:'not-a-code'}:options.preexistingError?{code:options.nativeErrorCode??-1743,domain:'NSOSStatusErrorDomain'}:null,setTimeout(value){assert.equal(value,90);},valueForKey(key){if(key==='windows')return collection(()=>state.windows,'window');throw Error('unexpected target key');},classForScriptingClass(){throw Error('Dynamic ScriptingBridge class construction is forbidden');}};
  function Application(){forbiddenCalls.push('Application');throw Error('JXA Application routing is forbidden after its native misrouting counterexample');}
  // A typed descriptor algebra models the protocol independently of the builder.
  // Scalar accessors deliberately allow coercion, as Foundation does, so tests
@@ -143,7 +143,7 @@ test('switch readback distinguishes two tabs with the same URL',()=>{
 
 test('a failed mutation reported by ScriptingBridge lastError stays unknown',()=>{
  const h=harness({failMutation:true}),result=h.run({action:'navigate',tabId:'12',url:'https://example.test/selected'});
- assert.equal(result.error,'BROWSER_COMMAND_FAILED');
+ assert.equal(result.error,'BROWSER_AUTOMATION_PERMISSION_DENIED');
  assert.equal(result.effectOutcome,'unknown');
  assert.equal(h.effects.length,1);
 });
@@ -172,7 +172,7 @@ test('process lifetime changes after mutation retain an unknown effect',()=>{
 
 test('ScriptingBridge preflight errors fail before a mutation starts',()=>{
  const h=harness({preexistingError:true}),result=h.run({action:'navigate',tabId:'12',url:'https://example.test/selected'});
- assert.equal(result.error,'BROWSER_COMMAND_FAILED');
+ assert.equal(result.error,'BROWSER_AUTOMATION_PERMISSION_DENIED');
  assert.equal(result.effectOutcome,'not_started');
  assert.equal(h.effects.length,0);
 });
@@ -191,7 +191,7 @@ test('a truthy Objective-C nil lastError proxy is not an NSError failure',()=>{
 
 test('real NSError codes remain failures and nonnil malformed errors fail closed',()=>{
  const denied=harness({preexistingError:true}).run({action:'read',tabId:'12',probe:true});
- assert.equal(denied.error,'BROWSER_COMMAND_FAILED');
+ assert.equal(denied.error,'BROWSER_AUTOMATION_PERMISSION_DENIED');
  assert.equal(denied.nativeProbe.lastError.unwrappedNullish,false);
  assert.equal(denied.nativeProbe.lastError.finiteCode,true);
  assert.equal(denied.nativeProbe.lastError.errorCode,-1743);
@@ -305,7 +305,8 @@ test('a nil reply to the address read fails before creation',()=>{
 test('reply errors are checked with their native integer descriptor type before coercion',()=>{
  for(const [options,effectOutcome] of [[{readErrorCode:-1728},'not_started'],[{createErrorCode:-1743},'unknown']]){
   const h=harness(options),result=h.run({action:'open',url:'https://example.test/new'});
-  assert.equal(result.error,'BROWSER_COMMAND_FAILED');
+  assert.equal(result.error,options.readErrorCode?'BROWSER_TAB_STALE':'BROWSER_AUTOMATION_PERMISSION_DENIED');
+  assert.equal(result.nativeError.code,options.readErrorCode??options.createErrorCode);
   assert.equal(result.effectOutcome,effectOutcome);
  }
  for(const [options,effectOutcome] of [[{readErrorType:'utxt'},'not_started'],[{createErrorType:'utxt'},'unknown']]){
@@ -315,6 +316,18 @@ test('reply errors are checked with their native integer descriptor type before 
   assert.equal(h.state.coercions.some(item=>item.accessor==='int32Value'&&item.type==='utxt'),false);
  }
  const h=harness({readErrorCode:0,createErrorCode:0});assert.equal(h.run({action:'open',url:'https://example.test/new'}).error,undefined);
+});
+
+test('native Apple Event errors retain their exact codes and never become verified empty tabs',()=>{
+ for(const [nativeErrorCode,code] of [[-1743,'BROWSER_AUTOMATION_PERMISSION_DENIED'],[-1744,'BROWSER_AUTOMATION_PERMISSION_REQUIRED'],[-1712,'BROWSER_COMMAND_TIMEOUT'],[-600,'BROWSER_PROCESS_UNAVAILABLE'],[-609,'BROWSER_PROCESS_UNAVAILABLE'],[-1728,'BROWSER_TAB_STALE'],[-1708,'BROWSER_APPLE_EVENT_FAILED']]){
+  const h=harness({preexistingError:true,nativeErrorCode}),result=h.run({action:'list'});
+  assert.equal(result.error,code);assert.equal(result.nativeError.code,nativeErrorCode);assert.equal(result.effectOutcome,'not_started');assert.equal(result.tabs,undefined);assert.equal(h.effects.length,0);
+ }
+});
+
+test('a late collection failure returning zero cannot be reported as a complete empty browser',()=>{
+ let reads=0;const h=harness({onCount:()=>++reads>=3?-1743:0}),result=h.run({action:'list'});
+ assert.equal(result.error,'BROWSER_AUTOMATION_PERMISSION_DENIED');assert.equal(result.nativeError.code,-1743);assert.equal(result.complete,undefined);assert.equal(result.tabs,undefined);assert.equal(h.effects.length,0);
 });
 
 test('failed creation is not retried and reports an uncertain effect',()=>{

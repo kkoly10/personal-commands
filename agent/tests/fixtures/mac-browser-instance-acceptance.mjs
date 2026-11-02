@@ -74,13 +74,14 @@ function preservation(before,after){
  }
  return {allProcessLifetimesVerified:true,comparedTabInstances:compared,unverifiedTabInstances:unverified,allTabMetadataVerified:unverified.length===0};
 }
-async function waitForRoot(child,initial){
+async function waitForRoot(child,initial,entry){
  const deadline=Date.now()+20000;
  while(Date.now()<deadline){
   if(child.spawnError)throw child.spawnError;
   if(child.exitCode!==null||child.signalCode!==null)throw Error('Owned Chrome exited before discovery');
   const catalog=await query({action:'instances',browser}),instance=catalog.instances.find(row=>row.processId===child.pid);
   if(instance?.processStart){
+   entry.instance=instance;
    try{const listed=await tools.listTabs({...selectors(instance),limit:200});if(listed.complete&&listed.tabs.some(tab=>tab.url===initial))return {instance,tab:listed.tabs.find(tab=>tab.url===initial)};}catch(error){if(!['BROWSER_TAB_STALE','BROWSER_COMMAND_FAILED','BROWSER_COMMAND_TIMEOUT'].includes(error.code))throw error;}
   }
   await sleep(200);
@@ -98,7 +99,7 @@ try{
   child.unref();
   child.on('error',error=>{child.spawnError=error;});
   const entry={owner,child,profile,instance:null};owned.push(entry);
-  const found=await waitForRoot(child,initial);Object.assign(entry,found);
+  const found=await waitForRoot(child,initial,entry);Object.assign(entry,found);
   // The browser exposes the committed URL before its HTTP request necessarily
   // reaches this server. Establish the independent initial-load observation
   // before recording the no-effect negative-control baseline.

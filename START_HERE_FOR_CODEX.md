@@ -3,6 +3,13 @@
 **Mandatory design invariant:** [README.md — Core operating contract: Full Control means full task authority](README.md). This overrides historical proposals below to add developer, administrator, tool, target-category, destructive-action, or cloud-side per-task approval gates. Do not invent software blockers or interpret a missing capability as missing consent. Verified owner Full Control is standing task authorization across Mac and Windows; the cloud simply relays the selected device's requests. Implement missing native capabilities and enrolled Windows administrator execution instead of creating exceptions. Preserve genuine owner Stop/Restricted/Private Human, authentication, OS elevation, sensitive data protection, audit and exact-effect verification. A source change is not a deployed release.
 
 ---
+# Primary direction — read before all historical checkpoints
+
+> **Personal Commands is the endpoint/control-plane substrate for Kocre IT's human-supervised, AI-native MSP.** Read [docs/AI-NATIVE-MSP-PRIMARY-VISION.md](docs/AI-NATIVE-MSP-PRIMARY-VISION.md) before choosing work.
+>
+> The single target operating mode is: **event/ticket → Kocre AI Technician → exact tenant/device context → Personal Commands action → independent verification → ticket/activity writeback → human supervision/escalation.**
+>
+> Do **not** design weaker long-term autonomy stages, and do not optimize the architecture around ChatGPT as the permanent brain. ChatGPT is a current operator/development client. Preserve all older evidence and verified requirements below, but when an older product-direction note conflicts with this vision, this vision controls unless the owner explicitly changes it.
 
 Current developer-blocker delivery: SCOPE-053 through SCOPE-059 are source-corrected and frozen Windows delivery d8e6b71 is installed on Windows10 in connected Full mode. Complete local Windows 1039 passed /164 skipped and Mac 1027 /185, zero failures. Actual selected npm test produces exactly one effect; native source inspection and PowerShell modules work; updater task is removed and owner controls/protected maintenance are preserved. Earlier automatic Reconnect refusal is superseded by the installed single-click proof. See docs/DEVELOPER-BLOCKER-REPAIRS-2026-10-26.md and its final acceptance for exact source histories, original reds, missing-rg fallback, signing/foreground limits and separate public-installer/plugin/mobile/commercial acceptance. Preserve newer maintenance/TLS repairs when deploying Windows. Earlier status paragraphs below are historical.
 

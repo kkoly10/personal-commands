@@ -1,0 +1,220 @@
+{
+  "installed": false,
+  "sourceCandidate": true,
+  "observations": [
+    {
+      "at": "2026-11-02T08:04:33.707Z",
+      "browser": {
+        "browser": "Google Chrome",
+        "offset": 0,
+        "count": 2,
+        "totalTabs": 2,
+        "totalBasis": "VERIFIED_ENUMERATION",
+        "observedTabs": 2,
+        "availableTabs": 2,
+        "complete": true,
+        "moreAvailable": false,
+        "nextOffset": null,
+        "truncated": false,
+        "snapshotSha256": "2fb3ef1cc795f656fd7f1fd9633effb6676e244b33662bcf71db7e96516824da",
+        "processIdentityComplete": true,
+        "snapshotContinuityVerified": true,
+        "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+        "instances": [
+          {
+            "app": "Google Chrome",
+            "processId": 58832,
+            "processStart": "1793448103.932256",
+            "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+            "bundleId": "com.google.Chrome",
+            "bundlePath": "/Applications/Google Chrome.app",
+            "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "active": true,
+            "hidden": false,
+            "terminated": false,
+            "status": "observed",
+            "provider": "APPLE_EVENTS",
+            "complete": true,
+            "totalTabs": 2,
+            "observedTabs": 2
+          }
+        ],
+        "tabs": [
+          {
+            "windowIndex": 1,
+            "tabIndex": 1,
+            "windowId": "1118042683",
+            "tabId": "1118042684",
+            "title": "Google Gemini",
+            "url": "https://gemini.google.com/app",
+            "processId": 58832,
+            "processStart": "1793448103.932256",
+            "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+          },
+          {
+            "windowIndex": 1,
+            "tabIndex": 2,
+            "windowId": "1118042683",
+            "tabId": "1118042719",
+            "title": "Connecting GitHub Repositories to Gemini - Google Gemini",
+            "url": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+            "processId": 58832,
+            "processStart": "1793448103.932256",
+            "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+          }
+        ]
+      },
+      "active": {
+        "instance": {
+          "app": "Google Chrome",
+          "processId": 58832,
+          "processStart": "1793448103.932256",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+          "bundleId": "com.google.Chrome",
+          "bundlePath": "/Applications/Google Chrome.app",
+          "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "active": true,
+          "hidden": false,
+          "terminated": false
+        },
+        "windowId": "1118042683",
+        "windowIndex": 1,
+        "tabId": "1118042719",
+        "tabIndex": 2,
+        "url": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+        "title": "Connecting GitHub Repositories to Gemini - Google Gemini",
+        "activeUrl": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+        "activeTabId": "1118042719",
+        "effectOutcome": "not_started",
+        "browser": "Google Chrome",
+        "provider": "APPLE_EVENTS",
+        "processId": 58832,
+        "processStart": "1793448103.932256",
+        "targetIdentityBound": true,
+        "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS"
+      },
+      "independentAX": {
+        "pid": 58832,
+        "window": "Connecting GitHub Repositories to Gemini - Google Gemini - Google Chrome",
+        "document": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+        "tabLabels": [
+          "Google Gemini - Memory usage - 516 MB",
+          "Connecting GitHub Repositories to Gemini - Google Gemini - Memory usage - 289 MB"
+        ]
+      },
+      "front": {
+        "app": "Google Chrome",
+        "pid": 58832,
+        "window": "Connecting GitHub Repositories to Gemini - Google Gemini - Google Chrome",
+        "windowNumber": 11544
+      }
+    },
+    {
+      "at": "2026-11-02T08:04:35.001Z",
+      "browser": {
+        "browser": "Google Chrome",
+        "offset": 0,
+        "count": 2,
+        "totalTabs": 2,
+        "totalBasis": "VERIFIED_ENUMERATION",
+        "observedTabs": 2,
+        "availableTabs": 2,
+        "complete": true,
+        "moreAvailable": false,
+        "nextOffset": null,
+        "truncated": false,
+        "snapshotSha256": "2fb3ef1cc795f656fd7f1fd9633effb6676e244b33662bcf71db7e96516824da",
+        "processIdentityComplete": true,
+        "snapshotContinuityVerified": true,
+        "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS",
+        "instances": [
+          {
+            "app": "Google Chrome",
+            "processId": 58832,
+            "processStart": "1793448103.932256",
+            "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+            "bundleId": "com.google.Chrome",
+            "bundlePath": "/Applications/Google Chrome.app",
+            "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "active": true,
+            "hidden": false,
+            "terminated": false,
+            "status": "observed",
+            "provider": "APPLE_EVENTS",
+            "complete": true,
+            "totalTabs": 2,
+            "observedTabs": 2
+          }
+        ],
+        "tabs": [
+          {
+            "windowIndex": 1,
+            "tabIndex": 1,
+            "windowId": "1118042683",
+            "tabId": "1118042684",
+            "title": "Google Gemini",
+            "url": "https://gemini.google.com/app",
+            "processId": 58832,
+            "processStart": "1793448103.932256",
+            "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+          },
+          {
+            "windowIndex": 1,
+            "tabIndex": 2,
+            "windowId": "1118042683",
+            "tabId": "1118042719",
+            "title": "Connecting GitHub Repositories to Gemini - Google Gemini",
+            "url": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+            "processId": 58832,
+            "processStart": "1793448103.932256",
+            "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE"
+          }
+        ]
+      },
+      "active": {
+        "instance": {
+          "app": "Google Chrome",
+          "processId": 58832,
+          "processStart": "1793448103.932256",
+          "processIdentityBasis": "NSRUNNINGAPPLICATION_LAUNCH_DATE",
+          "bundleId": "com.google.Chrome",
+          "bundlePath": "/Applications/Google Chrome.app",
+          "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "active": true,
+          "hidden": false,
+          "terminated": false
+        },
+        "windowId": "1118042683",
+        "windowIndex": 1,
+        "tabId": "1118042719",
+        "tabIndex": 2,
+        "url": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+        "title": "Connecting GitHub Repositories to Gemini - Google Gemini",
+        "activeUrl": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8?is_sa=1&is_sa=1&android-min-version=301356232&ios-min-version=322.0&campaign_id=bkws&utm_source=sem&utm_medium=paid-media&utm_campaign=bkws&pt=9008&mt=8&ct=p-growth-sem-bkws&gclsrc=aw.ds&gad_source=1&gad_campaignid=20108148196&gbraid=0AAAAApk5Bhl_atE4GGsGOfEs7U4kPcgCf&gclid=CjwKCAjwxpvXBhASEiwAue4B4V3aM-DNuW4L8kFDgea0zMbqlUJ9EEtdC3giu_YoXG8NIrn_72YCRhoC544QAvD_BwE&pageId=none",
+        "activeTabId": "1118042719",
+        "effectOutcome": "not_started",
+        "browser": "Google Chrome",
+        "provider": "APPLE_EVENTS",
+        "processId": 58832,
+        "processStart": "1793448103.932256",
+        "targetIdentityBound": true,
+        "identityBasis": "PROCESS_LIFETIME_AND_NATIVE_WINDOW_TAB_IDS"
+      },
+      "independentAX": {
+        "pid": 58832,
+        "window": "Connecting GitHub Repositories to Gemini - Google Gemini - Google Chrome",
+        "document": "https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8",
+        "tabLabels": [
+          "Google Gemini - Memory usage - 516 MB",
+          "Connecting GitHub Repositories to Gemini - Google Gemini - Memory usage - 289 MB"
+        ]
+      },
+      "front": {
+        "app": "Google Chrome",
+        "pid": 58832,
+        "window": "Connecting GitHub Repositories to Gemini - Google Gemini - Google Chrome",
+        "windowNumber": 11544
+      }
+    }
+  ]
+}

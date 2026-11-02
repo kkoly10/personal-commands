@@ -1,5 +1,7 @@
 # Personal Commands
 
+> **Primary technical vision:** [AI-Native MSP Primary Technical Vision](docs/AI-NATIVE-MSP-PRIMARY-VISION.md). This supersedes older product-direction assumptions when they conflict, while preserving their evidence and verified requirements.
+
 A personal-first workspace for **Mac and Windows, direct human control, optional AI clients and deterministic automation**.
 
 ## Core operating contract: Full Control means full task authority
@@ -13,6 +15,88 @@ A personal-first workspace for **Mac and Windows, direct human control, optional
 **Non-negotiable separate boundaries:** do not forge owner consent or client identity; honor Restricted/Observe, owner revocation, Private Human and emergency Stop; do not bypass operating-system UAC/sudo, provider MFA/CAPTCHA, or expose credentials. Preserve exact target selection, audit trails, idempotency, outcome verification and recovery. These protect ownership and execution integrity; they must not be repurposed as redundant general-purpose approval layers.
 
 **Required implementation and review test:** for every newly introduced restriction or refusal, identify whether it is a real OS/provider/owner boundary or a Personal Commands software gate. If it is merely an internal permission gate duplicating verified Full Control, remove or redesign it in the central engine and update Mac, Windows and cloud-relay tests. Verify actual administrator and ordinary effects on each installed device before claiming the work is released. Never label a locally passing source test as a deployed device capability.
+
+## North Star: the AI-native MSP control plane
+
+Personal Commands is no longer only a phone-to-computer productivity tool. Its long-term technical role is to become the **Kocre IT control plane for a human-supervised, AI-native MSP**.
+
+The commercial goal is not “AI replaces the technician.” Personal Commands is being built for **one full closed-loop operating mode from the beginning**:
+
+> **Customer request or telemetry → verified tenant/device context → AI diagnosis → runbook/tool selection → action → independent verification → ticket/activity writeback → human supervision or escalation when required.**
+
+There are no separate long-term “advice-only,” “one-click,” and “autonomous” architecture stages. Components may be tested independently, but every interface must support the final mode. The end state is that routine MSP work is initiated and performed by AI through Personal Commands without the owner manually starting a ChatGPT conversation, while a human technician supervises exceptions, customer communication and consequential decisions.
+
+### Build vs partner
+
+Kocre should **own the control plane and ordinary IT operations** while renting specialist services whose economics depend on large expert teams or independent attestations.
+
+| Kocre / Personal Commands should own | Partner when appropriate |
+| --- | --- |
+| Help desk workflow and ticket context | 24/7 human SOC / MDR |
+| Endpoint inventory and remote control | Threat research and malware analytics |
+| Health telemetry and automated checks | Specialized EDR/ITDR engines |
+| Patch/update orchestration | Backup storage/provider infrastructure where appropriate |
+| Script/command execution and remediation | GRC/compliance automation platforms |
+| Runbooks, verification and activity evidence | Independent CPA/C3PAO/auditor attestations |
+| Windows/Mac remote support via Personal Commands + Mesh | After-hours human NOC/help desk only when scale requires it |
+| DigitalOcean/cloud administration | Specialized compliance/legal interpretation |
+| Customer portal, service state and reporting |  |
+
+**Architectural rule:** own what differentiates Kocre; partner for expertise that would be irrational to recreate internally.
+
+### Capability maturity scale
+
+This README uses the following scale for MSP-oriented capability decisions:
+
+- **L0 — Concept:** desired outcome only.
+- **L1 — Primitive:** one or more technical building blocks exist.
+- **L2 — Working slice:** an end-to-end scenario works, but coverage/recovery/scale remain limited.
+- **L3 — Operator-ready:** useful for real owner/technician work with meaningful verification and recovery evidence.
+- **L4 — MSP-ready:** multi-client/fleet operation, centralized policy, telemetry, auditability, lifecycle and supportability are proven.
+- **L5 — AI-native closed loop:** telemetry or a ticket can drive supervised AI diagnosis/remediation, independent verification, customer-visible evidence and escalation without a technician manually operating every step.
+
+### Current MSP-oriented maturity
+
+These levels describe the **current verified direction**, not marketing claims. A tool being registered or unit-tested does not automatically raise a feature to MSP-ready.
+
+| Capability | Current level | What exists now | What is required next |
+| --- | --- | --- | --- |
+| Mac workstation control | **L3** | Broad filesystem, Git, process, shell, UI, browser, app and system tools; real installed usage and recovery work | Longer soak, restart/reboot continuity and fleet packaging |
+| Windows remote command/admin work | **L2–L3** | Enrolled Windows execution, signed/admin paths and real repair/inspection work | Full parity, repeatable unattended admin workflows, upgrade/recovery proof |
+| Mesh remote access / KVM | **L2** | Mesh-backed remote computer access is connected and usable; Kocre remote direction is established | Stable agent lifecycle, per-client enrollment, session evidence and portal launch |
+| Browser + human handoff | **L3** | Local Mac, Windows and cloud browser execution with Take control / Return to agent acceptance | Broader site coverage, long-lived session/recovery soak |
+| Full-stack work from a phone | **L3** | Real create/edit/build/test/Git/browser/provider workflows and a representative flagship full-stack exercise | Physical-phone/reboot/outage qualification and broader provider coverage |
+| Durable tasks / routines | **L2–L3** | Task replay, deterministic workflows and saved routine lifecycle exist | Fleet schedules, policy-scoped runbooks, central queueing and MSP operations UI |
+| Endpoint telemetry primitives | **L2** | Health, storage, resources, updates, app inventory, processes and related reads exist | Continuous heartbeats, normalized telemetry, thresholds, history and central ingestion |
+| RMM / NOC automation | **L1–L2** | The remote execution and observation primitives exist | Fleet inventory, checks, alerting, patch policies, runbooks, auto-remediation and escalation |
+| Ticket → AI remediation | **L1** | Kocre has ticket workflow; Personal Commands has execution and AI-callable tools | Bind ticket/customer/device context, diagnosis plans, supervised execution, result verification and ticket updates |
+| Human supervision / handback | **L3 for interactive control; L1 for MSP tickets** | Human browser takeover/return and direct owner control are proven slices | Ticket-level approve/review/escalate states and technician command center |
+| Kocre client portal integration | **L2** | Auth, organizations, onboarding, tickets, service requests and other portal foundations exist | Devices, service entitlements, activity/reporting, billing actions and remote-session launch |
+| Cloud operations | **L2** | DigitalOcean access plus browser/CLI/full-stack provider workflows | Cloud workload inventory, uptime/backup checks, policies, alerts and customer reporting |
+| Internal 24/7 SOC | **L0 by design** | Not a target to recreate | Integrate a managed SOC/MDR partner and feed incidents into Kocre workflows |
+| Formal compliance management | **L0–L1** | IT/security controls can support evidence gathering | Add GRC partner/platform, framework workflows and independent auditor relationships |
+| AI-native MSP closed loop | **L1–L2** | Most underlying control primitives exist separately | Build the orchestration layer connecting telemetry/tickets → AI → runbook → verification → human/client |
+
+### AI-native MSP execution roadmap
+
+Prioritize this sequence over adding unrelated one-off commands:
+
+1. **Fleet model:** client → site → user → device → cloud workload → service entitlement.
+2. **Continuous telemetry:** heartbeat, CPU/RAM, disk, update/patch state, security state, services, applications, backup state and cloud health.
+3. **Event engine:** normalize telemetry into actionable conditions instead of raw alerts.
+4. **Runbook engine:** deterministic inspect → remediate → verify workflows with exact device/customer binding.
+5. **Ticket bridge:** connect Kocre portal tickets and monitoring events to the correct client/device context.
+6. **AI technician:** generate diagnosis and runbook selection from the ticket plus verified telemetry; never infer successful remediation from command submission alone.
+7. **Human supervision:** approve/escalate consequential or low-confidence work and take over the exact live session when needed.
+8. **Customer evidence:** show what was detected, what Kocre did, verification results and what still needs attention.
+9. **Partner integrations:** MDR/SOC, backup and compliance tools feed their incidents/status into the same Kocre control plane.
+10. **Closed-loop operations:** routine issues resolve automatically; humans concentrate on novel, high-risk and relationship-heavy work.
+
+### Tactical RMM role
+
+Tactical RMM may be used as a **temporary bridge and benchmark**, not the permanent Kocre brain. It can provide mature RMM features while Personal Commands builds fleet-grade equivalents. Prefer avoiding duplicated remote-control agents where possible; if Tactical RMM is used, evaluate its no-Mesh mode or deliberate external-Mesh integration so Personal Commands/Mesh remains architecturally coherent.
+
+The decision rule is simple: **borrow commodity RMM capability to serve customers sooner, but keep the long-term automation, AI context, runbooks, verification and customer experience inside Kocre/Personal Commands.**
 
 ## Web interface
 
