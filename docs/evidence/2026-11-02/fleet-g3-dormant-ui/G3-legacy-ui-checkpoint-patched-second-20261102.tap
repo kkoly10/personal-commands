@@ -1,0 +1,16 @@
+✔ a frozen legacy task checkpoint is business uncertainty, without claiming process exit or success (2.3152ms)
+✔ legacy click/type checkpoints stay uncertain without permanently blocking software updates (5.688ms)
+✔ unknown or automatic checkpoints remain blocking (0.6437ms)
+✔ reservations defer; closed-handler snapshots remain uncertain without claiming process exit (0.278ms)
+✔ modern failure evidence remains frozen and strictly bound to the interrupted step (4.415ms)
+✔ owned checkpoint observation remains byte-exact and rejects changed asynchronous snapshots (29.3981ms)
+✔ caller flags, alias paths and filenames never supply a checkpoint permit (0.8777ms)
+✔ cold runtime keeps legacy UI uncertainty, refuses replay and still defers real active work (412.3978ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 855.5665
