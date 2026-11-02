@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the missing native listener report is explicitly absent, not online
+ok 1 - the missing native listener report is explicitly absent, not online
+  ---
+  duration_ms: 3.422917
+  type: 'test'
+  ...
+# Subtest: bounded first-party listener telemetry carries staleness but no credentials or paths
+ok 2 - bounded first-party listener telemetry carries staleness but no credentials or paths
+  ---
+  duration_ms: 3.18675
+  type: 'test'
+  ...
+# Subtest: unknown diagnostic strings are never returned as arbitrary status or secrets
+ok 3 - unknown diagnostic strings are never returned as arbitrary status or secrets
+  ---
+  duration_ms: 1.555958
+  type: 'test'
+  ...
+# Subtest: invalid JSON, oversized file and symlink do not expose private content
+ok 4 - invalid JSON, oversized file and symlink do not expose private content
+  ---
+  duration_ms: 2.329625
+  type: 'test'
+  ...
+# Subtest: Mac diagnostics do not add a Windows Mesh status field
+ok 5 - Mac diagnostics do not add a Windows Mesh status field
+  ---
+  duration_ms: 0.702083
+  type: 'test'
+  ...
+# Subtest: shared PowerShell worker/installer host termination at creation leaves no unassigned suspended child
+ok 6 - shared PowerShell worker/installer host termination at creation leaves no unassigned suspended child # SKIP
+  ---
+  duration_ms: 0.431084
+  type: 'test'
+  ...
+# Subtest: host termination immediately after CreateProcess leaves no suspended child outside its job
+ok 7 - host termination immediately after CreateProcess leaves no suspended child outside its job # SKIP
+  ---
+  duration_ms: 0.063083
+  type: 'test'
+  ...
+# Subtest: rapid managed cancellation at varied launch stages releases every session and spares unrelated work
+ok 8 - rapid managed cancellation at varied launch stages releases every session and spares unrelated work # SKIP
+  ---
+  duration_ms: 0.052625
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 121.817334

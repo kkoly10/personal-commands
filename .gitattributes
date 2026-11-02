@@ -52,3 +52,20 @@ docs/evidence/2026-10-26/developer-blocker-repairs/*.log -text
 docs/evidence/2026-10-26/npm-test-selectors/*.tap -text
 docs/evidence/2026-10-26/powershell-module-environment/*.log -text
 docs/evidence/2026-10-26/developer-blocker-repairs/rollout-qualified/* -text
+
+# Preserve updater qualification captures and recorded byte hashes exactly.
+docs/evidence/2026-10-29/account-updates/** -text
+docs/evidence/2026-10-30/fleet-*/** -text whitespace=cr-at-eol
+## These exact raw test captures include intentional whitespace-only diagnostic lines.
+docs/evidence/2026-10-30/fleet-composed-qualification/mac-0174-agent-full.txt -text -whitespace
+docs/evidence/2026-10-30/fleet-composed-qualification/windows-0174-full.log -text -whitespace
+# Final receipts are immutable raw evidence, including reporter diagnostic spacing.
+docs/evidence/2026-10-30/fleet-final-07a1aa1/** -text -whitespace
+# Preserve live rollout and repair diagnostic captures byte for byte.
+docs/evidence/2026-10-30/fleet-live-rollout/** -text -whitespace
+cloud/connection/supabase/migrations/20261030100219_shared_fleet_release_control.sql text eol=lf
+cloud/connection/supabase/migrations/20261030102606_shared_fleet_supervisor_observations.sql text eol=lf
+docs/evidence/2026-10-30/fleet-repair-14f95ab/** -text -whitespace
+docs/evidence/2026-10-30/fleet-retained-history-source/** -text -whitespace
+docs/evidence/2026-10-30/fleet-artifact-c9fb745/** -text -whitespace
+docs/evidence/2026-10-30/fleet-browser-signal-shutdown/** -text -whitespace

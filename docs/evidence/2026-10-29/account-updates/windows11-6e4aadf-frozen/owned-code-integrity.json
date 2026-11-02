@@ -1,0 +1,22 @@
+[
+  {
+    "TimeCreated": "2026-10-29T23:44:20.9763276-04:00",
+    "Id": 3077,
+    "Message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-b2wyGK\\Probe.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+  },
+  {
+    "TimeCreated": "2026-10-29T23:44:20.9760175-04:00",
+    "Id": 3033,
+    "Message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-b2wyGK\\Probe.exe that did not meet the Enterprise signing level requirements."
+  },
+  {
+    "TimeCreated": "2026-10-29T23:42:47.9552484-04:00",
+    "Id": 3077,
+    "Message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-mesh-task-host-5l1xwv\\bin\\windows\\ForegroundProbe.exe that did not meet the Enterprise signing level requirements or violated code integrity policy (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})."
+  },
+  {
+    "TimeCreated": "2026-10-29T23:42:47.9549901-04:00",
+    "Id": 3033,
+    "Message": "Code Integrity determined that a process (\\Device\\HarddiskVolume3\\Program Files\\nodejs\\node.exe) attempted to load \\Device\\HarddiskVolume3\\Users\\Komlan\\AppData\\Local\\Temp\\pc-mesh-task-host-5l1xwv\\bin\\windows\\ForegroundProbe.exe that did not meet the Enterprise signing level requirements."
+  }
+]

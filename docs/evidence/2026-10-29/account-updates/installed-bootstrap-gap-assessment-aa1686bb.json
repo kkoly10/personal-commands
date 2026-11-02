@@ -1,0 +1,546 @@
+{
+  "kind": "read-only-installed-bootstrap-gap-assessment",
+  "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "assessmentDate": "2026-10-29",
+  "author": "independent updater core recheck agent",
+  "scope": {
+    "applicationFilesEdited": false,
+    "installationOrServiceChanges": false,
+    "keysOrPairedSessionsChanged": false,
+    "liveCloudOrNativeOperations": false,
+    "testsRunForThisAssessment": [],
+    "method": "Read the repository startup, transport, authorization, runtime, packaging and lifecycle implementations; compare their required interfaces with the opt-in updating controller. This is an engineering gap assessment, not a new security scan or installed-device qualification.",
+    "limits": [
+      "The actual active service/task inventory and private installed owner configuration were not read. These entrypoints are repository-supported installed paths, not a claim that every path is currently active on either owner device.",
+      "Full Mac and Windows qualification of the checkpoint is owned by other agents. This artifact does not replace those results.",
+      "Source hashes below bind the actual files inspected. Concurrent parent-owned test-fixture corrections are outside this assessment; this agent changed only this new evidence file."
+    ]
+  },
+  "verdict": {
+    "installedFeatureComplete": false,
+    "currentCoverage": "UpdatingCloudCompanion composes the authenticated cloud DeviceWorker with a real verified runtime child and retains that worker/session across subsequent idle child swaps. It is explicitly opt-in; the installed entrypoints still construct the original runtime/companion.",
+    "missingForInstalledParity": [
+      "Stable local MCP HTTP/stdio host facade and authenticated local-client handles, including human routes and output framing.",
+      "Trusted legacy-mcp cloud namespace preservation on the existing Mac runtime-worker path.",
+      "Parent-owned Windows Mesh recovery lifecycle and its distinct authenticated request/receipt contract.",
+      "Installed startup/status/native-sidecar and privileged-broker compatibility, including component-level source reporting.",
+      "Installed owner-configuration and relocation acceptance, an executable/native package staging profile, and actual authenticated offer discovery/download/selection orchestration.",
+      "An idle first-bootstrap handoff plus installed crash/recovery and acceptance evidence."
+    ],
+    "recommendation": "Retain the current installed bootstraps until a stable-host adapter preserves every enabled transport and the installed acceptance gates below pass. Introduce the parent in one separately qualified idle handoff; then use the existing idle child replacement protocol. Do not present source-test success or a signed reviewable offer as a complete installed automatic-update system."
+  },
+  "entrypoints": [
+    {
+      "path": "agent/src/factory.mjs",
+      "line": 9,
+      "current": "Singleton loads the private config, constructs AgentRuntime and ClientRegistry, attaches browser media/human authentication, then starts the in-process cloud worker.",
+      "integration": "Return a shape-compatible stable host facade without losing authentication, browser/human attachment or singleton/exclusivity behavior. Avoid starting an additional cloud worker from the facade."
+    },
+    {
+      "path": "agent/apps/mcp-http/src/index.mjs",
+      "line": 8,
+      "current": "The Mac local HTTP service obtains the factory runtime, requires local authentication and a loopback listener, installs the client HTTP handler, and owns signal shutdown.",
+      "integration": "Keep the listener and its HTTP/MCP transport lifecycle in the stable parent. Preserve Host/Origin/authentication checks and existing human routes. Do not introduce a new local listener on a Windows cloud-only install."
+    },
+    {
+      "path": "agent/src/devices/runtime-worker.mjs",
+      "line": 22,
+      "current": "Uses the existing devices/cloud owner/device records, can enroll only when no device record exists, maps the owner's explicitly migrated namespace, and stops with the old runtime.",
+      "integration": "Move connection and DeviceWorker ownership into the stable host while reusing the existing enrolled device. Preserve cloudClientId's trusted legacy mapping; never derive a replacement owner namespace from caller arguments."
+    },
+    {
+      "path": "agent/scripts/cloud-device.mjs",
+      "line": 32,
+      "current": "Mac compatibility worker forwards through the existing local authenticated MCP endpoint. Windows constructs windowsCloudRuntime with Windows providers, publishes effective local-control metadata, and owns Mesh recovery lifecycle.",
+      "integration": "Support the actually active installed topology and consolidate to one worker. Keep Windows control/status and Mesh recovery behavior when replacing the runtime adapter. A Mac standalone compatibility worker must not be left running beside the factory's in-process worker."
+    },
+    {
+      "path": "agent/scripts/start-device.mjs",
+      "line": 8,
+      "current": "Retains the startup error boundary and selects cloud-device vs device-worker using the existing private connection record.",
+      "integration": "Use this stable Windows entrypoint as the migration seam; preserve its private state directory, diagnostic record and terminal exit semantics."
+    },
+    {
+      "path": "agent/native/windows/launch-device.ps1",
+      "line": 33,
+      "current": "Outer per-state mutex/JobObject supervisor launches the Node worker, matches connection-status.processId to that Node process, monitors heartbeats and respects pause/revocation/replacement.",
+      "integration": "Retain this ownership boundary and stable parent PID in connection-status. Report actual child PID/source separately. Heartbeats must continue during download, verification and idle handoff so the watchdog does not terminate legitimate work."
+    },
+    {
+      "path": "agent/native/windows/device-lifecycle.ps1",
+      "line": 86,
+      "current": "Control and Mesh reconnect validate exact task action, start-device.mjs, root, state directory and Node executable ownership.",
+      "integration": "Do not redirect scheduled tasks to each changing runtime child root. Either retain compatible bootstraps and sidecars or explicitly qualify a coordinated component migration without weakening these ownership checks."
+    },
+    {
+      "path": "agent/src/installation/release-kit.mjs",
+      "line": 77,
+      "current": "The managed Mac LaunchAgent points to a release's apps/mcp-http/src/index.mjs and uses that release as WorkingDirectory. The legacy installer has a separate copied-code path.",
+      "integration": "Inventory the actual active service layout, retain its label/user/config/Keychain identity, and select a stable supervisor root separate from rotating runtime packages. Support legacy layout migration explicitly rather than changing the service target implicitly."
+    },
+    {
+      "path": "agent/cli/personal-commands.mjs",
+      "line": 63,
+      "current": "local constructs AgentRuntime directly; remote constructs the original createCloudCompanion. Development companion selection affects the next launch and does not install automatic updating.",
+      "integration": "Keep CLI and stdio behavior/exclusivity compatible, or deliberately route them through the stable host facade. Do not assume wiring only the cloud background path updates these entrypoints."
+    }
+  ],
+  "contractsToPreserve": [
+    {
+      "id": "local-authentication-and-human-routes",
+      "evidence": [
+        "agent/src/client-http.mjs:16",
+        "agent/src/client-http.mjs:24",
+        "agent/src/client-http.mjs:33",
+        "agent/src/client-http.mjs:58",
+        "agent/src/client-registry.mjs:39",
+        "agent/src/runtime.mjs:139"
+      ],
+      "gap": "The existing HTTP handler needs clientRegistry, connectClient, privacy, remoteSessions and client-scoped methods. Current child IPC admits only hub-principal cloud jobs; it has no local bearer/proof authentication, client handles, human browser/privacy, or generic local client protocol.",
+      "minimalChange": "Add a separately typed host-authenticated local-route protocol over the existing nonce/generation-bound IPC. Authenticate the real transport credential using the durable registry; restore/revalidate the exact clientId, kind and generation in the child before minting an opaque client handle. Never accept a model-selected actor kind or a forged serialized principalToken. Rebind handles safely after an idle child swap and reject revoked/stale generations at dispatch and completion.",
+      "acceptance": "Existing AI and human credentials remain isolated; human tokens are still refused by /mcp; AI tokens cannot invoke human routes or select privacy. Revocation and generation changes invalidate cached handles across an update. Existing local health, tools, task, routine, browser binary frame and privacy responses preserve their framing and output boundary."
+    },
+    {
+      "id": "local-tool-catalog-and-transport-continuity",
+      "evidence": [
+        "agent/src/mcp-server.mjs:35",
+        "agent/src/mcp-server.mjs:38",
+        "agent/src/mcp-server.mjs:81",
+        "agent/src/devices/mcp.mjs:11",
+        "agent/src/devices/runtime-child.mjs:13"
+      ],
+      "gap": "The local MCP server builds handlers from runtime.registry and currently advertises tools.listChanged=false. A refreshed cloud catalog alone does not refresh local schemas. devices.* also starts runtime-worker as a side effect and uses authenticated local client ownership.",
+      "minimalChange": "Give the parent metadata-only tool descriptors and a client facade; do not expose child registry handlers. Define a compatible schema/catalog epoch for existing sessions, or implement and qualify MCP tool-list changes before admitting tools from a new catalog. Make cloud worker start idempotent at the stable-host level, and retain devices.* routing/selection and principal derivation.",
+      "acceptance": "An actual local MCP client remains connected across an idle update, sees the correct catalog/schema, and executes an authorized native and ordinary call. No second DeviceWorker is created. MCP content/image/binary continuation handling stays compatible and stale schemas cannot admit mismatched arguments."
+    },
+    {
+      "id": "mac-owner-namespace",
+      "evidence": [
+        "agent/src/devices/runtime-worker.mjs:5",
+        "agent/src/devices/runtime-child.mjs:54",
+        "agent/src/devices/windows-cloud-runtime.mjs:15"
+      ],
+      "gap": "runtime-worker may map the exact locally authorized owner principal to legacy-mcp; the bridge/child/cloud adapter currently require hub-<principal>. A silent remap loses ownership continuity for prior process/task/routine/idempotency records.",
+      "minimalChange": "Carry a trusted host-established namespace policy derived from the existing owner migration record, bind it to the authenticated principal, and restore the existing registry owner. Keep that actor AI. Do not permit caller overrides, blanket legacy mapping, reenrollment of revoked identities, or human authority inheritance.",
+      "acceptance": "A fixture with the actual legacy owner configuration can read its prior task/routine/process identities after a swap; a second cloud principal remains hub-scoped; revoked and forged mapping cases fail."
+    },
+    {
+      "id": "mesh-recovery",
+      "evidence": [
+        "agent/scripts/cloud-device.mjs:58",
+        "agent/src/devices/mesh-recovery-lifecycle.mjs:7",
+        "agent/src/devices/mesh-recovery-loopback.mjs:98",
+        "agent/src/devices/mesh-recovery-loopback.mjs:109"
+      ],
+      "gap": "The recovery listener needs runtime.agent.registry and calls runtime.call with a verified Mesh principal but no deviceJob. The new cloud bridge rejects that invocation. The lifecycle/cached credential rotation, optional listener handling and terminal stop hooks are not composed into UpdatingCloudCompanion.",
+      "minimalChange": "Keep the authenticated loopback listener and cached recovery lifecycle in the parent. Add a distinct verified Mesh dispatch contract retaining its signed original requestId, principal, bounded deadline, receipt/tombstone policy and readonly-vs-effect classification from the current authenticated catalog. Reuse the common admission fence. Avoid manufacturing cloud ACKs or losing existing Mesh receipts.",
+      "acceptance": "Cached/offline recovery, successful refresh/rotation, occupied-port optional behavior, cloud revoke/supersession and reconnect remain correct. A lost Mesh reply or child IPC outcome never replays an effect; exact IDs remain visible for reconciliation. Listener identity and parent PID stay stable across runtime swaps."
+    },
+    {
+      "id": "native-admin-and-sidecar-components",
+      "evidence": [
+        "agent/src/devices/runtime-child.mjs:61",
+        "agent/src/devices/windows-cloud-runtime.mjs:22",
+        "agent/src/platform/windows-admin.mjs:30",
+        "agent/scripts/start-mesh-kvm-sidecar.mjs:56",
+        "agent/native/windows/device-lifecycle.ps1:296"
+      ],
+      "gap": "Signed admin metadata is already forwarded on the cloud path, and Windows providers/browser relay are already attached in the child. The protected maintenance broker, native helpers and independent Mesh KVM sidecar are separate installed components; the main child readiness snapshot does not establish their upgrade idleness or change their pinned roots.",
+      "minimalChange": "Reuse the existing protected executor enrollment, tickets, receipts, task ownership and sidecar unchanged for the first parent rollout. Report supervisor/runtime/native-sidecar/broker source versions separately. If their interfaces must change, use an explicitly compatible coordinated component plan and independent busy/native acceptance rather than ordinary runtime self-update.",
+      "acceptance": "Actual Windows native control/browser and a bounded signed-admin job preserve principal, original cloud ID, ticket, canonical args, fingerprint and both deadlines; broker pending/unknown work defers replacement. Mesh KVM still works/reconnects under its exact task/root ownership checks. Mac native helpers retain actual code-signing/TCC/Keychain/AppleEvents behavior. Source hashes alone do not satisfy native qualification."
+    },
+    {
+      "id": "all-ingress-idle-and-owner-controls",
+      "evidence": [
+        "agent/src/runtime.mjs:77",
+        "agent/src/runtime.mjs:108",
+        "agent/src/runtime.mjs:120",
+        "agent/src/updates/runtime-readiness.mjs:67",
+        "agent/src/updates/runtime-readiness.mjs:108",
+        "agent/src/devices/runtime-bridge.mjs:115"
+      ],
+      "gap": "The current real cloud bridge uses the child atomic admission/idle protocol, but every new local/human/Mesh ingress must participate. Live child-owned browser sessions, human sessions and pairings are not transferable. A parent-owned sidecar is outside the main child's resource sample.",
+      "minimalChange": "Route every enabled effect/task/routine/human/direct admission through the same child fence and count parent-side queued/inflight work before quiescing. Keep Stop/privacy available as trusted safety controls while replacement is pending; they must change the durable control state/epoch rather than wait behind the update barrier. Preserve all existing watcher/epoch checks across awaits. Defer when busy or unknown without tearing down sessions.",
+      "acceptance": "Race actual local MCP, cloud, Mesh, routine and human admissions against quiesce/retire/enable. Exercise process, task, download, document, browser, native maintenance/admin, human session/pairing and sidecar work. Busy work completes without update-induced termination. Stop/privacy on-off changes across each awaited phase block activation and suppress prohibited delivery. Open managed browsers or active pairings may defer indefinitely; status explains this without closing them to force progress."
+    },
+    {
+      "id": "configuration-and-release-relative-paths",
+      "evidence": [
+        "agent/src/config.mjs:57",
+        "agent/src/config.mjs:65",
+        "agent/src/config.mjs:86",
+        "agent/src/documents/backends.mjs:19",
+        "agent/src/devices/runtime-bridge.mjs:168",
+        "agent/src/installation/service-ops.mjs:13",
+        "agent/src/updates/release-offer.mjs:67",
+        "agent/src/documents/tools.mjs:20",
+        "agent/src/documents/tools.mjs:33",
+        "agent/src/documents/tools.mjs:40",
+        "agent/src/documents/tools.mjs:124",
+        "agent/src/documents/codecs/office-worker.mjs:12"
+      ],
+      "gap": "The bridge clones the original trusted config and replaces release/provenance metadata. Existing Mac private .env may live beside the original code; an offered runtime is correctly forbidden from supplying .env. Filtered child environment is not a replacement for the installed owner profile. A default documentBackends.workspace can retain the original agentRoot, but source-to-sink review found no current consumer of that field: it is only constructed and serialized. This is not an established old-code execution defect.",
+      "minimalChange": "Define a persistent owner-configuration contract for the eventual bootstrap. Preserve the same state/consent, clients, device credentials, allowed/trusted targets, standing permissions, Stop/privacy files, idempotency/audit paths, browser relay and explicit Python/renderer/workspace overrides. Validate any actually consumed release-derived paths against the selected package while preserving explicit owner overrides. Do not add an unused-field provenance refactor as a production fix. Read/validate current owner settings when designing installed activation; never take policy/environment overrides from release metadata. Keep trusted private config separate from rotating offered runtime packages.",
+      "acceptance": "Use a candidate copied to a different root and verify actual document and native helper execution in an owned fixture. Current document tools resolve script paths from import.meta.url (tools.mjs:20), execute in stateRoot (tools.mjs:40), and office-worker resolves its codec from its own import.meta.url (:12); no current workspace sink was found. Compare effective policy/consent/client generations and persistent paths before/after update and rollback. Explicit backend overrides remain intact and offered .env/injection variables remain rejected."
+    },
+    {
+      "id": "authenticated-release-discovery-and-real-staging",
+      "evidence": [
+        "cloud/connection/api/index.mjs:64",
+        "cloud/connection/api/index.mjs:111",
+        "agent/src/companion/updating-connection.mjs:73",
+        "agent/src/updates/release-offer.mjs:83",
+        "agent/src/updates/release-archive.mjs:125",
+        "agent/src/updates/release-archive.mjs:146"
+      ],
+      "gap": "There is no device desired-release endpoint in the current connection API. The controller accepts a caller-supplied local root/envelope and trust context; helpers download and inspect archives but do not install an executable runtime profile or poll an authenticated release feed. The publisher emits a reviewable signed offer and performs no publication.",
+      "minimalChange": "Add account/device/channel-authorized desired-release metadata and status APIs to the existing authenticated connection/store, with owner-controlled publication and enrolled pinned Ed25519 trust independent of offers. Preserve existing HTTPS CA/hostname verification. Verify audience, compatibility, expiry, origin, sequence/equivocation; durably record the accepted high watermark before the first download. Compose bounded download, same-byte archive/tree verification, qualified private executable staging and atomic selection. Continue heartbeats and defer activation while busy. Retain only the exact previously active verified source for rollback without lowering the high watermark.",
+      "acceptance": "Owner publication and device fetch are authenticated/account-bound; a downloaded key never establishes trust. Reject wrong account/device/channel/OS/arch, redirect/substitution/plaintext/traversal/link/mode/native-invalid packages, expired/equivocating/downgrade offers, interrupted downloads and corrupt journals. Offline/busy targets report pending/deferred/actual source truthfully and retry metadata/download safely without replaying effects."
+    },
+    {
+      "id": "package-profile-and-retention",
+      "evidence": [
+        "agent/src/installation/release-kit.mjs:21",
+        "agent/src/installation/release-kit.mjs:32",
+        "agent/src/updates/release-archive.mjs:124",
+        "agent/src/updates/release-archive.mjs:146",
+        "agent/src/companion/package.mjs:1"
+      ],
+      "gap": "Archive association supports only strict regular-file/directory tar.gz. Inspection files deliberately use mode600 and do not preserve executable permission; opaque xattrs and symlinks are refused. Real Mac node_modules can contain internal symlinks, while the inventory also does not record executable mode. These limitations remain explicit and must not be mistaken for an installable/native-qualified artifact profile.",
+      "minimalChange": "Define and test a producer/consumer executable-mode and native-signature profile before running extracted releases. Normalize only inventory-verified internal dependency links into an owned staging tree before regenerating/signing its manifest, or separately qualify a safe link profile; do not silently omit them or mutate a signed tree. Keep the strict verifier until a separately reviewed profile exists. Retain complete previous source, node_modules/native assets and needed configuration; garbage-collect only after no running child, sidecar, task, service or config/backend path still references a root.",
+      "acceptance": "Actual Mac and Windows builder archives round-trip into runnable owned fixtures, use their selected dependencies/helpers, meet signatures/permissions, and preserve source-to-archive association. ZIP is explicitly rejected until implemented. GC cannot remove a referenced old sidecar/helper/config root or retained rollback source. No native verification claim is inferred from source/tree equality."
+    },
+    {
+      "id": "startup-crash-recovery-and-supervisor-maintenance",
+      "evidence": [
+        "agent/src/companion/updating-connection.mjs:59",
+        "agent/src/companion/updating-connection.mjs:61",
+        "agent/src/devices/runtime-child.mjs:82",
+        "agent/src/device-authority.mjs:42",
+        "agent/src/companion/install.mjs:14"
+      ],
+      "gap": "A new process cannot adopt the current monolith's JavaScript principals, browser/process handles or DeviceWorker object. Interrupted channel transitions currently require explicit recovery. Parent loss can leave a busy child holding runtime authority; it must not be mistaken for an idle stale process. Development companion next-launch selection is a separate mechanism.",
+      "minimalChange": "Make first bootstrap a controlled idle service handoff with one expected initial cloud reconnect and the same enrollment/config/state. Thereafter retain the parent worker/session for child swaps. Add a bounded explicit recovery command/status that reconciles durable selection, high watermark, actual process identity and unknown receipts; it must not reset histories or kill/adopt unrelated processes using a stale PID. Treat stable supervisor/Node/privileged/native-component updates as separate maintenance, not self-replacement of the live parent.",
+      "acceptance": "Kill/crash the owned parent at staged, quiesced, retired, prepared, selection-committed, enabled and announcement phases. On restart there is never a second runtime authority or replayed uncertain effect. Reconcile only exact owned descriptors/identity; bad state remains closed with an actionable reason. Failed candidate startup rolls back only to the exact previously verified compatible source and preserves newer owner Stop/privacy selections and receipts."
+    }
+  ],
+  "minimalImplementationOrder": [
+    {
+      "step": 1,
+      "deliverable": "Record the actual installed topology and define the owner-config/transport/state contract before the bootstrap switch.",
+      "existingFiles": [
+        "agent/src/config.mjs",
+        "agent/src/installation/service-ops.mjs",
+        "agent/src/installation/release-kit.mjs",
+        "agent/native/windows/device-lifecycle.ps1",
+        "agent/scripts/start-device.mjs"
+      ],
+      "proposedNewFiles": [
+        "agent/src/installation/installed-host-plan.mjs",
+        "agent/src/companion/runtime-config.mjs"
+      ],
+      "gate": "Read-only inventory identifies the single active executor, state/config roots, active transports, task/service labels, broker/sidecar dependencies and prior verified root without exposing secrets. Relocated configuration tests pass."
+    },
+    {
+      "step": 2,
+      "deliverable": "Add the typed local authenticated facade and route every enabled ingress through the same replacement barrier.",
+      "existingFiles": [
+        "agent/src/devices/runtime-child.mjs",
+        "agent/src/devices/runtime-bridge.mjs",
+        "agent/src/devices/windows-cloud-runtime.mjs",
+        "agent/src/client-http.mjs",
+        "agent/src/mcp-server.mjs",
+        "agent/src/devices/mcp.mjs",
+        "agent/src/runtime.mjs"
+      ],
+      "proposedNewFiles": [
+        "agent/src/companion/installed-host.mjs",
+        "agent/tests/installed-host-local-transports.test.mjs"
+      ],
+      "gate": "Actual authenticated HTTP/MCP and human routes, catalog changes, revocation, binary output and Stop/privacy races pass using copied real children; no session migration or bypass is claimed."
+    },
+    {
+      "step": 3,
+      "deliverable": "Compose the current cloud namespace, Mesh lifecycle and truthful component/control status into that stable host.",
+      "existingFiles": [
+        "agent/src/companion/updating-connection.mjs",
+        "agent/src/devices/runtime-worker.mjs",
+        "agent/scripts/cloud-device.mjs",
+        "agent/src/devices/mesh-recovery-loopback.mjs",
+        "agent/src/devices/mesh-recovery-lifecycle.mjs",
+        "agent/src/devices/worker.mjs",
+        "agent/scripts/start-mesh-kvm-sidecar.mjs"
+      ],
+      "proposedNewFiles": [
+        "agent/tests/installed-host-mesh-namespace.test.mjs"
+      ],
+      "gate": "One enrolled DeviceWorker/session persists across swaps; legacy ownership, Mesh HMAC request/receipts, cached recovery and sidecar/native compatibility all pass. Parent heartbeat/control metadata remain correct."
+    },
+    {
+      "step": 4,
+      "deliverable": "Complete authenticated offer distribution, executable staging, retention and explicit crash reconciliation.",
+      "existingFiles": [
+        "cloud/connection/api/index.mjs",
+        "cloud/connection/src/store.mjs",
+        "agent/src/devices/transport.mjs",
+        "agent/src/updates/release-offer.mjs",
+        "agent/src/updates/release-archive.mjs",
+        "agent/src/updates/release-publisher.mjs",
+        "agent/src/companion/package.mjs",
+        "agent/src/companion/updating-connection.mjs"
+      ],
+      "proposedNewFiles": [
+        "agent/src/updates/release-channel-client.mjs",
+        "agent/src/updates/release-store.mjs",
+        "agent/tests/installed-host-release-channel.test.mjs"
+      ],
+      "gate": "Real cross-platform archives can safely run; offer audience/trust/highwater/expiry and crash/GC failures are tested. Reviewable publication is distinct from an authorized external publish action."
+    },
+    {
+      "step": 5,
+      "deliverable": "Wire existing installed entrypoints to the qualified host and perform the first idle bootstrap with retained rollback.",
+      "existingFiles": [
+        "agent/src/factory.mjs",
+        "agent/apps/mcp-http/src/index.mjs",
+        "agent/apps/mcp-stdio/src/index.mjs",
+        "agent/cli/personal-commands.mjs",
+        "agent/scripts/start-device.mjs",
+        "agent/scripts/cloud-device.mjs",
+        "agent/scripts/install-launchagent.sh",
+        "agent/scripts/install-cloud-worker.mjs",
+        "agent/native/windows/launch-device.ps1",
+        "agent/native/windows/device-lifecycle.ps1",
+        "agent/src/installation/release-kit.mjs"
+      ],
+      "proposedNewFiles": [
+        "agent/tests/installed-host-bootstrap.test.mjs"
+      ],
+      "gate": "Both actual installed platform paths retain enabled local/cloud/Mesh/human/native features and owner policy. Busy initial devices defer. The first reconnect is distinguished from subsequent same-parent child swaps. Previous source/task/service selection is recoverable without restoring old consent or clearing receipts."
+    }
+  ],
+  "releaseReadinessBoundary": "The source repair and opt-in real-child/controller qualification are useful prerequisites. They do not by themselves authorize installation, publish a release, enroll publisher trust, qualify native executable staging, or prove preservation of the complete installed host. This assessment makes no such changes or claims.",
+  "sourceHashes": {
+    "agent/src/factory.mjs": {
+      "gitBlobAtCheckpoint": "58634cf8192ea08c9d129143303f5b28ff93b204",
+      "inspectedWorkingTreeSha256": "2c98a5b38e25a643f8c7cb53899cd1d6798b42b9ceb8d554a740e8da200d7ff0",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/apps/mcp-http/src/index.mjs": {
+      "gitBlobAtCheckpoint": "b9c5e30336437fa2748a13783a96e8ca8ed4c1f3",
+      "inspectedWorkingTreeSha256": "d234a50cb3667ea432994517b3798fe75300b76a69ad38bafbc720342e76227a",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/apps/mcp-stdio/src/index.mjs": {
+      "gitBlobAtCheckpoint": "3dd3b26d5a4c9b516ba646c5c9e0d1845ce61509",
+      "inspectedWorkingTreeSha256": "64ec2e2e8b1c858442a7c9bb70980f0aef3fea291a504a9402c60d618932fb21",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/cli/personal-commands.mjs": {
+      "gitBlobAtCheckpoint": "2825ba8f3dc1ecc23ac48d6e287ff917fa116758",
+      "inspectedWorkingTreeSha256": "ca9f129ff743be8d0678c5c360a6e5366460dc2bfbd0d42a4348e37295fdad44",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/runtime-worker.mjs": {
+      "gitBlobAtCheckpoint": "c38e8fe864fdb041127771de8ffa8d0e2642ae4f",
+      "inspectedWorkingTreeSha256": "073479d7fdcc811d4ec3f5d132552fdea45a1140c9fc08ed22e40852bd1b82ce",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/scripts/cloud-device.mjs": {
+      "gitBlobAtCheckpoint": "39d8444b8f6fe178f7bc84987e3c7662d6a68f5d",
+      "inspectedWorkingTreeSha256": "d72cb096fc376893fd6a6f0f219a031e5a7fead8726d4b638a0b505eea2cb252",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/scripts/start-device.mjs": {
+      "gitBlobAtCheckpoint": "df9470dc0fcacd4db5803f30ec6c85b3a17406da",
+      "inspectedWorkingTreeSha256": "36055a69ef9378d08d239ddac5ddb3c74fc4a814439ea60969746c8c3f98ed73",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/native/windows/launch-device.ps1": {
+      "gitBlobAtCheckpoint": "b11ecaa137edd384ba1944d3d1ca09cdce2d43b7",
+      "inspectedWorkingTreeSha256": "66ebff2913ef8f03b568d88595f1d6c5e1494c3b7079952ca06df7d39cdf7ed6",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/native/windows/device-lifecycle.ps1": {
+      "gitBlobAtCheckpoint": "b7be9e9e6a70b3011b90f9296b5cc8581d8b05ba",
+      "inspectedWorkingTreeSha256": "139253d3f8aa48831df818512d1537eaee101b756fbeefea02ac08028a499854",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/companion/updating-connection.mjs": {
+      "gitBlobAtCheckpoint": "9409746125579a1034c2d2fb2d71a519915fcf02",
+      "inspectedWorkingTreeSha256": "fbc13376ccf842f0455a2a66d5a00ad5e7aa6d940cfc203f6bbefd7dfe1c9511",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/runtime-bridge.mjs": {
+      "gitBlobAtCheckpoint": "91ab31727e7e9c1537cb82fb66cd4ca6a32b0194",
+      "inspectedWorkingTreeSha256": "fd3665e9c13055dd943d365a12fe574ffd83d51e6328dd41fb71fc1cb5558488",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/runtime-child.mjs": {
+      "gitBlobAtCheckpoint": "03eef579cbeb20526beb08ff37564c6aea754f35",
+      "inspectedWorkingTreeSha256": "a19aaa4add2a7b200d13803ef8f29b0c1d992c77c008ca2b5ac243c0c5db5097",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/windows-cloud-runtime.mjs": {
+      "gitBlobAtCheckpoint": "12f2663e43c246206c7836393fcc1d601b74f8ac",
+      "inspectedWorkingTreeSha256": "be4937254c5cf726c5a738ef114b4c0aed06125df63946bb83fbdd7eca32010b",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/client-http.mjs": {
+      "gitBlobAtCheckpoint": "fc749c4a543d17db1effbede56b871a0327d330c",
+      "inspectedWorkingTreeSha256": "b206a9d6ebf4bf37c573b07b462216773480410de4b8596bfde0c757cb7420aa",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/client-registry.mjs": {
+      "gitBlobAtCheckpoint": "7586d5a52fbdca11a94df68c75a5640de1b19b07",
+      "inspectedWorkingTreeSha256": "e4e7d2113a7f8cc781ff5c0ce627f79b0129ca5f01d0537271afbc3cef788eb5",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/mcp-server.mjs": {
+      "gitBlobAtCheckpoint": "ee26bdbd3807b4da1dc46d94be7e8d5a22273afd",
+      "inspectedWorkingTreeSha256": "5b3dc7987ff27311ba2a1d1c694be81edbcd637b02dc608222f17d2c2a1a070b",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/mcp.mjs": {
+      "gitBlobAtCheckpoint": "e93c9062de3a1ff95f394a67155fcbadbe5ca699",
+      "inspectedWorkingTreeSha256": "a00ad649068e42d843e74e34bb4792678fff399728a88a35f8d6bbce548ab7ff",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/mesh-recovery-loopback.mjs": {
+      "gitBlobAtCheckpoint": "eaadce48b035f53c63c7fb8458b5950ff7876d62",
+      "inspectedWorkingTreeSha256": "e0d58bbeb02cc37968d592c75b62d198cd7357008fe78d30ad687ee931fe19af",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/mesh-recovery-lifecycle.mjs": {
+      "gitBlobAtCheckpoint": "7916f8533253d16c476d71f8c12b9e6feecfa4d8",
+      "inspectedWorkingTreeSha256": "83566e8268e106ee114584ccc77a635d1855a3696a201f2e1c87c3b88f5cc3d6",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/scripts/start-mesh-kvm-sidecar.mjs": {
+      "gitBlobAtCheckpoint": "280e8aff0367bd27abb3facc9cebcccc1f488a9c",
+      "inspectedWorkingTreeSha256": "05ca54b7011ef1c2764f316469904c252996470525dcce34d9b475fae962a68e",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/platform/windows-admin.mjs": {
+      "gitBlobAtCheckpoint": "edcc24f1510f3b8a732fffbdd557b2372cc8f3f7",
+      "inspectedWorkingTreeSha256": "540da47627ef3dc3e0cbd5d61190f364ef473aa1c8182d8bc23bef673c0db9e1",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/platform/windows.mjs": {
+      "gitBlobAtCheckpoint": "a688b43e1e8e587e57c1aecad8a037eae5c6440a",
+      "inspectedWorkingTreeSha256": "3e90371ec4febf8c340cdcf063ae0857636d32c3d630da2eae841c5715b69667",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/platform/windows-profile.mjs": {
+      "gitBlobAtCheckpoint": "a78d6b6245634b9672f08ddeb78ac83ee93293fb",
+      "inspectedWorkingTreeSha256": "fc2b87488aeca257b3eeb4f307fe4c9f4041725c0c77214a01434cdf543a6df0",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/runtime.mjs": {
+      "gitBlobAtCheckpoint": "5e24fb8181e5e659c775036183c106011424e324",
+      "inspectedWorkingTreeSha256": "38d7e304f684bf78df388a0cbd600f1b405b465428697ebaf47250393f81d690",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/updates/runtime-readiness.mjs": {
+      "gitBlobAtCheckpoint": "2a79c8a2e2173ddcd16060613b1a05515eecaf9b",
+      "inspectedWorkingTreeSha256": "5b0b068907d0746971c5963329694be5e8786abb9a1201668d5916cbc8dda943",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/config.mjs": {
+      "gitBlobAtCheckpoint": "f1371da87991cdb95acb19050a646664932145a2",
+      "inspectedWorkingTreeSha256": "facc39d17362fcd5df9f88faac4462dad2b132fc9c3f42c174df4e3f9e9d248d",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/documents/backends.mjs": {
+      "gitBlobAtCheckpoint": "56cdfde1c8389c38e42d0bd30577d4af38732638",
+      "inspectedWorkingTreeSha256": "6ff4c3c9f38f3255685a875108888bff5fbbfbdc9c5b450518411b5e7701d8ad",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/installation/service-ops.mjs": {
+      "gitBlobAtCheckpoint": "6e2979fa201ff3ccaf09a751a7b2a0fda55dfb38",
+      "inspectedWorkingTreeSha256": "76c490cb26652ae579901c85dc21f898f1bae5d9d3facfeb346e67f5d0fa5066",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/installation/release-kit.mjs": {
+      "gitBlobAtCheckpoint": "6a161ba5f2307654e4047cd6c7e3d418bb7d4c8e",
+      "inspectedWorkingTreeSha256": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/installation/runtime-provenance.mjs": {
+      "gitBlobAtCheckpoint": "62ca0038eb644dbf1a2adfe1c92cf0c9aa0e68b3",
+      "inspectedWorkingTreeSha256": "1351dfb66ac8a0b180cfea7a63742190946cc26ba91c915d0fe249c27e8cc473",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/companion/install.mjs": {
+      "gitBlobAtCheckpoint": "9e0f0ea5a9c712da01ec6f36eed9ef216d7cf49e",
+      "inspectedWorkingTreeSha256": "46709a97d2fd2ad50f4b9ca90852450619accfa5782a1702131150fd6281075b",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/scripts/install-launchagent.sh": {
+      "gitBlobAtCheckpoint": "fc3224dd019ac62b410608027db8c6d8180fd52e",
+      "inspectedWorkingTreeSha256": "a82f605f75251f3e6526ec83e79e148af385a1937db80663f2d4b7a15039f5b6",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/scripts/install-cloud-worker.mjs": {
+      "gitBlobAtCheckpoint": "d9b282715653d1debae4bb1a2259ba65827ff6cd",
+      "inspectedWorkingTreeSha256": "821e3232b33c2c436e47a40d4f3c63671fa45e04ccb467726b98487bf251395b",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/transport.mjs": {
+      "gitBlobAtCheckpoint": "f5b65c642b93f38dc1cc20bd9ea66dfcae70ac48",
+      "inspectedWorkingTreeSha256": "6dd2cadb2af30cdb1da43b854974c73c798e08a266faf51946e4818126f3bee2",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/devices/worker.mjs": {
+      "gitBlobAtCheckpoint": "2eff138e4e83fb2ea5838c6cfe8c2d678fb94070",
+      "inspectedWorkingTreeSha256": "da56e9f6d05e60ab4457eb905ea131285b10fe33d0149e6246eb1d6580a0f093",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/device-authority.mjs": {
+      "gitBlobAtCheckpoint": "5e6936c1a4d3bd4f9cf614bed0f2556729a36913",
+      "inspectedWorkingTreeSha256": "751578333e5979848a4eb97d24d79081f701bd85b7541c32cf993c4764762bcc",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/updates/release-offer.mjs": {
+      "gitBlobAtCheckpoint": "1fb7dd89ce8f6d71f8416d0e3556519c5f5aa486",
+      "inspectedWorkingTreeSha256": "aaca5f89ff8b1790d3af3380968faae41981bd94705754fb736abd7996433a93",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/updates/release-archive.mjs": {
+      "gitBlobAtCheckpoint": "1f829ba866fe6590b8ca15abce50532ec1e247ac",
+      "inspectedWorkingTreeSha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/updates/release-publisher.mjs": {
+      "gitBlobAtCheckpoint": "12c4d499e1a46acf91a4fb5b0e222a8b3e85c77f",
+      "inspectedWorkingTreeSha256": "fc6fadfe2a9d75949846390a7c2824b11e7a98deedf550be9ba85e7e24f57818",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/companion/package.mjs": {
+      "gitBlobAtCheckpoint": "523415f99f476eeeb1d87f610506d71d38f2a696",
+      "inspectedWorkingTreeSha256": "918813a8c3134688df8b169432957d80c3fff685efcabcf49ee1ed934c031c7d",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "cloud/connection/api/index.mjs": {
+      "gitBlobAtCheckpoint": "c712227dbd997a713200202610df3d642bebb1ca",
+      "inspectedWorkingTreeSha256": "e024e5a343bbd1f17574c9d59aeade81f923d82e882604e46aabb0a30002a37a",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/documents/tools.mjs": {
+      "gitBlobAtCheckpoint": "4220352e3f0b1cd8c634f291b20d065abdcb5ceb",
+      "inspectedWorkingTreeSha256": "253cd8ee1b49b7036c48abd037667339398dba6823c89a43e9014cdc32108fff",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/documents/codecs/office-worker.mjs": {
+      "gitBlobAtCheckpoint": "cb092a5324e1f5b88d954d95229a37cb0b37c47e",
+      "inspectedWorkingTreeSha256": "b3462b120411bba24a1c1019afb0c1bb3b40866ab6a458d0a964316b7e14ce42",
+      "workingTreeMatchesCheckpoint": true
+    },
+    "agent/src/documents/codecs/render.mjs": {
+      "gitBlobAtCheckpoint": "076946c4d85444d9ed8daa59cfb0546075c9255b",
+      "inspectedWorkingTreeSha256": "f3b8745f0cf587f7213f927a9d1277442dfc8fbc2f74b83255e7540f6eeae9fe",
+      "workingTreeMatchesCheckpoint": true
+    }
+  },
+  "recordedAtUtc": "2026-10-30T03:30:35.3071578Z",
+  "correctedObservation": "Initial commentary inferred old document code could execute from the retained workspace setting. Parent and independent full sink trace showed the field is unused; that implication is withdrawn. No application change is requested for that observation."
+}

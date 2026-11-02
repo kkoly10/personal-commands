@@ -1,0 +1,101 @@
+{
+  "at": "2026-10-30T12:35:11.008Z",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+  "fileCount": 1974,
+  "shippingFilesCompared": 228,
+  "mismatch": [],
+  "dependencies": [
+    {
+      "name": "@modelcontextprotocol/node",
+      "expected": "2.1.1",
+      "installed": "2.1.1",
+      "exact": true
+    },
+    {
+      "name": "@modelcontextprotocol/server",
+      "expected": "2.3.1",
+      "installed": "2.3.1",
+      "exact": true
+    },
+    {
+      "name": "acorn",
+      "expected": "8.19.0",
+      "installed": "8.19.0",
+      "exact": true
+    },
+    {
+      "name": "tar",
+      "expected": "7.5.22",
+      "installed": "7.5.22",
+      "exact": true
+    },
+    {
+      "name": "ws",
+      "expected": "8.22.0",
+      "installed": "8.22.0",
+      "exact": true
+    },
+    {
+      "name": "zod",
+      "expected": "4.6.7",
+      "installed": "4.6.7",
+      "exact": true
+    }
+  ],
+  "forbiddenPackagePaths": [],
+  "profile": {
+    "platform": "linux",
+    "arch": "x64",
+    "native": [],
+    "executablePaths": [
+      "node_modules/.bin/acorn",
+      "node_modules/acorn/bin/acorn",
+      "personal-commands",
+      "runtime/node"
+    ]
+  },
+  "bundledNode": {
+    "bytes": 126881248,
+    "sha256": "904a6d3484241d466989f9df9ba3aab822b1496191bdb28230eb491a55c32a52",
+    "version": "v24.22.2"
+  },
+  "entryHashes": [
+    {
+      "path": "personal-commands",
+      "kind": "file",
+      "sha256": "7ae9b935e65a09f9d49f0e6db81bcc9d7e9ecd39e488277d573dc5f0501f329b",
+      "size": 142
+    },
+    {
+      "path": "scripts/adopt-existing-fleet.mjs",
+      "kind": "file",
+      "sha256": "3b5f748118e52be4e80c84e256fd3de85e74693ab8eb3b1e968fef7d8a9069da",
+      "size": 4051
+    },
+    {
+      "path": "scripts/start-browser-device.mjs",
+      "kind": "file",
+      "sha256": "e64b3218e1e9f4612fac8dfb45f63b56c352d41401eb8784ea3564369d0f9e25",
+      "size": 359
+    },
+    {
+      "path": "src/companion/browser-installed-entry.mjs",
+      "kind": "file",
+      "sha256": "6ee7a3361c9f1e5301859b173fa48eaa3e01d0d1e0e9f4a94a8afbf86550bf50",
+      "size": 2230
+    },
+    {
+      "path": "src/companion/supervisor-entry.mjs",
+      "kind": "file",
+      "sha256": "351d5c4af74c2c0ed557f1360e09187b4a952009065bd84eb3817341f2611f6e",
+      "size": 1236
+    }
+  ],
+  "entrySmoke": {
+    "cliHelpImported": true,
+    "browserEntryGuard": "BROWSER_WORKER_CONNECTION_REQUIRED",
+    "adoptionEntryGuard": "FLEET_EXISTING_USAGE",
+    "realCredentialRead": false
+  }
+}

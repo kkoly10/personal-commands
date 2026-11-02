@@ -1,0 +1,44 @@
+{
+  "checkpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.7.0",
+  "tarVersion": "bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8",
+  "args": [
+    "--no-xattrs",
+    "-czf",
+    "OWNED_ARCHIVE",
+    "-C",
+    "OWNED_FIXTURE_ROOT",
+    "--",
+    "package"
+  ],
+  "keys": [
+    "path",
+    "mtime"
+  ],
+  "metadata": [
+    {
+      "raw": "137 path=package/long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt\n30 mtime=1793329238.349101746\n",
+      "records": [
+        {
+          "length": 137,
+          "key": "path",
+          "value": "package/long-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.txt"
+        },
+        {
+          "length": 30,
+          "key": "mtime",
+          "value": "1793329238.349101746"
+        }
+      ]
+    }
+  ],
+  "verified": {
+    "sourceCommit": "cccccccccccccccccccccccccccccccccccccccc",
+    "treeDigest": "11e7f2901679baa0f09fe4c64280a4441c81d3dc718fcbfdcc058280c85d1a0c",
+    "archiveTreeVerified": true,
+    "platformMetadataVerified": false
+  },
+  "fixtureDirectoryAbsent": true
+}

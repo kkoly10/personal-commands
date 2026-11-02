@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-read-only-silent-installer-root-review",
+  "baseCommit": "f7a036e1170193e86e04ac6bcbcef25ad297953e",
+  "sourceFiles": [
+    {
+      "path": "agent/native/windows/installer-handoff.ps1",
+      "sha256": "a093efcf5aedf606f56b5ee44de9d1374c5db19a63177ab007deefbc8d7bf893"
+    },
+    {
+      "path": "agent/tests/windows-installer-release-root.test.mjs",
+      "sha256": "ed503cd49b47d45d49f801462150ecd82ee6152dff741684f265bfe05b6691f0"
+    }
+  ],
+  "blockingFinding": false,
+  "conclusion": "The full40 validated source commit matches the NSIS RELEASE default install directory. Existing artifact hash/prefix, staged bytes, task/worker, control/connection and rollback boundaries are unchanged.",
+  "regressionScope": "Actual WorkerPath and Verify-SilentResult AST definitions extracted and invoked by the recorded Windows PowerShell regression; task/connection/control dependencies are mocked; 16 cases are assertions within one Node test.",
+  "checksRunByReviewer": [
+    "node --check agent/tests/windows-installer-release-root.test.mjs",
+    "Windows PowerShell parser on installer-handoff.ps1",
+    "git diff --check -- agent/native/windows/installer-handoff.ps1",
+    "Current file SHA256 equality with qualification.json",
+    "Copied red/green/focused/qualification evidence SHA256 equality"
+  ],
+  "newTestExecutionByReviewer": false,
+  "installerExecuted": false,
+  "livePrivilegedProof": false,
+  "foregroundUiOpened": false,
+  "securityPolicyChanged": false,
+  "applicationSourceEditedByReviewer": false,
+  "latestFullSuiteQualified": false,
+  "latestMacShippingEquivalenceEstablished": false,
+  "reviewedAtUtc": "2026-10-30T05:25:12.7513228Z"
+}

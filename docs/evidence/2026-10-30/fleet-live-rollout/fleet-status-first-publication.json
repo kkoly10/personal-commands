@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-10-30T13:26:54.952Z",
+  "origin": "https://personal-commands-connection.vercel.app",
+  "template": {
+    "releaseId": "fleet-07a1aa112e82-20261030",
+    "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+    "sequence": 1,
+    "digest": "eb4c7a194183e7cbcf3c816c31f12e404158d73f6a73b3e213f554b7d9b53e57",
+    "expiresAt": 1793971480700
+  },
+  "automaticRenewal": true,
+  "deviceReports": "observations_not_attestations",
+  "devices": [
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "label": "Komlan’s Windows PC",
+      "platform": "win32",
+      "lastSeen": "2026-10-30T13:26:37.395267+00:00",
+      "compatibility": "device_arch_not_yet_observed",
+      "desiredDigest": null,
+      "phase": "pending",
+      "reportedPhase": null,
+      "actualSourceCommit": null,
+      "actualReleaseDigest": null,
+      "reasonCode": null,
+      "supervisorSourceCommit": null,
+      "supervisorReleaseDigest": null,
+      "supervisorTreeDigest": null
+    },
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "label": "Komlan’s Mac",
+      "platform": "darwin",
+      "lastSeen": "2026-10-30T13:26:44.416441+00:00",
+      "compatibility": "device_arch_not_yet_observed",
+      "desiredDigest": null,
+      "phase": "pending",
+      "reportedPhase": null,
+      "actualSourceCommit": null,
+      "actualReleaseDigest": null,
+      "reasonCode": null,
+      "supervisorSourceCommit": null,
+      "supervisorReleaseDigest": null,
+      "supervisorTreeDigest": null
+    },
+    {
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "label": "Browser cloud development · NYC1",
+      "platform": "linux",
+      "lastSeen": "2026-10-30T13:26:39.679782+00:00",
+      "compatibility": "device_arch_not_yet_observed",
+      "desiredDigest": null,
+      "phase": "pending",
+      "reportedPhase": null,
+      "actualSourceCommit": null,
+      "actualReleaseDigest": null,
+      "reasonCode": null,
+      "supervisorSourceCommit": null,
+      "supervisorReleaseDigest": null,
+      "supervisorTreeDigest": null
+    },
+    {
+      "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "label": "home desktop windows 10",
+      "platform": "win32",
+      "lastSeen": "2026-10-30T13:26:36.173006+00:00",
+      "compatibility": "device_arch_not_yet_observed",
+      "desiredDigest": null,
+      "phase": "pending",
+      "reportedPhase": null,
+      "actualSourceCommit": null,
+      "actualReleaseDigest": null,
+      "reasonCode": null,
+      "supervisorSourceCommit": null,
+      "supervisorReleaseDigest": null,
+      "supervisorTreeDigest": null
+    }
+  ]
+}

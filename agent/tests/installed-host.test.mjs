@@ -1,0 +1,140 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fork} from 'node:child_process';
+import {generateKeyPairSync,randomUUID} from 'node:crypto';
+import {StableInstalledHost} from '../src/companion/installed-host.mjs';
+import {DeviceAuthority} from '../src/device-authority.mjs';
+import {currentRuntimeChild} from '../src/devices/runtime-bridge.mjs';
+import {signReleaseOffer} from '../src/updates/release-offer.mjs';
+import {sha256} from '../src/updates/prototype-manifest.mjs';
+import {tempConfig} from './helpers.mjs';
+import {createMeshRecoveryLoopback,meshRecoveryProof} from '../src/devices/mesh-recovery-loopback.mjs';
+import net from 'node:net';
+import {createInstalledCloudShutdown} from '../src/companion/installed-entry.mjs';
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+async function fixture(t,overrides={}){
+ const config=await tempConfig(overrides);config.deviceAuthorityKey='owned-host-fixture:'+randomUUID();config.localMcpToken='local-host-fixture-credential-123456789';
+ const connection={url:'https://fixture.example.test',deviceId:randomUUID(),token:'owned-device-fixture-credential-123456789'},stateDir=path.join(config.__root,'host-state'),children=[];
+ const {publicKey,privateKey}=generateKeyPairSync('ed25519');
+ const releaseTrust={keys:new Map([['fixture-publisher',publicKey]]),accountId:'host-fixture',channel:'owner-development',artifactOrigins:['https://releases.example.test']};
+ const offer=version=>{
+  const manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'release-'+version,sourceCommit:String(version).repeat(40),sequence:version,channel:releaseTrust.channel,accountId:releaseTrust.accountId,deviceIds:[connection.deviceId],issuedAt:Date.now()-1000,expiresAt:Date.now()+3600000,protocolVersion:1,stateVersion:1,artifacts:[{platform:process.platform,arch:process.arch,format:'tar.gz',url:'https://releases.example.test/'+version+'.tar.gz',bytes:1,sha256:sha256('x'),treeDigest:sha256('tree-'+version),entrypoint:'src/devices/runtime-child.mjs'}]};
+  return {root:path.resolve('.'),envelope:signReleaseOffer(manifest,{keyId:'fixture-publisher',privateKey})};
+ };
+ // Real IPC/AgentRuntime/registry/policy and cryptographic offer checks. This
+ // trusted fixture substitutes only release inventory bytes, tested separately.
+ const verifyTree=async input=>{const manifest=JSON.parse(Buffer.from(input.envelope.payload,'base64'));return {childPath:currentRuntimeChild,runtimeRoot:input.root,releaseDigest:sha256(Buffer.from(input.envelope.payload,'base64')),sourceCommit:manifest.sourceCommit,treeDigest:manifest.artifacts[0].treeDigest};};
+ const options={config,connection,stateDir,releaseTrust,verifyTree,request:async()=>({ok:true})};
+ const make=()=>{const host=new StableInstalledHost({...options,initialRelease:offer(1)});host.controller.bridge.spawnChild=(...args)=>{const child=fork(...args);children.push(child);return child;};return host;};
+ const host=make();
+ t.after(async()=>{for(const child of children)if(child.exitCode===null&&child.signalCode===null)child.kill();await Promise.all(children.map(c=>c.exitCode!==null||c.signalCode!==null?Promise.resolve():new Promise(r=>c.once('exit',r))));host.controller.bridge.controlWatcher?.close();await host.controller.authority.release();await fs.rm(config.__root,{recursive:true,force:true});});
+ return {host,config,connection,offer,children,make};
+}
+
+test('installed host holds one real OS authority and preserves authenticated local clients across child updates',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const duplicate=new DeviceAuthority(f.config);await assert.rejects(duplicate.acquire(),{code:'DEVICE_AUTHORITY_BUSY'});
+ const client=await h.runtimeFacade.connectClient(f.config.localMcpToken),target=path.join(f.config.__root,'one-owned-effect.txt'),pid=h.status().workerPid,session=h.status().session;
+ await client.call('filesystem.write',{path:target,content:'one owned effect',operationId:'host-owned-write'});
+ assert.equal(await fs.readFile(target,'utf8'),'one owned effect');
+ const next=f.offer(2),accepted=await h.controller.acceptOffer(next.envelope);assert.equal(accepted.manifest.sequence,2);assert.equal(h.status().desiredSequence,2);assert.equal(h.status().sourceCommit,'1'.repeat(40));
+ assert.equal((await h.controller.applyRelease(next)).decision,'activated');
+ assert.notEqual(h.status().workerPid,pid);assert.equal(h.status().session,session);assert.equal(h.catalogGeneration,2);
+ assert.equal((await client.call('filesystem.read',{path:target})).content,'one owned effect');
+ h.clientRegistry.revoke('legacy-mcp');await assert.rejects(client.call('filesystem.read',{path:target}),{code:'CLIENT_REVOKED'});
+ assert.equal((await h.close()).closed,true);
+});
+
+test('hosted human identity stays human, AI cannot select privacy, revocation survives replacement',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const token='human-fixture-credential-with-entropy-123456';
+ const {tokenDigest}=await import('../src/client-registry.mjs');h.clientRegistry.enroll({clientId:'owned-human-fixture',kind:'human',digest:tokenDigest(token)});
+ const human=await h.connectClient(token),ai=await h.connectClient(f.config.localMcpToken);
+ await assert.rejects(ai.setPrivateHuman(true),{code:'HUMAN_REQUIRED'});
+ const selected=await human.setPrivateHuman(true);assert.equal(selected.privateHuman,true);
+ assert.equal((await human.personalStatus()).privacy.privateHuman,true);
+ await human.setPrivateHuman(false);
+ assert.equal((await h.close()).closed,true);
+});
+
+test('clean child retirement receipts permit exact retained restart; missing receipt fails before effects',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();await h.close();
+ const restarted=f.make();await restarted.init();assert.equal(restarted.status().sourceCommit,'1'.repeat(40));await restarted.close();
+ const saved=JSON.parse(await fs.readFile(h.controller.stateFile,'utf8'));
+ await fs.unlink(path.join(h.controller.custodyDirectory,saved.selected.custodyId+'.json'));
+ const blocked=f.make();await assert.rejects(blocked.init(),{code:'UPDATE_CHANNEL_RECOVERY_REQUIRED'});assert.equal(blocked.status().workerPid,null);
+ await blocked.controller.authority.release();
+});
+
+test('parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const client=await h.connectClient(f.config.localMcpToken),target=path.join(f.config.__root,'orphan-owned-effect.txt');
+ await client.call('process.start',{executable:'node',cwd:f.config.__root,args:['-e',"setTimeout(()=>require('node:fs').writeFileSync(process.argv[1],'finished once'),1200)",target],operationId:'owned-orphan-drain'});
+ const peer=h.controller.bridge.active,exited=peer.exited;peer.child.disconnect();await h.controller.authority.release();
+ const contender=new DeviceAuthority(f.config);await assert.rejects(contender.acquire(),{code:'DEVICE_AUTHORITY_BUSY'});
+ let timer;try{await Promise.race([exited,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Owned orphan did not drain within 8 seconds')),8000);})]);}catch(error){const rows=await fs.readdir(h.controller.custodyDirectory);for(const row of rows.filter(x=>x.endsWith('.hold.json')))t.diagnostic(await fs.readFile(path.join(h.controller.custodyDirectory,row),'utf8'));throw error;}finally{clearTimeout(timer);}
+ assert.equal(await fs.readFile(target,'utf8'),'finished once');
+ const restarted=f.make();await restarted.init();assert.equal(restarted.status().sourceCommit,'1'.repeat(40));await restarted.close();
+});
+
+test('pre-aborted host RPC cannot dispatch a filesystem effect',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();const target=path.join(f.config.__root,'cancelled-host-effect.txt');
+ const controller=new AbortController();controller.abort();const client=await h.connectClient(f.config.localMcpToken);
+ await assert.rejects(client.call('filesystem.write',{path:target,content:'must never write',operationId:'cancelled-host-write'},{signal:controller.signal}),{code:'ACTION_CANCELLED'});
+ await assert.rejects(fs.stat(target),{code:'ENOENT'});assert.equal(h.controller.bridge.unknownJobs.size,0);await h.close();
+});
+
+test('authenticated Mesh preserves separate tombstones and invokes hosted wrappers without fabricating cloud result ACKs',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();const credential='k'.repeat(43),principal='a'.repeat(64),target=path.join(f.config.__root,'mesh-owned-effect.txt');
+ const listener=createMeshRecoveryLoopback({runtime:h.meshRuntime,deviceId:f.connection.deviceId,credential,stateDir:h.controller.stateDir,port:0});await listener.start();t.after(()=>listener.close());
+ const request={version:1,requestId:'owned_mesh_request_001',deviceId:f.connection.deviceId,principal,tool:'filesystem.write',args:{path:target,content:'one mesh effect'}};request.proof=meshRecoveryProof(credential,request);
+ const send=()=>new Promise((resolve,reject)=>{const socket=net.connect(listener.address().port,'127.0.0.1');let text='';socket.on('connect',()=>socket.write(JSON.stringify(request)+'\n'));socket.on('data',chunk=>text+=chunk);socket.on('end',()=>resolve(JSON.parse(text)));socket.on('error',reject);});
+ assert.equal((await send()).effectOutcome,'completed');assert.equal(await fs.readFile(target,'utf8'),'one mesh effect');
+ assert.equal((await send()).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');assert.equal(h.controller.bridge.awaitingDelivery.size,0);await listener.close();await h.close();
+});
+
+test('a busy host close keeps the updater and transport alive until an ordinary process finishes',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();const target=path.join(f.config.__root,'busy-close-effect.txt'),client=await h.connectClient(f.config.localMcpToken);let pollerClosed=0;
+ h.fleetUpdater={close:async()=>{pollerClosed++;}};
+ await client.call('process.start',{executable:'node',cwd:f.config.__root,args:['-e',"setTimeout(()=>require('node:fs').writeFileSync(process.argv[1],'finished normally'),800)",target],operationId:'owned-busy-close'});
+ const result=await h.close();assert.equal(result.closed,false);assert.equal(result.decision,'defer');assert.equal(pollerClosed,0);assert.equal(h.controller.worker.pollingPaused,false);assert.equal(h.controller.worker.stopped,false);
+ for(let attempt=0;attempt<100;attempt++){if(await fs.readFile(target,'utf8').catch(()=>null)==='finished normally')break;await pause(20);}
+ let closed;for(let attempt=0;attempt<50;attempt++){closed=await h.close();if(closed.closed)break;await pause(20);}
+ assert.equal(closed.closed,true);assert.equal(pollerClosed,1);
+});
+
+test('an orphaned supervisor permanently stops new claims and local ingress while existing child work drains',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();const target=path.join(f.config.__root,'orphan-supervisor-effect.txt'),forbidden=path.join(f.config.__root,'orphan-must-not-write.txt'),client=await h.connectClient(f.config.localMcpToken);
+ await client.call('process.start',{executable:'node',cwd:f.config.__root,args:['-e',"setTimeout(()=>require('node:fs').writeFileSync(process.argv[1],'one retained effect'),800)",target],operationId:'owned-supervisor-orphan'});
+ const retired=h.retireOrphanedSupervisor();assert.equal(h.controller.worker.pollingPaused,true);
+ await assert.rejects(client.call('filesystem.write',{path:forbidden,content:'must not execute',operationId:'orphan-forbidden-ingress'}),{code:'UPDATE_CHANNEL_UNAVAILABLE'});
+ assert.equal((await retired).closed,true);assert.equal(await fs.readFile(target,'utf8'),'one retained effect');await assert.rejects(fs.stat(forbidden),{code:'ENOENT'});assert.equal(h.controller.worker.stopped,true);
+});
+
+test('native Control telemetry freshly observes actual child authorization and health separates parent from execution source',{timeout:30000},async t=>{
+ const f=await fixture(t,{mode:'full',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true,controlBasis:'local_user_consent',supervisorSourceCommit:'f'.repeat(40),supervisorReleaseDigest:'a'.repeat(64),supervisorTreeDigest:'b'.repeat(64),supervisorProcessId:process.pid}),h=f.host;await h.init();
+ const readStatus=async()=>{await h.controller.worker.status('connected');return JSON.parse(await fs.readFile(path.join(h.controller.stateDir,'connection-status.json'),'utf8'));};
+ const before=await readStatus();assert.deepEqual(before.control,{configuredMode:'full',effectiveMode:'developer',selectionReason:'LOCAL_CONTROL_NOT_SELECTED',sourceCommit:'1'.repeat(40)});
+ // This synthetic preference exists only in the disposable test profile.
+ const select=async mode=>fs.writeFile(path.join(f.config.stateDir,'full-control.json'),JSON.stringify({version:1,mode,noticeVersion:1,confirmedOnDevice:true,updatedAt:new Date().toISOString()}),{mode:0o600});
+ await select('full');h.controller.config.mode='observe';const full=await readStatus();assert.equal(full.control.configuredMode,'full','telemetry comes from the actual child, not the parent config');assert.equal(full.control.effectiveMode,'full');assert.equal(full.control.selectionReason,'LOCAL_USER_FULL_CONTROL');h.controller.config.mode='full';
+ const client=await h.connectClient(f.config.localMcpToken),health=await client.call('system.health',{});
+ assert.deepEqual(health.supervisor,{sourceCommit:'f'.repeat(40),releaseDigest:'a'.repeat(64),treeDigest:'b'.repeat(64),processId:process.pid});assert.equal(health.release.sourceCommit,'1'.repeat(40));assert.notEqual(health.processId,health.supervisor.processId);
+ await select('restricted');const restricted=await readStatus();assert.equal(restricted.control.effectiveMode,'developer');assert.equal(restricted.control.selectionReason,'LOCAL_USER_RESTRICTED');
+ const peer=h.controller.bridge.active;peer.child.kill();await peer.exited;const unavailable=await readStatus();assert.deepEqual(unavailable.control,{configuredMode:'unknown',effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE',sourceCommit:null});
+ // A deliberately killed test child has no clean retirement proof. Teardown
+ // releases only this fixture parent's lease; no restart/effect is attempted.
+ h.controller.bridge.controlWatcher?.close();await h.controller.authority.release();
+});
+
+test('normal installed shutdown drains a job claimed by an already-issued cloud poll without rejecting or replaying it',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();const target=path.join(f.config.__root,'claimed-before-shutdown.txt');let resolvePoll,receipts=0;
+ const poll=new Promise(resolve=>{resolvePoll=resolve;});h.controller.worker.request=async(_connection,url,options)=>{if(url.includes('/poll?'))return poll;if(url.endsWith('/result')){receipts++;assert.equal(options.body.result.error,undefined);}return {ok:true};};
+ const once=h.controller.worker.once({background:true});assert.equal(h.controller.worker.inFlightPolls,1);
+ const shutdown=createInstalledCloudShutdown({host:h}),stopping=shutdown();assert.equal(shutdown(),stopping);assert.equal(h.controller.worker.pollingPaused,true);assert.equal(h.controller.worker.stopped,false);
+ resolvePoll({job:{id:randomUUID(),principal:'d'.repeat(64),deadline:Date.now()+15000,tool:'filesystem.write',args:{path:target,content:'one exact claimed effect',operationId:'claimed-before-stop'}}});
+ await once;assert.equal((await stopping).closed,true);assert.equal(receipts,1);assert.equal(await fs.readFile(target,'utf8'),'one exact claimed effect');
+});

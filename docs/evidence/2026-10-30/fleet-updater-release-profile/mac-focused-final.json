@@ -1,0 +1,646 @@
+{
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27032,
+  "args": [
+    "--test",
+    "agent/tests/executable-release.test.mjs",
+    "agent/tests/release-archive.test.mjs",
+    "agent/tests/release-publisher.test.mjs",
+    "cloud/connection/tests/fleet-releases.test.mjs",
+    "cloud/connection/tests/fleet-releases-postgres.test.mjs",
+    "cloud/connection/tests/fleet-releases-http.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (306.660708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ fabricated accepted metadata cannot allocate or inspect a stage (14.864875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ publisher rejects stale native bundle hashes and never leaves a partial package (78.566417ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ publisher never includes .env or untracked mode metadata (20.815958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (214.839291ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (231.797416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (197.427042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ an abandoned private extraction tree is never treated as a runnable retained release (139.422125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (133.873541ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ mode drift on a retained executable is rejected rather than silently repaired (132.193375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✔ only inventoried internal node_modules file links are materialized (123.37075ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "✔ real single-root companion-layout tar.gz binds extracted files to the signed tree and scopes callback lifetime (97.485916ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "✔ the actual companion builder tar command produces a compatible regular-file archive (38.639333ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✔ a caller-fabricated accepted value cannot allocate an archive stage or inspect an unbounded file (21.257625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "✔ archive copying attempts both handle closes when the input close reports a failure (24.359542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/../escape\" type File (35.274125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"/absolute\" type File (32.675333ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"C:/drive\" type File (19.230458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package\\\\windows\" type File (18.911708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/a:stream\" type File (15.304125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/con.txt\" type File (10.01225ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/trailing.\" type File (10.66075ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/trailing \" type File (17.697375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package//empty\" type File (30.15075ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/./dot\" type File (16.9695ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/symbolic\" type SymbolicLink (13.443334ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/hard\" type Link (9.8855ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "✔ archive refuses unsafe entry \"package/fifo\" type FIFO (13.734208ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "✔ archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a (32.681167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "✔ archive refuses duplicate, case, ancestor or multiple-root collision package/A,package/a (17.82825ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "✔ archive refuses duplicate, case, ancestor or multiple-root collision package/Dir/a,package/dir/b (17.652292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "✔ archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a/b (16.216667ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 32,
+      "kind": "stdout",
+      "text": "✔ archive refuses duplicate, case, ancestor or multiple-root collision other/ (11.260375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 33,
+      "kind": "stdout",
+      "text": "✔ entry count, per-file size and actual decompressed byte budgets abort extraction (27.378583ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 34,
+      "kind": "stdout",
+      "text": "✔ truncation and compressed-byte substitution fail closed (19.15225ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 35,
+      "kind": "stdout",
+      "text": "✔ unrecognized PAX sparse/link/type metadata is rejected before entry creation (10.280334ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 36,
+      "kind": "stdout",
+      "text": "✔ COMPANION platform metadata, when present, must match the artifact target (20.24575ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 37,
+      "kind": "stdout",
+      "text": "✔ a second archive hidden after the first tar end marker cannot bypass the single-root profile (20.265958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 38,
+      "kind": "stdout",
+      "text": "✔ publisher produces one audience-bound signed release for both actual inspected platform trees (102.155042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 39,
+      "kind": "stdout",
+      "text": "✔ publisher refuses a missing platform or drifted source without publishing (12.992584ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 40,
+      "kind": "stdout",
+      "text": "✔ publisher rejects local configuration and changed runtime bytes even when archive bytes exist (27.363792ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 41,
+      "kind": "stdout",
+      "text": "✔ publisher inputs are bounded private regular files read through one identity-bound handle (25.113375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 42,
+      "kind": "stdout",
+      "text": "✔ publisher rejects substituted and non-archive bytes instead of signing unrelated tree assertions (59.375584ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 43,
+      "kind": "stdout",
+      "text": "✔ publisher explicitly refuses zip until a qualified zip profile exists (27.471125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 44,
+      "kind": "stdout",
+      "text": "✔ publisher rechecks expiry after the final archive readback (45.538792ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 45,
+      "kind": "stdout",
+      "text": "✔ HTTP publication requires existing owner authentication before any release persistence (195.129708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 46,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 47,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"DEVICE_SESSION_SUPERSEDED\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 48,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 49,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 50,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 51,
+      "kind": "stdout",
+      "text": "✔ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (16.308542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 52,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_REPORT_INVALID\",\"route\":\"/devices/:device/release-status\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 53,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release-status\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 54,
+      "kind": "stdout",
+      "text": "✔ HTTP report cannot select another account/device or expose private backend diagnostics (8.357ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 55,
+      "kind": "stdout",
+      "text": "✔ HTTP owner status explicitly labels endpoint reports as observations (5.6085ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 56,
+      "kind": "stdout",
+      "text": "▶ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 57,
+      "kind": "stdout",
+      "text": "  ✔ tables are inaccessible and both transport and exact bound owner are required (58.252583ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 58,
+      "kind": "stdout",
+      "text": "  ✔ owner publication is immutable and a lost reply can be reconciled without a new release (79.334417ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 59,
+      "kind": "stdout",
+      "text": "  ✔ existing/offline fleet is assigned one source and Linux is explicitly unsupported (26.493959ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 60,
+      "kind": "stdout",
+      "text": "  ✔ feed authenticates exact device/session, future enrollment and exact audience (118.396ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 61,
+      "kind": "stdout",
+      "text": "  ✔ reports enforce durable identity, monotonic current-session counters and observed active equality (143.363ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 62,
+      "kind": "stdout",
+      "text": "  ✔ concurrent expiry catch-up renews one global sequence and leaves earlier offers immutable (135.748416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 63,
+      "kind": "stdout",
+      "text": "✔ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (2236.116542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 64,
+      "kind": "stdout",
+      "text": "✔ cloud and endpoint agree on the signed immutable release wire format (6.753292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 65,
+      "kind": "stdout",
+      "text": "✔ release service refuses tampering, unknown signer and noncanonical signed payloads (0.573167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 66,
+      "kind": "stdout",
+      "text": "✔ release signer configuration must match an independently pinned public key (3.046875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 67,
+      "kind": "stdout",
+      "text": "✔ future compatible device gets an exact-audience derivative of only the approved template (3.331959ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 68,
+      "kind": "stdout",
+      "text": "✔ unconfigured signer does not broaden audience and unsupported components get explicit reasons (1.522834ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 69,
+      "kind": "stdout",
+      "text": "✔ renewal advances sequence while preserving every approved source, artifact and audience field (1.192ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 70,
+      "kind": "stdout",
+      "text": "✔ expired offers never activate without a signer renewal and reports cannot fabricate an offline phase (0.678167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 71,
+      "kind": "stdout",
+      "text": "✔ publication verifies before storage and forbids caller-selected account metadata (1.348708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 72,
+      "kind": "stdout",
+      "text": "✔ release persistence is a fixed separate RPC and transport ambiguity is never retried (0.348166ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 73,
+      "kind": "stdout",
+      "text": "ℹ tests 65",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 74,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 75,
+      "kind": "stdout",
+      "text": "ℹ pass 65",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 76,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 77,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 78,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 79,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 80,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 2320.999292",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:15:54.726Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793355354723,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 81,
+  "rendered": "[stdout] ✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (306.660708ms)\n[stdout] ✔ fabricated accepted metadata cannot allocate or inspect a stage (14.864875ms)\n[stdout] ✔ publisher rejects stale native bundle hashes and never leaves a partial package (78.566417ms)\n[stdout] ✔ publisher never includes .env or untracked mode metadata (20.815958ms)\n[stdout] ✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (214.839291ms)\n[stdout] ✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (231.797416ms)\n[stdout] ✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (197.427042ms)\n[stdout] ✔ an abandoned private extraction tree is never treated as a runnable retained release (139.422125ms)\n[stdout] ✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (133.873541ms)\n[stdout] ✔ mode drift on a retained executable is rejected rather than silently repaired (132.193375ms)\n[stdout] ✔ only inventoried internal node_modules file links are materialized (123.37075ms)\n[stdout] ✔ real single-root companion-layout tar.gz binds extracted files to the signed tree and scopes callback lifetime (97.485916ms)\n[stdout] ✔ the actual companion builder tar command produces a compatible regular-file archive (38.639333ms)\n[stdout] ✔ a caller-fabricated accepted value cannot allocate an archive stage or inspect an unbounded file (21.257625ms)\n[stdout] ✔ archive copying attempts both handle closes when the input close reports a failure (24.359542ms)\n[stdout] ✔ archive refuses unsafe entry \"package/../escape\" type File (35.274125ms)\n[stdout] ✔ archive refuses unsafe entry \"/absolute\" type File (32.675333ms)\n[stdout] ✔ archive refuses unsafe entry \"C:/drive\" type File (19.230458ms)\n[stdout] ✔ archive refuses unsafe entry \"package\\\\windows\" type File (18.911708ms)\n[stdout] ✔ archive refuses unsafe entry \"package/a:stream\" type File (15.304125ms)\n[stdout] ✔ archive refuses unsafe entry \"package/con.txt\" type File (10.01225ms)\n[stdout] ✔ archive refuses unsafe entry \"package/trailing.\" type File (10.66075ms)\n[stdout] ✔ archive refuses unsafe entry \"package/trailing \" type File (17.697375ms)\n[stdout] ✔ archive refuses unsafe entry \"package//empty\" type File (30.15075ms)\n[stdout] ✔ archive refuses unsafe entry \"package/./dot\" type File (16.9695ms)\n[stdout] ✔ archive refuses unsafe entry \"package/symbolic\" type SymbolicLink (13.443334ms)\n[stdout] ✔ archive refuses unsafe entry \"package/hard\" type Link (9.8855ms)\n[stdout] ✔ archive refuses unsafe entry \"package/fifo\" type FIFO (13.734208ms)\n[stdout] ✔ archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a (32.681167ms)\n[stdout] ✔ archive refuses duplicate, case, ancestor or multiple-root collision package/A,package/a (17.82825ms)\n[stdout] ✔ archive refuses duplicate, case, ancestor or multiple-root collision package/Dir/a,package/dir/b (17.652292ms)\n[stdout] ✔ archive refuses duplicate, case, ancestor or multiple-root collision package/a,package/a/b (16.216667ms)\n[stdout] ✔ archive refuses duplicate, case, ancestor or multiple-root collision other/ (11.260375ms)\n[stdout] ✔ entry count, per-file size and actual decompressed byte budgets abort extraction (27.378583ms)\n[stdout] ✔ truncation and compressed-byte substitution fail closed (19.15225ms)\n[stdout] ✔ unrecognized PAX sparse/link/type metadata is rejected before entry creation (10.280334ms)\n[stdout] ✔ COMPANION platform metadata, when present, must match the artifact target (20.24575ms)\n[stdout] ✔ a second archive hidden after the first tar end marker cannot bypass the single-root profile (20.265958ms)\n[stdout] ✔ publisher produces one audience-bound signed release for both actual inspected platform trees (102.155042ms)\n[stdout] ✔ publisher refuses a missing platform or drifted source without publishing (12.992584ms)\n[stdout] ✔ publisher rejects local configuration and changed runtime bytes even when archive bytes exist (27.363792ms)\n[stdout] ✔ publisher inputs are bounded private regular files read through one identity-bound handle (25.113375ms)\n[stdout] ✔ publisher rejects substituted and non-archive bytes instead of signing unrelated tree assertions (59.375584ms)\n[stdout] ✔ publisher explicitly refuses zip until a qualified zip profile exists (27.471125ms)\n[stdout] ✔ publisher rechecks expiry after the final archive readback (45.538792ms)\n[stdout] ✔ HTTP publication requires existing owner authentication before any release persistence (195.129708ms)\n[stdout] {\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"DEVICE_SESSION_SUPERSEDED\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}\n[stdout] ✔ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (16.308542ms)\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_REPORT_INVALID\",\"route\":\"/devices/:device/release-status\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release-status\"}\n[stdout] ✔ HTTP report cannot select another account/device or expose private backend diagnostics (8.357ms)\n[stdout] ✔ HTTP owner status explicitly labels endpoint reports as observations (5.6085ms)\n[stdout] ▶ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound\n[stdout]   ✔ tables are inaccessible and both transport and exact bound owner are required (58.252583ms)\n[stdout]   ✔ owner publication is immutable and a lost reply can be reconciled without a new release (79.334417ms)\n[stdout]   ✔ existing/offline fleet is assigned one source and Linux is explicitly unsupported (26.493959ms)\n[stdout]   ✔ feed authenticates exact device/session, future enrollment and exact audience (118.396ms)\n[stdout]   ✔ reports enforce durable identity, monotonic current-session counters and observed active equality (143.363ms)\n[stdout]   ✔ concurrent expiry catch-up renews one global sequence and leaves earlier offers immutable (135.748416ms)\n[stdout] ✔ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (2236.116542ms)\n[stdout] ✔ cloud and endpoint agree on the signed immutable release wire format (6.753292ms)\n[stdout] ✔ release service refuses tampering, unknown signer and noncanonical signed payloads (0.573167ms)\n[stdout] ✔ release signer configuration must match an independently pinned public key (3.046875ms)\n[stdout] ✔ future compatible device gets an exact-audience derivative of only the approved template (3.331959ms)\n[stdout] ✔ unconfigured signer does not broaden audience and unsupported components get explicit reasons (1.522834ms)\n[stdout] ✔ renewal advances sequence while preserving every approved source, artifact and audience field (1.192ms)\n[stdout] ✔ expired offers never activate without a signer renewal and reports cannot fabricate an offline phase (0.678167ms)\n[stdout] ✔ publication verifies before storage and forbids caller-selected account metadata (1.348708ms)\n[stdout] ✔ release persistence is a fixed separate RPC and transport ambiguity is never retried (0.348166ms)\n[stdout] ℹ tests 65\n[stdout] ℹ suites 0\n[stdout] ℹ pass 65\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 2320.999292",
+  "timedOut": false,
+  "sessionId": "f523740f-b054-4dfa-8812-2576394bd75c",
+  "startedAt": "2026-10-30T10:15:52.326Z",
+  "truncated": false,
+  "durationMs": 2423,
+  "executable": "node",
+  "nextOffset": 81,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 7278,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 7278
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110044",
+  "requestState": "completed"
+}

@@ -1,0 +1,17 @@
+{
+  "observedCompletedAt": "2026-10-30T16:03:20.798Z",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+      },
+      {
+        "type": "text",
+        "text": "{\"state\":\"failed\",\"stderr\":{\"text\":\"ERROR: Invalid argument/option - '/codex-fleet-invalid-option'.\\r\\nType \\\"WHOAMI /?\\\" for usage.\\r\\n\",\"bytes\":94,\"sha256\":\"5f8f0dc6e7a5694686335a3dfd65b851c3ce07e21b69e135e2ced49c51a402b1\",\"truncated\":false},\"stdout\":{\"text\":\"\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"truncated\":false},\"pending\":false,\"exitCode\":1,\"requestId\":\"722bfeeb-8a4a-45f3-bf8f-94974081f165\",\"reasonCode\":\"ADMIN_COMMAND_FAILED\",\"instruction\":\"Inspect the exact target and protected receipt before any later action. A cancelled or unknown result is not rollback.\",\"operationId\":\"fleet_D14_admin_closed_failure_20261030\",\"stderrSha256\":\"5f8f0dc6e7a5694686335a3dfd65b851c3ce07e21b69e135e2ced49c51a402b1\",\"stdoutSha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"effectOutcome\":\"unconfirmed\",\"completionScope\":\"ADMIN_PROCESS_EXIT\",\"restartRequired\":false,\"requestedOutcomeVerified\":false,\"requestState\":\"completed\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

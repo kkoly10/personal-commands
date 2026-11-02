@@ -1,0 +1,2 @@
+{"probe":"publisher_archive_tree_association_limit","plainTextArchiveAccepted":true,"published":false,"installed":false}
+{"probe":"publisher_expiry_during_last_archive_readback","finalArchiveOpens":2,"expiredAtReturn":true,"returnedEnvelope":true,"errorCode":null}

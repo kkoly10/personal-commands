@@ -1,0 +1,478 @@
+TAP version 13
+# Subtest: ordinary operation IDs cannot collide with inherited JavaScript properties
+ok 1 - ordinary operation IDs cannot collide with inherited JavaScript properties
+  ---
+  duration_ms: 171.005625
+  type: 'test'
+  ...
+# Subtest: readiness metadata is not misrepresented as measured connection continuity
+ok 2 - readiness metadata is not misrepresented as measured connection continuity
+  ---
+  duration_ms: 108.404541
+  type: 'test'
+  ...
+# Subtest: demo refuses an existing evidence path before claiming or executing a new run
+ok 3 - demo refuses an existing evidence path before claiming or executing a new run
+  ---
+  duration_ms: 57.953292
+  type: 'test'
+  ...
+# Subtest: signed string artifact fields retain the exact selected artifact
+ok 4 - signed string artifact fields retain the exact selected artifact
+  ---
+  duration_ms: 3.289583
+  type: 'test'
+  ...
+# Subtest: signed sha256 must be a string rather than a coercible array
+ok 5 - signed sha256 must be a string rather than a coercible array
+  ---
+  duration_ms: 0.604042
+  type: 'test'
+  ...
+# Subtest: signed url must be a string rather than a coercible array
+ok 6 - signed url must be a string rather than a coercible array
+  ---
+  duration_ms: 0.373
+  type: 'test'
+  ...
+# Subtest: demo preflight rejection records failure and reaches all fixture cleanup
+ok 7 - demo preflight rejection records failure and reaches all fixture cleanup
+  ---
+  duration_ms: 4130.793875
+  type: 'test'
+  ...
+# Subtest: demo bootstrap rejection still closes the channel and removes its fixture root
+ok 8 - demo bootstrap rejection still closes the channel and removes its fixture root
+  ---
+  duration_ms: 159.626416
+  type: 'test'
+  ...
+# Subtest: demo gate-not-reached records a bounded failure and cleans up
+ok 9 - demo gate-not-reached records a bounded failure and cleans up
+  ---
+  duration_ms: 4109.888541
+  type: 'test'
+  ...
+# Subtest: demo gate-timeout records a bounded failure and cleans up
+ok 10 - demo gate-timeout records a bounded failure and cleans up
+  ---
+  duration_ms: 10754.903917
+  type: 'test'
+  ...
+# Subtest: demo continues remaining cleanup after a transport cleanup error
+ok 11 - demo continues remaining cleanup after a transport cleanup error
+  ---
+  duration_ms: 4251.393917
+  type: 'test'
+  ...
+# Subtest: demo preserves its claim and records failure when releasing the claim fails
+ok 12 - demo preserves its claim and records failure when releasing the claim fails
+  ---
+  duration_ms: 4256.355042
+  type: 'test'
+  ...
+# Subtest: normal demo still proves continuity, two effects and complete cleanup
+ok 13 - normal demo still proves continuity, two effects and complete cleanup
+  ---
+  duration_ms: 4252.730167
+  type: 'test'
+  ...
+# Subtest: an exited worker rejects new work and explicit recovery never replays an old effect
+ok 14 - an exited worker rejects new work and explicit recovery never replays an old effect
+  ---
+  duration_ms: 218.635334
+  type: 'test'
+  ...
+# Subtest: worker death rejects undispatched queued work and keeps dispatched outcomes unknown
+ok 15 - worker death rejects undispatched queued work and keeps dispatched outcomes unknown
+  ---
+  duration_ms: 190.660209
+  type: 'test'
+  ...
+# Subtest: terminal receipts archive beyond256 while replay and conflicts survive restart
+ok 16 - terminal receipts archive beyond256 while replay and conflicts survive restart
+  ---
+  duration_ms: 5276.952625
+  type: 'test'
+  ...
+# Subtest: receipt archive refuses unknown outcomes, identity conflicts and downgrade of completed receipts
+ok 17 - receipt archive refuses unknown outcomes, identity conflicts and downgrade of completed receipts
+  ---
+  duration_ms: 23.456875
+  type: 'test'
+  ...
+# Subtest: admissions are bounded before asynchronous archive lookup and duplicate IDs coalesce
+ok 18 - admissions are bounded before asynchronous archive lookup and duplicate IDs coalesce
+  ---
+  duration_ms: 868.022834
+  type: 'test'
+  ...
+# Subtest: compaction cannot archive a retry pending admission or exceed the hot receipt bound
+ok 19 - compaction cannot archive a retry pending admission or exceed the hot receipt bound
+  ---
+  duration_ms: 165.227375
+  type: 'test'
+  ...
+# Subtest: worker recovery refuses a changed stop epoch even after it is cleared
+ok 20 - worker recovery refuses a changed stop epoch even after it is cleared
+  ---
+  duration_ms: 243.0145
+  type: 'test'
+  ...
+# Subtest: worker recovery refuses a changed private epoch even after it is cleared
+ok 21 - worker recovery refuses a changed private epoch even after it is cleared
+  ---
+  duration_ms: 237.881041
+  type: 'test'
+  ...
+# Subtest: failed candidate retirement stays owned and defers later activation until reconciled
+ok 22 - failed candidate retirement stays owned and defers later activation until reconciled
+  ---
+  duration_ms: 266.046542
+  type: 'test'
+  ...
+# Subtest: close attempts every owned worker and retains its authority until failed shutdown is reconciled
+ok 23 - close attempts every owned worker and retains its authority until failed shutdown is reconciled
+  ---
+  duration_ms: 121.174625
+  type: 'test'
+  ...
+# Subtest: failed initialization retains a live worker and its authority until exact owned cleanup succeeds
+ok 24 - failed initialization retains a live worker and its authority until exact owned cleanup succeeds
+  ---
+  duration_ms: 174.876209
+  type: 'test'
+  ...
+# Subtest: all lifecycle fixture children are gone
+ok 25 - all lifecycle fixture children are gone
+  ---
+  duration_ms: 0.112875
+  type: 'test'
+  ...
+# Subtest: stage during a running operation, then replace worker without losing the client socket
+ok 26 - stage during a running operation, then replace worker without losing the client socket
+  ---
+  duration_ms: 931.460375
+  type: 'test'
+  ...
+# Subtest: an existing process lease defers activation while connection remains usable
+ok 27 - an existing process lease defers activation while connection remains usable
+  ---
+  duration_ms: 340.659666
+  type: 'test'
+  ...
+# Subtest: an existing browser lease defers activation while connection remains usable
+ok 28 - an existing browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 338.492792
+  type: 'test'
+  ...
+# Subtest: an existing human-browser lease defers activation while connection remains usable
+ok 29 - an existing human-browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 341.642375
+  type: 'test'
+  ...
+# Subtest: an existing download lease defers activation while connection remains usable
+ok 30 - an existing download lease defers activation while connection remains usable
+  ---
+  duration_ms: 343.197834
+  type: 'test'
+  ...
+# Subtest: an existing document lease defers activation while connection remains usable
+ok 31 - an existing document lease defers activation while connection remains usable
+  ---
+  duration_ms: 336.431375
+  type: 'test'
+  ...
+# Subtest: an existing maintenance lease defers activation while connection remains usable
+ok 32 - an existing maintenance lease defers activation while connection remains usable
+  ---
+  duration_ms: 338.113708
+  type: 'test'
+  ...
+# Subtest: an existing effect-unconfirmed lease defers activation while connection remains usable
+ok 33 - an existing effect-unconfirmed lease defers activation while connection remains usable
+  ---
+  duration_ms: 342.023208
+  type: 'test'
+  ...
+# Subtest: a new operation arriving at the activation boundary queues once and runs on the new generation
+ok 34 - a new operation arriving at the activation boundary queues once and runs on the new generation
+  ---
+  duration_ms: 222.499125
+  type: 'test'
+  ...
+# Subtest: activity arriving during candidate preflight defeats the stale idle decision
+ok 35 - activity arriving during candidate preflight defeats the stale idle decision
+  ---
+  duration_ms: 551.664708
+  type: 'test'
+  ...
+# Subtest: candidate health failure after selection rolls back before any new command is dispatched
+ok 36 - candidate health failure after selection rolls back before any new command is dispatched
+  ---
+  duration_ms: 218.965416
+  type: 'test'
+  ...
+# Subtest: failed retirement cannot roll back a generation already released to new work
+ok 37 - failed retirement cannot roll back a generation already released to new work
+  ---
+  duration_ms: 213.010709
+  type: 'test'
+  ...
+# Subtest: download corrupt retains the running worker and executes nothing
+ok 38 - download corrupt retains the running worker and executes nothing
+  ---
+  duration_ms: 124.765292
+  type: 'test'
+  ...
+# Subtest: download oversize retains the running worker and executes nothing
+ok 39 - download oversize retains the running worker and executes nothing
+  ---
+  duration_ms: 116.034208
+  type: 'test'
+  ...
+# Subtest: download unavailable retains the running worker and executes nothing
+ok 40 - download unavailable retains the running worker and executes nothing
+  ---
+  duration_ms: 122.028917
+  type: 'test'
+  ...
+# Subtest: signature, account, device, architecture, expiration and compatibility are checked before staging
+ok 41 - signature, account, device, architecture, expiration and compatibility are checked before staging
+  ---
+  duration_ms: 113.968541
+  type: 'test'
+  ...
+# Subtest: origin redirects and excess unsigned manifest instructions are not accepted
+ok 42 - origin redirects and excess unsigned manifest instructions are not accepted
+  ---
+  duration_ms: 107.821417
+  type: 'test'
+  ...
+# Subtest: one signed release fans out to all three owned fixture devices; an offline device catches up
+ok 43 - one signed release fans out to all three owned fixture devices; an offline device catches up
+  ---
+  duration_ms: 610.530042
+  type: 'test'
+  ...
+# Subtest: signed downgrade and same-sequence equivocation do not replace the staged offer
+ok 44 - signed downgrade and same-sequence equivocation do not replace the staged offer
+  ---
+  duration_ms: 203.44775
+  type: 'test'
+  ...
+# Subtest: stop during activation cancels the switch without closing current access
+ok 45 - stop during activation cancels the switch without closing current access
+  ---
+  duration_ms: 203.508
+  type: 'test'
+  ...
+# Subtest: private during activation cancels the switch without closing current access
+ok 46 - private during activation cancels the switch without closing current access
+  ---
+  duration_ms: 206.692208
+  type: 'test'
+  ...
+# Subtest: missing browser-media readiness cannot be reported as a fully ready update
+ok 47 - missing browser-media readiness cannot be reported as a fully ready update
+  ---
+  duration_ms: 195.646542
+  type: 'test'
+  ...
+# Subtest: lost operation acknowledgement is retained as unknown and never re-executed on replay
+ok 48 - lost operation acknowledgement is retained as unknown and never re-executed on replay
+  ---
+  duration_ms: 4247.681875
+  type: 'test'
+  ...
+# Subtest: completed receipts survive coordinator restart without duplicate file effects
+ok 49 - completed receipts survive coordinator restart without duplicate file effects
+  ---
+  duration_ms: 228.238959
+  type: 'test'
+  ...
+# Subtest: one coordinator owns an isolated state directory; duplicate updater cannot activate
+ok 50 - one coordinator owns an isolated state directory; duplicate updater cannot activate
+  ---
+  duration_ms: 111.607375
+  type: 'test'
+  ...
+# Subtest: expired queued offer is rechecked at activation rather than treated as permanently trusted
+ok 51 - expired queued offer is rechecked at activation rather than treated as permanently trusted
+  ---
+  duration_ms: 368.643083
+  type: 'test'
+  ...
+# Subtest: journal failure before dispatch cannot perform the file operation or acknowledge success
+ok 52 - journal failure before dispatch cannot perform the file operation or acknowledge success
+  ---
+  duration_ms: 149.414208
+  type: 'test'
+  ...
+# Subtest: corrupted staged bytes are refused before executing the candidate
+ok 53 - corrupted staged bytes are refused before executing the candidate
+  ---
+  duration_ms: 137.926417
+  type: 'test'
+  ...
+# Subtest: an arbitrary directory cannot be used as an update target
+ok 54 - an arbitrary directory cannot be used as an update target
+  ---
+  duration_ms: 0.250375
+  type: 'test'
+  ...
+# Subtest: all prior prototype children have exited naturally
+ok 55 - all prior prototype children have exited naturally
+  ---
+  duration_ms: 0.060167
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: before-selection
+ok 56 - actual isolated coordinator crash: before-selection
+  ---
+  duration_ms: 353.812041
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: after-selection
+ok 57 - actual isolated coordinator crash: after-selection
+  ---
+  duration_ms: 336.532916
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: effect-receipt
+ok 58 - actual isolated coordinator crash: effect-receipt
+  ---
+  duration_ms: 245.381958
+  type: 'test'
+  ...
+# Subtest: a newer offer that fails download cannot accidentally activate a superseded older stage
+ok 59 - a newer offer that fails download cannot accidentally activate a superseded older stage
+  ---
+  duration_ms: 148.750208
+  type: 'test'
+  ...
+# Subtest: a corrupt coordinator journal fails closed and releases its isolated mutex
+ok 60 - a corrupt coordinator journal fails closed and releases its isolated mutex
+  ---
+  duration_ms: 181.286625
+  type: 'test'
+  ...
+# Subtest: receiving duplicate concurrent offers does not start competing active workers
+ok 61 - receiving duplicate concurrent offers does not start competing active workers
+  ---
+  duration_ms: 207.464666
+  type: 'test'
+  ...
+# Subtest: one signed release selects its exact Mac or Windows package and retains immutable metadata
+ok 62 - one signed release selects its exact Mac or Windows package and retains immutable metadata
+  ---
+  duration_ms: 2.924167
+  type: 'test'
+  ...
+# Subtest: unknown signer, signature corruption and unsigned instructions are rejected
+ok 63 - unknown signer, signature corruption and unsigned instructions are rejected
+  ---
+  duration_ms: 0.800541
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible accountId
+ok 64 - release context rejects incompatible accountId
+  ---
+  duration_ms: 0.381959
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible deviceIds
+ok 65 - release context rejects incompatible deviceIds
+  ---
+  duration_ms: 0.359917
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible channel
+ok 66 - release context rejects incompatible channel
+  ---
+  duration_ms: 0.649542
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible protocolVersion
+ok 67 - release context rejects incompatible protocolVersion
+  ---
+  duration_ms: 0.352917
+  type: 'test'
+  ...
+# Subtest: release context rejects incompatible stateVersion
+ok 68 - release context rejects incompatible stateVersion
+  ---
+  duration_ms: 0.332458
+  type: 'test'
+  ...
+# Subtest: expiration, future issue time, rollback and equal-sequence equivocation are rejected
+ok 69 - expiration, future issue time, rollback and equal-sequence equivocation are rejected
+  ---
+  duration_ms: 1.224292
+  type: 'test'
+  ...
+# Subtest: remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture
+ok 70 - remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture
+  ---
+  duration_ms: 1.93775
+  type: 'test'
+  ...
+# Subtest: verified artifact bytes stage without execution, redirect following or replacement
+ok 71 - verified artifact bytes stage without execution, redirect following or replacement
+  ---
+  duration_ms: 26.480333
+  type: 'test'
+  ...
+# Subtest: artifact oversize leaves no staged or partial files
+ok 72 - artifact oversize leaves no staged or partial files
+  ---
+  duration_ms: 1.430916
+  type: 'test'
+  ...
+# Subtest: artifact corrupt leaves no staged or partial files
+ok 73 - artifact corrupt leaves no staged or partial files
+  ---
+  duration_ms: 1.223917
+  type: 'test'
+  ...
+# Subtest: artifact unavailable leaves no staged or partial files
+ok 74 - artifact unavailable leaves no staged or partial files
+  ---
+  duration_ms: 1.39175
+  type: 'test'
+  ...
+# Subtest: a caller-fabricated frozen accepted value cannot stage or verify an executable tree
+ok 75 - a caller-fabricated frozen accepted value cannot stage or verify an executable tree
+  ---
+  duration_ms: 1.493917
+  type: 'test'
+  ...
+# Subtest: expiry during download refuses publication and cleans the partial file
+ok 76 - expiry during download refuses publication and cleans the partial file
+  ---
+  duration_ms: 6.685458
+  type: 'test'
+  ...
+# Subtest: interrupted streaming download cleans partial state and a verified retry can stage normally
+ok 77 - interrupted streaming download cleans partial state and a verified retry can stage normally
+  ---
+  duration_ms: 7.376
+  type: 'test'
+  ...
+# Subtest: staged tree source and inventory must match the signed package before child selection
+ok 78 - staged tree source and inventory must match the signed package before child selection
+  ---
+  duration_ms: 18.674166
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65798.669666

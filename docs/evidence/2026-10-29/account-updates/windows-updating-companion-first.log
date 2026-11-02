@@ -1,0 +1,11 @@
+✔ opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects (1327.0219ms)
+✔ same signed release is idempotent and foreign audience/downgrade never replace the active child (1145.8019ms)
+✔ catalog publication retries only metadata in the same session and does not discard a healthy active child (570.0493ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3193.132

@@ -1,0 +1,32 @@
+{
+  "root": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\prepared\\pc-executable-build-Zi95pw",
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "treeDigest": "36ebc5742511e069daabc42827f2e1a5fa11a8b103f43552c383378775e50b58",
+  "createdAt": "2026-10-30T14:36:33.834Z",
+  "fileCount": 2015,
+  "platform": "win32",
+  "arch": "x64",
+  "executableProfile": "personal-commands-executable-v1",
+  "normalizedLinks": 0,
+  "verified": {
+    "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+    "treeDigest": "36ebc5742511e069daabc42827f2e1a5fa11a8b103f43552c383378775e50b58",
+    "createdAt": "2026-10-30T14:36:33.834Z",
+    "fileCount": 2015,
+    "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\prepared\\pc-executable-build-Zi95pw",
+    "executableProfile": "personal-commands-executable-v1",
+    "nativePins": null
+  },
+  "componentBaselineDeviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "protectedComponentsMatched": 11,
+  "profile": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\prepared\\pc-executable-build-Zi95pw\\EXECUTABLE.json",
+    "size": 132987,
+    "sha256": "c9c783b433a180e87047be8f2ef543c4dca5e0c4d1a68642bc17bc391ca159c6"
+  },
+  "release": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\prepared\\pc-executable-build-Zi95pw\\RELEASE.json",
+    "size": 315176,
+    "sha256": "6da03ea378598981f310c98001c95ac76086282fec23f37cafa765d4ab48a116"
+  }
+}

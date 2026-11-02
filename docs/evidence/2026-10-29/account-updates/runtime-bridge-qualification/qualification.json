@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "isolated-windows-runtime-bridge-source-qualification",
+  "recordedAt": "2026-10-30T01:59:52Z",
+  "sourceManifest": "frozen-hashes.json",
+  "finalFocused": {"log": "final-focused.log", "exitCode": 0, "total": 67, "passed": 65, "failed": 0, "skipped": 2, "durationMs": 54006.3464},
+  "staticCheck": {"log": "static-check.log", "exitCode": 0, "javascriptModules": 531, "dependenciesExactlyPinned": true},
+  "platform": "win32",
+  "nativeProcessHost": {
+    "builtFromCheckoutSource": true,
+    "sourceAndExecutableHashes": "frozen-hashes.json",
+    "compiler": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+    "buildArguments": ["/nologo", "/target:exe", "/platform:x64", "/out:bin/windows/ProcessHost.exe", "/reference:System.dll", "/reference:System.Core.dll", "/reference:System.Web.Extensions.dll", "native/windows/ProcessHost.cs"],
+    "installed": false,
+    "securityPolicyChanged": false
+  },
+  "transport": {"realDeviceWorker": true, "realAgentRuntimeChild": true, "cloudRequests": "isolated in-process request adapters", "sameParentSessionAcrossReplacement": true, "liveCloudQualified": false},
+  "originalFailure": {"log": "original-download-eperm-red.log", "code": "EPERM", "preciseWindowsSyscallCause": "unproven", "antivirusCause": "unproven", "originalReadinessHash": null},
+  "pairedObserverProbe": {
+    "command": "node tests/runtime-download-observer-probe.mjs",
+    "before": "download-observer-before.jsonl",
+    "after": "download-observer-after.jsonl",
+    "beforeExitCode": 0,
+    "afterExitCode": 0,
+    "beforeControlCompleted": "3/3",
+    "beforeObservedCompleted": "2/3",
+    "afterControlCompleted": "3/3",
+    "afterObservedCompleted": "3/3",
+    "afterSourceStage": "after live-journal skip and closed-handle observer correction, before final idempotency chunk fairness/validation refinements",
+    "exactImplementationHashesAtProbeRuns": null,
+    "finalFrozenDownloadRegressionPassed": true,
+    "scope": "disposable real runtimes; loopback HTTP streaming; no external URL or owner document content"
+  },
+  "explicitSkips": ["Windows does not implement POSIX group/owner mode bits", "This unprivileged Windows runner cannot create file symlinks"],
+  "installedStartupOrServiceChanged": false,
+  "cloudDeploymentChanged": false,
+  "committedOrPushed": false
+}

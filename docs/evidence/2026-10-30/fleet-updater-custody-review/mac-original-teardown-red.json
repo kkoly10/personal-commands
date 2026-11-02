@@ -1,0 +1,255 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27219,
+  "args": [
+    "--test",
+    "agent/tests/hosted-custody-failure.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✖ failed Mac native-manager teardown retains OS custody and cannot emit a clean retirement receipt (36.742167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "ℹ tests 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "ℹ pass 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "ℹ fail 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 182.7405",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "test at agent/tests/hosted-custody-failure.test.mjs:12:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✖ failed Mac native-manager teardown retains OS custody and cannot emit a clean retirement receipt (36.742167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "  AssertionError [ERR_ASSERTION]: Missing expected rejection.",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/hosted-custody-failure.test.mjs:24:2)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "    generatedMessage: false,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "    code: 'ERR_ASSERTION',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "    actual: undefined,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "    expected: { code: 'DEVICE_AUTHORITY_BUSY' },",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "    operator: 'rejects',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "    diff: 'simple'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:21:13.813Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793355673811,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 26,
+  "rendered": "[stdout] ✖ failed Mac native-manager teardown retains OS custody and cannot emit a clean retirement receipt (36.742167ms)\n[stdout] ℹ tests 1\n[stdout] ℹ suites 0\n[stdout] ℹ pass 0\n[stdout] ℹ fail 1\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 182.7405\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at agent/tests/hosted-custody-failure.test.mjs:12:1\n[stdout] ✖ failed Mac native-manager teardown retains OS custody and cannot emit a clean retirement receipt (36.742167ms)\n[stdout]   AssertionError [ERR_ASSERTION]: Missing expected rejection.\n[stdout]       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n[stdout]       at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/hosted-custody-failure.test.mjs:24:2)\n[stdout]       at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n[stdout]     generatedMessage: false,\n[stdout]     code: 'ERR_ASSERTION',\n[stdout]     actual: undefined,\n[stdout]     expected: { code: 'DEVICE_AUTHORITY_BUSY' },\n[stdout]     operator: 'rejects',\n[stdout]     diff: 'simple'\n[stdout]   }",
+  "timedOut": false,
+  "sessionId": "f056036c-c125-4ce3-9578-289825fb0782",
+  "startedAt": "2026-10-30T10:21:13.548Z",
+  "truncated": false,
+  "durationMs": 268,
+  "executable": "node",
+  "nextOffset": 26,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 1087,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 1087
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110047",
+  "requestState": "completed"
+}

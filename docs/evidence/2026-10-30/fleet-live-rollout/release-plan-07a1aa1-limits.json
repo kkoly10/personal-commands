@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-development-fleet-publication-qualification-limits-v1",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "releaseId": "fleet-07a1aa112e82-20261030",
+  "planFile": "release-plan-07a1aa1.json",
+  "planSha256": "2b63d2b457e47152a7cd0fa419d024e87510a6a5023528285dfdae07d23d962d",
+  "scope": "Owner development computers and browser worker; no current customers.",
+  "qualificationMeaning": "The strict plan records passed local check counts for this source and exact artifact bytes. It is owner-authored metadata, not a cryptographic test attestation, zero-failure whole-suite claim, or installed fleet acceptance.",
+  "windows": {
+    "checksRecorded": 1600,
+    "wholeAgentSuite": {
+      "passed": 1600,
+      "failed": 4,
+      "skipped": 160,
+      "exitCode": 1
+    },
+    "cloudSuite": {
+      "passed": 398,
+      "failed": 0,
+      "skipped": 18
+    },
+    "codeIntegrityDenials": {
+      "count": 3,
+      "eventId": 3077,
+      "affectedDisposableFixtures": [
+        "installer handoff installer.exe",
+        "Mesh task MeshKvmHost.exe",
+        "snapshot recovery DesktopAgent.exe"
+      ],
+      "qualified": false,
+      "retriedOrRepackaged": false,
+      "securityPolicyChanged": false,
+      "evidence": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\docs\\evidence\\2026-10-30\\fleet-final-07a1aa1\\windows\\code-integrity-exact-failures.json"
+    },
+    "deadlineOracle": {
+      "originalWholeRunFailurePreserved": true,
+      "productionChanged": false,
+      "testOnlyCorrection": true,
+      "focusedPassed": 3,
+      "correctedObservedBranch": "unknown",
+      "confirmedBranchObservedInOriginalRed": true,
+      "correctedConfirmedBranchNewlyExecuted": false,
+      "fixtureSha256": "8882b7397ab123136447ade0b6322e248213ed0d443bde2ed4001043e675a717",
+      "receipt": "Exact error/confirmation, durable completed-vs-unknown state, duplicate refusal, actual process exit, no late effect and retirement distinction."
+    },
+    "installer": {
+      "stageOnlyExecutedOnce": true,
+      "embeddedPreparedTreeVerified": true,
+      "liveActivation": false,
+      "destinationOverrideParsingCause": "unassigned",
+      "requestedDestination": "C:/Users/Komlan/PersonalCommands/qa/fleet-installer-07a1aa1-stage-20261030",
+      "actualDestination": "C:/Users/Komlan/PersonalCommands/releases/07a1aa112e822bdd1e599314246e841522ea9aea",
+      "evidence": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\docs\\evidence\\2026-10-30\\fleet-final-07a1aa1\\windows-installer-07a1aa1-stage-reconciled.json"
+    },
+    "protectedComponentBaseline": {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "installedSourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+      "fileCount": 11,
+      "coverage": "Windows 11 DESKTOP-GK1O0VJ only",
+      "fleetCoverageVerified": false,
+      "windows10BaselineVerified": false
+    }
+  },
+  "mac": {
+    "checksRecorded": 221,
+    "affectedSuite": {
+      "tests": 223,
+      "passed": 221,
+      "failed": 0,
+      "skipped": 2
+    },
+    "actualPackagedTlsEffectAndCleanRetirementPassed": true,
+    "broaderAuthBrowserAcceptance": "HELD/not rerun; prior broader browser failures remain unqualified, with no proven causal attribution to the observed authentication dialog.",
+    "ownerAway": true,
+    "authenticationOrPermissionChangeAttempted": false,
+    "nativePinsBasis": "Public qualified Git build reference mirrored for publisher authoring; not proof of installed Mac native identity or TCC acceptance.",
+    "installedNativeIdentityAcceptance": "PENDING",
+    "liveActivation": false,
+    "evidence": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\docs\\evidence\\2026-10-30\\fleet-final-07a1aa1\\mac-final-summary.json"
+  },
+  "linux": {
+    "checksRecorded": 154,
+    "focusedSuite": {
+      "tests": 157,
+      "passed": 154,
+      "failed": 0,
+      "skipped": 3
+    },
+    "additionalActualChecks": 11,
+    "actualScope": "UID999 Node24.22.2/Chrome sandbox, process authority, busy-session deferral, activation, rollback and catalog behavior.",
+    "role": "browser-only-worker",
+    "desktopCapabilityParityClaimed": false,
+    "evidence": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\docs\\evidence\\2026-10-30\\fleet-final-07a1aa1\\linux\\linux-qualification-summary-07a1aa1.json"
+  },
+  "windows10": {
+    "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+    "hold": "Separate owner OS-upgrade task retains this desktop; no installation, foreground/native checks or protected baseline performed in this release lane.",
+    "liveActivation": false
+  },
+  "publication": {
+    "signed": false,
+    "published": false,
+    "apiCalls": false,
+    "hostedArtifactBytesVerifiedByThisPlanTask": false,
+    "publicInstallerPointerPromotedByThisPlanTask": false,
+    "deviceActivationVerified": false,
+    "syntheticInspectionReceipts": "Foreign local materialization used an ephemeral inspection-only key. Those signatures are not production offers and are not used as release trust."
+  },
+  "evidence": {
+    "windows": "C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\docs\\evidence\\2026-10-30\\fleet-final-07a1aa1\\windows\\qualification-result.json",
+    "foreignInputs": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\publisher-local-foreign-inputs.json",
+    "windowsBuild": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\windows-artifact-build-receipt.json",
+    "windowsBaseline": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-release-readiness-20261030\\win11-protected-components-1e73dad2.json"
+  }
+}

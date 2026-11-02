@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "scope": "ISOLATED_UPDATE_PROTOTYPE_NOT_INSTALLED",
+  "startedAt": "2026-10-26T17:42:50.690Z",
+  "hostname": "komlans-MacBook-Air.local",
+  "platform": "darwin",
+  "osRelease": "25.3.0",
+  "arch": "arm64",
+  "node": "v26.7.0",
+  "status": "passed",
+  "installedServicesChanged": false,
+  "permissionChanges": false,
+  "samples": [
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    },
+    {
+      "supervisorPid": 49259,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 49264,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "connectionPreservedByDesign": true,
+      "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+    }
+  ],
+  "cleanup": {
+    "fixtureDirectoryAbsent": true,
+    "remainingFixtureChildren": 0
+  },
+  "before": {
+    "supervisorPid": 49259,
+    "phase": "verified",
+    "activeRelease": "v1",
+    "workerPid": 49264,
+    "generation": 1,
+    "staged": false,
+    "queued": 0,
+    "inflight": 0,
+    "gateClosed": false,
+    "blockers": [],
+    "connectionPreservedByDesign": true,
+    "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+  },
+  "offer": {
+    "publicationCount": 1,
+    "digest": "06ca09014e9d9943f116e34cd645d2981e8972434bfe5c435ea96eb6f47b80c4",
+    "sequence": 2,
+    "stagedWhileOldWorkRunning": true
+  },
+  "busy": {
+    "supervisorPid": 49259,
+    "phase": "waiting",
+    "activeRelease": "v1",
+    "workerPid": 49264,
+    "generation": 1,
+    "staged": true,
+    "queued": 0,
+    "inflight": 1,
+    "gateClosed": false,
+    "blockers": [
+      "inflight-operations",
+      "human-browser"
+    ],
+    "connectionPreservedByDesign": true
+  },
+  "existingWork": {
+    "operationId": "demo-existing-work",
+    "marker": "started-before-offer",
+    "version": "v1",
+    "generation": 1,
+    "pid": 49264
+  },
+  "boundary": {
+    "supervisorPid": 49259,
+    "phase": "activating",
+    "activeRelease": "v1",
+    "workerPid": 49264,
+    "generation": 1,
+    "staged": true,
+    "queued": 1,
+    "inflight": 0,
+    "gateClosed": true,
+    "blockers": [
+      "recovery-required"
+    ],
+    "connectionPreservedByDesign": true,
+    "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+  },
+  "queuedWork": {
+    "operationId": "demo-boundary-work",
+    "marker": "arrived-during-switch",
+    "version": "v2",
+    "generation": 2,
+    "pid": 49274
+  },
+  "after": {
+    "supervisorPid": 49259,
+    "phase": "verified",
+    "activeRelease": "v2",
+    "workerPid": 49274,
+    "generation": 2,
+    "staged": false,
+    "queued": 0,
+    "inflight": 0,
+    "gateClosed": false,
+    "blockers": [],
+    "connectionPreservedByDesign": true,
+    "connectionId": "d744afb2-3a22-4786-8407-81fb6a0ff708"
+  },
+  "observedEffects": [
+    {
+      "operationId": "demo-existing-work",
+      "marker": "started-before-offer",
+      "version": "v1",
+      "generation": 1,
+      "pid": 49264
+    },
+    {
+      "operationId": "demo-boundary-work",
+      "marker": "arrived-during-switch",
+      "version": "v2",
+      "generation": 2,
+      "pid": 49274
+    }
+  ],
+  "connection": {
+    "sameConnection": true,
+    "sameSupervisor": true,
+    "workerChanged": true,
+    "unexpectedClosures": 0,
+    "healthSamples": 13
+  },
+  "events": [
+    {
+      "event": "staged",
+      "release": "v1",
+      "current": null
+    },
+    {
+      "event": "activated",
+      "release": "v1",
+      "previous": null,
+      "queued": 0
+    },
+    {
+      "event": "staged",
+      "release": "v2",
+      "current": "v1"
+    },
+    {
+      "event": "activated",
+      "release": "v2",
+      "previous": "v1",
+      "queued": 1
+    }
+  ],
+  "finalJournal": {
+    "accountId": "fixture-account",
+    "deviceId": "fixture-device",
+    "generation": 2,
+    "highestDigest": "06ca09014e9d9943f116e34cd645d2981e8972434bfe5c435ea96eb6f47b80c4",
+    "highestSequence": 2,
+    "phase": "verified",
+    "receipts": {
+      "demo-boundary-work": {
+        "fingerprint": "b81b497bdf46b38b7ff629be30ed62efbdb1257836c98c051a732c92fd08d6b4",
+        "result": {
+          "generation": 2,
+          "marker": "arrived-during-switch",
+          "operationId": "demo-boundary-work",
+          "pid": 49274,
+          "version": "v2"
+        },
+        "status": "completed"
+      },
+      "demo-existing-work": {
+        "fingerprint": "bffe3dac7eb9fdad38e2344e44aa4473d95a65ce890de996b0a0018abf429118",
+        "result": {
+          "generation": 1,
+          "marker": "started-before-offer",
+          "operationId": "demo-existing-work",
+          "pid": 49264,
+          "version": "v1"
+        },
+        "status": "completed"
+      }
+    },
+    "schema": 1,
+    "selected": {
+      "digest": "06ca09014e9d9943f116e34cd645d2981e8972434bfe5c435ea96eb6f47b80c4",
+      "envelope": {
+        "keyId": "fixture-key",
+        "payload": "eyJhY2NvdW50SWQiOiJmaXh0dXJlLWFjY291bnQiLCJhcnRpZmFjdHMiOlt7ImFyY2giOiJhcm02NCIsImJ5dGVzIjoxNjI3LCJwbGF0Zm9ybSI6ImRhcndpbiIsInNoYTI1NiI6ImMyZjZkOTBkMDM2YWNhYmU5YjczMThlYzlhOTVmY2E0ZmYzOGE1MzZiNzU1OTA1MjBhYzc3MmQ5NmU3N2FlOWYiLCJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjYwMDQyL2FydGlmYWN0cy9jMmY2ZDkwZDAzNmFjYWJlOWI3MzE4ZWM5YTk1ZmNhNGZmMzhhNTM2Yjc1NTkwNTIwYWM3NzJkOTZlNzdhZTlmLm1qcyJ9XSwiY2hhbm5lbCI6Im93bmVyLWRldmVsb3BtZW50LXByb3RvdHlwZSIsImRldmljZUlkcyI6WyJmaXh0dXJlLWRldmljZSJdLCJleHBpcmVzQXQiOjE3OTMwNDAxNzEwMzEsImlzc3VlZEF0IjoxNzkzMDM2NTcwMDMxLCJraW5kIjoib3duZWQtZml4dHVyZS1tanMtdjEiLCJwcm90b2NvbFZlcnNpb24iOjEsInJlbGVhc2VJZCI6InYyIiwicmVxdWlyZWRDYXBhYmlsaXRpZXMiOlsiY29tbWFuZHMiLCJyZWNlaXB0cyJdLCJzY2hlbWEiOjEsInNlcXVlbmNlIjoyLCJzdGF0ZVZlcnNpb24iOjF9",
+        "signature": "xoO3iicKoIPMxJanc+EtXxktMcCMXK2XRX+B/XARaknvdlzcfNwyu+U8T3DHiQtHJ1VWmHAoEQUNPjY8pLA/Dw=="
+      }
+    },
+    "staged": null,
+    "transaction": null
+  },
+  "sourceHashes": {
+    "src/updates/prototype-manifest.mjs": "06ee86d093e8f80ff123bc24ec9451c9bc0c38a9fdc75a3af9424c486c130e2a",
+    "src/updates/prototype-supervisor.mjs": "ce90d94a14d77008f9cd276713399e8af29177e9a0146b72b83bbe421d9034d6",
+    "tests/fixtures/account-update-fixture.mjs": "e821793ae9c784e6d29ba45cbb1f711ebffe5f7d9ff74f85d8e79f747f6fe1c2",
+    "scripts/prototype-account-updates.mjs": "7a98c79ba14f606ddcf3b48b3c33f71606bd59adfd571d9366b376bcf1a03266"
+  },
+  "finishedAt": "2026-10-26T17:42:52.104Z"
+}

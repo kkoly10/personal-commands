@@ -1,0 +1,26 @@
+{
+  "attempt": "password-canary-cdd440c8-20261030",
+  "status": "FAILED_OWNED_FIXTURE_DISCOVERY",
+  "failureCode": "OWNED_FIXTURE_NOT_OBSERVED_TWICE",
+  "fixturePid": 10068,
+  "execSessionReportedByRoot": 12319,
+  "cleanup": {
+    "attempt": "password-canary-cdd440c8-20261030",
+    "fixturePid": 10068,
+    "outcome": {
+      "status": null,
+      "signal": "SIGTERM"
+    },
+    "closed": true,
+    "ownedChildOnly": true,
+    "completedAt": "2026-10-30T06:06:52.280Z"
+  },
+  "source": "Root actual execution report plus retained cleanup.json",
+  "passwordWritePerformed": false,
+  "recordButtonInvoked": false,
+  "clipboardMutationPerformed": false,
+  "ownedDiagnosticsCaptured": false,
+  "visibilityCauseProven": false,
+  "launchDifference": "V1 used windowsHide:true; V2 uses visible owned fixture windowsHide:false matching the established helper",
+  "policyRefusalClaimed": false
+}

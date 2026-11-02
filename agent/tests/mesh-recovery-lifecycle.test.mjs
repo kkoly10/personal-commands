@@ -50,3 +50,20 @@ test('terminal denial stops the worker even when closing a listener fails',async
  assert.deepEqual(f.state.terminal,['DEVICE_UNKNOWN_OR_REVOKED']);
  assert.equal(f.state.scheduled.length,0);
 });
+
+test('handoff cannot race asynchronous credential refresh or create/rotate a late listener while held',async()=>{
+ let release,entered;const gate=new Promise(resolve=>release=resolve),ready=new Promise(resolve=>entered=resolve);let calls=0,started=0,rotated=0;
+ const f=fixture({provision:async()=>{calls++;entered();await gate;return key;},createListener:()=>({start:async()=>{started++;},rotateCredential:()=>{rotated++;},pauseForHandoff:()=>({decision:'quiesced',resume:()=>{}}),close:async()=>{}})});
+ await f.controller.start();const announce=f.controller.announced();await ready;
+ assert.deepEqual(f.controller.pauseForHandoff(),{decision:'defer',reason:'MESH_RECOVERY_REFRESH_ACTIVE'});
+ release();await announce;assert.equal(started,1);
+ const lease=f.controller.pauseForHandoff();assert.equal(lease.decision,'quiesced');assert.equal(f.state.scheduled.length,0);
+ await f.controller.refresh();assert.equal(calls,1);assert.equal(rotated,0);
+ lease.resume();await f.state.scheduled.at(-1).fn();assert.equal(calls,2);assert.equal(rotated,1);await f.controller.close();
+});
+test('busy listener defers without destroying connections and resume restores credential refresh',async()=>{
+ let busy=true,closed=0,paused=0,resumed=0;
+ const f=fixture({readCached:async()=>key,createListener:()=>({start:async()=>{},rotateCredential:()=>{},close:async()=>{closed++;},pauseForHandoff:()=>{if(busy)return {decision:'defer',reason:'MESH_RECOVERY_REQUEST_ACTIVE'};paused++;return {decision:'quiesced',resume:()=>{resumed++;}};}})});
+ await f.controller.start();await f.controller.announced();assert.equal(f.controller.pauseForHandoff().reason,'MESH_RECOVERY_REQUEST_ACTIVE');assert.equal(closed,0);
+ busy=false;const lease=f.controller.pauseForHandoff();assert.equal(lease.decision,'quiesced');await f.controller.refresh();assert.equal(paused,1);lease.resume();lease.resume();assert.equal(resumed,1);assert.equal(closed,0);await f.controller.close();assert.equal(closed,1);
+});

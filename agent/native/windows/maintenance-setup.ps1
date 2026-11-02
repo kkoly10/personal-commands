@@ -20,6 +20,16 @@ function Test-PcPendingProtectedMaintenanceUpdate([string]$StateDir,[string]$Exp
  }catch{return $false}
  return $false
 }
+function Test-PcExistingMaintenanceSetup {
+ $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+ $root=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) ('PersonalCommandsMaintenance\'+$sid)
+ if(Test-Path -LiteralPath $root){return $true}
+ try{return [bool](Get-ScheduledTask -TaskName ('PersonalCommands-Maintenance-'+$sid) -ErrorAction Stop)}
+ catch{
+  if($_.FullyQualifiedErrorId -ceq 'CmdletizationQuery_NotFound_TaskName,Get-ScheduledTask' -and $_.CategoryInfo.Category -eq [Management.Automation.ErrorCategory]::ObjectNotFound){return $false}
+  return $true # An unavailable lookup cannot authorize another setup prompt.
+ }
+}
 function Get-PcMaintenanceSetupView([string]$StateDir,[string]$AgentRoot) {
  $helper=Join-Path $AgentRoot 'src\platform\windows-maintenance-readiness.ps1'
  if(-not (Test-Path -LiteralPath $helper)){return @{ready=$false;message='Administrator maintenance is unavailable in this release.'}}
@@ -43,6 +53,8 @@ function Get-PcMaintenanceSetupView([string]$StateDir,[string]$AgentRoot) {
   if(-not (Test-Path -LiteralPath (Join-Path $AgentRoot 'scripts\update-windows-maintenance.ps1'))){return @{ready=$false;available=$false;message='Maintenance update is unavailable in this release.'}}
   return @{ready=$false;available=$true;action='update';message="Administrator maintenance needs one local update using this Windows account's administrator token."}
  }
+ # A missing local enrollment is not proof that this owner's fixed setup is absent.
+ if(Test-PcExistingMaintenanceSetup){return @{ready=$false;available=$false;message='Existing administrator setup needs local repair.'}}
  return @{ready=$false;available=$true;action='install';message="Administrator maintenance needs one local setup using this Windows account's administrator token."}
 }
 function Invoke-PcMaintenanceSetup([string]$StateDir,[string]$AgentRoot) {

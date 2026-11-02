@@ -173,7 +173,7 @@ test('visible verification never clears a guard using another process or backgro
  }finally{await fs.rm(directory,{recursive:true,force:true});}
 });
 
-test('Safari null native tab IDs do not clear another tab and legacy migration requires the exact visible document',async()=>{
+test('Safari null native tab IDs and legacy metadata preserve a live unresolved guard',async()=>{
  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'pc-safari-verification-'));
  try{
   const guard=path.join(directory,'guard.json'),root=instance(10,{app:'Safari',bundleId:'com.apple.Safari',bundlePath:'/Applications/Safari.app',executablePath:'/Applications/Safari.app/Contents/MacOS/Safari'});
@@ -184,10 +184,10 @@ test('Safari null native tab IDs do not clear another tab and legacy migration r
   const args={browser:'Safari',expectedPid:10,expectedProcessStart:bound.expectedProcessStart};
   assert.equal((await tools.verificationStatus(args)).detected,true);assert.equal(JSON.parse(await fs.readFile(guard,'utf8')).tabIndex,1);
   challenge=false;active=2;assert.equal((await tools.verificationStatus(args)).automationPaused,true);assert.equal(JSON.parse(await fs.readFile(guard,'utf8')).tabIndex,1);
-  active=1;assert.equal((await tools.verificationStatus(args)).automationPaused,false);
+  active=1;assert.equal((await tools.verificationStatus(args)).automationPaused,true);
   const legacy={browser:'Safari',url:rows[0].url,title:rows[0].title};await fs.writeFile(guard,JSON.stringify(legacy));
   active=2;assert.equal((await tools.verificationStatus(args)).automationPaused,true);assert.deepEqual(JSON.parse(await fs.readFile(guard,'utf8')),legacy);
-  active=1;assert.equal((await tools.verificationStatus(args)).guardResolution,'LEGACY_VISIBLE_DOCUMENT_RECHECK');await assert.rejects(fs.stat(guard),{code:'ENOENT'});
+  active=1;assert.equal((await tools.verificationStatus(args)).automationPaused,true);assert.deepEqual(JSON.parse(await fs.readFile(guard,'utf8')),legacy);
   await fs.writeFile(guard,JSON.stringify({browser:'Safari'}));assert.equal((await tools.verificationStatus(args)).automationPaused,true);
  }finally{await fs.rm(directory,{recursive:true,force:true});}
 });

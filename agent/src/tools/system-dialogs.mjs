@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {AgentError} from '../errors.mjs';
+import {retainedNativeRoot} from '../updates/native-paths.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -14,9 +15,10 @@ export async function verifyDialogBuild(base=root){
  }catch{throw new AgentError('System-dialog helper is missing or stale; build and qualify it before use.','SYSTEM_DIALOG_BUILD_REQUIRED');}
 }
 async function nativeDialog(request){
- await verifyDialogBuild();
+ const activeRoot=await retainedNativeRoot('bin/komlan-dialogs',root);
+ await verifyDialogBuild(activeRoot);
  return new Promise((resolve,reject)=>{
-  const child=execFile(path.join(root,'bin/komlan-dialogs'),[],{timeout:20000,maxBuffer:1024*1024},(error,stdout)=>{
+  const child=execFile(path.join(activeRoot,'bin/komlan-dialogs'),[],{timeout:20000,maxBuffer:1024*1024},(error,stdout)=>{
    let result;try{result=JSON.parse(stdout);}catch{reject(new AgentError('System-dialog helper did not return a result.','SYSTEM_DIALOG_HELPER_UNAVAILABLE'));return;}
    if(result.error)reject(new AgentError(result.error.message,result.error.code));
    else if(error)reject(new AgentError('System-dialog helper failed.','SYSTEM_DIALOG_HELPER_FAILED'));

@@ -77,8 +77,11 @@ function frame(value){
 export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir,port=MESH_RECOVERY_PORT,host='127.0.0.1',replyMs=EXECUTION_REPLY_MS}={}){
  if(!runtime?.call||!runtime?.agent||!uuid.test(deviceId??'')||!keyPattern.test(credential??'')||typeof stateDir!=='string'||host!=='127.0.0.1'||!Number.isInteger(port)||port<0||port>65535)fail('MESH_RECOVERY_CONFIG_INVALID');
  let currentCredential=credential;
- const sockets=new Set();let started=false,closing=false;
+ const sockets=new Set();let started=false,closing=false,handoffPaused=false,operations=0;
  const server=net.createServer(socket=>{
+  // Gate before admitting a byte, request tombstone or effect. An update never
+  // destroys an admitted socket to manufacture an idle result.
+  if(closing||handoffPaused){socket.destroy();return;}
   sockets.add(socket);let bytes=0,chunks=[],claimed=false,sent=false;
   const send=value=>{if(sent||socket.destroyed)return;sent=true;socket.end(frame(value));};
   const error=(code,requestId=null,effectOutcome='not_started')=>send({version:1,requestId,deviceId,error:{code},effectOutcome});
@@ -92,6 +95,7 @@ export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir
    if(parsed?.kind==='locate'){send(locateReply(parsed,deviceId,currentCredential));return;}
    let request;try{request=validateRequest(parsed,deviceId,currentCredential);}catch(e){error(e.code??'MESH_RECOVERY_REQUEST_INVALID');return;}
    socket.setTimeout(replyMs,()=>error('MESH_RECOVERY_REPLY_TIMEOUT',request.requestId,'unknown'));
+   operations++;
    void (async()=>{
     let finish;
     try{
@@ -106,23 +110,30 @@ export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir
      // are enforced by the same AgentRuntime as ordinary device jobs.
      const optionalOperationId=descriptor?.meta?.sideEffect===true&&descriptor.inputSchema?.properties?.operationId&&!(descriptor.inputSchema.required??[]).includes('operationId');
      const args=optionalOperationId&&request.args.operationId===undefined?{...request.args,operationId:request.requestId}:request.args;
-     const result=await runtime.call(request.tool,args,{clientId:'hub-'+request.principal});
+     const result=runtime.dispatchVerifiedMesh?await runtime.dispatchVerifiedMesh({tool:request.tool,args,principal:request.principal,requestId:request.requestId,deadline:Date.now()+replyMs}):await runtime.call(request.tool,args,{clientId:'hub-'+request.principal});
      await finish?.('completed');
      send({version:1,requestId:request.requestId,deviceId,result:cloudResult(publicTransportOutput(request.tool,result)),effectOutcome:'completed'});
     }catch(e){
      // A runtime error after dispatch may follow an effect. Keep the attempted
      // record and do not convert transport uncertainty into a retry.
      error(e.code??'MESH_RECOVERY_EXECUTION_FAILED',request.requestId,finish?'unknown':'not_started');
-    }
+    }finally{operations--;}
    })();
   });
   socket.on('error',()=>{});socket.on('close',()=>sockets.delete(socket));
  });
  server.maxConnections=4;
  return {
-  async start(){if(started)return server.address();await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve();});});started=true;return server.address();},
+  async start(){if(closing||handoffPaused)fail('MESH_RECOVERY_HANDOFF_PAUSED');if(started)return server.address();await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve();});});started=true;return server.address();},
+  pauseForHandoff(){
+   if(closing||handoffPaused)return {decision:'defer',reason:'MESH_RECOVERY_TRANSITION_ACTIVE'};
+   handoffPaused=true;
+   if(sockets.size||operations){handoffPaused=false;return {decision:'defer',reason:'MESH_RECOVERY_REQUEST_ACTIVE',sockets:sockets.size,operations};}
+   let resumed=false;return {decision:'quiesced',resume(){if(resumed)return;resumed=true;if(!closing)handoffPaused=false;}};
+  },
   rotateCredential(next){if(!keyPattern.test(next??''))fail('MESH_RECOVERY_CREDENTIAL_INVALID');currentCredential=next;},
   async close(){closing=true;for(const socket of sockets)socket.destroy();if(!started)return;await new Promise(resolve=>server.close(resolve));started=false;},
-  address:()=>server.address()
+  address:()=>server.address(),
+  handoffStatus:()=>({paused:handoffPaused,sockets:sockets.size,operations})
  };
 }

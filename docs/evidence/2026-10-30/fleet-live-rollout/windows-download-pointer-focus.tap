@@ -1,0 +1,20 @@
+✔ legacy source-ZIP manifest is explicitly retired without selecting an old runtime or archive (12.2278ms)
+✔ retired PowerShell entry points only print instructions, exit unsuccessfully and preserve the supplied connection file (1635.801ms)
+✔ legacy builder cannot revive the retired pointer and directs maintainers through prepared installer verification (3.1698ms)
+✔ executing the retired builder leaves the retired manifest and existing canonical installer selection unchanged (621.5228ms)
+✔ installed versioned 7c Windows installer retains the frozen native bytes (225.1519ms)
+✔ previous recovery download stays immutable and is no longer selected (6.1195ms)
+✔ v2 recovery download binds actual missing and partial payload qualification to exact executable bytes (148.2799ms)
+✔ published executable matches the frozen real Windows artifact, manifest and public page (137.779ms)
+✔ prior 6b development download remains byte-identical and unselected (128.1959ms)
+✔ previous immutable installer stays available unchanged but is not the default (664.8239ms)
+✔ manifest cannot select a different origin, traversal, mismatched source, missing type or falsely signed release (1.4309ms)
+✔ setup uses the declared immutable installer; it neither downloads the old bootstrap nor consumes an invitation (5.5404ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2405.1123

@@ -12,8 +12,10 @@ import {MeshControlTransport,createMeshRecoveryService,parseMeshRecoveryConfig,o
 import {issueMeshRecoveryKey,meshRecoveryBootstrapSession} from '../src/mesh-recovery-key.mjs';
 import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
 import {reconciledRemoteControlConfig} from '../src/remote-control.mjs';
+import {FleetReleases,releaseConfigFromEnv} from '../src/fleet-releases.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
-let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery;
+let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery,fleetReleases;
+function fleet(){return fleetReleases??=new FleetReleases({store,accountId:createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex'),...releaseConfigFromEnv()});}
 function meshRecoveryForMcp(){
  if(!process.env.PC_MESH_RECOVERY_CONFIG)return null;
  const config=overrideMeshRecoveryNode(parseMeshRecoveryConfig(process.env.PC_MESH_RECOVERY_CONFIG),process.env.PC_MESH_RECOVERY_NODE_OVERRIDE);
@@ -61,9 +63,15 @@ export default async function handler(req,res){
   const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
   const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
   if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));
-  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat|recovery-key)$/);
+  const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat|recovery-key|release|release-status)$/);
   if(match){
    const [,id,action]=match;if(!token)return send(401,{error:{code:'DEVICE_AUTHENTICATION_REQUIRED'}});
+   if(action==='release'&&req.method==='GET'){
+    const query=new URL(req.url,'https://connection.invalid').searchParams;
+    if(['session','channel','arch','protocolVersion','stateVersion'].some(key=>query.getAll(key).length!==1)||[...query.keys()].some(key=>!['session','channel','arch','protocolVersion','stateVersion','path'].includes(key)))throw Object.assign(Error('Invalid release query'),{code:'RELEASE_DEVICE_INPUT_INVALID'});
+    return send(200,await fleet().offer(id,token,{session:query.get('session'),channel:query.get('channel'),arch:query.get('arch'),protocolVersion:Number(query.get('protocolVersion')),stateVersion:Number(query.get('stateVersion'))}));
+   }
+   if(action==='release-status'&&req.method==='POST')return send(200,await fleet().report(id,token,await json(req,4096)));
    if(action==='poll'&&req.method==='GET'){
     const controller=new AbortController(),disconnected=()=>controller.abort();req.once('aborted',disconnected);res.once('close',disconnected);
     try{return send(200,{job:await store.poll(id,token,new URL(req.url,'https://connection.invalid').searchParams.get('session'),{signal:controller.signal})});}
@@ -79,6 +87,12 @@ export default async function handler(req,res){
    }
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
+  if(pathname==='/admin/releases/publish'&&req.method==='POST')return send(200,await fleet().publish(await json(req,100000)));
+  if(pathname==='/admin/releases/status'&&req.method==='GET'){
+   const query=new URL(req.url,'https://connection.invalid').searchParams;
+   if(query.getAll('channel').length!==1)throw Object.assign(Error('Invalid channel'),{code:'RELEASE_CHANNEL_MISMATCH'});
+   return send(200,await fleet().status(query.get('channel')));
+  }
   if(pathname==='/ready'&&req.method==='GET'){
    try{
     if(!Array.isArray(await store.list()))throw Object.assign(Error('Invalid database response'),{code:'CONNECTION_DATABASE_UNAVAILABLE'});

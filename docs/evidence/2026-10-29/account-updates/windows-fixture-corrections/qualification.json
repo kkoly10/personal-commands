@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-30T03:24:33Z",
+  "kind": "windows-owned-fixture-portability-corrections",
+  "beforeHashes": "hashes-before.json",
+  "afterHashes": "hashes-after.json",
+  "originalSourceCopies": ["mesh-recovery-health.original.mjs.txt", "windows-process-creation-job.original.mjs.txt"],
+  "originalFailureEvidence": "original-full-run-failure-excerpts.log",
+  "originalCompilerStdout": "original-compiler.stdout.log",
+  "originalRunScope": "mutable exploratory Windows full run outputs/account-updates-1582872-windows/full.stdout.tap; 1433 passed, 20 failed, 156 skipped; not frozen Windows qualification",
+  "corrections": [
+    {
+      "file": "agent/tests/mesh-recovery-health.test.mjs",
+      "original": "Creating a file symlink throws EPERM on this unprivileged Windows host before the no-follow assertion can execute.",
+      "corrected": "Use a real owned directory junction on Windows; retain a real file symlink on POSIX. Assert lstat link identity, NONREGULAR_ARTIFACT refusal, no private target text/path in output, and unchanged private target bytes.",
+      "osPolicyChanged": false,
+      "skipAdded": false
+    },
+    {
+      "file": "agent/tests/windows-process-creation-job.test.mjs",
+      "original": "The fixture inserted its barrier after the first line of a now-multiline actual CreateProcess invocation, inside its argument list; the owned C# copy failed compilation. The currently inspected source does not support the earlier-comment hypothesis.",
+      "corrected": "Bind the complete actual CreateProcess invocation/failure statement, then insert the owned barrier after it and before ResumeThread. Actual C# compilation and host termination prove that the suspended child is already assigned to its kernel job.",
+      "skipAdded": false,
+      "actualResult": {"childRetired": true, "childPid": 5752, "startTicks": 639289273804644900, "hostExited": true, "payloadCreated": false}
+    }
+  ],
+  "command": "node --import ./tests/isolate-state-env.mjs --test --test-concurrency=1 --test-reporter=spec tests/mesh-recovery-health.test.mjs tests/windows-process-creation-job.test.mjs",
+  "log": "corrected-focused.log",
+  "exitCode": 0,
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 7836.5302,
+  "productionHelpersUnchanged": ["agent/native/windows/ProcessHost.cs", "agent/native/windows/process-job.ps1"],
+  "sharedPowerShellCreationBoundaryPassed": true,
+  "actualNativeCreationBoundaryPassed": true,
+  "variedManagedCancellationPassed": true,
+  "unrelatedOwnedProcessSpared": true,
+  "installedOrLiveStateChanged": false,
+  "fullWindowsQualificationClaimed": false,
+  "fullMacQualificationClaimed": false
+}

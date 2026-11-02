@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "scope": "Executable release profile and cloud control-plane focused qualification",
+  "baseline": "340f1f7 with independently hashed new source",
+  "deployment": false,
+  "installedAgentsChanged": false,
+  "windows": {
+    "device": "DESKTOP-GK1O0VJ",
+    "node": "v24.15.0",
+    "command": "node --test agent/tests/executable-release.test.mjs agent/tests/release-archive.test.mjs agent/tests/release-publisher.test.mjs",
+    "tests": 45,
+    "passed": 43,
+    "failed": 0,
+    "skipped": [
+      {
+        "test": "mode drift on a retained executable",
+        "reason": "Windows does not expose POSIX file modes"
+      },
+      {
+        "test": "only inventoried internal node_modules file links are materialized",
+        "reason": "Windows token cannot create symbolic links (EPERM); no policy change attempted"
+      }
+    ],
+    "execChunk": "4667fb"
+  },
+  "mac": {
+    "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "tests": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "sessionId": "f523740f-b054-4dfa-8812-2576394bd75c",
+    "sourceCopy": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+    "baseCopy": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Account-Update-Mac-20261029-6e4aadf3",
+    "basePreserved": true,
+    "postgres": {
+      "binaries": "/opt/homebrew/opt/postgresql@17/bin",
+      "cluster": "new owned temporary cluster only",
+      "cleanup": "test after-hook stops and removes its own cluster",
+      "productionDatabaseTouched": false,
+      "tests": 6,
+      "passed": 6,
+      "existingConnectionDispatcherMd5Preserved": true
+    },
+    "initialFailures": [
+      {
+        "receipt": "mac-original-missing-dependencies.json",
+        "cause": "New disposable cloud source copy did not contain node_modules; HTTP imports failed ERR_MODULE_NOT_FOUND @modelcontextprotocol/server",
+        "resolution": "npm ci --ignore-scripts --no-audit --no-fund in new QA cloud directory using existing pinned lockfile; no source/lockfile regeneration"
+      },
+      {
+        "receipt": "mac-original-missing-catalog.json",
+        "cause": "New disposable source copy lacked static cloud/connection/tool-catalog.json",
+        "resolution": "Copied exact baseline catalog into new QA root; no installed agent files were accessed"
+      }
+    ],
+    "engineWarning": "Cloud package engine specifies Node24.x; Mac focused run used installed Node26.7.0. Windows cloud tests use Node24; do not claim Mac run was Node24."
+  },
+  "independentReview": {
+    "reviewer": "/root/cloud_releases",
+    "result": "No reproducible new finding in executable profile source pass",
+    "nativeIdentityLimit": "Pins preserve and verify source/build/binary bytes; native runtime adapters must actually select the pinned native paths. Relocation qualification is not implied."
+  },
+  "boundaries": {
+    "macInstalledReleaseMetadataRead": "PATH_PROTECTED; stopped, no process/shell bypass",
+    "windows10": "No operation; separate OS upgrade remains deferred",
+    "osSecurityPolicy": "Unchanged",
+    "fullStopPrivacy": "Unchanged"
+  },
+  "moduleApi": {
+    "prepareExecutableReleasePackage": "(sourceRoot,{directory,sourceCommit,platform,arch}) -> new inventoried package tree",
+    "stageExecutableRelease": "(file,accepted,{directory,nativePins}) -> immutable verified root, never selects live agent",
+    "verifyExecutableReleaseTree": "(root,accepted,{nativePins}) -> bridge verifier descriptor; accepted capability required",
+    "macNativePins": "{root:absoluteTrustedExistingNativeRoot,files:[{path,sha256,size}]} with all nine source/build/binary entries",
+    "publication": "One rename to treeDigest-UUID root; verified bounded reuse; incomplete temp roots never selected; foreign/corrupt roots preserved"
+  }
+}

@@ -16,6 +16,7 @@ export async function probeBrowserWorker({executable}={}){
   const stateDir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-worker-probe-'));
   const manager=new BrowserSessions({stateDir,executable,headless:true});
   const app=http.createServer((_req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end('<title>Personal Commands worker readiness</title><label>Probe <input></label>');});
+  let primaryError;
   try{
     await new Promise((resolve,reject)=>{app.once('error',reject);app.listen(0,'127.0.0.1',resolve);});
     const owner={ownerClientId:'worker-probe',actorKind:'ai'};
@@ -28,8 +29,14 @@ export async function probeBrowserWorker({executable}={}){
     if(actual.nodes.find(n=>n.role==='textbox')?.value!==marker||frame.bytes.length<1000)throw browserError('BROWSER_WORKER_PROBE_FAILED');
     const version=await manager.sessions.get(s.sessionId).connection.send('Browser.getVersion');
     return {at:new Date().toISOString(),platform:process.platform,node:process.version,chromium:version.product,semanticInput:true,viewportCapture:true,frameRecorded:false,cloudMediaQualified:false};
-  }finally{
-    await manager.shutdown();app.closeAllConnections();await new Promise(resolve=>app.close(resolve));await fs.rm(stateDir,{recursive:true,force:true});
+  }catch(error){primaryError=error;throw error;}
+  finally{
+    const failures=[];
+    for(const cleanup of [()=>manager.shutdown(),async()=>{app.closeAllConnections();if(app.listening)await new Promise((resolve,reject)=>app.close(error=>error?reject(error):resolve()));},()=>fs.rm(stateDir,{recursive:true,force:true})])try{await cleanup();}catch(error){failures.push(error);}
+    if(failures.length){
+      if(primaryError){primaryError.cleanupErrors=failures.map(error=>error.code??'BROWSER_WORKER_CLEANUP_FAILED');}
+      else throw new AggregateError(failures,'Browser worker readiness cleanup incomplete');
+    }
   }
 }
 

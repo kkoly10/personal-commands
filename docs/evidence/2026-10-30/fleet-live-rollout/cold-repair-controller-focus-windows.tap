@@ -1,0 +1,19 @@
+✔ default signed-tree verifier launches actual copied runtime and refuses drift before retiring current source (30256.5288ms)
+✔ opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects (1652.6134ms)
+✔ same signed release is idempotent and foreign audience/downgrade never replace the active child (1412.468ms)
+✔ catalog publication retries only metadata in the same session and does not discard a healthy active child (702.9767ms)
+✔ parent authority prevents duplicate controllers and initialization cannot race a new release (674.4192ms)
+✔ restart restores only the pinned installed release while preserving a newer accepted watermark (1742.5002ms)
+✔ an interrupted activation journal requires recovery before any child starts (636.6606ms)
+✔ lost parent controller authority refuses actual effects and release activation without replacing the child (656.1251ms)
+✔ scheduled actual routine effects follow durable selection even while publication waits and final acknowledgment cleanup fails (4693.1642ms)
+✔ failed prepared selection commit never enables candidate and restores the exact prior source without lowering the watermark (1735.2685ms)
+✔ close announces its intent synchronously and refuses a racing new initialization before any child starts (4.5314ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30594.8412

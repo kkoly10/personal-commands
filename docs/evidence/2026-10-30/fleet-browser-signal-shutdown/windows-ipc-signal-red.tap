@@ -1,0 +1,33 @@
+✖ real IPC browser child exits0 only after confirmed retirement and coalesces repeated signals (2076.8739ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3214.8745
+
+✖ failing tests:
+
+test at tests\browser-service-signals.test.mjs:20:1
+✖ real IPC browser child exits0 only after confirmed retirement and coalesces repeated signals (2076.8739ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   timeout: true
+  -   code: 0,
+  -   signal: null
+    }
+
+      at TestContext.<anonymous> (file:///<OWNER_HOME>/Documents/New%20project/personal-commands-graceful-signal-fix/agent/tests/browser-service-signals.test.mjs:22:208)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { timeout: true },
+    expected: { code: 0, signal: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

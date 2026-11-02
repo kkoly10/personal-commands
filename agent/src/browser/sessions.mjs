@@ -362,7 +362,11 @@ export class BrowserSessions{
       if(s.state!=='recovery_required'||this.profiles.has(s.profileKey))throw browserError('BROWSER_PROFILE_BUSY');
       this.profiles.set(s.profileKey,s);
       try{
-        const retirement=await retireInactiveChromium({directory:s.directory,expectedSession:{sessionId:s.id,owner:s.owner,profileId:s.profileId}});
+        const epoch=s.epoch,controller=s.controller,humanOwner=s.humanOwner;
+        const active=async()=>{await this.fence(c);await c.recheckAuthorization?.();if(s.state!=='recovery_required'||this.profiles.get(s.profileKey)!==s||s.epoch!==epoch||s.controller!==controller||s.humanOwner!==humanOwner)throw browserError('BROWSER_CONTROL_STALE');if([...s.downloads.values()].some(d=>!['completed','canceled','size_limit'].includes(d.state)))throw browserError('BROWSER_DOWNLOADS_UNCONFIRMED');};
+        await active();
+        const retirement=await retireInactiveChromium({directory:s.directory,expectedSession:{sessionId:s.id,owner:s.owner,profileId:s.profileId},assertActive:active});
+        await active();
         s.state='closed';s.epoch++;s.observations.clear();s.held.clear();s.retirement=retirement;await this.save(s);
         return {...this.summary(s),retirement};
       }finally{if(this.profiles.get(s.profileKey)===s)this.profiles.delete(s.profileKey);}

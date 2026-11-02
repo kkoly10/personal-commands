@@ -1,0 +1,122 @@
+{
+  "at": "2026-10-30T14:07:22.567Z",
+  "operationId": "93a77955-4dc4-46d2-ac9a-7d11798d9a12",
+  "kind": "linux-pre-supported-session-recovery-baseline",
+  "unit": {
+    "MainPID": "154467",
+    "ControlGroup": "/system.slice/pc-browser-worker.service",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "processes": [
+    {
+      "pid": 154467,
+      "comm": "MainThread",
+      "uid": 999,
+      "ppid": 1,
+      "executable": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    },
+    {
+      "pid": 154875,
+      "comm": "MainThread",
+      "uid": 999,
+      "ppid": 154467,
+      "executable": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    },
+    {
+      "pid": 154914,
+      "comm": "MainThread",
+      "uid": 999,
+      "ppid": 154875,
+      "executable": "/opt/personal-commands-browser-fleet/releases/07a1aa112e822bdd1e599314246e841522ea9aea/cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696/runtime/node"
+    }
+  ],
+  "liveChromeCount": 0,
+  "dispatch": {
+    "total": 2,
+    "states": {
+      "completed": 2
+    },
+    "unknown": false,
+    "allRegularOwnedPrivate": true
+  },
+  "channel": {
+    "sha256": "233a3f55511c9392d563eb5fe9edbefddfb5f3970325ce6db8bee88961b57f78",
+    "highestSequence": 1,
+    "highestDigest": "ebf3e409a949baea064b08d3a1ad0aff5d1ad77c641b54c46b168f8185389d85",
+    "transitionIsNull": true,
+    "selectedDigest": "ebf3e409a949baea064b08d3a1ad0aff5d1ad77c641b54c46b168f8185389d85",
+    "selectedCustodyPresent": true
+  },
+  "custody": [],
+  "receipts": [
+    {
+      "id": "1fa63609-64a8-4a56-859a-5c589ace7bc5",
+      "bytes": 1399,
+      "sha256": "c41379c1cb8aac90f441b4afc30c265b19cb5bcb0fa3dffc2850869f7f2a3beb",
+      "state": "closed",
+      "operations": {
+        "observed": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "id": "24ec770f-9ba3-40be-b36c-19258d55a3bd",
+      "bytes": 1366,
+      "sha256": "3a4892ccba23e6b25da388c92f04ef066812ab08c07cd70be0156019f99e40e6",
+      "state": "closed",
+      "operations": {
+        "unknown": 1,
+        "observed": 1
+      }
+    },
+    {
+      "id": "37339a48-4563-4d7f-92e0-460d6d18acb7",
+      "bytes": 5345,
+      "sha256": "db72f8a96932bebdbbed05d7eef4b0545dc55bfa2345bf7b805e9bdcc4318b03",
+      "state": "disconnected",
+      "operations": {
+        "observed": 4
+      }
+    },
+    {
+      "id": "3bdb16b2-7f8a-40c8-b2ab-47bbfbc1a976",
+      "bytes": 478,
+      "sha256": "3a6f4457d8702be43e6420c2fe5fd9be2494837c6dcb94a2614103cdd0d0b351",
+      "state": "closed",
+      "operations": {}
+    },
+    {
+      "id": "4a0437a1-c980-43f8-81ff-6a2c52e2e108",
+      "bytes": 2073,
+      "sha256": "a0e1bf97253893cb3c48d44dae008bbb6edcc328ce6bcf83f1df9209fbdcf5d7",
+      "state": "closed",
+      "operations": {
+        "unknown": 1,
+        "observed": 1
+      }
+    },
+    {
+      "id": "91a635d6-1835-4034-a7f5-83853740d950",
+      "bytes": 1281,
+      "sha256": "a1ecf6141b1b3976810449bcf54a09047c741013e283715847464984906d0191",
+      "state": "closed",
+      "operations": {
+        "not_started": 1,
+        "unknown": 1
+      }
+    }
+  ],
+  "preservation": {
+    "path": "/var/lib/personal-commands-fleet-operator/repair-baseline-20261030-93a77955-4dc4-46d2-ac9a-7d11798d9a12/37339a48-4563-4d7f-92e0-460d6d18acb7.json",
+    "bytes": 5345,
+    "sha256": "db72f8a96932bebdbbed05d7eef4b0545dc55bfa2345bf7b805e9bdcc4318b03",
+    "rootOwned": true,
+    "mode": "600",
+    "directoryMode": "700",
+    "originalUnchanged": true,
+    "otherFiveUnchanged": true
+  },
+  "noServiceOrChannelChanges": true,
+  "noOwnerValuesExported": true
+}

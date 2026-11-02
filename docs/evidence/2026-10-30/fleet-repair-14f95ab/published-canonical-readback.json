@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "hosted-fleet-byte-verification",
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "deploymentId": "dpl_EWi1pDRQakm2o7FV2Qa4nu9o4FA9",
+  "origin": "https://personal-commands-connection.vercel.app",
+  "verifiedAt": "2026-10-30T15:20:45.656Z",
+  "expectedOwnerDevicesVerified": 4,
+  "releasePublished": true,
+  "observedTemplate": {
+    "releaseId": "fleet-14f95ab880e4-20261030",
+    "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+    "sequence": 2,
+    "digest": "df61509061493da874ce8dcdea40decd1808104659fcac1caa62911e2ce6c276",
+    "expiresAt": 1793977230154
+  },
+  "results": [
+    {
+      "route": "/health",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/admin/devices",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/admin/releases/status?channel=owner-development",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/setup/windows-release.json",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "artifacts": []
+}

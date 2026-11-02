@@ -2,6 +2,14 @@
 
 > **Primary technical vision:** [AI-Native MSP Primary Technical Vision](docs/AI-NATIVE-MSP-PRIMARY-VISION.md). This supersedes older product-direction assumptions when they conflict, while preserving their evidence and verified requirements.
 
+## Development status — owner confirmed October 26, 2026
+
+**Personal Commands has no customers.** This is an owner-operated development and testing project. The enrolled computers and cloud development worker are test/development resources, not an existing customer fleet. Do not describe hypothetical customer disruption as an existing constraint or postpone authorized experiments on that basis. Preserve the owner's actual work, credentials, device permissions and recovery paths.
+
+The immediate update goal is **one approved release for all eligible agents on the owner's account**, with non-interrupting receipt/staging and locally coordinated activation. Prototype and test busy agents, connection continuity, competing work, failure and recovery before enabling automatic rollout. Distribution to unrelated accounts is a later phase, not part of the current test audience. A source commit, prototype pass or published offer is not proof an installed agent has updated.
+
+See [account-update architecture and prototype](docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md).
+
 A personal-first workspace for **Mac and Windows, direct human control, optional AI clients and deterministic automation**.
 
 ## Core operating contract: Full Control means full task authority

@@ -32,12 +32,13 @@ export function resultContent(toolName, result) {
 export function buildMcpServer(runtime,{client=runtime}={}) {
   const server = new McpServer(
     { name: 'komlan-computer-agent-personal', version: runtime.config.version },
-    { capabilities: { tools: { listChanged: false } }, maxToolInputElements: 10_000 }
+    { capabilities: { tools: { listChanged: typeof runtime.onCatalogChanged==='function' } }, maxToolInputElements: 10_000 }
   );
 
-  for (const descriptor of runtime.registry.values()) {
+  const nativeTools=new Map();
+  const registerNative=descriptor=>{
     const inputSchema = z.fromJSONSchema(descriptor.inputSchema);
-    server.registerTool(
+    return server.registerTool(
       descriptor.name,
       {
         title: descriptor.name,
@@ -55,6 +56,22 @@ export function buildMcpServer(runtime,{client=runtime}={}) {
         }
       }
     );
+  };
+  for (const descriptor of runtime.registry.values())nativeTools.set(descriptor.name,registerNative(descriptor));
+  if(typeof runtime.onCatalogChanged==='function'){
+    const unsubscribe=runtime.onCatalogChanged(()=>{
+      const current=runtime.registry;
+      for(const [name,handle] of nativeTools)if(!current.has(name)){handle.remove();nativeTools.delete(name);}
+      for(const descriptor of current.values()){
+        const existing=nativeTools.get(descriptor.name);
+        if(existing)existing.update({title:descriptor.name,description:descriptor.description,paramsSchema:z.fromJSONSchema(descriptor.inputSchema),annotations:descriptor.meta.annotations});
+        else nativeTools.set(descriptor.name,registerNative(descriptor));
+      }
+    });
+    const close=server.close.bind(server);server.close=async()=>{unsubscribe();return close();};
+    // HTTP per-request transports close the underlying protocol server directly,
+    // so the McpServer wrapper's close method alone cannot release this listener.
+    const onclose=server.server.onclose;server.server.onclose=()=>{unsubscribe();onclose?.();};
   }
 
   server.registerTool(
@@ -74,6 +91,7 @@ export function buildMcpServer(runtime,{client=runtime}={}) {
     }
   );
 
+  if(runtime.config.runtimeRole==='browser-only-worker')return server;
   const idSchema=z.strictObject({operationId:z.string().min(8).max(128)});
   const wrap=fn=>async(args)=>{try{return {content:resultContent('task',await fn(args))};}catch(error){return {isError:true,content:resultContent('task',{error:{code:error.code??'EXECUTION_ERROR',message:error.message}})};}};
   const reads={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};

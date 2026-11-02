@@ -1,0 +1,19 @@
+✔ the missing native listener report is explicitly absent, not online (10.1845ms)
+✔ bounded first-party listener telemetry carries staleness but no credentials or paths (10.2691ms)
+✔ unknown diagnostic strings are never returned as arbitrary status or secrets (6.38ms)
+✔ invalid JSON, oversized file and symlink do not expose private content (17.5254ms)
+✔ Mac diagnostics do not add a Windows Mesh status field (3.5433ms)
+✔ shared PowerShell worker/installer host termination at creation leaves no unassigned suspended child (1876.3579ms)
+ℹ Owned shared launch-boundary result: {"childRetired":true,"childPid":6484,"startTicks":639289273783868800,"hostExited":true,"payloadCreated":false}
+✔ host termination immediately after CreateProcess leaves no suspended child outside its job (2069.0698ms)
+ℹ Owned native launch-boundary fixture: C:\Users\Komlan\AppData\Local\Temp\pc-create-job-3ZamCf
+ℹ Owned native launch-boundary result: {"childRetired":true,"childPid":5752,"startTicks":639289273804644900,"hostExited":true,"payloadCreated":false}
+✔ rapid managed cancellation at varied launch stages releases every session and spares unrelated work (1589.9872ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7836.5302

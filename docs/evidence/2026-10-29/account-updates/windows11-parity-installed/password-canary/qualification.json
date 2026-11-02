@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "status": "VERIFIED",
+  "scope": "One actual authenticated installed Windows 11 synthetic Unicode password replacement, redacted readback, local digest recorder and owned cleanup",
+  "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+  "payloadTreeDigest": "144219dfa9dc4a4bbd4d84502a55c8106b39e601878842dc3659754599fc7a6e",
+  "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+  "attempt": "password-canary-cdd440c8-20261030-v2",
+  "fixture": {
+    "pid": 18396,
+    "windowNumber": 1245344,
+    "app": "powershell.exe",
+    "window": "Personal Commands Acceptance Fixture",
+    "sourceSha256": "8b2939e29c5b3b6b2bf401c1c5b28aa5f1eaf68bf6ce0d0d0c566d43e1eb9433"
+  },
+  "runnerSha256": "22035cb6cfa050797695e43d3ec6a462cbddd45ebd52ae0586465f386b67e09d",
+  "writeRequestId": "d52af4f0-5db3-42d0-a2c4-f64155a278a2",
+  "postSnapshotRequestId": "f423c812-edde-4bb5-9412-124badb2b7e3",
+  "syntheticSha256": "58fcb20e178c096e5cc5997c040938f39ffa2d89433b8c6fa21cdb0b0375ecc5",
+  "verifiedAt": "2026-10-30T06:18:14.793Z",
+  "cleanupAt": "2026-10-30T06:18:21.183Z",
+  "savedRuntimeChecks": {
+    "exactFixture": true,
+    "actualRemoteWriteAcknowledged": true,
+    "postSnapshotExactOwnedTarget": true,
+    "snapshotRedacted": true,
+    "noSyntheticInAcknowledgementOrSnapshot": true,
+    "passwordHashMatchesAfterLocalRecord": true,
+    "writeDidNotAutoRecord": true,
+    "clipboardUnchanged": true,
+    "auditRedacted": true
+  },
+  "independentSavedArtifactChecks": {
+    "savedNineChecks": true,
+    "exactSourceAndDevice": true,
+    "ackExactTarget": true,
+    "snapshotExactTarget": true,
+    "snapshotMasked": true,
+    "remoteEvidenceExcludesSynthetic": true,
+    "digestMatches": true,
+    "observationBound": true,
+    "discoveryOwnedOnly": true,
+    "stableWindowObservedTwice": true,
+    "cleanupClosed": true,
+    "cleanupWithinSpawnLifetime": true,
+    "v1CleanupPreserved": true
+  },
+  "audit": {
+    "redactionVerifiedByActualRunner": true,
+    "writeAuditTs": "2026-10-30T06:17:40.199Z",
+    "rawPrivateAuditDeltaCopied": false
+  },
+  "clipboard": {
+    "unchangedVerifiedByActualRunner": true,
+    "observationAlsoUnchanged": true,
+    "contentsOrFingerprintCopied": false
+  },
+  "copyPolicy": {
+    "session": "Sanitized; beforeClipboardSha256, private audit offset and local fixture/QA path fields omitted. Original remains in owner outputs; no raw-byte identity claimed.",
+    "otherV2Files": "Exact copies of owned/redacted QA artifacts",
+    "v1Failure": "Root execution report with exact retained cleanup; cause remains unproven"
+  },
+  "earlierAttempt": "v1/failure.json",
+  "runnerSessionExitReportedByRoot": 0,
+  "independentParsing": {
+    "at": "2026-10-30T06:27:02.197Z",
+    "liveCalls": false,
+    "nativeHelpersLaunched": false,
+    "testsOrCanaryRerun": false,
+    "clipboardOrAuditRead": false
+  },
+  "limits": {
+    "actualAccountSignInQualified": false,
+    "formOrNetworkSubmissionPerformed": false,
+    "globalUpdaterActivated": false,
+    "newFullSuiteQualified": false
+  }
+}

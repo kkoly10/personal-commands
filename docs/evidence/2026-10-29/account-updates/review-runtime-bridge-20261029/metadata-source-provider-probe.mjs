@@ -1,0 +1,31 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fork} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {RuntimeBridge,currentRuntimeChild} from 'file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/src/devices/runtime-bridge.mjs';
+import {tempConfig} from 'file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/helpers.mjs';
+const sha=x=>createHash('sha256').update(x).digest('hex'),runtimeUrl='file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/src/runtime.mjs';
+const config=await tempConfig({release:{sourceCommit:'e'.repeat(40)},runtimeProvenanceRoot:'C:\\owned-stale-release-proof'}),children=[],publications=[];
+const root1=path.join(config.__root,'release-1'),root2=path.join(config.__root,'release-2');await fs.mkdir(root1);await fs.mkdir(root2);
+const newChild=path.join(config.__root,'new-catalog-child.mjs');
+await fs.writeFile(newChild,`import {AgentRuntime} from ${JSON.stringify(runtimeUrl)};const list=AgentRuntime.prototype.listTools;AgentRuntime.prototype.listTools=function(){return [...list.call(this),{name:'review.generation.two',description:'Owned catalog fixture only',inputSchema:{type:'object',properties:{}},availability:{supported:true,provider:'owned-fixture'}}];};await import(${JSON.stringify(pathToFileURL(currentRuntimeChild).href)});`);
+let failPublication=false;
+const descriptors={old:{childPath:currentRuntimeChild,releaseDigest:sha('old'),sourceCommit:'1'.repeat(40),treeDigest:sha('tree-1'),runtimeRoot:root1},new:{childPath:newChild,releaseDigest:sha('new'),sourceCommit:'2'.repeat(40),treeDigest:sha('tree-2'),runtimeRoot:root2},bare:{childPath:currentRuntimeChild,releaseDigest:sha('bare')}};
+const bridge=await new RuntimeBridge({config,deviceToken:'owned-fixture-device-token-123456',stateDir:path.join(config.__root,'intents'),verifyRelease:async input=>descriptors[input],spawnChild:(...args)=>{const c=fork(...args);children.push(c);return c;},onRuntimeActivated:async metadata=>{if(failPublication)throw Error('owned transient announcement failure');publications.push({generation:metadata.generation,sourceCommit:metadata.release?.sourceCommit??null,transitionHeld:!!bridge.transition});}}).init();
+try{
+ const first=await bridge.activateVerifiedRelease(await bridge.stageVerifiedRelease('old'));assert.equal(first.decision,'activated');
+ const initial=bridge.activeRuntimeMetadata();assert.equal(initial.release.sourceCommit,'1'.repeat(40));assert.equal(initial.release.treeDigest,sha('tree-1'));
+ const native=initial.tools.find(t=>t.name==='ui.snapshot');assert.equal(native.availability.supported,true);assert.equal(native.availability.provider,'win32');assert.match(native.description,/Windows/);
+ assert(!initial.tools.some(t=>t.name==='review.generation.two'));
+ const secondStage=await bridge.stageVerifiedRelease('new');assert.equal(bridge.activeRuntimeMetadata().release.sourceCommit,'1'.repeat(40));
+ failPublication=true;const second=await bridge.activateVerifiedRelease(secondStage);assert.equal(second.decision,'activated');assert.equal(second.metadataPublication,'pending');assert.equal(bridge.unavailable,false);
+ const next=bridge.activeRuntimeMetadata();assert.equal(next.release.sourceCommit,'2'.repeat(40));assert.equal(next.release.releaseDigest,sha('new'));assert(next.tools.some(t=>t.name==='review.generation.two'));assert.notEqual(next.pid,initial.pid);
+ const principal='a'.repeat(64);await bridge.call('system.info',{}, {clientId:'hub-'+principal,deviceJob:{requestId:'during-publication-retry',deadline:Date.now()+5000,principal}});
+ failPublication=false;const refreshed=await bridge.refreshActiveRuntimeMetadata();assert.equal(refreshed.metadataPublication,'confirmed');assert.equal(refreshed.metadata.generation,2);assert(refreshed.metadata.observedAt);
+ refreshed.metadata.release.sourceCommit='f'.repeat(40);assert.equal(bridge.activeRuntimeMetadata().release.sourceCommit,'2'.repeat(40));
+ const bare=await bridge.activateVerifiedRelease(await bridge.stageVerifiedRelease('bare'));assert.equal(bare.decision,'activated');assert.equal(bridge.activeRuntimeMetadata().release,null);
+ console.log(JSON.stringify({probe:'native_free_active_metadata_contract',windowsNativeCatalog:true,catalogRefreshed:true,trustedSourceReplacedStaleConfig:true,missingSourceCleared:true,publicationFailure:'pending_then_confirmed_same_generation',usableDuringPublicationRetry:true,publications}));
+ assert.equal((await bridge.retire()).decision,'retired');
+}finally{bridge.controlWatcher?.close();for(const c of children)if(c.exitCode===null&&!c.killed)c.kill();await Promise.all(children.map(c=>c.exitCode!==null?Promise.resolve():new Promise(r=>c.once('exit',r))));assert(path.basename(config.__root).startsWith('komlan-agent-test-'));await fs.rm(config.__root,{recursive:true,force:true});}

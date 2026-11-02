@@ -15,6 +15,7 @@ __pycache__/
 
 # Local browser profiles, viewer captures and developer runtime output.
 /output/
+/outputs/
 cloud/connection/supabase/.temp/
 cloud/connection/auth/supabase/.temp/
 

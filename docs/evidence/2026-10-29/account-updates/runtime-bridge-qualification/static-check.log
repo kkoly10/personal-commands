@@ -1,0 +1,4 @@
+Working directory: agent
+Command: node scripts/check.mjs
+Exit code: 0
+check ok: 531 JavaScript modules; dependencies exactly pinned

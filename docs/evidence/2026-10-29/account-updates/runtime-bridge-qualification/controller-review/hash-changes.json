@@ -1,0 +1,7 @@
+[
+  {
+    "path": "agent/tests/updating-companion-tree.test.mjs",
+    "before": "8d22ed3cf32a84a2dba9c0ffdc5f308b118e7a5858ae10c24c099f428daf813c",
+    "after": "28d7dbe76de033d108f716d023aada97a660bc34278cb28008d337fa14d238d1"
+  }
+]

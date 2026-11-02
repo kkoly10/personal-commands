@@ -1,0 +1,20 @@
+✔ an exited worker rejects new work and explicit recovery never replays an old effect (504.1951ms)
+✔ worker death rejects undispatched queued work and keeps dispatched outcomes unknown (449.6968ms)
+✔ terminal receipts archive beyond256 while replay and conflicts survive restart (8434.2693ms)
+✔ receipt archive refuses unknown outcomes, identity conflicts and downgrade of completed receipts (57.9632ms)
+✔ admissions are bounded before asynchronous archive lookup and duplicate IDs coalesce (1099.8938ms)
+✔ compaction cannot archive a retry pending admission or exceed the hot receipt bound (281.3652ms)
+✔ worker recovery refuses a changed stop epoch even after it is cleared (533.0713ms)
+✔ worker recovery refuses a changed private epoch even after it is cleared (547.4603ms)
+✔ failed candidate retirement stays owned and defers later activation until reconciled (661.4591ms)
+✔ close attempts every owned worker and retains its authority until failed shutdown is reconciled (355.2431ms)
+✔ failed initialization retains a live worker and its authority until exact owned cleanup succeeds (543.5424ms)
+✔ all lifecycle fixture children are gone (0.3574ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16626.8406

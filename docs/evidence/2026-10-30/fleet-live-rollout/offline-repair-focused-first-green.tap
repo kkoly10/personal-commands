@@ -1,0 +1,17 @@
+✔ signed offline selection preserves HWM, tombstones and old custody without claiming clean retirement; exact lost ACK reconciles (558.6052ms)
+✔ real device authority excludes a still-running peer and prevents any repair publication (295.434ms)
+✔ only exact fresh signed higher source, account and audience can select the repair target (1734.8281ms)
+✔ every noncompleted global RPC row and every nonclosed browser lifecycle refuses without rewriting history (2564.8939ms)
+✔ Stop, privacy, malformed execution history and cold-proof failure never grant a repair (989.9951ms)
+✔ a raced owner-control write is refused after recording intent and before selecting new code (376.1228ms)
+✔ repair-bound startup permits only exact pre-enable staged retry; new custody consumes the authorization irrevocably (460.445ms)
+✔ startup refuses history changes, foreign role and repair-record directory aliases (394.0087ms)
+✔ the native boundary cannot be replaced by an arbitrary empty cgroup or root claims in CLI arguments (0.936ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7680.4157

@@ -68,6 +68,19 @@ test('an exit callback failure cannot start or exit teardown twice',async()=>{
  const pending=shutdown();await assert.rejects(pending,error=>error===expected);assert.equal(shutdown(),pending);await delay(10);assert.equal(exits,1);
 });
 
+test('a deferred close result is an unconfirmed shutdown rather than successful retirement',async()=>{
+ const exits=[];const shutdown=createHttpShutdown({runtime:{close:async()=>({closed:false,decision:'defer'})},server:{close:callback=>callback()},exit:code=>exits.push(code),report:()=>{},timeoutMs:1000});
+ const result=await shutdown();assert.equal(result.exitCode,1);assert.equal(result.reasonCode,'HTTP_SHUTDOWN_FAILED');assert.equal(result.stages.runtime,'rejected');assert.deepEqual(exits,[1]);
+});
+
+test('an installed HTTP host keeps draining after its deadline and exits only on confirmed retirement',async()=>{
+ const retired=deferred(),exits=[],messages=[];let closes=0;
+ const runtime={installedHost:{retireOrphanedSupervisor:()=>{closes++;return retired.promise;}},close:()=>{throw Error('Busy ordinary close must not be used');}};
+ const shutdown=createHttpShutdown({runtime,server:{close:callback=>callback()},exit:code=>exits.push(code),report:message=>messages.push(message),timeoutMs:30}),pending=shutdown();
+ await delay(60);assert.deepEqual(exits,[]);assert.equal(closes,1);assert(messages.some(m=>m.includes('HTTP_SHUTDOWN_WAITING_FOR_IDLE')));
+ retired.resolve({closed:true});const result=await pending;assert.equal(result.exitCode,0);assert.deepEqual(exits,[0]);assert.equal(shutdown(),pending);
+});
+
 test('real HTTP and owned AgentRuntime finish delayed session persistence and release both authorities',async t=>{
  const config=await tempConfig({managedBrowserHeadless:true}),runtime=await new AgentRuntime(config).init(),manager=runtime.registry.browserSessions;await manager.init();
  const marker=path.join(config.__root,'persisted-and-detached.txt'),original=manager.shutdown.bind(manager),exits=[];manager.shutdown=async(...args)=>{await delay(120);await original(...args);await fs.writeFile(marker,'completed');};

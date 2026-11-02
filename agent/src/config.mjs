@@ -18,7 +18,8 @@ async function resolveRoot(raw, { create = false } = {}) {
   return await fs.realpath(resolved);
 }
 
-export async function loadConfig() {
+export async function loadConfig({runtimeRole='desktop'}={}) {
+  if(!['desktop','browser-only-worker'].includes(runtimeRole)||runtimeRole==='browser-only-worker'&&process.platform!=='linux')throw new AgentError('The browser service role requires Linux.','CONFIG_INVALID');
   // v0.3 is intentionally not repo-bound. ACCESS_SCOPE controls how much of the Mac
   // the filesystem tools may see. macOS privacy/TCC permissions still apply.
   const accessScope = (process.env.ACCESS_SCOPE ?? 'home').toLowerCase();
@@ -68,14 +69,15 @@ export async function loadConfig() {
   // An installed release starts Restricted until the person uses the local
   // control window. Legacy env flags or malformed preferences are not enough.
   const explicitlyRestricted=localConsent.reasonCode==='LOCAL_USER_RESTRICTED' ||
-    (Boolean(release) && !localConsent.enabled);
+    (Boolean(release) && !localConsent.enabled && runtimeRole==='desktop');
   const selectedFull=localConsent.enabled && mode!=='observe';
   const activePolicyProfile=selectedFull?'personal_trusted_owner':explicitlyRestricted?'developer':policyProfile;
   const selectedMode=explicitlyRestricted&&mode!=='observe'?'developer':mode;
   return {
     trustedTargets:ownerSettings.trustedTargets,standingPermissions:ownerSettings.standingPermissions,release,runtimeProvenance,runtimeProvenanceRoot:agentRoot,
     fullControlFile:controlFile(stateDir),
-    controlBasis:selectedFull?'local_user_consent':'restricted',
+    controlBasis:selectedFull?'local_user_consent':runtimeRole==='browser-only-worker'?'owner_provisioned_browser_service':'restricted',
+    runtimeRole,
     localConsentStatus:localConsent.reasonCode,
     name: 'Komlan Computer Agent — Personal',
     version: '0.4.0',

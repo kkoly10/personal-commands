@@ -192,5 +192,5 @@ export function buildRegistry(config, processManager) {
     def('facetime.decline', 'Decline the currently ringing FaceTime call.', { sideEffect: true, capability: 'facetime', annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true } }, { type: 'object', properties: { operationId: op }, additionalProperties: false }, facetime.decline),
     def('facetime.end', 'End or leave the current FaceTime call.', { sideEffect: true, emergencyControl:true, capability: 'facetime', annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true } }, { type: 'object', properties: { operationId: op }, additionalProperties: false }, facetime.end)
   ].map((d) => [d.name, refineDescriptor(d,config)]));
-  registry.searches=searches;registry.browserSessions=registerBrowserTools(registry,config);registerWindowsMaintenanceTools(registry,config,refineDescriptor);registerWindowsAdminTools(registry,config,refineDescriptor);return registry;
+  registry.downloadManager=downloadManager;registry.searches=searches;registry.browserSessions=registerBrowserTools(registry,config);registerWindowsMaintenanceTools(registry,config,refineDescriptor);registerWindowsAdminTools(registry,config,refineDescriptor);return registry;
 }

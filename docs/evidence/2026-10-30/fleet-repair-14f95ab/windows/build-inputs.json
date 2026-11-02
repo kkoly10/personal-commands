@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "sourceRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\source",
+  "buildNodeVersion": "v24.22.2",
+  "node": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+    "size": 93922624,
+    "sha256": "1c331340fa6cac5e4294725959070a143fa0507195a78ad77eed7943f719aac9"
+  },
+  "nodeLicense": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\LICENSE",
+    "size": 160555,
+    "sha256": "ed34dd8e3f0a78dbaf00d0444ce8e285b015b765379c2e17880455f70370f8e9"
+  },
+  "packageLock": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\source\\agent\\package-lock.json",
+    "size": 6435,
+    "sha256": "cc0bdd7030bd8b4e3eaa96df1476e82b55ff5bcb01288e70e215fe4df3ae0341"
+  },
+  "package": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\source\\agent\\package.json",
+    "size": 826,
+    "sha256": "258b1569e9a5be4cfa03c3ac73b531391118b857c9fed0626a122590a41704ab"
+  },
+  "npmCi": {
+    "command": [
+      "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+      "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node_modules\\npm\\bin\\npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--fund=false"
+    ],
+    "log": {
+      "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\npm-ci.log",
+      "size": 27,
+      "sha256": "adf7fb6f266c69418cda9c0efdf34e0c141ca7fe753d8b0d6aebae20a7997836"
+    },
+    "exitCode": 0
+  },
+  "baselineFile": "C:/Users/Komlan/Documents/New project/outputs/shared-fleet-release-readiness-20261030/win11-protected-components-1e73dad2.json",
+  "baselineSha256": "42ceee36f01ebaa05c839fef6898a74bd442120a85ecbabfe42fca9d61d8ae63",
+  "componentBaseline": {
+    "schemaVersion": 1,
+    "kind": "installed-protected-components-v1",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+    "files": [
+      {
+        "path": "bin/windows/ProcessHost.exe",
+        "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef",
+        "size": 9728
+      },
+      {
+        "path": "src/platform/windows-maintenance.ps1",
+        "sha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+        "size": 15997
+      },
+      {
+        "path": "src/platform/windows-maintenance-broker.ps1",
+        "sha256": "f7ee48ec52b9a59b8efddbb82efdd77a2b9219ad3416a9ea4c5721d110b786e8",
+        "size": 18139
+      },
+      {
+        "path": "src/platform/windows-maintenance-readiness.ps1",
+        "sha256": "e8363985341157e2e3a73eda0dbe99383904f3c047196d330212db5fc4996027",
+        "size": 15255
+      },
+      {
+        "path": "src/platform/windows-portable-os.ps1",
+        "sha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+        "size": 3877
+      },
+      {
+        "path": "src/platform/windows-signed-driver.ps1",
+        "sha256": "c3715306cb35bd8da38a88c4ad42b440016bc9518ef7e1c6ac0c2b0617e1dea2",
+        "size": 13118
+      },
+      {
+        "path": "src/platform/windows-driver-update.ps1",
+        "sha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+        "size": 2259
+      },
+      {
+        "path": "src/platform/windows-upgrade-evidence.ps1",
+        "sha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+        "size": 10951
+      },
+      {
+        "path": "src/platform/windows-admin-operations.ps1",
+        "sha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+        "size": 21149
+      },
+      {
+        "path": "src/platform/windows-admin-ticket.ps1",
+        "sha256": "2f7866d8976833076beed0a550ea1ab6f2704f673f7d992b1ff792f98ab2262e",
+        "size": 11819
+      },
+      {
+        "path": "src/platform/windows-admin-exec.ps1",
+        "sha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+        "size": 7922
+      }
+    ]
+  },
+  "protectedRows": [
+    {
+      "path": "bin/windows/ProcessHost.exe",
+      "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef",
+      "size": 9728,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-maintenance.ps1",
+      "sha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+      "size": 15997,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-maintenance-broker.ps1",
+      "sha256": "f7ee48ec52b9a59b8efddbb82efdd77a2b9219ad3416a9ea4c5721d110b786e8",
+      "size": 18139,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-maintenance-readiness.ps1",
+      "sha256": "e8363985341157e2e3a73eda0dbe99383904f3c047196d330212db5fc4996027",
+      "size": 15255,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-portable-os.ps1",
+      "sha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+      "size": 3877,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-signed-driver.ps1",
+      "sha256": "c3715306cb35bd8da38a88c4ad42b440016bc9518ef7e1c6ac0c2b0617e1dea2",
+      "size": 13118,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-driver-update.ps1",
+      "sha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+      "size": 2259,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-upgrade-evidence.ps1",
+      "sha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+      "size": 10951,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-admin-operations.ps1",
+      "sha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+      "size": 21149,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-admin-ticket.ps1",
+      "sha256": "2f7866d8976833076beed0a550ea1ab6f2704f673f7d992b1ff792f98ab2262e",
+      "size": 11819,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    },
+    {
+      "path": "src/platform/windows-admin-exec.ps1",
+      "sha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+      "size": 7922,
+      "actualInstalledMatched": true,
+      "sourceMatched": true
+    }
+  ],
+  "native": [
+    {
+      "path": "bin/windows/DesktopAgent.exe",
+      "size": 67072,
+      "sha256": "b09a8980e163d89251e09f451ed70e525f75548e61a4d15d961c148a2462084d",
+      "trustedInstalledMatch": true
+    },
+    {
+      "path": "bin/windows/ProcessHost.exe",
+      "size": 9728,
+      "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef",
+      "trustedInstalledMatch": true
+    },
+    {
+      "path": "bin/windows/UtilityAgent.exe",
+      "size": 25600,
+      "sha256": "1c7e71b4f75dc1b86ff4f4fd22ea01ec488690e8b41fb1305ff84e602daedad0",
+      "trustedInstalledMatch": true
+    },
+    {
+      "path": "bin/windows/MeshKvmHost.exe",
+      "size": 9728,
+      "sha256": "eeda1f558b5fe81acee04874f5ffdb0281b6cf010a5958a0bb14729c69f7c40b",
+      "trustedInstalledMatch": true
+    },
+    {
+      "path": "bin/windows/NATIVE-FEATURES.json",
+      "size": 529,
+      "sha256": "c9e11a286aaab2e5ca13124556d252a8ac7d6f668de1b10ea048a245407e9d2b",
+      "trustedInstalledMatch": true
+    }
+  ]
+}

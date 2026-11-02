@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers
+not ok 1 - hash-bound confirmed documents, closed browsers and terminal downloads do not become permanent busy blockers
+  ---
+  duration_ms: 141.7189
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\agent\\tests\\runtime-update-readiness.test.mjs:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/runtime-update-readiness.test.mjs:113:175)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: closed browser unknown history is idle cold and after actual manager loading without changing any receipt bytes
+not ok 2 - closed browser unknown history is idle cold and after actual manager loading without changing any receipt bytes
+  ---
+  duration_ms: 52.8501
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\agent\\tests\\runtime-update-readiness.test.mjs:117:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'busy'
+    - 'observed_idle'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'observed_idle'
+  actual: 'busy'
+  operator: 'strictEqual'
+  stack: |-
+    assertIdle (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/runtime-update-readiness.test.mjs:119:68)
+    async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/runtime-update-readiness.test.mjs:120:2)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: nonclosed browser resources and durable drift remain busy even when the other observation says closed
+not ok 3 - nonclosed browser resources and durable drift remain busy even when the other observation says closed
+  ---
+  duration_ms: 44.3443
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\agent\\tests\\runtime-update-readiness.test.mjs:126:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    opening
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/runtime-update-readiness.test.mjs:131:125)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: corrupt closed browser operation and download schemas still defer both cold and loaded observations
+ok 4 - corrupt closed browser operation and download schemas still defer both cold and loaded observations
+  ---
+  duration_ms: 128.6677
+  type: 'test'
+  ...
+# Subtest: real runtime child replacement preserves closed unknown browser replay fences in one DeviceWorker session
+not ok 5 - real runtime child replacement preserves closed unknown browser replay fences in one DeviceWorker session
+  ---
+  duration_ms: 1110.633
+  type: 'test'
+  location: 'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\agent\\tests\\runtime-update-readiness.test.mjs:153:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'defer'
+    - 'activated'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'activated'
+  actual: 'defer'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/runtime-update-readiness.test.mjs:165:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1988.2842

@@ -1,0 +1,25 @@
+✔ one signed release selects its exact Mac or Windows package and retains immutable metadata (7.1577ms)
+✔ unknown signer, signature corruption and unsigned instructions are rejected (1.5127ms)
+✔ release context rejects incompatible accountId (0.733ms)
+✔ release context rejects incompatible deviceIds (0.7728ms)
+✔ release context rejects incompatible channel (0.5965ms)
+✔ release context rejects incompatible protocolVersion (0.588ms)
+✔ release context rejects incompatible stateVersion (0.7282ms)
+✔ expiration, future issue time, rollback and equal-sequence equivocation are rejected (2.6304ms)
+✔ remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture (3.8688ms)
+✔ verified artifact bytes stage without execution, redirect following or replacement (73.6605ms)
+✔ artifact oversize leaves no staged or partial files (5.3827ms)
+✔ artifact corrupt leaves no staged or partial files (5.8862ms)
+✔ artifact unavailable leaves no staged or partial files (5.396ms)
+✔ a caller-fabricated frozen accepted value cannot stage or verify an executable tree (3.0339ms)
+✔ expiry during download refuses publication and cleans the partial file (12.4453ms)
+✔ interrupted streaming download cleans partial state and a verified retry can stage normally (15.0422ms)
+✔ staged tree source and inventory must match the signed package before child selection (31.8144ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 298.4963

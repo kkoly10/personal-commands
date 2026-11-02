@@ -1,0 +1,57 @@
+✖ demo bootstrap rejection still closes the channel and removes its fixture root (15055.3285ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15187.5576
+
+✖ failing tests:
+
+test at agent\tests\account-updates-demo-manifest.test.mjs:71:1
+✖ demo bootstrap rejection still closes the channel and removes its fixture root (15055.3285ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + Error: spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
+  +     at Object.spawnSync (node:internal/child_process:1143:20)
+  +     at spawnSync (node:child_process:911:24)
+  +     at runDemo (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/account-updates-demo-manifest.test.mjs:61:15)
+  +     at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/account-updates-demo-manifest.test.mjs:72:36)
+  +     at async Test.run (node:internal/test_runner/test:1208:7)
+  +     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+  +   code: 'ETIMEDOUT',
+  +   errno: -4039,
+  +   path: 'C:\\Program Files\\nodejs\\node.exe',
+  +   spawnargs: [
+  +     '--import',
+  +     'file:///C:/Users/Komlan/AppData/Local/Temp/pc-update-demo-regression-eA5E5N/fault.mjs',
+  +     'C:\\Users\\Komlan\\Documents\\New project\\personal-commands-pr49-review\\agent\\scripts\\prototype-account-updates.mjs',
+  +     '--expected-hostname',
+  +     'DESKTOP-GK1O0VJ',
+  +     '--out',
+  +     'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-update-demo-regression-eA5E5N\\evidence.json'
+  +   ],
+  +   syscall: 'spawnSync C:\\Program Files\\nodejs\\node.exe'
+  + }
+  - undefined
+  
+      at runDemo (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/account-updates-demo-manifest.test.mjs:62:9)
+      at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/account-updates-demo-manifest.test.mjs:72:36)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
+        at Object.spawnSync (node:internal/child_process:1143:20)
+        at spawnSync (node:child_process:911:24)
+        at runDemo (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/account-updates-demo-manifest.test.mjs:61:15)
+        at async TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/account-updates-demo-manifest.test.mjs:72:36)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

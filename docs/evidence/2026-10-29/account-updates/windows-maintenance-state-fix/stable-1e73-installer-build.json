@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+  "payloadTreeDigest": "144219dfa9dc4a4bbd4d84502a55c8106b39e601878842dc3659754599fc7a6e",
+  "installer": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\windows11-parity-20261030\\release-corrected\\installer\\PersonalCommands-Setup-1e73dad2bcf4-x64.exe",
+  "bytes": 24673577,
+  "sha256": "ada3c95bf674fef53811f02689281e9a86f0b020535be71048787109fadc0a17",
+  "publisherAuthenticated": false,
+  "distribution": "development",
+  "recipientRequiresDeveloperTools": false,
+  "windows10Qualified": false,
+  "productionPublished": false,
+  "signatures": null
+}

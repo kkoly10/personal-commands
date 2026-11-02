@@ -75,6 +75,9 @@ test('confirmed challenge controls and prompts pause and create a bound guard',a
   for(const element of [
     {role:'AXCheckBox',name:"I'm not a robot",value:''},
     {role:'AXButton',name:'Verify you are human'},
+    {role:'AXCheckBox',name:'Security check: Verify you are human'},
+    {role:'AXButton',name:'Verify you are human. See guide'},
+    {role:'AXCheckBox',name:'Security check: Verify that you’re human'},
     {role:'AXStaticText',name:'Checking your browser'},
     {role:'AXGroup',name:'CAPTCHA'},
     {role:'AXCheckBox',name:'reCAPTCHA Privacy Policy'},
@@ -96,7 +99,7 @@ test('confirmed challenge controls and prompts pause and create a bound guard',a
 
 test('provider logos, completed notices and documentary mentions never create a live challenge guard',async t=>{
  const f=await fixture(t);
- for(const element of [{role:'AXLink',name:'reCAPTCHA'},{role:'AXStaticText',name:'CAPTCHA completed'},{name:'This site is protected by reCAPTCHA'},{role:'AXButton',name:'View CAPTCHA documentation'},{role:'AXStaticText',name:'This tutorial explains CAPTCHA and human verification.'}]){
+ for(const element of [{role:'AXLink',name:'reCAPTCHA'},{role:'AXStaticText',name:'CAPTCHA completed'},{name:'This site is protected by reCAPTCHA'},{role:'AXButton',name:'View CAPTCHA documentation'},{role:'AXButton',name:'View CAPTCHA verification documentation'},{role:'AXStaticText',name:'This tutorial explains CAPTCHA and human verification.'}]){
   f.state.elements=[element];const result=await f.check();assert.equal(result.detected,null,element.name);assert.equal(result.humanRequired,null);assert.equal(result.complete,false);assert.equal(result.guardCreated,false);await assert.rejects(fs.stat(f.guard),{code:'ENOENT'});
  }
  f.state.tab.url='https://example.invalid/docs/recaptcha';f.state.elements=[];assert.equal((await f.check()).detected,null);await assert.rejects(fs.stat(f.guard),{code:'ENOENT'});

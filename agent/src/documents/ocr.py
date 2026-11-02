@@ -7,6 +7,16 @@ def native(request,root):
     if sys.platform=='darwin':
         base=Path(__file__).parents[2]
         try:
+            pins=os.environ.get('PC_RETAINED_NATIVE_PINS')
+            if pins:
+                pins=json.loads(pins);base=Path(pins['root'])
+                if not base.is_absolute() or not base.is_dir() or any(p.is_symlink() for p in (base,*base.parents)):raise ValueError()
+                rows={r['path']:r for r in pins['files']}
+                for name in ('bin/document-ocr-build.json','native/DocumentOCR.swift','bin/pc-document-ocr'):
+                    record=rows[name];target=base/name
+                    if any(p.is_symlink() for p in (target,*target.parents)) or not target.is_file():raise ValueError()
+                    content=target.read_bytes()
+                    if len(content)!=record['size'] or hashlib.sha256(content).hexdigest()!=record['sha256']:raise ValueError()
             record=json.loads((base/'bin/document-ocr-build.json').read_bytes())
             if record.get('version')!=1 or record['sourceSha256']!=hashlib.sha256((base/'native/DocumentOCR.swift').read_bytes()).hexdigest() or record['binarySha256']!=hashlib.sha256((base/'bin/pc-document-ocr').read_bytes()).hexdigest():raise ValueError()
         except Exception:raise ValueError('DOCUMENT_OCR_BUILD_REQUIRED')

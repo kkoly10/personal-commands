@@ -1,0 +1,275 @@
+TAP version 13
+# Subtest: a real managed process does not prevent independent cloud health from completing
+ok 1 - a real managed process does not prevent independent cloud health from completing
+  ---
+  duration_ms: 1121.7165
+  type: 'test'
+  ...
+# Subtest: dispatch concurrency is bounded and every completion is uploaded once
+ok 2 - dispatch concurrency is bounded and every completion is uploaded once
+  ---
+  duration_ms: 131.4046
+  type: 'test'
+  ...
+# Subtest: a stop arriving during a poll prevents new runtime execution
+ok 3 - a stop arriving during a poll prevents new runtime execution
+  ---
+  duration_ms: 15.5223
+  type: 'test'
+  ...
+# Subtest: a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command
+ok 4 - a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command
+  ---
+  duration_ms: 44.9835
+  type: 'test'
+  ...
+# Subtest: pausing job claim drains an issued poll and its result without discarding or replaying the job
+ok 5 - pausing job claim drains an issued poll and its result without discarding or replaying the job
+  ---
+  duration_ms: 44.078
+  type: 'test'
+  ...
+# Subtest: stopping a paused running worker wakes its loop without changing the session
+ok 6 - stopping a paused running worker wakes its loop without changing the session
+  ---
+  duration_ms: 43.7412
+  type: 'test'
+  ...
+# Subtest: installed host holds one real OS authority and preserves authenticated local clients across child updates
+ok 7 - installed host holds one real OS authority and preserves authenticated local clients across child updates
+  ---
+  duration_ms: 2167.8694
+  type: 'test'
+  ...
+# Subtest: hosted human identity stays human, AI cannot select privacy, revocation survives replacement
+ok 8 - hosted human identity stays human, AI cannot select privacy, revocation survives replacement
+  ---
+  duration_ms: 997.3884
+  type: 'test'
+  ...
+# Subtest: clean child retirement receipts permit exact retained restart; missing receipt fails before effects
+ok 9 - clean child retirement receipts permit exact retained restart; missing receipt fails before effects
+  ---
+  duration_ms: 1612.0726
+  type: 'test'
+  ...
+# Subtest: parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan
+ok 10 - parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan
+  ---
+  duration_ms: 3458.994
+  type: 'test'
+  ...
+# Subtest: pre-aborted host RPC cannot dispatch a filesystem effect
+ok 11 - pre-aborted host RPC cannot dispatch a filesystem effect
+  ---
+  duration_ms: 653.4711
+  type: 'test'
+  ...
+# Subtest: authenticated Mesh preserves separate tombstones and invokes hosted wrappers without fabricating cloud result ACKs
+ok 12 - authenticated Mesh preserves separate tombstones and invokes hosted wrappers without fabricating cloud result ACKs
+  ---
+  duration_ms: 769.0712
+  type: 'test'
+  ...
+# Subtest: a busy host close keeps the updater and transport alive until an ordinary process finishes
+ok 13 - a busy host close keeps the updater and transport alive until an ordinary process finishes
+  ---
+  duration_ms: 1726.3997
+  type: 'test'
+  ...
+# Subtest: an orphaned supervisor permanently stops new claims and local ingress while existing child work drains
+ok 14 - an orphaned supervisor permanently stops new claims and local ingress while existing child work drains
+  ---
+  duration_ms: 1716.2303
+  type: 'test'
+  ...
+# Subtest: native Control telemetry freshly observes actual child authorization and health separates parent from execution source
+ok 15 - native Control telemetry freshly observes actual child authorization and health separates parent from execution source
+  ---
+  duration_ms: 717.9568
+  type: 'test'
+  ...
+# Subtest: normal installed shutdown drains a job claimed by an already-issued cloud poll without rejecting or replaying it
+ok 16 - normal installed shutdown drains a job claimed by an already-issued cloud poll without rejecting or replaying it
+  ---
+  duration_ms: 1646.8925
+  type: 'test'
+  ...
+# Subtest: full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit
+ok 17 - full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit
+  ---
+  duration_ms: 54.3884
+  type: 'test'
+  ...
+# Subtest: busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes
+ok 18 - busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes
+  ---
+  duration_ms: 42.5258
+  type: 'test'
+  ...
+# Subtest: same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it
+ok 19 - same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it
+  ---
+  duration_ms: 30.3997
+  type: 'test'
+  ...
+# Subtest: stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption
+ok 20 - stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption
+  ---
+  duration_ms: 3.803
+  type: 'test'
+  ...
+# Subtest: loss of the monitor is detected before retiring a working full host
+ok 21 - loss of the monitor is detected before retiring a working full host
+  ---
+  duration_ms: 3.2298
+  type: 'test'
+  ...
+# Subtest: actual OS child exits before a new selected supervisor is verified and launched
+ok 22 - actual OS child exits before a new selected supervisor is verified and launched
+  ---
+  duration_ms: 375.6041
+  type: 'test'
+  ...
+# Subtest: a signalled or failed child cannot authorize a replacement even after sending a handoff request
+ok 23 - a signalled or failed child cannot authorize a replacement even after sending a handoff request
+  ---
+  duration_ms: 2.4074
+  type: 'test'
+  ...
+# Subtest: forged child nonce is ignored and ordinary stop never restarts a new supervisor
+ok 24 - forged child nonce is ignored and ordinary stop never restarts a new supervisor
+  ---
+  duration_ms: 1.6963
+  type: 'test'
+  ...
+# Subtest: selected supervisor is bound to durable account/device/HWM and an independently retained digest
+ok 25 - selected supervisor is bound to durable account/device/HWM and an independently retained digest
+  ---
+  duration_ms: 25.4106
+  type: 'test'
+  ...
+# Subtest: a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark
+ok 26 - a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark
+  ---
+  duration_ms: 283.6067
+  type: 'test'
+  ...
+# Subtest: actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains
+ok 27 - actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains
+  ---
+  duration_ms: 4274.7354
+  type: 'test'
+  ...
+# Subtest: only a current private nonce/PID/device/generation can project a persisted monitor heartbeat
+ok 28 - only a current private nonce/PID/device/generation can project a persisted monitor heartbeat
+  ---
+  duration_ms: 66.2573
+  type: 'test'
+  ...
+# Subtest: an old queued write and child loss drain before B can publish, retaining the observed timestamp
+ok 29 - an old queued write and child loss drain before B can publish, retaining the observed timestamp
+  ---
+  duration_ms: 44.221
+  type: 'test'
+  ...
+# Subtest: a lost projection ACK remains bounded telemetry failure and cannot discard an already-claimed job
+ok 30 - a lost projection ACK remains bounded telemetry failure and cannot discard an already-claimed job
+  ---
+  duration_ms: 60.8178
+  type: 'test'
+  ...
+# Subtest: a transient Windows sharing failure retries the same observation before acknowledging persistence
+ok 31 - a transient Windows sharing failure retries the same observation before acknowledging persistence
+  ---
+  duration_ms: 75.402
+  type: 'test'
+  ...
+# Subtest: terminal 77/78 wins over an earlier valid handoff intent without verifying or launching a replacement
+ok 32 - terminal 77/78 wins over an earlier valid handoff intent without verifying or launching a replacement
+  ---
+  duration_ms: 4.1737
+  type: 'test'
+  ...
+# Subtest: opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects
+ok 33 - opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects
+  ---
+  duration_ms: 2113.2656
+  type: 'test'
+  ...
+# Subtest: same signed release is idempotent and foreign audience/downgrade never replace the active child
+ok 34 - same signed release is idempotent and foreign audience/downgrade never replace the active child
+  ---
+  duration_ms: 1649.0895
+  type: 'test'
+  ...
+# Subtest: catalog publication retries only metadata in the same session and does not discard a healthy active child
+ok 35 - catalog publication retries only metadata in the same session and does not discard a healthy active child
+  ---
+  duration_ms: 740.8147
+  type: 'test'
+  ...
+# Subtest: parent authority prevents duplicate controllers and initialization cannot race a new release
+ok 36 - parent authority prevents duplicate controllers and initialization cannot race a new release
+  ---
+  duration_ms: 749.3688
+  type: 'test'
+  ...
+# Subtest: restart restores only the pinned installed release while preserving a newer accepted watermark
+ok 37 - restart restores only the pinned installed release while preserving a newer accepted watermark
+  ---
+  duration_ms: 1581.0238
+  type: 'test'
+  ...
+# Subtest: an interrupted activation journal requires recovery before any child starts
+ok 38 - an interrupted activation journal requires recovery before any child starts
+  ---
+  duration_ms: 539.838
+  type: 'test'
+  ...
+# Subtest: lost parent controller authority refuses actual effects and release activation without replacing the child
+ok 39 - lost parent controller authority refuses actual effects and release activation without replacing the child
+  ---
+  duration_ms: 587.3628
+  type: 'test'
+  ...
+# Subtest: scheduled actual routine effects follow durable selection even while publication waits and final acknowledgment cleanup fails
+ok 40 - scheduled actual routine effects follow durable selection even while publication waits and final acknowledgment cleanup fails
+  ---
+  duration_ms: 4477.0662
+  type: 'test'
+  ...
+# Subtest: failed prepared selection commit never enables candidate and restores the exact prior source without lowering the watermark
+ok 41 - failed prepared selection commit never enables candidate and restores the exact prior source without lowering the watermark
+  ---
+  duration_ms: 1699.8272
+  type: 'test'
+  ...
+# Subtest: close announces its intent synchronously and refuses a racing new initialization before any child starts
+ok 42 - close announces its intent synchronously and refuses a racing new initialization before any child starts
+  ---
+  duration_ms: 5.8965
+  type: 'test'
+  ...
+# Subtest: failed Windows supervisor spawn is observed before binding a status PID
+ok 43 - failed Windows supervisor spawn is observed before binding a status PID
+  ---
+  duration_ms: 22.9654
+  type: 'test'
+  ...
+# Subtest: actual Windows readiness and watchdog retain the original monitor across A→B and terminal 77/78
+ok 44 - actual Windows readiness and watchdog retain the original monitor across A→B and terminal 77/78
+  ---
+  duration_ms: 24442.887
+  type: 'test'
+  ...
+# {"ownedWindowsProjection":{"firstReady":"connected","monitorPid":17284,"supervisorA":16784,"supervisorB":8408,"sourceA":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","sourceB":"dddddddddddddddddddddddddddddddddddddddd","originalTaskVisibleAfterHandoff":true,"forgedAndStaleStatusesRejected":true,"watchdogSeconds":15,"observedBeyondDeadline":true,"terminal77Preserved":true,"protectedSetupChanged":false}}
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24807.82

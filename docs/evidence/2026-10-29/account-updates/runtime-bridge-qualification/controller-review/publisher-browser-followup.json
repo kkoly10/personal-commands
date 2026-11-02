@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-30T03:04:38Z",
+  "kind": "narrow-publisher-archive-and-browser-cleanup-followup",
+  "sourceHashes": "publisher-browser-followup-hashes.json",
+  "publisherArchiveReview": {
+    "readOnlyReviewer": true,
+    "command": "node --test --test-concurrency=1 --test-reporter=spec tests/release-archive.test.mjs tests/release-publisher.test.mjs tests/release-offer.test.mjs",
+    "log": "publisher-archive-review.log",
+    "passed": 51,
+    "failed": 0,
+    "exitCode": 0,
+    "reviewedArchiveHashBeforeDualCloseFix": "b638006d6d12a04ca645f77f608cca0bf97809739971552f56c7d894396f4d70",
+    "finding": "copyArchive's sequential finally close skipped the already-open output handle if input.close rejected.",
+    "fixOwner": "updater_core_recheck",
+    "correctedArchiveHash": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266",
+    "primaryErrorPreserved": true,
+    "independentCorrectedCase": {
+      "command": "node --test --test-reporter=spec --test-name-pattern='archive copying attempts both' tests/release-archive.test.mjs",
+      "log": "publisher-archive-dual-close-confirmation.log",
+      "passed": 1,
+      "failed": 0,
+      "exitCode": 0,
+      "coverage": "Actual owned archive handles: input-close fault still closes output and removes staging; simultaneous byte mismatch retains RELEASE_ARCHIVE_CHANGED while both closes are attempted."
+    },
+    "ownerFullFollowupEvidence": "../../review-release-publisher/dual-close-and-producer-followup-52-pass.tap",
+    "remainingReproducedFindings": [],
+    "explicitProfileLimits": ["tar.gz only; zip rejected", "regular files/directories only; links and unsupported metadata rejected", "inspection uses private mode600 files and does not preserve executable mode", "native platform verification remains false/separate", "no signing-key provisioning, installation or publication"]
+  },
+  "browserCleanup": {
+    "authorizedChanges": ["agent/src/browser/cloud-worker.mjs", "agent/tests/browser-cloud-worker.test.mjs"],
+    "originalFullSuiteEvidence": "../../../../../../../outputs/account-updates-1582872-windows/full.stdout.tap",
+    "originalFailureTitle": "browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch",
+    "originalCanaryErrorCode": "BROWSER_START_FAILED",
+    "originalCanaryCause": "The completed exploratory full log later exposed chromium.mjs:78 BROWSER_START_FAILED (spawn failure or early browser-process exit category). The exact native launch cause remains unproven and was not reproduced by the corrected standalone canary run.",
+    "confirmedCleanupDefects": ["test fixture teardown was registered only after startup returned", "probe finally skipped server/root cleanup if manager shutdown rejected"],
+    "correction": "Register fixture teardown before startup; attempt independent owned shutdown/server/root cleanup while preserving primary canary error and attaching safe cleanup codes.",
+    "command": "node --import ./tests/isolate-state-env.mjs --test --test-reporter=spec tests/browser-cloud-worker.test.mjs",
+    "log": "browser-cloud-worker-cleanup.log",
+    "passed": 3,
+    "failed": 0,
+    "exitCode": 0,
+    "durationMs": 6982.3531,
+    "actualNativeCanaryPassed": true,
+    "shutdownFaultControl": "Actual missing-browser startup error remains BROWSER_NOT_INSTALLED despite injected post-shutdown rejection; owned HTTP server closed and temp root absent.",
+    "startupRetryBehaviorChanged": false,
+    "broadProcessKillPerformedByReviewer": false
+  },
+  "installedOrLiveStateChanged": false
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "name": "cloud-import-prerequisite-check.result.json",
+    "size": 950,
+    "sha256": "c431fd220cd34eeea5163e4864a4f5e6409635105b8efc0a79a02976a6340bab",
+    "verified": true
+  },
+  {
+    "name": "cloud-import-prerequisite-check.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified": true
+  },
+  {
+    "name": "cloud-import-prerequisite-check.stdout.log",
+    "size": 617,
+    "sha256": "4397c1d1c88a9505da3e61cbf73504277d93151997df87dc47e116e9ddc016cc",
+    "verified": true
+  },
+  {
+    "name": "cloud-npm-ci.result.json",
+    "size": 1621,
+    "sha256": "67b52d104155637ee302d3bea95f05bc3ed86981c1f0de3867774ca29b8448d1",
+    "verified": true
+  },
+  {
+    "name": "cloud-npm-ci.stderr.log",
+    "size": 249,
+    "sha256": "935df339627475c8d6a0bdf3998d3e1e4997f37446c8dd2197ec089cc1c653e0",
+    "verified": true
+  },
+  {
+    "name": "cloud-npm-ci.stdout.log",
+    "size": 28,
+    "sha256": "372825922f9eb6729a4510db103d79f45b6c1c793ceb91a31c846ac49b6ae172",
+    "verified": true
+  },
+  {
+    "name": "dependency-proof.json",
+    "size": 10282,
+    "sha256": "70b244f8d9270414513a846df1e0d9e6343e459b46360b781f00ec043e87a4a7",
+    "verified": true
+  },
+  {
+    "name": "full-agent-suite-qualified.result.json",
+    "size": 642,
+    "sha256": "9c1f338b4f263641778d00e6eba66fe78285c88e46042186aaddd79d1a92b452",
+    "verified": true
+  },
+  {
+    "name": "full-agent-suite-qualified.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified": true
+  },
+  {
+    "name": "full-agent-suite-qualified.stdout.log",
+    "size": 164421,
+    "sha256": "57affc59982548231826bb54480bd8c9a9b80f307d204f6dc388a88080abb56a",
+    "verified": true
+  },
+  {
+    "name": "full-agent-suite.result.json",
+    "size": 612,
+    "sha256": "4b1559e7f2f46f049a19d54529bd3c49e98961ea7ae45c6d555eb661c013b9c7",
+    "verified": true
+  },
+  {
+    "name": "full-agent-suite.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified": true
+  },
+  {
+    "name": "full-agent-suite.stdout.log",
+    "size": 165424,
+    "sha256": "21969ed649e14c27230b1abbf58dce22cd94fc4dc0f871542cd61d205846d46d",
+    "verified": true
+  },
+  {
+    "name": "npm-ci.result.json",
+    "size": 387,
+    "sha256": "5b935bdb98b674f330b1b1c58529c45180880925ca88fac46e8689cbaf9e93c4",
+    "verified": true
+  },
+  {
+    "name": "npm-ci.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified": true
+  },
+  {
+    "name": "npm-ci.stdout.log",
+    "size": 28,
+    "sha256": "dc2ff0540df101e1c1668cd701601bfa6d7432ec63188ce46283ecbf9e78a683",
+    "verified": true
+  },
+  {
+    "name": "source-files.sha256.json",
+    "size": 467504,
+    "sha256": "9f75c95bdf6b8572008c0cc8de7ef8b2150a875277170090196d3b4915383470",
+    "verified": true
+  },
+  {
+    "name": "source-proof.json",
+    "size": 2159,
+    "sha256": "496c4c53d76074b0a5c5f61f473a7963b1f51cb5c6c8bd4f2250613a6b25bcab",
+    "verified": true
+  },
+  {
+    "name": "static-check.result.json",
+    "size": 592,
+    "sha256": "a0293976fb0d78353ce4c1c83c73690f0022bc95ad7165f3d80cd8a200294ce7",
+    "verified": true
+  },
+  {
+    "name": "static-check.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified": true
+  },
+  {
+    "name": "static-check.stdout.log",
+    "size": 62,
+    "sha256": "ecc7f553ab38fe38e3a1586c015ff03f3beb228327a645aedc29c66fd5a0094f",
+    "verified": true
+  },
+  {
+    "name": "updater-bridge-focus.result.json",
+    "size": 1501,
+    "sha256": "da2430766e04236b4f7db87fa7b2efcdcd633031d297ed6e8e302b9cc51f0e60",
+    "verified": true
+  },
+  {
+    "name": "updater-bridge-focus.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified": true
+  },
+  {
+    "name": "updater-bridge-focus.stdout.log",
+    "size": 38323,
+    "sha256": "d5dcd7cb27dc5a1a4d45b63ab7606098f773502cb114c7671d57b8e0c83d7e2c",
+    "verified": true
+  },
+  {
+    "name": "qualification-readback.json",
+    "size": 7426,
+    "sha256": "f1b0d1c814d7a7fb6523889927fc6adfb070ac10abc2effd0e93068ed23b4e8a",
+    "verified": true
+  }
+]

@@ -1,0 +1,34 @@
+✔ control panel resolves the selected task on every refresh instead of retaining its launch release (5.4314ms)
+✔ installer launches only its first-party controls through the desktop shell, with no breakaway or elevation (3.2196ms)
+✔ runtime overlay includes the maintenance helper required by the Control window (2.6868ms)
+✔ native selected-task binding accepts a new release and rejects missing, foreign, ambiguous or malformed targets (3196.6154ms)
+✔ actual selected-task readback and desktop-owned control window survive launch retirement, replace only the exact prior panel and preserve controls (23267.8287ms)
+ℹ Prior native fixture windows: [{"handle":3211908,"pid":17704,"window":"Personal Commands - Control - This Windows PC"},{"handle":1443328,"pid":16036,"window":"Personal Commands - Control - This Windows PC"}]
+ℹ Observed native owner UI launch: {"windowNumber":2295272,"processId":9672,"previousPanelState":"PREVIOUS_CLOSE_REQUESTED","connectionVerified":false,"opened":true,"previousCloseRequested":[17704]}
+ℹ {"view":{"currentView":{"control":{"effectiveMode":"full","configuredMode":"full","selectionReason":"LOCAL_USER_FULL_CONTROL"},"processId":17496,"deviceId":"owned-control-fixture","reason":null,"status":"connected","updatedAt":"2026-10-30T03:18:42.776Z"},"oldView":{"updatedAt":"2026-10-30T03:18:42.776Z","status":"offline","reason":"No current worker heartbeat","deviceId":"owned-control-fixture"},"selected":"C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-control-update-owned-UbBcrg\\new café release\\scripts\\start-device.mjs"},"statusText":"Connection: connected\r\nFull Control is enabled.\r\nLast update: 2026-10-30T03:18:56.041Z\r\nDevice: owned-control-updated\r\nStop marker is present: tools remain held. This window does not clear it.\r\nMaintenance: Administrator maintenance is unavailable in this release.","ownerPanelPid":9672,"launcherRootExited":true,"ownerPanelSurvived":true,"priorClosed":true,"foreignPreserved":true,"duplicatePrevented":true,"controlsPreserved":true,"actualTaskReplacementObserved":true}
+✔ Windows generic credential reaches only the focused fixture password field without entering results or clipboard (7710.5491ms)
+✔ native authorized local-control contract permits input with exact target verification (203.3645ms)
+✔ native Reconnect semantic, keyboard, coordinates and text work while wrong targets have no effect (5945.0921ms)
+✔ native modal owned by local Control accepts semantic and keyboard confirmation with exact binding (5662.4008ms)
+✔ actual Windows panel renders its two mode choices with no selection on mere launch (3427.1066ms)
+✔ secure Windows write acknowledgements exclude password-reflecting window titles (7984.3796ms)
+✔ a password provider throwing after SetValue reports only a fixed uncertain code without retry (6819.5323ms)
+✔ same-window focus replacement immediately before type recheck prevents password input (9067.4314ms)
+✔ native Full password replacement and Unicode typing preserve redaction and exact targets (17170.3728ms)
+✔ Windows recovery accepts inventory executable identities without changing exact PID or requested action (1.8714ms)
+✔ Windows native recovery terminates the exact owned executable-name target and spares another process (503.6246ms)
+✔ native snapshot retains controls after optional geometry failure, excludes passwords, and rejects changed targets (6072.4693ms)
+✔ Windows ZIP transactions preserve Unicode/hidden/empty entries and never overwrite destinations (1722.703ms)
+✔ Windows ZIP rejects traversal, case collisions, devices, ADS and file/directory collisions before committing (2751.5387ms)
+✔ Windows native stdin preserves Unicode and volume no-op preserves mute state (1156.3223ms)
+✔ Visible Windows terminal returns the real exit code and independently observed Unicode file effect (903.577ms)
+✔ Windows package operations reject non-Windows managers and ambiguous/injected IDs (4.7632ms)
+✔ Windows exact menu path performs an independent fixture effect and rejects duplicate labels and wrong PID (7385.1863ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123872.9368

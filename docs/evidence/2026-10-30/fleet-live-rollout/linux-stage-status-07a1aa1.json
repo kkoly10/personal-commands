@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-30T13:40:01.638Z",
+  "operationId": "f6c1f49c-a890-491c-923a-f80e3ef3e35f",
+  "phase": "prepared_no_activation",
+  "journal": "/var/lib/personal-commands-fleet-operator/07a1aa1/operation.json",
+  "workerPid": "127454",
+  "relayPid": "31927",
+  "dropinAbsent": true,
+  "telemetry": {
+    "file": "/var/lib/personal-commands-browser/device/connection-status.json",
+    "processId": 127454,
+    "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+    "activeCommands": 0,
+    "status": "connected",
+    "updatedAt": "2026-10-30T13:39:44.246Z",
+    "ageMs": 17392,
+    "currentWorkerMatches": true
+  },
+  "connectionFileMetadata": {
+    "regular": true,
+    "symlink": false,
+    "uid": 999,
+    "mode": 384,
+    "bytes": 161,
+    "contentsRead": false
+  },
+  "transactionSha256": "e98e54a7fd93c7d1fc4db462651bbdeb6445363706859aabf124dab09e6f569d",
+  "serviceChanged": false
+}

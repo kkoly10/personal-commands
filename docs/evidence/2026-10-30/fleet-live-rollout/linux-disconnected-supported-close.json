@@ -1,0 +1,14 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"deviceId\":\"b4ff2339-14ae-46a1-a4c7-e4de031bba66\"}"
+    },
+    {
+      "type": "text",
+      "text": "{\"pid\":156270,\"url\":\"about:blank\",\"pages\":[{\"url\":\"about:blank\",\"pageId\":\"FAFF1E111BBAE8AFBA908F9CBFDAA147\"}],\"runId\":\"37339a48-4563-4d7f-92e0-460d6d18acb7\",\"state\":\"closed\",\"pageId\":\"FAFF1E111BBAE8AFBA908F9CBFDAA147\",\"windowId\":585905908,\"artifacts\":[],\"execution\":\"local\",\"profileId\":\"owner-workspace-20261024\",\"sessionId\":\"37339a48-4563-4d7f-92e0-460d6d18acb7\",\"controller\":\"transitioning\",\"leaseEpoch\":26,\"capabilities\":{\"uploads\":true,\"semantic\":true,\"downloads\":true,\"navigation\":true,\"localViewer\":true,\"wholeDesktop\":false,\"cloudRecovery\":false,\"localRecovery\":true,\"mainFrameOnly\":true,\"viewportCapture\":true},\"windowBounds\":{\"top\":10,\"left\":10,\"width\":1200,\"height\":800,\"windowState\":\"normal\"},\"documentGeneration\":28,\"viewportGeneration\":12,\"requestId\":\"c6d44153-3ac6-48f0-8962-cc83be217e6d\",\"requestState\":\"completed\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

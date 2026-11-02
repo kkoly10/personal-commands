@@ -1,0 +1,16 @@
+✔ only reserved generic invocations block; terminal-app execution uncertainty remains separate (1.2898ms)
+✔ uncertain tasks require exact durable terminal process outcome; completion is never invented (11.4603ms)
+✔ failed invocation tombstones remain byte-exact, replay-fenced and idle cold; a real reserved/live handler still defers (264.2362ms)
+✔ protected completion observer is bound and observational; local completed claims cannot replace it (118.6314ms)
+✔ real child replacement preserves failed effect and terminal failed-task history while deferring an actual live process (2352.2728ms)
+✔ protected observer accepts exact bounded metadata and leaves noncompleted lifetime unconfirmed (2.7785ms)
+✔ observer rejects mismatched, duplicate, unverified, unbounded or extra output metadata (2.1066ms)
+✔ exact fixed PowerShell observer validates broker v1/v2 formats with all storage dependencies stubbed (1632.9725ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3203.9731

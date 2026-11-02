@@ -1,0 +1,874 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27703,
+  "args": [
+    "--test",
+    "agent/tests/supervisor-handoff.test.mjs",
+    "agent/tests/mesh-recovery-loopback.test.mjs",
+    "agent/tests/mesh-recovery-lifecycle.test.mjs",
+    "agent/tests/executable-release.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (243.79325ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ fabricated accepted metadata cannot allocate or inspect a stage (10.113958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ producer verifies executable metadata before signing without minting an activation capability (183.355875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ publisher rejects stale native bundle hashes and never leaves a partial package (68.966875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ Linux browser host producer has no native helpers or external pins and authenticates its full supervisor entry set (263.533584ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ publisher never includes .env or untracked mode metadata (21.091292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (241.209ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (283.307917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (178.325834ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ an abandoned private extraction tree is never treated as a runnable retained release (119.751292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (135.106166ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "✔ mode drift on a retained executable is rejected rather than silently repaired (132.221ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "✔ only inventoried internal node_modules file links are materialized (136.793708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✔ startup outage retries after announcement and eventually opens one listener (3.794667ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "✔ cached recovery survives transient provisioning outage without changing policy (0.369708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "✔ overlapping refreshes share one credential request and never create duplicate listeners (3.272333ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "✔ terminal revocation closes cached listener and does not retry (0.81625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "✔ closing during pending provisioning cannot activate a late credential (0.545208ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "✔ failed listener bind is cleaned up and retried without discarding cache (0.3155ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "✔ worker stop before a timer prevents refresh and closes the local listener (0.142542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "✔ status-writer failure cannot break an otherwise valid listener (0.159375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "✔ terminal denial stops the worker even when closing a listener fails (0.181458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "✔ handoff cannot race asynchronous credential refresh or create/rotate a late listener while held (0.629583ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "✔ busy listener defers without destroying connections and resume restores credential refresh (0.28275ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "✔ exact device, HMAC proof and AI identity gate the loopback; listener is not public (77.546292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "✔ read-only HMAC locator identifies only the exact paired device without invoking a tool (38.667084ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "✔ UTF-8 split inside Unicode JSON preserves a valid HMAC and real file result (123.600875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "✔ lost acknowledgement and worker restart do not execute the same request twice (105.821458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "✔ case-distinct signed request IDs retain distinct journals on case-insensitive Windows filesystems (121.868125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "✔ an optional side-effect operationId is pinned to the authenticated request ID (77.778292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "✔ a full agent-runtime restart preserves recovery replay refusal and the original file (96.193791ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "✔ owner Stop and Private mode deny AI operations; Full mode remains runtime policy (112.442ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 32,
+      "kind": "stdout",
+      "text": "✔ a privacy transition during one in-flight request suppresses the result (90.200541ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 33,
+      "kind": "stdout",
+      "text": "✔ reply timeout marks the outcome unknown and never replays an in-flight effect (72.726542ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 34,
+      "kind": "stdout",
+      "text": "✔ recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route (6.431541ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 35,
+      "kind": "stdout",
+      "text": "✔ initial cloud announce failure retries without ending the local recovery process (0.294959ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 36,
+      "kind": "stdout",
+      "text": "✔ supervisor handoff waits for receive, disconnected effects, durable tombstone and socket drain (44.158625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 37,
+      "kind": "stdout",
+      "text": "✖ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (34.76775ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 38,
+      "kind": "stdout",
+      "text": "✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (51.256ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 39,
+      "kind": "stdout",
+      "text": "✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (17.513875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 40,
+      "kind": "stdout",
+      "text": "✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (0.79525ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 41,
+      "kind": "stdout",
+      "text": "✔ loss of the monitor is detected before retiring a working full host (0.657375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 42,
+      "kind": "stdout",
+      "text": "✔ actual OS child exits before a new selected supervisor is verified and launched (131.420166ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 43,
+      "kind": "stdout",
+      "text": "✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (0.4175ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 44,
+      "kind": "stdout",
+      "text": "✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.255ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 45,
+      "kind": "stdout",
+      "text": "✖ selected supervisor is bound to durable account/device/HWM and an independently retained digest (6.142666ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 46,
+      "kind": "stdout",
+      "text": "✖ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (124.881875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 47,
+      "kind": "stdout",
+      "text": "✔ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (1880.454708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 48,
+      "kind": "stdout",
+      "text": "ℹ tests 48",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 49,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 50,
+      "kind": "stdout",
+      "text": "ℹ pass 45",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 51,
+      "kind": "stdout",
+      "text": "ℹ fail 3",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 52,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 53,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 54,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 55,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 2326.622834",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 56,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 57,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 58,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 59,
+      "kind": "stdout",
+      "text": "test at agent/tests/supervisor-handoff.test.mjs:34:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 60,
+      "kind": "stdout",
+      "text": "✖ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (34.76775ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 61,
+      "kind": "stdout",
+      "text": "  Error: FLEET_LOCAL_STATE_INVALID",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 62,
+      "kind": "stdout",
+      "text": "      at updateError (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/updates/prototype-manifest.mjs:6:56)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 63,
+      "kind": "stdout",
+      "text": "      at fail (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:9:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 64,
+      "kind": "stdout",
+      "text": "      at readPrivateJson (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:17:94)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 65,
+      "kind": "stdout",
+      "text": "      at async verifySupervisorHandoff (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/supervisor-handoff.mjs:156:15)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 66,
+      "kind": "stdout",
+      "text": "      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:37:15)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 67,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 68,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 69,
+      "kind": "stdout",
+      "text": "    code: 'FLEET_LOCAL_STATE_INVALID'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 70,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 71,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 72,
+      "kind": "stdout",
+      "text": "test at agent/tests/supervisor-handoff.test.mjs:81:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 73,
+      "kind": "stdout",
+      "text": "✖ selected supervisor is bound to durable account/device/HWM and an independently retained digest (6.142666ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 74,
+      "kind": "stdout",
+      "text": "  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 75,
+      "kind": "stdout",
+      "text": "  + actual - expected",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 76,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 77,
+      "kind": "stdout",
+      "text": "    Comparison {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 78,
+      "kind": "stdout",
+      "text": "  +   code: 'FLEET_LOCAL_STATE_INVALID'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 79,
+      "kind": "stdout",
+      "text": "  -   code: 'RELEASE_RETAINED_DIGEST_MISMATCH'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 80,
+      "kind": "stdout",
+      "text": "    }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 81,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 82,
+      "kind": "stdout",
+      "text": "      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:88:21)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 83,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 84,
+      "kind": "stdout",
+      "text": "      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 85,
+      "kind": "stdout",
+      "text": "    generatedMessage: true,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 86,
+      "kind": "stdout",
+      "text": "    code: 'ERR_ASSERTION',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 87,
+      "kind": "stdout",
+      "text": "    actual: Error: FLEET_LOCAL_STATE_INVALID",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 88,
+      "kind": "stdout",
+      "text": "        at updateError (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/updates/prototype-manifest.mjs:6:56)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 89,
+      "kind": "stdout",
+      "text": "        at fail (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:9:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 90,
+      "kind": "stdout",
+      "text": "        at readPrivateJson (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:17:94)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 91,
+      "kind": "stdout",
+      "text": "        at async selectSupervisorRelease (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/supervisor-handoff.mjs:68:14)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 92,
+      "kind": "stdout",
+      "text": "        at async waitForActual (node:assert:615:5)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 93,
+      "kind": "stdout",
+      "text": "        at async strict.rejects (node:assert:738:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 94,
+      "kind": "stdout",
+      "text": "        at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:88:21)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 95,
+      "kind": "stdout",
+      "text": "        at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 96,
+      "kind": "stdout",
+      "text": "        at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 97,
+      "kind": "stdout",
+      "text": "    expected: { code: 'RELEASE_RETAINED_DIGEST_MISMATCH' },",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 98,
+      "kind": "stdout",
+      "text": "    operator: 'rejects',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 99,
+      "kind": "stdout",
+      "text": "    diff: 'simple'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 100,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 101,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 102,
+      "kind": "stdout",
+      "text": "test at agent/tests/supervisor-handoff.test.mjs:93:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 103,
+      "kind": "stdout",
+      "text": "✖ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (124.881875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 104,
+      "kind": "stdout",
+      "text": "  Error: FLEET_LOCAL_STATE_INVALID",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 105,
+      "kind": "stdout",
+      "text": "      at updateError (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/updates/prototype-manifest.mjs:6:56)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 106,
+      "kind": "stdout",
+      "text": "      at fail (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:9:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 107,
+      "kind": "stdout",
+      "text": "      at readPrivateJson (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:17:94)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 108,
+      "kind": "stdout",
+      "text": "      at async selectSupervisorRelease (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/supervisor-handoff.mjs:68:14)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 109,
+      "kind": "stdout",
+      "text": "      at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:106:35)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 110,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 111,
+      "kind": "stdout",
+      "text": "      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 112,
+      "kind": "stdout",
+      "text": "    code: 'FLEET_LOCAL_STATE_INVALID'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 113,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:47:59.054Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793357279049,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 114,
+  "rendered": "[stdout] ✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (243.79325ms)\n[stdout] ✔ fabricated accepted metadata cannot allocate or inspect a stage (10.113958ms)\n[stdout] ✔ producer verifies executable metadata before signing without minting an activation capability (183.355875ms)\n[stdout] ✔ publisher rejects stale native bundle hashes and never leaves a partial package (68.966875ms)\n[stdout] ✔ Linux browser host producer has no native helpers or external pins and authenticates its full supervisor entry set (263.533584ms)\n[stdout] ✔ publisher never includes .env or untracked mode metadata (21.091292ms)\n[stdout] ✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (241.209ms)\n[stdout] ✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (283.307917ms)\n[stdout] ✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (178.325834ms)\n[stdout] ✔ an abandoned private extraction tree is never treated as a runnable retained release (119.751292ms)\n[stdout] ✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (135.106166ms)\n[stdout] ✔ mode drift on a retained executable is rejected rather than silently repaired (132.221ms)\n[stdout] ✔ only inventoried internal node_modules file links are materialized (136.793708ms)\n[stdout] ✔ startup outage retries after announcement and eventually opens one listener (3.794667ms)\n[stdout] ✔ cached recovery survives transient provisioning outage without changing policy (0.369708ms)\n[stdout] ✔ overlapping refreshes share one credential request and never create duplicate listeners (3.272333ms)\n[stdout] ✔ terminal revocation closes cached listener and does not retry (0.81625ms)\n[stdout] ✔ closing during pending provisioning cannot activate a late credential (0.545208ms)\n[stdout] ✔ failed listener bind is cleaned up and retried without discarding cache (0.3155ms)\n[stdout] ✔ worker stop before a timer prevents refresh and closes the local listener (0.142542ms)\n[stdout] ✔ status-writer failure cannot break an otherwise valid listener (0.159375ms)\n[stdout] ✔ terminal denial stops the worker even when closing a listener fails (0.181458ms)\n[stdout] ✔ handoff cannot race asynchronous credential refresh or create/rotate a late listener while held (0.629583ms)\n[stdout] ✔ busy listener defers without destroying connections and resume restores credential refresh (0.28275ms)\n[stdout] ✔ exact device, HMAC proof and AI identity gate the loopback; listener is not public (77.546292ms)\n[stdout] ✔ read-only HMAC locator identifies only the exact paired device without invoking a tool (38.667084ms)\n[stdout] ✔ UTF-8 split inside Unicode JSON preserves a valid HMAC and real file result (123.600875ms)\n[stdout] ✔ lost acknowledgement and worker restart do not execute the same request twice (105.821458ms)\n[stdout] ✔ case-distinct signed request IDs retain distinct journals on case-insensitive Windows filesystems (121.868125ms)\n[stdout] ✔ an optional side-effect operationId is pinned to the authenticated request ID (77.778292ms)\n[stdout] ✔ a full agent-runtime restart preserves recovery replay refusal and the original file (96.193791ms)\n[stdout] ✔ owner Stop and Private mode deny AI operations; Full mode remains runtime policy (112.442ms)\n[stdout] ✔ a privacy transition during one in-flight request suppresses the result (90.200541ms)\n[stdout] ✔ reply timeout marks the outcome unknown and never replays an in-flight effect (72.726542ms)\n[stdout] ✔ recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route (6.431541ms)\n[stdout] ✔ initial cloud announce failure retries without ending the local recovery process (0.294959ms)\n[stdout] ✔ supervisor handoff waits for receive, disconnected effects, durable tombstone and socket drain (44.158625ms)\n[stdout] ✖ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (34.76775ms)\n[stdout] ✔ busy and unknown outcomes never close ingress, emit clean proof or exit; a busy gate resumes (51.256ms)\n[stdout] ✔ same-tree metadata renewal preserves the full host but a changed bundled tree at the same source updates it (17.513875ms)\n[stdout] ✔ stdio and live HTTP/SSE streams defer the supervisor before any host or protocol interruption (0.79525ms)\n[stdout] ✔ loss of the monitor is detected before retiring a working full host (0.657375ms)\n[stdout] ✔ actual OS child exits before a new selected supervisor is verified and launched (131.420166ms)\n[stdout] ✔ a signalled or failed child cannot authorize a replacement even after sending a handoff request (0.4175ms)\n[stdout] ✔ forged child nonce is ignored and ordinary stop never restarts a new supervisor (0.255ms)\n[stdout] ✖ selected supervisor is bound to durable account/device/HWM and an independently retained digest (6.142666ms)\n[stdout] ✖ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (124.881875ms)\n[stdout] ✔ actual supervisor IPC loss is latched before construction, during init, and while owned native process work drains (1880.454708ms)\n[stdout] ℹ tests 48\n[stdout] ℹ suites 0\n[stdout] ℹ pass 45\n[stdout] ℹ fail 3\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 2326.622834\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at agent/tests/supervisor-handoff.test.mjs:34:1\n[stdout] ✖ full supervisor handoff verifies first, drains host and ingress, persists clean proof, then requests exit (34.76775ms)\n[stdout]   Error: FLEET_LOCAL_STATE_INVALID\n[stdout]       at updateError (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/updates/prototype-manifest.mjs:6:56)\n[stdout]       at fail (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:9:25)\n[stdout]       at readPrivateJson (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:17:94)\n[stdout]       at async verifySupervisorHandoff (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/supervisor-handoff.mjs:156:15)\n[stdout]       at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:37:15)\n[stdout]       at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n[stdout]     code: 'FLEET_LOCAL_STATE_INVALID'\n[stdout]   }\n[stdout] \n[stdout] test at agent/tests/supervisor-handoff.test.mjs:81:1\n[stdout] ✖ selected supervisor is bound to durable account/device/HWM and an independently retained digest (6.142666ms)\n[stdout]   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n[stdout]   + actual - expected\n[stdout]   \n[stdout]     Comparison {\n[stdout]   +   code: 'FLEET_LOCAL_STATE_INVALID'\n[stdout]   -   code: 'RELEASE_RETAINED_DIGEST_MISMATCH'\n[stdout]     }\n[stdout]   \n[stdout]       at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:88:21)\n[stdout]       at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]       at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n[stdout]     generatedMessage: true,\n[stdout]     code: 'ERR_ASSERTION',\n[stdout]     actual: Error: FLEET_LOCAL_STATE_INVALID\n[stdout]         at updateError (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/updates/prototype-manifest.mjs:6:56)\n[stdout]         at fail (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:9:25)\n[stdout]         at readPrivateJson (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:17:94)\n[stdout]         at async selectSupervisorRelease (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/supervisor-handoff.mjs:68:14)\n[stdout]         at async waitForActual (node:assert:615:5)\n[stdout]         at async strict.rejects (node:assert:738:25)\n[stdout]         at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:88:21)\n[stdout]         at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]         at async Test.processPendingSubtests (node:internal/test_runner/test:969:7),\n[stdout]     expected: { code: 'RELEASE_RETAINED_DIGEST_MISMATCH' },\n[stdout]     operator: 'rejects',\n[stdout]     diff: 'simple'\n[stdout]   }\n[stdout] \n[stdout] test at agent/tests/supervisor-handoff.test.mjs:93:1\n[stdout] ✖ a pristine interrupted first initialization can retry its fresh signed package without resetting its watermark (124.881875ms)\n[stdout]   Error: FLEET_LOCAL_STATE_INVALID\n[stdout]       at updateError (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/updates/prototype-manifest.mjs:6:56)\n[stdout]       at fail (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:9:25)\n[stdout]       at readPrivateJson (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/bootstrap-config.mjs:17:94)\n[stdout]       at async selectSupervisorRelease (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/companion/supervisor-handoff.mjs:68:14)\n[stdout]       at async TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/tests/supervisor-handoff.test.mjs:106:35)\n[stdout]       at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]       at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n[stdout]     code: 'FLEET_LOCAL_STATE_INVALID'\n[stdout]   }",
+  "timedOut": false,
+  "sessionId": "c26ddd10-2356-4961-b04d-b5e1a654f109",
+  "startedAt": "2026-10-30T10:47:56.642Z",
+  "truncated": false,
+  "durationMs": 2418,
+  "executable": "node",
+  "nextOffset": 114,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 9785,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 9785
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110270",
+  "requestState": "completed"
+}

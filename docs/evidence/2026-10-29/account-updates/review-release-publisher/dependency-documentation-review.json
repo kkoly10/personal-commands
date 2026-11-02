@@ -1,0 +1,38 @@
+{
+  "skill": "read-docs",
+  "retrieval": "Firecrawl developer tool returned Unknown tool; official web and exact installed package documentation used as fallback.",
+  "version": "tar 7.5.22",
+  "nodeRequirement": ">=18 from exact installed tar package metadata",
+  "sources": [
+    {
+      "url": "https://www.npmjs.com/package/tar",
+      "title": "Official tar package API documentation and current package version"
+    },
+    {
+      "url": "https://github.com/isaacs/node-tar/security/advisories?state=published",
+      "title": "Official node-tar published security advisories"
+    },
+    {
+      "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-23hp-3jrh-7fpw",
+      "title": "Decompression/parse DoS advisory, fixed 7.5.19"
+    },
+    {
+      "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-r292-9mhp-454m",
+      "title": "Member-selection recursion advisory, fixed 7.5.21"
+    }
+  ],
+  "controls": "Use maintained parser without member selection; external bounded gunzip stream, strict parsing, per-entry/meta/count/actual expanded-byte limits, private exclusive regular-file writes, original/effective path validation, no links or unknown filesystem/PAX semantics.",
+  "lockSha256": "CC0BDD7030BD8B4E3EAA96DF1476E82B55FF5BCB01288E70E215FE4DF3AE0341",
+  "addedPackages": [
+    "tar",
+    "@isaacs/fs-minipass",
+    "chownr",
+    "minipass",
+    "minizlib",
+    "yallist"
+  ],
+  "existingPackagesChanged": [],
+  "existingPackagesRemoved": [],
+  "dependencyIsolation": "npm package-lock update and npm ci executed in an owned temporary directory; root moved that node_modules to this worktree after deleting only the old local junction. Donor dependency directory was unchanged.",
+  "auditNote": "The isolated npm audit reported one existing @hono/node-server moderate advisory through MCP; no unrelated dependency upgrade was made."
+}

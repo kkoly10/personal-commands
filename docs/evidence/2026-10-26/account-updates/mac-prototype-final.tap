@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: ordinary operation IDs cannot collide with inherited JavaScript properties
+ok 1 - ordinary operation IDs cannot collide with inherited JavaScript properties
+  ---
+  duration_ms: 180.302708
+  type: 'test'
+  ...
+# Subtest: readiness metadata is not misrepresented as measured connection continuity
+ok 2 - readiness metadata is not misrepresented as measured connection continuity
+  ---
+  duration_ms: 119.616042
+  type: 'test'
+  ...
+# Subtest: demo refuses an existing evidence path before claiming or executing a new run
+ok 3 - demo refuses an existing evidence path before claiming or executing a new run
+  ---
+  duration_ms: 71.494375
+  type: 'test'
+  ...
+# Subtest: stage during a running operation, then replace worker without losing the client socket
+ok 4 - stage during a running operation, then replace worker without losing the client socket
+  ---
+  duration_ms: 965.04875
+  type: 'test'
+  ...
+# Subtest: an existing process lease defers activation while connection remains usable
+ok 5 - an existing process lease defers activation while connection remains usable
+  ---
+  duration_ms: 341.961959
+  type: 'test'
+  ...
+# Subtest: an existing browser lease defers activation while connection remains usable
+ok 6 - an existing browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 322.299791
+  type: 'test'
+  ...
+# Subtest: an existing human-browser lease defers activation while connection remains usable
+ok 7 - an existing human-browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 344.445042
+  type: 'test'
+  ...
+# Subtest: an existing download lease defers activation while connection remains usable
+ok 8 - an existing download lease defers activation while connection remains usable
+  ---
+  duration_ms: 340.764833
+  type: 'test'
+  ...
+# Subtest: an existing document lease defers activation while connection remains usable
+ok 9 - an existing document lease defers activation while connection remains usable
+  ---
+  duration_ms: 317.440458
+  type: 'test'
+  ...
+# Subtest: an existing maintenance lease defers activation while connection remains usable
+ok 10 - an existing maintenance lease defers activation while connection remains usable
+  ---
+  duration_ms: 350.694375
+  type: 'test'
+  ...
+# Subtest: an existing effect-unconfirmed lease defers activation while connection remains usable
+ok 11 - an existing effect-unconfirmed lease defers activation while connection remains usable
+  ---
+  duration_ms: 338.9815
+  type: 'test'
+  ...
+# Subtest: a new operation arriving at the activation boundary queues once and runs on the new generation
+ok 12 - a new operation arriving at the activation boundary queues once and runs on the new generation
+  ---
+  duration_ms: 218.18075
+  type: 'test'
+  ...
+# Subtest: activity arriving during candidate preflight defeats the stale idle decision
+ok 13 - activity arriving during candidate preflight defeats the stale idle decision
+  ---
+  duration_ms: 558.570209
+  type: 'test'
+  ...
+# Subtest: candidate health failure after selection rolls back before any new command is dispatched
+ok 14 - candidate health failure after selection rolls back before any new command is dispatched
+  ---
+  duration_ms: 212.939292
+  type: 'test'
+  ...
+# Subtest: failed retirement cannot roll back a generation already released to new work
+ok 15 - failed retirement cannot roll back a generation already released to new work
+  ---
+  duration_ms: 209.158083
+  type: 'test'
+  ...
+# Subtest: download corrupt retains the running worker and executes nothing
+ok 16 - download corrupt retains the running worker and executes nothing
+  ---
+  duration_ms: 125.431334
+  type: 'test'
+  ...
+# Subtest: download oversize retains the running worker and executes nothing
+ok 17 - download oversize retains the running worker and executes nothing
+  ---
+  duration_ms: 119.720166
+  type: 'test'
+  ...
+# Subtest: download unavailable retains the running worker and executes nothing
+ok 18 - download unavailable retains the running worker and executes nothing
+  ---
+  duration_ms: 119.141833
+  type: 'test'
+  ...
+# Subtest: signature, account, device, architecture, expiration and compatibility are checked before staging
+ok 19 - signature, account, device, architecture, expiration and compatibility are checked before staging
+  ---
+  duration_ms: 107.281958
+  type: 'test'
+  ...
+# Subtest: origin redirects and excess unsigned manifest instructions are not accepted
+ok 20 - origin redirects and excess unsigned manifest instructions are not accepted
+  ---
+  duration_ms: 105.112208
+  type: 'test'
+  ...
+# Subtest: one signed release fans out to all three owned fixture devices; an offline device catches up
+ok 21 - one signed release fans out to all three owned fixture devices; an offline device catches up
+  ---
+  duration_ms: 610.908042
+  type: 'test'
+  ...
+# Subtest: signed downgrade and same-sequence equivocation do not replace the staged offer
+ok 22 - signed downgrade and same-sequence equivocation do not replace the staged offer
+  ---
+  duration_ms: 194.321792
+  type: 'test'
+  ...
+# Subtest: stop during activation cancels the switch without closing current access
+ok 23 - stop during activation cancels the switch without closing current access
+  ---
+  duration_ms: 209.984
+  type: 'test'
+  ...
+# Subtest: private during activation cancels the switch without closing current access
+ok 24 - private during activation cancels the switch without closing current access
+  ---
+  duration_ms: 229.438792
+  type: 'test'
+  ...
+# Subtest: missing browser-media readiness cannot be reported as a fully ready update
+ok 25 - missing browser-media readiness cannot be reported as a fully ready update
+  ---
+  duration_ms: 214.39725
+  type: 'test'
+  ...
+# Subtest: lost operation acknowledgement is retained as unknown and never re-executed on replay
+ok 26 - lost operation acknowledgement is retained as unknown and never re-executed on replay
+  ---
+  duration_ms: 4249.0575
+  type: 'test'
+  ...
+# Subtest: completed receipts survive coordinator restart without duplicate file effects
+ok 27 - completed receipts survive coordinator restart without duplicate file effects
+  ---
+  duration_ms: 246.587542
+  type: 'test'
+  ...
+# Subtest: one coordinator owns an isolated state directory; duplicate updater cannot activate
+ok 28 - one coordinator owns an isolated state directory; duplicate updater cannot activate
+  ---
+  duration_ms: 107.322625
+  type: 'test'
+  ...
+# Subtest: expired queued offer is rechecked at activation rather than treated as permanently trusted
+ok 29 - expired queued offer is rechecked at activation rather than treated as permanently trusted
+  ---
+  duration_ms: 362.451833
+  type: 'test'
+  ...
+# Subtest: journal failure before dispatch cannot perform the file operation or acknowledge success
+ok 30 - journal failure before dispatch cannot perform the file operation or acknowledge success
+  ---
+  duration_ms: 146.839209
+  type: 'test'
+  ...
+# Subtest: corrupted staged bytes are refused before executing the candidate
+ok 31 - corrupted staged bytes are refused before executing the candidate
+  ---
+  duration_ms: 137.474875
+  type: 'test'
+  ...
+# Subtest: an arbitrary directory cannot be used as an update target
+ok 32 - an arbitrary directory cannot be used as an update target
+  ---
+  duration_ms: 0.228625
+  type: 'test'
+  ...
+# Subtest: all prior prototype children have exited naturally
+ok 33 - all prior prototype children have exited naturally
+  ---
+  duration_ms: 0.051125
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: before-selection
+ok 34 - actual isolated coordinator crash: before-selection
+  ---
+  duration_ms: 347.0995
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: after-selection
+ok 35 - actual isolated coordinator crash: after-selection
+  ---
+  duration_ms: 348.776625
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: effect-receipt
+ok 36 - actual isolated coordinator crash: effect-receipt
+  ---
+  duration_ms: 241.796833
+  type: 'test'
+  ...
+# Subtest: a newer offer that fails download cannot accidentally activate a superseded older stage
+ok 37 - a newer offer that fails download cannot accidentally activate a superseded older stage
+  ---
+  duration_ms: 155.9975
+  type: 'test'
+  ...
+# Subtest: a corrupt coordinator journal fails closed and releases its isolated mutex
+ok 38 - a corrupt coordinator journal fails closed and releases its isolated mutex
+  ---
+  duration_ms: 194.128166
+  type: 'test'
+  ...
+# Subtest: receiving duplicate concurrent offers does not start competing active workers
+ok 39 - receiving duplicate concurrent offers does not start competing active workers
+  ---
+  duration_ms: 243.645625
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22880.155083

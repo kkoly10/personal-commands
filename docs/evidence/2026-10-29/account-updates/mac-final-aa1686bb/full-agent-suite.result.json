@@ -1,0 +1,24 @@
+{
+  "name": "full-agent-suite",
+  "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "startedAt": "2026-10-30T03:09:35.900Z",
+  "endedAt": "2026-10-30T03:14:09.364Z",
+  "exitCode": 1,
+  "signal": null,
+  "args": [
+    "scripts/run-tests.mjs"
+  ],
+  "summary": [],
+  "logs": [
+    {
+      "name": "full-agent-suite.stdout.log",
+      "bytes": 165424,
+      "sha256": "21969ed649e14c27230b1abbf58dce22cd94fc4dc0f871542cd61d205846d46d"
+    },
+    {
+      "name": "full-agent-suite.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

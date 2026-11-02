@@ -1,0 +1,38 @@
+{
+  "name": "cloud-import-prerequisite-check",
+  "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "startedAt": "2026-10-30T03:15:31.074Z",
+  "endedAt": "2026-10-30T03:15:31.550Z",
+  "exitCode": 0,
+  "signal": null,
+  "args": [
+    "--import",
+    "./tests/isolate-state-env.mjs",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/mesh-kvm-password-input.test.mjs"
+  ],
+  "summary": [
+    "# tests 2",
+    "# suites 0",
+    "# pass 2",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 435.436208"
+  ],
+  "logs": [
+    {
+      "name": "cloud-import-prerequisite-check.stdout.log",
+      "bytes": 617,
+      "sha256": "4397c1d1c88a9505da3e61cbf73504277d93151997df87dc47e116e9ddc016cc"
+    },
+    {
+      "name": "cloud-import-prerequisite-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

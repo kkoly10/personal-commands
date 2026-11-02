@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "personal-commands-release-trust-v1",
+  "serviceOrigin": "https://personal-commands-connection.vercel.app",
+  "channel": "owner-development",
+  "keys": {
+    "owner-fleet-20261030": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAF7MDUmP6TKUA2abrcdmvCK6W3cTIDavLL/2OVYl1ZII=\n-----END PUBLIC KEY-----\n"
+  },
+  "artifactOrigins": [
+    "https://personal-commands-connection.vercel.app"
+  ]
+}

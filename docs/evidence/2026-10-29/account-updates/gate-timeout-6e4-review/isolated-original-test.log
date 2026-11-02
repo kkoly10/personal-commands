@@ -1,0 +1,9 @@
+✔ demo gate-timeout records a bounded failure and cleans up (11094.6247ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11249.3867

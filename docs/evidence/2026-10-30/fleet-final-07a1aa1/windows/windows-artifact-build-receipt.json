@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "kind": "windows-shared-fleet-artifact-build-v1",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "sourceRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\source",
+  "buildRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows",
+  "nodeVersion": "v24.22.2",
+  "platform": "win32",
+  "arch": "x64",
+  "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\prepared\\pc-executable-build-J4SjEw",
+  "treeDigest": "8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e",
+  "archivePath": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\personal-commands-07a1aa112e82-win32-x64.tar.gz",
+  "archive": {
+    "bytes": 39398415,
+    "sha256": "32eece27fd07272899152f0d8b2eb492594777efcf33de8f7026c4a6366d0853",
+    "treeReadbackVerified": true
+  },
+  "installer": {
+    "schemaVersion": 1,
+    "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+    "payloadTreeDigest": "8f6a9a61ba6fceed425493a4c031b3c8d31eddfa49f8caf5aaf7849df45cde8e",
+    "installer": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\installer\\PersonalCommands-Setup-07a1aa112e82-x64.exe",
+    "bytes": 25586688,
+    "sha256": "8e86a99acb97520942d8c7d669c72b16b692820eb05d2e252c9008af7bc50d6a",
+    "publisherAuthenticated": false,
+    "distribution": "development",
+    "recipientRequiresDeveloperTools": false,
+    "windows10Qualified": false,
+    "productionPublished": false,
+    "signatures": null
+  },
+  "componentBaseline": {
+    "schemaVersion": 1,
+    "kind": "installed-protected-components-v1",
+    "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+    "files": [
+      {
+        "path": "bin/windows/ProcessHost.exe",
+        "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef",
+        "size": 9728
+      },
+      {
+        "path": "src/platform/windows-maintenance.ps1",
+        "sha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d",
+        "size": 15997
+      },
+      {
+        "path": "src/platform/windows-maintenance-broker.ps1",
+        "sha256": "f7ee48ec52b9a59b8efddbb82efdd77a2b9219ad3416a9ea4c5721d110b786e8",
+        "size": 18139
+      },
+      {
+        "path": "src/platform/windows-maintenance-readiness.ps1",
+        "sha256": "e8363985341157e2e3a73eda0dbe99383904f3c047196d330212db5fc4996027",
+        "size": 15255
+      },
+      {
+        "path": "src/platform/windows-portable-os.ps1",
+        "sha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97",
+        "size": 3877
+      },
+      {
+        "path": "src/platform/windows-signed-driver.ps1",
+        "sha256": "c3715306cb35bd8da38a88c4ad42b440016bc9518ef7e1c6ac0c2b0617e1dea2",
+        "size": 13118
+      },
+      {
+        "path": "src/platform/windows-driver-update.ps1",
+        "sha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d",
+        "size": 2259
+      },
+      {
+        "path": "src/platform/windows-upgrade-evidence.ps1",
+        "sha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c",
+        "size": 10951
+      },
+      {
+        "path": "src/platform/windows-admin-operations.ps1",
+        "sha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a",
+        "size": 21149
+      },
+      {
+        "path": "src/platform/windows-admin-ticket.ps1",
+        "sha256": "2f7866d8976833076beed0a550ea1ab6f2704f673f7d992b1ff792f98ab2262e",
+        "size": 11819
+      },
+      {
+        "path": "src/platform/windows-admin-exec.ps1",
+        "sha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c",
+        "size": 7922
+      }
+    ]
+  },
+  "protectedComponentsMatched": 11,
+  "sourceClean": true,
+  "lockedDependencies": true,
+  "executableProfileVerified": true,
+  "installerCompiledFromExactPreparedRoot": true,
+  "installerEmbeddedPayloadReadbackVerified": false,
+  "installed": false,
+  "published": false,
+  "localQualificationReceiptBound": false,
+  "commands": [
+    {
+      "executable": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+      "args": [
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\source\\agent\\scripts\\build-companion.mjs",
+        "--windows-service",
+        "--output",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\payload",
+        "--node",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+        "--node-license",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\LICENSE"
+      ],
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\source"
+    },
+    {
+      "executable": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-node-v24.22.2\\windows\\node-v24.22.2-win-x64\\node.exe",
+      "args": [
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\source\\cloud\\connection\\scripts\\build-windows-installer.mjs",
+        "--payload",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\prepared\\pc-executable-build-J4SjEw",
+        "--output",
+        "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\installer",
+        "--makensis",
+        "C:/Users/Komlan/PersonalCommands/qa/windows-installer-20261023/build-tools/nsis-3.13/makensis.exe"
+      ],
+      "cwd": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-07a1aa1-windows\\source"
+    }
+  ],
+  "limits": [
+    "Unsigned owner-development installer; publisherAuthenticated=false.",
+    "Compiled installer has not been run, staged or installed.",
+    "Embedded installer payload extraction/readback and native installation acceptance remain pending.",
+    "Full frozen-source local qualification is owned by separate root lanes."
+  ]
+}

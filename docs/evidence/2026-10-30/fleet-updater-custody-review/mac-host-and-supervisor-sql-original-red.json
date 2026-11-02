@@ -1,0 +1,554 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27331,
+  "args": [
+    "--test",
+    "agent/tests/installed-host.test.mjs",
+    "agent/tests/mcp-live-catalog.test.mjs",
+    "agent/tests/hosted-custody-failure.test.mjs",
+    "cloud/connection/tests/fleet-releases.test.mjs",
+    "cloud/connection/tests/fleet-releases-postgres.test.mjs",
+    "cloud/connection/tests/fleet-releases-http.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ failed Mac native-manager teardown retains OS custody and cannot emit a clean retirement receipt (42.297667ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "ℹ {\"contenderAcquired\":false,\"cleanReceipt\":false}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ installed host holds one real OS authority and preserves authenticated local clients across child updates (590.31325ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ hosted human identity stays human, AI cannot select privacy, revocation survives replacement (314.589958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ clean child retirement receipts permit exact retained restart; missing receipt fails before effects (439.620709ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan (2490.908583ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ pre-aborted host RPC cannot dispatch a filesystem effect (211.041167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ authenticated Mesh preserves separate tombstones and invokes hosted wrappers without fabricating cloud result ACKs (273.682209ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ a busy host close keeps the updater and transport alive until an ordinary process finishes (1092.719916ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ an orphaned supervisor permanently stops new claims and local ingress while existing child work drains (1306.273708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✔ an existing MCP session learns changed, added and removed native tools after a runtime catalog update (30.373708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "✔ HTTP publication requires existing owner authentication before any release persistence (198.999125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"DEVICE_SESSION_SUPERSEDED\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "✔ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (18.045083ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"RELEASE_REPORT_INVALID\",\"route\":\"/devices/:device/release-status\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "{\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release-status\"}",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "✔ HTTP report cannot select another account/device or expose private backend diagnostics (6.372375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "✔ HTTP owner status explicitly labels endpoint reports as observations (6.712709ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "✖ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (1173.415833ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "✔ cloud and endpoint agree on the signed immutable release wire format (10.001625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "✔ release service refuses tampering, unknown signer and noncanonical signed payloads (1.041292ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "✔ release signer configuration must match an independently pinned public key (2.142333ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "✔ future compatible device gets an exact-audience derivative of only the approved template (3.317459ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "✔ unconfigured signer does not broaden audience and unsupported components get explicit reasons (1.717041ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "✔ renewal advances sequence while preserving every approved source, artifact and audience field (3.429584ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "✔ expired offers never activate without a signer renewal and reports cannot fabricate an offline phase (2.309916ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "✔ publication verifies before storage and forbids caller-selected account metadata (1.081208ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "✔ release persistence is a fixed separate RPC and transport ambiguity is never retried (0.423125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 32,
+      "kind": "stdout",
+      "text": "✔ supervisor observations are an optional complete typed group, never a partially accepted identity (0.502667ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 33,
+      "kind": "stdout",
+      "text": "ℹ tests 25",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 34,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 35,
+      "kind": "stdout",
+      "text": "ℹ pass 24",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 36,
+      "kind": "stdout",
+      "text": "ℹ fail 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 37,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 38,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 39,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 40,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 6862.712417",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 41,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 42,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 43,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 44,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/fleet-releases-postgres.test.mjs:18:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 45,
+      "kind": "stdout",
+      "text": "✖ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (1173.415833ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 46,
+      "kind": "stdout",
+      "text": "  Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/psql -X -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-fleet-release-pg-SRKGDx/s -d postgres -U komlankouhikocrecyolympe -tA -q",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 47,
+      "kind": "stdout",
+      "text": "  ERROR:  unterminated quoted string at or near \"';",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 48,
+      "kind": "stdout",
+      "text": "  end;",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 49,
+      "kind": "stdout",
+      "text": "  \"",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 50,
+      "kind": "stdout",
+      "text": "  LINE 128:  raise exception 'RELEASE_ACTION_INVALID';",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 51,
+      "kind": "stdout",
+      "text": "                                                    ^",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 52,
+      "kind": "stdout",
+      "text": "  ",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 53,
+      "kind": "stdout",
+      "text": "      at genericNodeError (node:internal/errors:999:15)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 54,
+      "kind": "stdout",
+      "text": "      at wrappedFn (node:internal/errors:544:14)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 55,
+      "kind": "stdout",
+      "text": "      at checkExecSyncError (node:child_process:942:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 56,
+      "kind": "stdout",
+      "text": "      at execFileSync (node:child_process:978:15)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 57,
+      "kind": "stdout",
+      "text": "      at sql (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/tests/fleet-releases-postgres.test.mjs:29:23)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 58,
+      "kind": "stdout",
+      "text": "      at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/tests/fleet-releases-postgres.test.mjs:34:2)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 59,
+      "kind": "stdout",
+      "text": "      at async Test.run (node:internal/test_runner/test:1404:7)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 60,
+      "kind": "stdout",
+      "text": "      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 61,
+      "kind": "stdout",
+      "text": "    status: 3,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 62,
+      "kind": "stdout",
+      "text": "    signal: null,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 63,
+      "kind": "stdout",
+      "text": "    output: [ null, '', `ERROR:  unterminated quoted string at or near \"';\\nend;\\n\"\\nLINE 128:  raise exception 'RELEASE_ACTION_INVALID';\\n                                                  ^\\n` ],",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 64,
+      "kind": "stdout",
+      "text": "    pid: 27369,",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 65,
+      "kind": "stdout",
+      "text": "    stdout: '',",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 66,
+      "kind": "stdout",
+      "text": "    stderr: `ERROR:  unterminated quoted string at or near \"';\\nend;\\n\"\\nLINE 128:  raise exception 'RELEASE_ACTION_INVALID';\\n                                                  ^\\n`",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 67,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:29:03.658Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793356143654,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 68,
+  "rendered": "[stdout] ✔ failed Mac native-manager teardown retains OS custody and cannot emit a clean retirement receipt (42.297667ms)\n[stdout] ℹ {\"contenderAcquired\":false,\"cleanReceipt\":false}\n[stdout] ✔ installed host holds one real OS authority and preserves authenticated local clients across child updates (590.31325ms)\n[stdout] ✔ hosted human identity stays human, AI cannot select privacy, revocation survives replacement (314.589958ms)\n[stdout] ✔ clean child retirement receipts permit exact retained restart; missing receipt fails before effects (439.620709ms)\n[stdout] ✔ parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan (2490.908583ms)\n[stdout] ✔ pre-aborted host RPC cannot dispatch a filesystem effect (211.041167ms)\n[stdout] ✔ authenticated Mesh preserves separate tombstones and invokes hosted wrappers without fabricating cloud result ACKs (273.682209ms)\n[stdout] ✔ a busy host close keeps the updater and transport alive until an ordinary process finishes (1092.719916ms)\n[stdout] ✔ an orphaned supervisor permanently stops new claims and local ingress while existing child work drains (1306.273708ms)\n[stdout] ✔ an existing MCP session learns changed, added and removed native tools after a runtime catalog update (30.373708ms)\n[stdout] ✔ HTTP publication requires existing owner authentication before any release persistence (198.999125ms)\n[stdout] {\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"DEVICE_SESSION_SUPERSEDED\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_DEVICE_INPUT_INVALID\",\"route\":\"/devices/:device/release\"}\n[stdout] ✔ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (18.045083ms)\n[stdout] {\"event\":\"connection_error\",\"code\":\"RELEASE_REPORT_INVALID\",\"route\":\"/devices/:device/release-status\"}\n[stdout] {\"event\":\"connection_error\",\"code\":\"DEVICE_AUTHENTICATION_REQUIRED\",\"route\":\"/devices/:device/release-status\"}\n[stdout] ✔ HTTP report cannot select another account/device or expose private backend diagnostics (6.372375ms)\n[stdout] ✔ HTTP owner status explicitly labels endpoint reports as observations (6.712709ms)\n[stdout] ✖ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (1173.415833ms)\n[stdout] ✔ cloud and endpoint agree on the signed immutable release wire format (10.001625ms)\n[stdout] ✔ release service refuses tampering, unknown signer and noncanonical signed payloads (1.041292ms)\n[stdout] ✔ release signer configuration must match an independently pinned public key (2.142333ms)\n[stdout] ✔ future compatible device gets an exact-audience derivative of only the approved template (3.317459ms)\n[stdout] ✔ unconfigured signer does not broaden audience and unsupported components get explicit reasons (1.717041ms)\n[stdout] ✔ renewal advances sequence while preserving every approved source, artifact and audience field (3.429584ms)\n[stdout] ✔ expired offers never activate without a signer renewal and reports cannot fabricate an offline phase (2.309916ms)\n[stdout] ✔ publication verifies before storage and forbids caller-selected account metadata (1.081208ms)\n[stdout] ✔ release persistence is a fixed separate RPC and transport ambiguity is never retried (0.423125ms)\n[stdout] ✔ supervisor observations are an optional complete typed group, never a partially accepted identity (0.502667ms)\n[stdout] ℹ tests 25\n[stdout] ℹ suites 0\n[stdout] ℹ pass 24\n[stdout] ℹ fail 1\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 6862.712417\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at cloud/connection/tests/fleet-releases-postgres.test.mjs:18:1\n[stdout] ✖ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (1173.415833ms)\n[stdout]   Error: Command failed: /opt/homebrew/opt/postgresql@17/bin/psql -X -v ON_ERROR_STOP=1 -h /var/folders/dy/246rxr_s1gs_g_w1lwhxr0780000gn/T/pc-fleet-release-pg-SRKGDx/s -d postgres -U komlankouhikocrecyolympe -tA -q\n[stdout]   ERROR:  unterminated quoted string at or near \"';\n[stdout]   end;\n[stdout]   \"\n[stdout]   LINE 128:  raise exception 'RELEASE_ACTION_INVALID';\n[stdout]                                                     ^\n[stdout]   \n[stdout]       at genericNodeError (node:internal/errors:999:15)\n[stdout]       at wrappedFn (node:internal/errors:544:14)\n[stdout]       at checkExecSyncError (node:child_process:942:11)\n[stdout]       at execFileSync (node:child_process:978:15)\n[stdout]       at sql (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/tests/fleet-releases-postgres.test.mjs:29:23)\n[stdout]       at TestContext.<anonymous> (file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/tests/fleet-releases-postgres.test.mjs:34:2)\n[stdout]       at async Test.run (node:internal/test_runner/test:1404:7)\n[stdout]       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n[stdout]     status: 3,\n[stdout]     signal: null,\n[stdout]     output: [ null, '', `ERROR:  unterminated quoted string at or near \"';\\nend;\\n\"\\nLINE 128:  raise exception 'RELEASE_ACTION_INVALID';\\n                                                  ^\\n` ],\n[stdout]     pid: 27369,\n[stdout]     stdout: '',\n[stdout]     stderr: `ERROR:  unterminated quoted string at or near \"';\\nend;\\n\"\\nLINE 128:  raise exception 'RELEASE_ACTION_INVALID';\\n                                                  ^\\n`\n[stdout]   }",
+  "timedOut": false,
+  "sessionId": "2434d806-099c-4db9-b0f2-6ced48d4dc0c",
+  "startedAt": "2026-10-30T10:28:56.713Z",
+  "truncated": false,
+  "durationMs": 6964,
+  "executable": "node",
+  "nextOffset": 68,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 5437,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 5437
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110230",
+  "requestState": "completed"
+}

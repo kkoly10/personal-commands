@@ -1,0 +1,42 @@
+{
+  "baseCheckpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+  "candidateCheckpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "shippingPaths": [
+    "agent",
+    "brand",
+    "cloud/connection"
+  ],
+  "excluded": [
+    "agent/tests/",
+    "cloud/connection/tests/"
+  ],
+  "shippingFileCount": 682,
+  "baseShippingInventorySha256": "d70bdf0342281b94618f970a2654fd05e4652662cd41fdc934f2bf2f8bd0088e",
+  "candidateShippingInventorySha256": "d70bdf0342281b94618f970a2654fd05e4652662cd41fdc934f2bf2f8bd0088e",
+  "shippingCodeIdentical": true,
+  "changedShippingPaths": [],
+  "changedAgentTests": [
+    "agent/tests/mesh-recovery-health.test.mjs",
+    "agent/tests/windows-process-creation-job.test.mjs"
+  ],
+  "qualificationCarryForward": {
+    "kind": "same production code; original runs retain their original source identity",
+    "full": {
+      "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+      "pass": 1400,
+      "fail": 0,
+      "skip": 219,
+      "rawPath": "docs/evidence/2026-10-29/account-updates/mac-final-aa1686bb/full-agent-suite-qualified.stdout.log",
+      "rawSha256": "57affc59982548231826bb54480bd8c9a9b80f307d204f6dc388a88080abb56a"
+    },
+    "updaterBridgeFocus": {
+      "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+      "pass": 160,
+      "fail": 0,
+      "skip": 0,
+      "rawPath": "docs/evidence/2026-10-29/account-updates/mac-final-aa1686bb/updater-bridge-focus.stdout.log",
+      "rawSha256": "d5dcd7cb27dc5a1a4d45b63ab7606098f773502cb114c7671d57b8e0c83d7e2c"
+    },
+    "candidateFullSuiteRepeated": false
+  }
+}

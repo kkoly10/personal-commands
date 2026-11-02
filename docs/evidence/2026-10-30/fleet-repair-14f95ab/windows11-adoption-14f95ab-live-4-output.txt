@@ -1,0 +1,10 @@
+{
+    "localVerified":  true,
+    "deviceId":  "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+    "sourceCommit":  "14f95ab880e44c37c0513ad767d16d2220e2d550",
+    "fullControlReadback":  "full",
+    "releaseDigest":  "652dc2fd0867431508ec3f4e371736ede378512d9263217be852f95085b021f2",
+    "evidenceDirectory":  "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\windows11-adoption-14f95ab-933948c33eda4179afa79ac27f018657",
+    "cloudVerification":  "pending",
+    "legacyIdleObservationOnly":  true
+}

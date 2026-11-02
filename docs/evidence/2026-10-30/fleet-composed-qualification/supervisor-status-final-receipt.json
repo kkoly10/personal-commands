@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "sourceFrozen": true,
+  "baseCommit": "b7c9997e1e220627027f98a3e299579b2754442f",
+  "nodeVersion": "v24.15.0",
+  "scope": "Windows verified supervisor-to-stable-monitor status projection; legacy native PID/path/start checks unchanged",
+  "files": [
+    {
+      "path": "agent/src/companion/supervisor-status.mjs",
+      "bytes": 7776,
+      "sha256": "37e9f9f739da3ff84b899f9eae9c644914be4fe8b5a34edf166291eb6cc4542d"
+    },
+    {
+      "path": "agent/src/companion/supervisor-bootstrap.mjs",
+      "bytes": 4540,
+      "sha256": "5b25b3b341444e6c0c3245d876ba59e63bdac5e5e045b4cfc37f4b3558367337"
+    },
+    {
+      "path": "agent/src/companion/updating-connection.mjs",
+      "bytes": 16305,
+      "sha256": "e7743bba035ef386143f42b64b4339d0d4faf7d007863e6ddee805b793f106b8"
+    },
+    {
+      "path": "agent/src/devices/worker.mjs",
+      "bytes": 11748,
+      "sha256": "f20b7279ec3458b5ac65a938c34760dba3d6d09b98a885f82f34b391353052dc"
+    },
+    {
+      "path": "agent/tests/supervisor-status.test.mjs",
+      "bytes": 7575,
+      "sha256": "4c9a0d13233a29c1e62c039d6cec44f7dcdeb50747be7a09f7b9edc6f6536d35"
+    },
+    {
+      "path": "agent/tests/windows-supervisor-status.test.mjs",
+      "bytes": 11738,
+      "sha256": "590fcbbaa7f87e4915813d1349502fb3649885fc7341eb93fcfec7c47cc11800"
+    }
+  ],
+  "rawEvidence": [
+    {
+      "path": "windows-supervisor-status-final-focus.tap",
+      "bytes": 12334,
+      "sha256": "35250601690a183936d485d39521ccc63e607a379fff57b2e94738be38317a29"
+    },
+    {
+      "path": "windows-supervisor-projection-native-first.tap",
+      "bytes": 1026,
+      "sha256": "a2c2e348c88fc625b3ee209bde52408af279e02f4391470745f84650bc2f36f4"
+    },
+    {
+      "path": "windows-supervisor-status-unit-first.tap",
+      "bytes": 1899,
+      "sha256": "cad9c35fca7e1a92ebcce428c93b434a332c448f997c6d11f9c355ebcf8f60a7"
+    }
+  ],
+  "focused": {
+    "tests": 44,
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actualWindows": {
+    "firstReadiness": "connected",
+    "monitorPid": 17284,
+    "supervisorA": 16784,
+    "supervisorB": 8408,
+    "oldTaskPathRemainsIdentityAnchor": true,
+    "forgedAndStaleMessagesRejected": true,
+    "watchdogSeconds": 15,
+    "healthyBeyondDeadline": true,
+    "terminal77ReachedOuterSupervisor": true,
+    "terminal78PreservedByActualOsMonitor": true
+  },
+  "independentReview": {
+    "findingsClosed": [
+      "spawn error before PID binding",
+      "terminal 77/78 precedence over pending handoff",
+      "transient sharing write retry"
+    ],
+    "remainingBlockers": 0
+  },
+  "installedDevicesChanged": false,
+  "protectedAdministratorComponentsChanged": false,
+  "nativeIdentityChecksWeakened": false
+}

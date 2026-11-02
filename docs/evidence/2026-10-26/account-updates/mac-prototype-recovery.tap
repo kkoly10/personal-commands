@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: stage during a running operation, then replace worker without losing the client socket
+ok 1 - stage during a running operation, then replace worker without losing the client socket
+  ---
+  duration_ms: 933.19225
+  type: 'test'
+  ...
+# Subtest: an existing process lease defers activation while connection remains usable
+ok 2 - an existing process lease defers activation while connection remains usable
+  ---
+  duration_ms: 327.79375
+  type: 'test'
+  ...
+# Subtest: an existing browser lease defers activation while connection remains usable
+ok 3 - an existing browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 393.45375
+  type: 'test'
+  ...
+# Subtest: an existing human-browser lease defers activation while connection remains usable
+ok 4 - an existing human-browser lease defers activation while connection remains usable
+  ---
+  duration_ms: 336.868375
+  type: 'test'
+  ...
+# Subtest: an existing download lease defers activation while connection remains usable
+ok 5 - an existing download lease defers activation while connection remains usable
+  ---
+  duration_ms: 338.063583
+  type: 'test'
+  ...
+# Subtest: an existing document lease defers activation while connection remains usable
+ok 6 - an existing document lease defers activation while connection remains usable
+  ---
+  duration_ms: 365.165167
+  type: 'test'
+  ...
+# Subtest: an existing maintenance lease defers activation while connection remains usable
+ok 7 - an existing maintenance lease defers activation while connection remains usable
+  ---
+  duration_ms: 333.102791
+  type: 'test'
+  ...
+# Subtest: an existing effect-unconfirmed lease defers activation while connection remains usable
+ok 8 - an existing effect-unconfirmed lease defers activation while connection remains usable
+  ---
+  duration_ms: 410.395209
+  type: 'test'
+  ...
+# Subtest: a new operation arriving at the activation boundary queues once and runs on the new generation
+ok 9 - a new operation arriving at the activation boundary queues once and runs on the new generation
+  ---
+  duration_ms: 295.553667
+  type: 'test'
+  ...
+# Subtest: activity arriving during candidate preflight defeats the stale idle decision
+ok 10 - activity arriving during candidate preflight defeats the stale idle decision
+  ---
+  duration_ms: 542.842667
+  type: 'test'
+  ...
+# Subtest: candidate health failure after selection rolls back before any new command is dispatched
+ok 11 - candidate health failure after selection rolls back before any new command is dispatched
+  ---
+  duration_ms: 226.293167
+  type: 'test'
+  ...
+# Subtest: failed retirement cannot roll back a generation already released to new work
+ok 12 - failed retirement cannot roll back a generation already released to new work
+  ---
+  duration_ms: 223.185375
+  type: 'test'
+  ...
+# Subtest: download corrupt retains the running worker and executes nothing
+ok 13 - download corrupt retains the running worker and executes nothing
+  ---
+  duration_ms: 123.072958
+  type: 'test'
+  ...
+# Subtest: download oversize retains the running worker and executes nothing
+ok 14 - download oversize retains the running worker and executes nothing
+  ---
+  duration_ms: 131.630375
+  type: 'test'
+  ...
+# Subtest: download unavailable retains the running worker and executes nothing
+ok 15 - download unavailable retains the running worker and executes nothing
+  ---
+  duration_ms: 130.271833
+  type: 'test'
+  ...
+# Subtest: signature, account, device, architecture, expiration and compatibility are checked before staging
+ok 16 - signature, account, device, architecture, expiration and compatibility are checked before staging
+  ---
+  duration_ms: 119.715
+  type: 'test'
+  ...
+# Subtest: origin redirects and excess unsigned manifest instructions are not accepted
+ok 17 - origin redirects and excess unsigned manifest instructions are not accepted
+  ---
+  duration_ms: 123.360083
+  type: 'test'
+  ...
+# Subtest: one signed release fans out to all three owned fixture devices; an offline device catches up
+ok 18 - one signed release fans out to all three owned fixture devices; an offline device catches up
+  ---
+  duration_ms: 689.862917
+  type: 'test'
+  ...
+# Subtest: signed downgrade and same-sequence equivocation do not replace the staged offer
+ok 19 - signed downgrade and same-sequence equivocation do not replace the staged offer
+  ---
+  duration_ms: 266.408583
+  type: 'test'
+  ...
+# Subtest: stop during activation cancels the switch without closing current access
+ok 20 - stop during activation cancels the switch without closing current access
+  ---
+  duration_ms: 257.970208
+  type: 'test'
+  ...
+# Subtest: private during activation cancels the switch without closing current access
+ok 21 - private during activation cancels the switch without closing current access
+  ---
+  duration_ms: 224.902334
+  type: 'test'
+  ...
+# Subtest: missing browser-media readiness cannot be reported as a fully ready update
+ok 22 - missing browser-media readiness cannot be reported as a fully ready update
+  ---
+  duration_ms: 236.585584
+  type: 'test'
+  ...
+# Subtest: lost operation acknowledgement is retained as unknown and never re-executed on replay
+ok 23 - lost operation acknowledgement is retained as unknown and never re-executed on replay
+  ---
+  duration_ms: 4300.939875
+  type: 'test'
+  ...
+# Subtest: completed receipts survive coordinator restart without duplicate file effects
+ok 24 - completed receipts survive coordinator restart without duplicate file effects
+  ---
+  duration_ms: 274.153791
+  type: 'test'
+  ...
+# Subtest: one coordinator owns an isolated state directory; duplicate updater cannot activate
+ok 25 - one coordinator owns an isolated state directory; duplicate updater cannot activate
+  ---
+  duration_ms: 136.058208
+  type: 'test'
+  ...
+# Subtest: expired queued offer is rechecked at activation rather than treated as permanently trusted
+ok 26 - expired queued offer is rechecked at activation rather than treated as permanently trusted
+  ---
+  duration_ms: 394.150833
+  type: 'test'
+  ...
+# Subtest: journal failure before dispatch cannot perform the file operation or acknowledge success
+ok 27 - journal failure before dispatch cannot perform the file operation or acknowledge success
+  ---
+  duration_ms: 168.874666
+  type: 'test'
+  ...
+# Subtest: corrupted staged bytes are refused before executing the candidate
+ok 28 - corrupted staged bytes are refused before executing the candidate
+  ---
+  duration_ms: 138.5025
+  type: 'test'
+  ...
+# Subtest: an arbitrary directory cannot be used as an update target
+ok 29 - an arbitrary directory cannot be used as an update target
+  ---
+  duration_ms: 0.225917
+  type: 'test'
+  ...
+# Subtest: all prior prototype children have exited naturally
+ok 30 - all prior prototype children have exited naturally
+  ---
+  duration_ms: 0.047709
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: before-selection
+ok 31 - actual isolated coordinator crash: before-selection
+  ---
+  duration_ms: 409.172458
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: after-selection
+ok 32 - actual isolated coordinator crash: after-selection
+  ---
+  duration_ms: 363.105125
+  type: 'test'
+  ...
+# Subtest: actual isolated coordinator crash: effect-receipt
+ok 33 - actual isolated coordinator crash: effect-receipt
+  ---
+  duration_ms: 257.541667
+  type: 'test'
+  ...
+# Subtest: a newer offer that fails download cannot accidentally activate a superseded older stage
+ok 34 - a newer offer that fails download cannot accidentally activate a superseded older stage
+  ---
+  duration_ms: 155.833583
+  type: 'test'
+  ...
+# Subtest: a corrupt coordinator journal fails closed and releases its isolated mutex
+ok 35 - a corrupt coordinator journal fails closed and releases its isolated mutex
+  ---
+  duration_ms: 201.572041
+  type: 'test'
+  ...
+# Subtest: receiving duplicate concurrent offers does not start competing active workers
+ok 36 - receiving duplicate concurrent offers does not start competing active workers
+  ---
+  duration_ms: 265.900959
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20242.258667

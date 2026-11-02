@@ -1,0 +1,3 @@
+{"probe":"lost-parent-authority","authorityCode":"DEVICE_AUTHORITY_UNAVAILABLE","effectPublished":true,"activationDecision":"activated","sourceCommit":"2222222222222222222222222222222222222222"}
+{"probe":"routine-selection-commit-failure","beforeCommit":{"effectPublished":true,"activationFenceHeld":true,"selectedSource":"1111111111111111111111111111111111111111","actualSource":"2222222222222222222222222222222222222222"},"errorCode":"ENOSPC","stateFault":true,"effectContents":"owned deterministic routine bytes"}
+{"sourceBefore":"49de5ee3c7cf582f954cafc80f5ba0146d5f3e4359768aadb4d9c629cf34ca35","sourceAfter":"49de5ee3c7cf582f954cafc80f5ba0146d5f3e4359768aadb4d9c629cf34ca35"}

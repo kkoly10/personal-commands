@@ -1,0 +1,35 @@
+test at tests\windows-process-creation-job.test.mjs:39:1
+✖ host termination immediately after CreateProcess leaves no suspended child outside its job (242.7057ms)
+  Error: Command failed: C:\WINDOWS\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /platform:x64 /reference:System.dll /reference:System.Core.dll /reference:System.Web.Extensions.dll /out:C:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.exe C:\Users\Komlan\AppData\Local\Temp\pc-create-job-evVLjb\HeldHost.cs
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:509:28)
+      at maybeClose (node:internal/child_process:1124:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:306:5) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: 'C:\\WINDOWS\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /nologo /target:exe /platform:x64 /reference:System.dll /reference:System.Core.dll /reference:System.Web.Extensions.dll /out:C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.exe C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs',
+    stdout: "c:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(63,54): error CS1026: ) expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(67,14): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(67,14): error CS1525: Invalid expression term ','\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,45): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,45): error CS1525: Invalid expression term ','\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,46): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,57): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,57): error CS1525: Invalid expression term ','\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,58): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,76): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,76): error CS1525: Invalid expression term ','\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,77): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,77): error CS1525: Invalid expression term 'ref'\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,81): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,88): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,88): error CS1525: Invalid expression term ','\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,89): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,89): error CS1525: Invalid expression term 'out'\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,93): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,98): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,98): error CS1525: Invalid expression term ')'\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,99): error CS1002: ; expected\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,99): error CS1525: Invalid expression term ')'\r\nc:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-create-job-evVLjb\\HeldHost.cs(69,100): error CS1002: ; expected\r\n",
+    stderr: ''
+  }
+
+
+test at tests\mesh-recovery-health.test.mjs:27:1
+✖ invalid JSON, oversized file and symlink do not expose private content (14.9182ms)
+  Error: EPERM: operation not permitted, symlink 'C:\Users\Komlan\AppData\Local\Temp\pc-mesh-health-U1ao6l\outside.txt' -> 'C:\Users\Komlan\AppData\Local\Temp\pc-mesh-health-U1ao6l\mesh-recovery-status.json'
+      at async Object.symlink (node:internal/fs/promises:1002:10)
+      at async file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/mesh-recovery-health.test.mjs:31:102
+      at async fixture (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-pr49-review/agent/tests/mesh-recovery-health.test.mjs:10:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'symlink',
+    path: 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-mesh-health-U1ao6l\\outside.txt',
+    dest: 'C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-mesh-health-U1ao6l\\mesh-recovery-status.json'
+  }
+
+

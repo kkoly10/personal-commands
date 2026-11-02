@@ -1,0 +1,155 @@
+TAP version 13
+# Subtest: startup outage retries after announcement and eventually opens one listener
+ok 1 - startup outage retries after announcement and eventually opens one listener
+  ---
+  duration_ms: 3.5939
+  type: 'test'
+  ...
+# Subtest: cached recovery survives transient provisioning outage without changing policy
+ok 2 - cached recovery survives transient provisioning outage without changing policy
+  ---
+  duration_ms: 0.7392
+  type: 'test'
+  ...
+# Subtest: overlapping refreshes share one credential request and never create duplicate listeners
+ok 3 - overlapping refreshes share one credential request and never create duplicate listeners
+  ---
+  duration_ms: 9.0726
+  type: 'test'
+  ...
+# Subtest: terminal revocation closes cached listener and does not retry
+ok 4 - terminal revocation closes cached listener and does not retry
+  ---
+  duration_ms: 2.2359
+  type: 'test'
+  ...
+# Subtest: closing during pending provisioning cannot activate a late credential
+ok 5 - closing during pending provisioning cannot activate a late credential
+  ---
+  duration_ms: 1.713
+  type: 'test'
+  ...
+# Subtest: failed listener bind is cleaned up and retried without discarding cache
+ok 6 - failed listener bind is cleaned up and retried without discarding cache
+  ---
+  duration_ms: 1.3746
+  type: 'test'
+  ...
+# Subtest: worker stop before a timer prevents refresh and closes the local listener
+ok 7 - worker stop before a timer prevents refresh and closes the local listener
+  ---
+  duration_ms: 0.3742
+  type: 'test'
+  ...
+# Subtest: status-writer failure cannot break an otherwise valid listener
+ok 8 - status-writer failure cannot break an otherwise valid listener
+  ---
+  duration_ms: 0.5388
+  type: 'test'
+  ...
+# Subtest: terminal denial stops the worker even when closing a listener fails
+ok 9 - terminal denial stops the worker even when closing a listener fails
+  ---
+  duration_ms: 0.6236
+  type: 'test'
+  ...
+# Subtest: handoff cannot race asynchronous credential refresh or create/rotate a late listener while held
+ok 10 - handoff cannot race asynchronous credential refresh or create/rotate a late listener while held
+  ---
+  duration_ms: 1.1358
+  type: 'test'
+  ...
+# Subtest: busy listener defers without destroying connections and resume restores credential refresh
+ok 11 - busy listener defers without destroying connections and resume restores credential refresh
+  ---
+  duration_ms: 0.4473
+  type: 'test'
+  ...
+# Subtest: exact device, HMAC proof and AI identity gate the loopback; listener is not public
+ok 12 - exact device, HMAC proof and AI identity gate the loopback; listener is not public
+  ---
+  duration_ms: 166.5291
+  type: 'test'
+  ...
+# Subtest: read-only HMAC locator identifies only the exact paired device without invoking a tool
+ok 13 - read-only HMAC locator identifies only the exact paired device without invoking a tool
+  ---
+  duration_ms: 56.5552
+  type: 'test'
+  ...
+# Subtest: UTF-8 split inside Unicode JSON preserves a valid HMAC and real file result
+ok 14 - UTF-8 split inside Unicode JSON preserves a valid HMAC and real file result
+  ---
+  duration_ms: 187.7135
+  type: 'test'
+  ...
+# Subtest: lost acknowledgement and worker restart do not execute the same request twice
+ok 15 - lost acknowledgement and worker restart do not execute the same request twice
+  ---
+  duration_ms: 152.6309
+  type: 'test'
+  ...
+# Subtest: case-distinct signed request IDs retain distinct journals on case-insensitive Windows filesystems
+ok 16 - case-distinct signed request IDs retain distinct journals on case-insensitive Windows filesystems
+  ---
+  duration_ms: 228.6734
+  type: 'test'
+  ...
+# Subtest: an optional side-effect operationId is pinned to the authenticated request ID
+ok 17 - an optional side-effect operationId is pinned to the authenticated request ID
+  ---
+  duration_ms: 148.1193
+  type: 'test'
+  ...
+# Subtest: a full agent-runtime restart preserves recovery replay refusal and the original file
+ok 18 - a full agent-runtime restart preserves recovery replay refusal and the original file
+  ---
+  duration_ms: 191.2019
+  type: 'test'
+  ...
+# Subtest: owner Stop and Private mode deny AI operations; Full mode remains runtime policy
+ok 19 - owner Stop and Private mode deny AI operations; Full mode remains runtime policy
+  ---
+  duration_ms: 253.1454
+  type: 'test'
+  ...
+# Subtest: a privacy transition during one in-flight request suppresses the result
+ok 20 - a privacy transition during one in-flight request suppresses the result
+  ---
+  duration_ms: 138.6239
+  type: 'test'
+  ...
+# Subtest: reply timeout marks the outcome unknown and never replays an in-flight effect
+ok 21 - reply timeout marks the outcome unknown and never replays an in-flight effect
+  ---
+  duration_ms: 179.0055
+  type: 'test'
+  ...
+# {"completionOracleProof":{"fileEffectObserved":true,"meshOperations":1,"receiptStillUnknown":true,"dispatches":1,"effects":1}}
+# Subtest: recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route
+ok 22 - recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route
+  ---
+  duration_ms: 15.3737
+  type: 'test'
+  ...
+# Subtest: initial cloud announce failure retries without ending the local recovery process
+ok 23 - initial cloud announce failure retries without ending the local recovery process
+  ---
+  duration_ms: 0.716
+  type: 'test'
+  ...
+# Subtest: supervisor handoff waits for receive, disconnected effects, durable tombstone and socket drain
+ok 24 - supervisor handoff waits for receive, disconnected effects, durable tombstone and socket drain
+  ---
+  duration_ms: 49.0523
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2227.5016

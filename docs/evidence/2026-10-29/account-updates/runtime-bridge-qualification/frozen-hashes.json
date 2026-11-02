@@ -1,0 +1,62 @@
+[
+  {
+    "path": "agent/src/devices/runtime-bridge.mjs",
+    "sha256": "31c247ee2c154ebf5e0076dafd226880e95625ce3e6cb6b29d2aa6abc869a411"
+  },
+  {
+    "path": "agent/src/devices/runtime-child.mjs",
+    "sha256": "a19aaa4add2a7b200d13803ef8f29b0c1d992c77c008ca2b5ac243c0c5db5097"
+  },
+  {
+    "path": "agent/src/devices/worker.mjs",
+    "sha256": "da56e9f6d05e60ab4457eb905ea131285b10fe33d0149e6246eb1d6580a0f093"
+  },
+  {
+    "path": "agent/src/devices/windows-cloud-runtime.mjs",
+    "sha256": "be4937254c5cf726c5a738ef114b4c0aed06125df63946bb83fbdd7eca32010b"
+  },
+  {
+    "path": "agent/src/runtime.mjs",
+    "sha256": "38d7e304f684bf78df388a0cbd600f1b405b465428697ebaf47250393f81d690"
+  },
+  {
+    "path": "agent/src/workflows/routine-store.mjs",
+    "sha256": "6fdc280771b78ab546f1284adde23b04e586058b601ca9474f2c79dc412d0372"
+  },
+  {
+    "path": "agent/src/tasks/task-journal.mjs",
+    "sha256": "4a49d5de311a31ef4aa2eca758b41681f70db764966c37464fa9b09d8085a425"
+  },
+  {
+    "path": "agent/src/updates/runtime-readiness.mjs",
+    "sha256": "5b0b068907d0746971c5963329694be5e8786abb9a1201668d5916cbc8dda943"
+  },
+  {
+    "path": "agent/tests/runtime-bridge.test.mjs",
+    "sha256": "f37843256bd437301eac13d43eb51d365716dcd488d54902edd12ba9d8b35f30"
+  },
+  {
+    "path": "agent/tests/runtime-bridge-journal.test.mjs",
+    "sha256": "ff3ead2b61e08b533759f4ea13b774fe7b8affabadfbc45b44540767f218255e"
+  },
+  {
+    "path": "agent/tests/runtime-readiness-history.test.mjs",
+    "sha256": "8a9d43a26c887e448ef1015d8e050e84d8cbaff0bd99259b216d47a032f55fbe"
+  },
+  {
+    "path": "agent/tests/runtime-update-readiness.test.mjs",
+    "sha256": "4a8ebf05cdc15eec7ecc4579c6c1e807db91e48630211ccbfe9885744b772337"
+  },
+  {
+    "path": "agent/tests/runtime-download-observer-probe.mjs",
+    "sha256": "361a7a2db8f21d17f551ec50f45754bf4c4fa1eab0024c0dc847a432dee35e8c"
+  },
+  {
+    "path": "agent/native/windows/ProcessHost.cs",
+    "sha256": "ca21c092397a4d4c6100ac692698c3f79630b7481d47a9df659b7f3486fd2f7c"
+  },
+  {
+    "path": "agent/bin/windows/ProcessHost.exe",
+    "sha256": "512b53b308e0e46e11de4d24ebc6c2dca52997f90a68e7b7493a37f1a6db50b0"
+  }
+]

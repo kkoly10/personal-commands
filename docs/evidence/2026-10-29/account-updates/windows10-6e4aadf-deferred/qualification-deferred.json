@@ -1,0 +1,345 @@
+{
+  "status": "DEFERRED_EXTERNAL_OWNER_WORK",
+  "targetCommit": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "expectedTree": "49104ca6fddb8d0f7ef3a50251ff00a5f3a9456a",
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "qualification": {
+    "sourceCheckoutComplete": false,
+    "dependencyInstallationExecuted": false,
+    "nativeBuildExecuted": false,
+    "nativePreflightExecuted": false,
+    "nativeFixturesExecuted": false,
+    "fullSuiteExecuted": false,
+    "testCounts": null,
+    "skipCounts": null,
+    "reason": "Concurrent separately owned Windows22H2 upgrade and HOME workspace resource admission hold; qualification stopped by parent instruction. This is not a source-test pass or failure."
+  },
+  "freshHealth": {
+    "timestamp": "2026-10-30T04:42:41.382Z",
+    "ok": true,
+    "mode": "full",
+    "processId": 12372,
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-29T01:44:36.720Z",
+      "composition": "source-overlay-with-rebuilt-native",
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 19,
+      "sourceFileCount": 310,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "transportStatus": {
+      "state": "connected",
+      "failures": 0,
+      "processId": 12372,
+      "telemetry": {
+        "failedWrites": 0
+      },
+      "updatedAt": "2026-10-30T04:42:41.349Z",
+      "ageSeconds": 0,
+      "activeCommands": 0,
+      "matchesCurrentProcess": true
+    }
+  },
+  "freshSystemInfo": {
+    "arch": "x64",
+    "cpus": 12,
+    "home": "C:\\Users\\Komlan",
+    "name": "Komlan Computer Agent — Personal",
+    "node": "v24.22.1",
+    "version": "0.4.0",
+    "hostname": "DESKTOP-MROET3A",
+    "platform": "win32",
+    "uptimeSeconds": 87129,
+    "freeMemoryBytes": 10225242112,
+    "totalMemoryBytes": 17098162176,
+    "requestId": "97883863-0f08-40bc-b4c0-47daf9f4218d",
+    "requestState": "completed"
+  },
+  "osVersionEvidence": {
+    "lastObservedKernelRelease": "10.0.18363",
+    "lastObservedAt": "2026-10-30T03:51:22.331Z",
+    "lastObservedProbe": "Read-only Node os.release() before source preparation",
+    "freshKernelBuildProbed": false,
+    "reason": "Native system.info does not expose the kernel build. No process-based probe was started around the concurrent HOME workspace hold; no assumption is made about upgrade completion."
+  },
+  "concurrentOwnerWork": {
+    "lastObservedManagedSession": {
+      "sessionId": "8e14f75f-39ba-4b5e-80bf-bdd278d90a2c",
+      "pid": 11476,
+      "cwd": "C:\\Users\\Komlan",
+      "startedAt": "2026-10-30T04:31:54.559Z",
+      "rootExitedAtThatObservation": false
+    },
+    "observedOtherAuditAction": {
+      "tool": "app.install_file",
+      "operationId": "win10-22h2-mct-ui-launch-20261030",
+      "ok": true,
+      "invokedByThisTask": false,
+      "privateArgumentsRecorded": false
+    },
+    "latestManagedSessionObservation": {
+      "activeCount": 0,
+      "ownActiveSourceProcessCount": 0
+    },
+    "upgradeGuiOrCompletionVerified": false,
+    "otherWorkTerminated": false
+  },
+  "safeguards": {
+    "credentialsRequested": false,
+    "credentialsExported": false,
+    "authConfigurationChanged": false,
+    "osTrustOrExecutionPolicyChanged": false,
+    "installedAgentOrServicesChangedByThisTask": false,
+    "pairingOrFullStopPrivacySettingsChangedByThisTask": false,
+    "publicInstallersExecuted": false,
+    "ownerClipboardReadByThisTask": false,
+    "ownerClipboardWrittenByThisTask": false,
+    "unknownRequestsReplayed": false
+  },
+  "sourcePreparation": {
+    "originalUserRepo": "C:\\Users\\Komlan\\Documents\\PC-SignedAdmin-Client-20261028",
+    "originalUserRepoHead": "95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+    "baseSourceCommit": "4378634978d021aa387295e06b4d93807640e7eb",
+    "baseCacheWasShallowAndPromisor": true,
+    "baseMissingObjectsObserved": true,
+    "originalUserRepoResetCleanOrWritten": false,
+    "initialNetworkClone": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261029-6e4aadf3",
+    "initialNetworkCloneStoppedAndRootExitReconciled": true,
+    "credentialManagerDescendantObservedAbsentAfterStop": true,
+    "incompleteSharedClone": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261029-6e4aadf3-bundle",
+    "independentEmptyTargetRepo": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261030-6e4aadf3-target",
+    "targetPackImported": false,
+    "targetCommitOrShallowBoundaryWritten": false,
+    "oldGzipTransfer": {
+      "offset": 114688,
+      "chunks": 7,
+      "totalBytes": 1663426,
+      "sha256": "79ccf221a6861f88e925802933bcbe359d9a2a94dc088ec8cab6f65891ed99c8",
+      "chunkBytes": 16384,
+      "complete": false
+    },
+    "oldGzipFullPayloadComplete": false,
+    "oldPatchApplied": false,
+    "targetPackTransfer": {
+      "sha256": "c0dfa064be9a9cdfe84ed556795298775eca937c312e3d1390206d6ad502e61a",
+      "bytes": 23443812,
+      "confirmedSegments": 0,
+      "imported": false
+    },
+    "unknownSourceWrite": {
+      "requestId": "c0dfa064-6e4a-4000-8000-000000000000",
+      "originalAndLatestOutcome": "unknown",
+      "retrySafe": false,
+      "receipt": {
+        "state": "unknown",
+        "result": {
+          "error": {
+            "code": "DEVICE_REQUEST_TIMEOUT",
+            "outcome": "unknown",
+            "retrySafe": false
+          }
+        },
+        "deadline": 1793334698884,
+        "requestId": "c0dfa064-6e4a-4000-8000-000000000000"
+      },
+      "wasReplayed": false,
+      "targetPathAbsentAtLatestReadback": true
+    },
+    "smallerProfileRequests": {
+      "mkdirRequestId": "c0c669ef-ef74-4736-9764-0c648be74bbe",
+      "writeRequestId": "b0dfa064-6e4a-4000-8000-000000000000",
+      "observedResult": "ACTION_RESOURCE_BUSY; no action executed"
+    },
+    "artifactMetadata": [
+      {
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\candidate-6e4aadf3.patch.gz.partial",
+        "isError": false,
+        "size": 114688,
+        "type": "file",
+        "modifiedAt": "2026-10-30T04:17:50.437Z",
+        "requestId": "a16331a9-07fe-455c-9609-1d13981404d5",
+        "requestState": "completed"
+      },
+      {
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\source-pack-segments-c0dfa064be9a\\segment-000000.json",
+        "isError": true,
+        "error": {
+          "code": "PATH_NOT_FOUND",
+          "message": "Path does not exist or is inaccessible: C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\source-pack-segments-c0dfa064be9a\\segment-000000.json"
+        },
+        "requestId": "9c04e252-a813-4b68-a9c4-8a0ebcf7280d",
+        "requestState": "completed"
+      },
+      {
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261030-6e4aadf3-target\\agent\\bin\\windows\\DesktopAgent.exe",
+        "isError": true,
+        "error": {
+          "code": "PATH_NOT_FOUND",
+          "message": "Path does not exist or is inaccessible: C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261030-6e4aadf3-target\\agent\\bin\\windows\\DesktopAgent.exe"
+        },
+        "requestId": "b22cadbd-3a7d-4eee-984b-3b33f6c8cc71",
+        "requestState": "completed"
+      }
+    ]
+  },
+  "publicData": {
+    "expectedCount": 12,
+    "completedAndFreshHashVerifiedCount": 4,
+    "notStartedCount": 8,
+    "executed": false,
+    "securityOrQuarantineOverrides": false,
+    "readbacks": [
+      {
+        "oid": "eb976b835142ce4c32cf85734d7b969ffda7c11e",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261029-6e4aadf3-bundle\\cloud\\connection\\public\\setup\\PersonalCommands-Setup-a53ae0e5e390-x64.exe",
+        "isError": false,
+        "result": {
+          "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261029-6e4aadf3-bundle\\cloud\\connection\\public\\setup\\PersonalCommands-Setup-a53ae0e5e390-x64.exe",
+          "bytes": 24657551,
+          "sha256": "be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c",
+          "matches": true,
+          "expectedSha256": "be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c",
+          "requestId": "2d394e10-919b-400c-bdd5-df3b245eb281",
+          "requestState": "completed"
+        }
+      },
+      {
+        "oid": "7056ac9cc893be8f7d4a849dac20ca014db20840",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\7056ac9cc893be8f7d4a849dac20ca014db20840.exe",
+        "isError": false,
+        "result": {
+          "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\7056ac9cc893be8f7d4a849dac20ca014db20840.exe",
+          "bytes": 24879663,
+          "sha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+          "matches": true,
+          "expectedSha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+          "requestId": "40ed3733-75a3-459f-854e-f5481d336027",
+          "requestState": "completed"
+        }
+      },
+      {
+        "oid": "833cbca76020392ba4670da841ee745b02638ad4",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\833cbca76020392ba4670da841ee745b02638ad4.exe",
+        "isError": false,
+        "result": {
+          "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\833cbca76020392ba4670da841ee745b02638ad4.exe",
+          "bytes": 24495010,
+          "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+          "matches": true,
+          "expectedSha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+          "requestId": "dd5a230e-89bf-4a10-9152-37c079e4ad61",
+          "requestState": "completed"
+        }
+      },
+      {
+        "oid": "903602449c38a15de965d1b9a496150c0724f50a",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\903602449c38a15de965d1b9a496150c0724f50a.exe",
+        "isError": false,
+        "result": {
+          "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\903602449c38a15de965d1b9a496150c0724f50a.exe",
+          "bytes": 24599479,
+          "sha256": "8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd",
+          "matches": true,
+          "expectedSha256": "8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd",
+          "requestId": "55f840ef-c0cb-4a6b-8ab9-9cc58e63c218",
+          "requestState": "completed"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "eb976b835142ce4c32cf85734d7b969ffda7c11e",
+        "bytes": 24657551,
+        "file": "cloud/connection/public/setup/PersonalCommands-Setup-a53ae0e5e390-x64.exe",
+        "sha256": "be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c",
+        "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-a53ae0e5e390-x64.exe",
+        "headStatus": 200,
+        "id": "a3299e79-1834-45f0-888e-2a15a8ea5a09",
+        "status": "completed",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261029-6e4aadf3-bundle\\cloud\\connection\\public\\setup\\PersonalCommands-Setup-a53ae0e5e390-x64.exe",
+        "reusedVerifiedData": true,
+        "actualBytes": 24657551,
+        "actualSha256": "be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c",
+        "completedAt": "2026-10-30T04:10:38.810Z",
+        "error": null,
+        "quarantineApplied": false
+      },
+      {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7056ac9cc893be8f7d4a849dac20ca014db20840",
+        "bytes": 24879663,
+        "file": "cloud/connection/public/setup/PersonalCommands-Recover-20261025-v2-x64.exe",
+        "sha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+        "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Recover-20261025-v2-x64.exe",
+        "headStatus": 200,
+        "id": "f9c0b966-9692-473d-81fb-5df2d22d0f3a",
+        "status": "completed",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\7056ac9cc893be8f7d4a849dac20ca014db20840.exe",
+        "actualSha256": "5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf",
+        "actualBytes": 24879663,
+        "error": null,
+        "completedAt": "2026-10-30T04:30:18.808Z",
+        "quarantineApplied": false
+      },
+      {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "833cbca76020392ba4670da841ee745b02638ad4",
+        "bytes": 24495010,
+        "file": "cloud/connection/public/setup/PersonalCommands-Setup-0622e00860d5-x64.exe",
+        "sha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+        "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-0622e00860d5-x64.exe",
+        "headStatus": 200,
+        "id": "ef9a4d47-3fc6-4655-a3f1-2365c55a493d",
+        "status": "completed",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\833cbca76020392ba4670da841ee745b02638ad4.exe",
+        "actualSha256": "901d6b3dfc232a6c3bb3de0dd210f5b065182a4b2e6cd3d96e8abef604609393",
+        "actualBytes": 24495010,
+        "error": null,
+        "completedAt": "2026-10-30T04:29:03.552Z",
+        "quarantineApplied": false
+      },
+      {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "903602449c38a15de965d1b9a496150c0724f50a",
+        "bytes": 24599479,
+        "file": "cloud/connection/public/setup/PersonalCommands-Setup-08bbecbc6259-x64.exe",
+        "sha256": "8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd",
+        "url": "https://personal-commands-connection.vercel.app/setup/PersonalCommands-Setup-08bbecbc6259-x64.exe",
+        "headStatus": 200,
+        "id": "ea32969b-4b61-45b8-a526-5936d1bde42d",
+        "status": "completed",
+        "path": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-Evidence-20261029-6e4aadf3\\public-data\\903602449c38a15de965d1b9a496150c0724f50a.exe",
+        "actualSha256": "8a68e917b029e58c3d200626895692ce326a437498603bb78e7b7bce6b1c52dd",
+        "actualBytes": 24599479,
+        "error": null,
+        "completedAt": "2026-10-30T04:30:29.886Z",
+        "quarantineApplied": false
+      }
+    ]
+  },
+  "resumeRequirements": [
+    "Wait for separately owned OS upgrade/activity to finish; do not compete with or terminate it.",
+    "Reinspect OS, health, Full/Stop/privacy and active managed sessions; preserve existing authorization and security controls.",
+    "Reconcile original unknown receipt/target before any source-transfer continuation; never silently retry it.",
+    "Finish self-contained target pack and all12 public DATA byte/SHA/GitOID checks; import only verified data into the independent empty repository.",
+    "Verify exact6e4 commit/tree, clean source readback, pinned agent/cloud dependencies and all4 freshly built native helpers before tests.",
+    "Run actual native preflight/canaries and then serialized applicable suite; stop at actual OS denial and preserve built-in skips.",
+    "Keep credential-failure raw logs local/private if assertion diagnostics contain owner clipboard text; export only redacted evidence or hash-only summaries."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "commit": "0174bb0c839b899ba10c7fc0976390ca9b5475a7",
+  "node": "v24.19.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "startedAt": "2026-10-30T11:35:22.172Z",
+  "finishedAt": "2026-10-30T11:58:43.680Z",
+  "before": {
+    "file": "source-before.json",
+    "files": 3074,
+    "bytes": 855721,
+    "sha256": "655ba6cc9ce99bd4958198218ef5a84445d2796f0250e1df00ede5b41f0c1d7e"
+  },
+  "after": {
+    "file": "source-after.json",
+    "files": 3074,
+    "bytes": 855721,
+    "sha256": "655ba6cc9ce99bd4958198218ef5a84445d2796f0250e1df00ede5b41f0c1d7e"
+  },
+  "sourceBytesUnchanged": true,
+  "receipts": [
+    {
+      "label": "npm-ci-agent",
+      "code": 0,
+      "signal": null,
+      "log": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-0174bb0-Qualification-20261030/logs/npm-ci-agent.txt",
+      "elapsedMs": 802
+    },
+    {
+      "label": "npm-ci-cloud",
+      "code": 0,
+      "signal": null,
+      "log": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-0174bb0-Qualification-20261030/logs/npm-ci-cloud.txt",
+      "elapsedMs": 688
+    },
+    {
+      "label": "agent-full",
+      "code": 1,
+      "signal": null,
+      "log": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-0174bb0-Qualification-20261030/logs/agent-full.txt",
+      "elapsedMs": 1363802
+    },
+    {
+      "label": "cloud-full",
+      "code": 1,
+      "signal": null,
+      "log": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-0174bb0-Qualification-20261030/logs/cloud-full.txt",
+      "elapsedMs": 34264
+    }
+  ]
+}

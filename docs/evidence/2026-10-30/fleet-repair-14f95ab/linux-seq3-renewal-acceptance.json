@@ -1,0 +1,198 @@
+{
+  "at": "2026-10-30T15:48:00.270Z",
+  "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+  "qualified": {
+    "busySessionPreservedWhileSeq3Deferred": true,
+    "supportedExactFixtureClose": true,
+    "normalAutomaticRuntimeRenewal": true,
+    "sameApprovedSourceAndTreeConverged": true,
+    "allSixHistoricalBrowserReceiptsPreserved": true,
+    "ownedFixtureBrowserAndHttpCleanupComplete": true
+  },
+  "sameApprovedByteRenewalNotFunctionalCodePatch": true,
+  "supervisorReplacementClaimed": false,
+  "retainedSupervisor": {
+    "pid": 161776,
+    "releaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+    "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+    "treeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+    "reason": "FleetUpdater.converge matches supervisor source+tree; requestSupervisorHandoff returns already_current for identical tree. Honest prior envelope provenance is retained."
+  },
+  "before": {
+    "sessionId": "9268df26-f8b1-4ed9-9da5-9bad58663d06",
+    "browserPid": 162587,
+    "runtimePid": 161793,
+    "supervisorPid": 161776,
+    "releaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+    "browserCount": 1
+  },
+  "close": {
+    "requestId": "debb4616-6ed9-43a0-8b05-c4143d1dd5b7",
+    "requestState": "completed",
+    "state": "closed"
+  },
+  "after": {
+    "runtimePid": 163370,
+    "release": {
+      "treeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+      "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "releaseDigest": "9e1553fe80400b78c59afaedc3fa258be453918872cbeb0fd51d6f77ba31b017"
+    },
+    "supervisor": {
+      "processId": 161776,
+      "treeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+      "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "releaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c"
+    },
+    "node": "v24.22.2",
+    "updateCounts": {
+      "admin": 0,
+      "queued": 0,
+      "browsers": 0,
+      "inflight": 0,
+      "routines": 0,
+      "searches": 0,
+      "documents": 0,
+      "downloads": 0,
+      "processes": 0,
+      "taskWrites": 0,
+      "activeTasks": 0,
+      "idempotency": 0,
+      "maintenance": 0,
+      "taskJournal": 0,
+      "humanBrowsers": 0,
+      "humanPairings": 0,
+      "humanSessions": 0,
+      "browserEffects": 0,
+      "browserJournal": 0,
+      "resourceLeases": 0,
+      "documentJournal": 0,
+      "downloadJournal": 0,
+      "browserDownloads": 0,
+      "idempotencyJournal": 0,
+      "maintenanceJournal": 0,
+      "terminalUnconfirmed": 0
+    },
+    "channel": {
+      "sha256": "fe915a84173acccc895c7e6916b10c17446b1a140a06508da336ed71c9a17759",
+      "checksumValid": true,
+      "highestSequence": 3,
+      "highestDigest": "9e1553fe80400b78c59afaedc3fa258be453918872cbeb0fd51d6f77ba31b017",
+      "selectedDigest": "9e1553fe80400b78c59afaedc3fa258be453918872cbeb0fd51d6f77ba31b017",
+      "selectedRoot": "/var/lib/personal-commands-browser/runtime/fleet-updater/staging/releases/ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117-7cf3db3c-6676-44e1-b620-c2e7337073d7",
+      "custodyId": "4dbc6f4f-7639-43b5-9b20-5fb18afaf487",
+      "operatorRepairIdAbsent": true,
+      "transitionIsNull": true
+    },
+    "poller": {
+      "sha256": "f1ce5d23e3d9103726a05bc8bc694da1c2f271dd630544e77cf42a20a8185140",
+      "phase": "active",
+      "desiredDigest": "9e1553fe80400b78c59afaedc3fa258be453918872cbeb0fd51d6f77ba31b017",
+      "reasonCode": null,
+      "pendingReportIsNull": true
+    },
+    "previousD2CleanCustody": true,
+    "custody": [
+      {
+        "id": "7275e8ab-e733-435c-acab-12ecf4d249ac",
+        "clean": true,
+        "releaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+        "sha256": "dd769561ab4681be407170f8220086a32f72ae892eff5a347b35904dfd541b81"
+      }
+    ],
+    "service": {
+      "MainPID": "161760",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "c5d0b6c2979743aea46bed3f3d37f956"
+    }
+  },
+  "preservation": {
+    "allSixHistoricalBrowserReceiptsUnchanged": true,
+    "ownedFixtureReceipt": {
+      "sessionId": "9268df26-f8b1-4ed9-9da5-9bad58663d06",
+      "state": "closed",
+      "sha256": "84799581df9fc82445e52faeba24ecbf8e9a0ca6630225b0a848ae6b3d987289",
+      "operationStates": []
+    },
+    "rpcJournalAtSshObservation": {
+      "total": 12,
+      "states": {
+        "completed": 12
+      }
+    },
+    "postHealthRequestCompleted": true
+  },
+  "cleanup": {
+    "browserPid162587Gone": true,
+    "httpPid162575Gone": true,
+    "httpStoppedReceipt": {
+      "at": "2026-10-30T15:43:29.308Z",
+      "pid": 162575,
+      "startTicks": "57735749",
+      "requests": 1,
+      "closed": true
+    }
+  },
+  "independentCloud": {
+    "file": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\fleet-status-renewal3-post-transition.json",
+    "observedAt": "2026-10-30T15:46:12.395Z",
+    "deviceReports": "observations_not_attestations",
+    "linux": {
+      "label": "Browser cloud development · NYC1",
+      "phase": "active",
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "lastSeen": "2026-10-30T15:45:57.82929+00:00",
+      "platform": "linux",
+      "reasonCode": null,
+      "reportedAt": "2026-10-30T15:42:48.039004+00:00",
+      "connectivity": "online",
+      "compatibility": "compatible",
+      "desiredDigest": "9e1553fe80400b78c59afaedc3fa258be453918872cbeb0fd51d6f77ba31b017",
+      "reportedPhase": "active",
+      "desiredSequence": 3,
+      "desiredReleaseId": "fleet-14f95ab880e4-20261030",
+      "actualSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorObserved": true,
+      "actualReleaseDigest": "9e1553fe80400b78c59afaedc3fa258be453918872cbeb0fd51d6f77ba31b017",
+      "desiredSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorConverged": true,
+      "currentSessionReport": true,
+      "supervisorTreeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+      "supervisorSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorReleaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c"
+    }
+  },
+  "noServiceTaskOrManualActivationPerformed": true,
+  "changedCodeSupervisorReplacementNotTestedByThisRenewal": true,
+  "offlineCatchUpNotTestedHere": true,
+  "independentCloudBusy": {
+    "file": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\fleet-updater-20261030\\fleet-status-renewal3-busy.json",
+    "observedAt": "2026-10-30T15:41:04.527Z",
+    "deviceReports": "observations_not_attestations",
+    "linux": {
+      "label": "Browser cloud development · NYC1",
+      "phase": "deferred_busy",
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "lastSeen": "2026-10-30T15:40:53.899187+00:00",
+      "platform": "linux",
+      "reasonCode": "RUNTIME_RESOURCES_BUSY",
+      "reportedAt": "2026-10-30T15:40:36.123071+00:00",
+      "connectivity": "online",
+      "compatibility": "compatible",
+      "desiredDigest": "9e1553fe80400b78c59afaedc3fa258be453918872cbeb0fd51d6f77ba31b017",
+      "reportedPhase": "deferred_busy",
+      "desiredSequence": 3,
+      "desiredReleaseId": "fleet-14f95ab880e4-20261030",
+      "actualSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorObserved": true,
+      "actualReleaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c",
+      "desiredSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorConverged": true,
+      "currentSessionReport": true,
+      "supervisorTreeDigest": "ca2680c2138b03e61b43885ee67c9a3fcb679f4fefe11e796cddb94ea24f9117",
+      "supervisorSourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+      "supervisorReleaseDigest": "494b2886307a45974598718bac99e625f1423335a5237f64565a9314b1f62f7c"
+    }
+  }
+}

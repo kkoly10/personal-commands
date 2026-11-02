@@ -1,0 +1,213 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27561,
+  "args": [
+    "--test",
+    "agent/tests/executable-release.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (180.693709ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ fabricated accepted metadata cannot allocate or inspect a stage (6.891458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ producer verifies executable metadata before signing without minting an activation capability (105.1615ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ publisher rejects stale native bundle hashes and never leaves a partial package (55.243042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ publisher never includes .env or untracked mode metadata (14.144875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (144.88225ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (237.251ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (188.705209ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ an abandoned private extraction tree is never treated as a runnable retained release (136.638583ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (145.835917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✔ mode drift on a retained executable is rejected rather than silently repaired (137.764916ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "✔ only inventoried internal node_modules file links are materialized (129.681625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "ℹ tests 12",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "ℹ pass 12",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 1548.896625",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:32:29.288Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793356349285,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 20,
+  "rendered": "[stdout] ✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (180.693709ms)\n[stdout] ✔ fabricated accepted metadata cannot allocate or inspect a stage (6.891458ms)\n[stdout] ✔ producer verifies executable metadata before signing without minting an activation capability (105.1615ms)\n[stdout] ✔ publisher rejects stale native bundle hashes and never leaves a partial package (55.243042ms)\n[stdout] ✔ publisher never includes .env or untracked mode metadata (14.144875ms)\n[stdout] ✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (144.88225ms)\n[stdout] ✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (237.251ms)\n[stdout] ✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (188.705209ms)\n[stdout] ✔ an abandoned private extraction tree is never treated as a runnable retained release (136.638583ms)\n[stdout] ✔ a corrupt retained candidate cannot mask a verified copy and is preserved for diagnosis (145.835917ms)\n[stdout] ✔ mode drift on a retained executable is rejected rather than silently repaired (137.764916ms)\n[stdout] ✔ only inventoried internal node_modules file links are materialized (129.681625ms)\n[stdout] ℹ tests 12\n[stdout] ℹ suites 0\n[stdout] ℹ pass 12\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 1548.896625",
+  "timedOut": false,
+  "sessionId": "127e8ebc-8329-4c09-a693-448224fecfac",
+  "startedAt": "2026-10-30T10:32:27.655Z",
+  "truncated": false,
+  "durationMs": 1656,
+  "executable": "node",
+  "nextOffset": 20,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 1349,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 1349
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110236",
+  "requestState": "completed"
+}

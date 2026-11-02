@@ -1,0 +1,27 @@
+✔ the trusted Linux role exposes exactly browser tools and health without host or administrator capability creep (10.9418ms)
+✔ an offered role string, desktop platform, non-headless browser or disabled browser cannot select the Linux service registry (0.6074ms)
+✔ one prepared publication binds both executable profiles, exact archives and one source without leaking local paths (1251.5177ms)
+✔ one source can include the restricted Linux browser component alongside both desktop platforms (1368.1757ms)
+✔ a missing platform, unknown origin or mismatched local qualification cannot reach signing/publication (785.4355ms)
+✔ untrusted hub and mismatched owner refuse before a network call or intent write (1132.183ms)
+✔ a protected broker or maintenance patch cannot silently leave an enrolled administrator component behind (1008.3856ms)
+✔ a lost publication acknowledgement reconciles the exact envelope/digest and never signs a new sequence (1050.7939ms)
+✔ wrong hosted bytes or redirect failure refuse publication before any owner-authenticated write (1019.4775ms)
+✔ when a receipt query cannot prove publication, retry uses the identical envelope and immutable sequence (1056.3185ms)
+✔ new enrollment provisions verified account/device-bound updater trust with no permissions or code-root changes (332.6149ms)
+✔ existing enrollment, existing bootstrap or prior watermark are never rewritten or announced (157.5529ms)
+✔ an already running executor, observed worker or active owner stop prevents session supersession (193.0901ms)
+✔ a globally untrusted signer, other device audience or stale installed tree cannot configure initial selection (571.9259ms)
+✔ a lost fresh announce resumes the same durable device/root/session without repeating enrollment (276.2945ms)
+✔ fresh resume is bound to its original package, trust, connection and absence of a running worker (215.185ms)
+✔ a committed bootstrap with a lost final local receipt reconciles without another announce or release selection (282.4583ms)
+✔ bundled updater trust rejects private keys, changed service origins and accidental owner credentials (1.1333ms)
+✔ native installer receipt preserves saved enrollment, native stderr/exit and exact safe resume paths (991.8212ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8880.2735

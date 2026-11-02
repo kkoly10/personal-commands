@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: strict Windows snapshot verifies SID, executable, generation and exact real service startup chain
+ok 1 - strict Windows snapshot verifies SID, executable, generation and exact real service startup chain
+  ---
+  duration_ms: 5.0799
+  type: 'test'
+  ...
+# Subtest: wrong SID, session, old live generation, proof code, actor path or browser profile is never waived
+ok 2 - wrong SID, session, old live generation, proof code, actor path or browser profile is never waived
+  ---
+  duration_ms: 3.2372
+  type: 'test'
+  ...
+# Subtest: startup rejects Mac remote entry, changed launcher, mismatched state or foreign ancestor identity
+ok 3 - startup rejects Mac remote entry, changed launcher, mismatched state or foreign ancestor identity
+  ---
+  duration_ms: 3.07
+  type: 'test'
+  ...
+# Subtest: proof requires exact captured generations, no force/custody assertion or duplicate PID
+ok 4 - proof requires exact captured generations, no force/custody assertion or duplicate PID
+  ---
+  duration_ms: 0.5036
+  type: 'test'
+  ...
+# Subtest: opaque owner captures are retired-only, never invented executable observations or live exemptions
+ok 5 - opaque owner captures are retired-only, never invented executable observations or live exemptions
+  ---
+  duration_ms: 1.7608
+  type: 'test'
+  ...
+# Subtest: actual isolated Windows CIM/SID/creation negative proof retains global production Mesh port fence
+ok 6 - actual isolated Windows CIM/SID/creation negative proof retains global production Mesh port fence # SKIP
+  ---
+  duration_ms: 0.3349
+  type: 'test'
+  ...
+# Subtest: Windows cold migration preserves every replay tombstone, Full/DPAPI/bootstrap byte and HWM, then reconciles exact lost ACK
+ok 7 - Windows cold migration preserves every replay tombstone, Full/DPAPI/bootstrap byte and HWM, then reconciles exact lost ACK
+  ---
+  duration_ms: 723.5749
+  type: 'test'
+  ...
+# Subtest: the real unchanged DeviceAuthority excludes a live peer before any publication
+ok 8 - the real unchanged DeviceAuthority excludes a live peer before any publication
+  ---
+  duration_ms: 258.6544
+  type: 'test'
+  ...
+# Subtest: wrong device/account/signature/sequence/source/role/tree and channel CAS all refuse
+ok 9 - wrong device/account/signature/sequence/source/role/tree and channel CAS all refuse
+  ---
+  duration_ms: 2042.5412
+  type: 'test'
+  ...
+# Subtest: every global RPC uncertainty and nonclosed browser refuses while retaining bytes
+ok 10 - every global RPC uncertainty and nonclosed browser refuses while retaining bytes
+  ---
+  duration_ms: 2307.9499
+  type: 'test'
+  ...
+# Subtest: reserved execution, unconfirmed terminal app and task mismatch are never waived
+ok 11 - reserved execution, unconfirmed terminal app and task mismatch are never waived
+  ---
+  duration_ms: 968.1985
+  type: 'test'
+  ...
+# Subtest: private protected maintenance must be exactly authenticated completed, never assumed from local absence
+ok 12 - private protected maintenance must be exactly authenticated completed, never assumed from local absence
+  ---
+  duration_ms: 514.6057
+  type: 'test'
+  ...
+# Subtest: Full/Stop/DPAPI identity and late owner controls remain binding
+ok 13 - Full/Stop/DPAPI identity and late owner controls remain binding
+  ---
+  duration_ms: 959.0963
+  type: 'test'
+  ...
+# Subtest: immutable intent can reconcile one ID after known precommit failure; size bound precedes channel mutation
+ok 14 - immutable intent can reconcile one ID after known precommit failure; size bound precedes channel mutation
+  ---
+  duration_ms: 806.3701
+  type: 'test'
+  ...
+# Subtest: startup allows only exact staged retry and new custody irrevocably consumes repair before further effects
+ok 15 - startup allows only exact staged retry and new custody irrevocably consumes repair before further effects
+  ---
+  duration_ms: 552.1965
+  type: 'test'
+  ...
+# Subtest: startup checks history after actual boundary, preserving uncertainty on concurrent changes
+ok 16 - startup checks history after actual boundary, preserving uncertainty on concurrent changes
+  ---
+  duration_ms: 467.9137
+  type: 'test'
+  ...
+# Subtest: all four opaque DPAPI files bind startup, including mesh refresh which is permitted only after consumption
+ok 17 - all four opaque DPAPI files bind startup, including mesh refresh which is permitted only after consumption
+  ---
+  duration_ms: 525.6403
+  type: 'test'
+  ...
+# Subtest: an already accepted target watermark is retained exactly rather than reset or incremented
+ok 18 - an already accepted target watermark is retained exactly rather than reset or incremented
+  ---
+  duration_ms: 417.6816
+  type: 'test'
+  ...
+# Subtest: native request remnants and Mesh uncertain tombstones refuse without replay or deletion
+ok 19 - native request remnants and Mesh uncertain tombstones refuse without replay or deletion
+  ---
+  duration_ms: 615.0931
+  type: 'test'
+  ...
+# Subtest: client authorization metadata and sentinel remain exact pre-enable identity bindings
+ok 20 - client authorization metadata and sentinel remain exact pre-enable identity bindings
+  ---
+  duration_ms: 455.4227
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 11989.7588

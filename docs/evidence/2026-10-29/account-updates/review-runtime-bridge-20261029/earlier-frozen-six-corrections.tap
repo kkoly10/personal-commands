@@ -1,0 +1,14 @@
+✔ original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free (2248.4249ms)
+✔ failed actual candidate init cleans up and exits before old verified code returns in the same DeviceWorker session (1777.7578ms)
+✔ staged release verification runs again at activation; changed tree leaves original child PID and work intact (972.6957ms)
+✔ confirmed child read-only error and uploaded ACK complete its dispatch receipt without permanently blocking updates (1087.3267ms)
+✔ confirmed side-effect error still defers on the actual runtime uncertainty journal instead of inventing IPC uncertainty (1096.5246ms)
+✔ transient privacy and Stop changes during sampling or after permit issuance invalidate teardown even after clearing (268.7283ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7907.3115

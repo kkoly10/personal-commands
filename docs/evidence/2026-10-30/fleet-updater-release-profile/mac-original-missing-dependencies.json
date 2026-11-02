@@ -1,0 +1,812 @@
+{
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 26639,
+  "args": [
+    "--test",
+    "agent/tests/executable-release.test.mjs",
+    "cloud/connection/tests/fleet-releases.test.mjs",
+    "cloud/connection/tests/fleet-releases-postgres.test.mjs",
+    "cloud/connection/tests/fleet-releases-http.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (200.306125ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ fabricated accepted metadata cannot allocate or inspect a stage (6.919958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ publisher rejects stale native bundle hashes and never leaves a partial package (59.693458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ publisher never includes .env or untracked mode metadata (13.148042ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (154.023667ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (242.481917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (188.656208ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ an abandoned private extraction tree is never treated as a runnable retained release (148.985917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ mode drift on a retained executable is rejected rather than silently repaired (153.904041ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "✔ only inventoried internal node_modules file links are materialized (143.753041ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "✖ HTTP publication requires existing owner authentication before any release persistence (5.673709ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "✖ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (2.16675ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "✖ HTTP report cannot select another account/device or expose private backend diagnostics (1.204833ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "✖ HTTP owner status explicitly labels endpoint reports as observations (1.03425ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "▶ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "  ✔ tables are inaccessible and both transport and exact bound owner are required (50.134709ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "  ✔ owner publication is immutable and a lost reply can be reconciled without a new release (63.948167ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "  ✔ existing/offline fleet is assigned one source and Linux is explicitly unsupported (26.182458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "  ✔ feed authenticates exact device/session, future enrollment and exact audience (118.104541ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "  ✔ reports enforce durable identity, monotonic current-session counters and observed active equality (143.9285ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "  ✔ concurrent expiry catch-up renews one global sequence and leaves earlier offers immutable (135.694166ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "✔ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (2208.977917ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "✔ cloud and endpoint agree on the signed immutable release wire format (7.233375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "✔ release service refuses tampering, unknown signer and noncanonical signed payloads (0.350958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "✔ release signer configuration must match an independently pinned public key (2.370208ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "✔ future compatible device gets an exact-audience derivative of only the approved template (2.027792ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "✔ unconfigured signer does not broaden audience and unsupported components get explicit reasons (1.113958ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "✔ renewal advances sequence while preserving every approved source, artifact and audience field (1.16775ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "✔ expired offers never activate without a signer renewal and reports cannot fabricate an offline phase (0.665625ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "✔ publication verifies before storage and forbids caller-selected account metadata (0.714875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "✔ release persistence is a fixed separate RPC and transport ambiguity is never retried (0.317875ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "ℹ tests 30",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 32,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 33,
+      "kind": "stdout",
+      "text": "ℹ pass 26",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 34,
+      "kind": "stdout",
+      "text": "ℹ fail 4",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 35,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 36,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 37,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 38,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 2276.113709",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 39,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 40,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 41,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 42,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/fleet-releases-http.test.mjs:38:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 43,
+      "kind": "stdout",
+      "text": "✖ HTTP publication requires existing owner authentication before any release persistence (5.673709ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 44,
+      "kind": "stdout",
+      "text": "  Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 45,
+      "kind": "stdout",
+      "text": "      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 46,
+      "kind": "stdout",
+      "text": "      at packageResolve (node:internal/modules/esm/resolve:784:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 47,
+      "kind": "stdout",
+      "text": "      at moduleResolve (node:internal/modules/esm/resolve:873:18)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 48,
+      "kind": "stdout",
+      "text": "      at defaultResolve (node:internal/modules/esm/resolve:1006:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 49,
+      "kind": "stdout",
+      "text": "      at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 50,
+      "kind": "stdout",
+      "text": "      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 51,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 52,
+      "kind": "stdout",
+      "text": "      at #resolve (node:internal/modules/esm/loader:690:17)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 53,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 54,
+      "kind": "stdout",
+      "text": "      at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 55,
+      "kind": "stdout",
+      "text": "    code: 'ERR_MODULE_NOT_FOUND'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 56,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 57,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 58,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/fleet-releases-http.test.mjs:45:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 59,
+      "kind": "stdout",
+      "text": "✖ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (2.16675ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 60,
+      "kind": "stdout",
+      "text": "  Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 61,
+      "kind": "stdout",
+      "text": "      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 62,
+      "kind": "stdout",
+      "text": "      at packageResolve (node:internal/modules/esm/resolve:784:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 63,
+      "kind": "stdout",
+      "text": "      at moduleResolve (node:internal/modules/esm/resolve:873:18)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 64,
+      "kind": "stdout",
+      "text": "      at defaultResolve (node:internal/modules/esm/resolve:1006:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 65,
+      "kind": "stdout",
+      "text": "      at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 66,
+      "kind": "stdout",
+      "text": "      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 67,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 68,
+      "kind": "stdout",
+      "text": "      at #resolve (node:internal/modules/esm/loader:690:17)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 69,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 70,
+      "kind": "stdout",
+      "text": "      at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 71,
+      "kind": "stdout",
+      "text": "    code: 'ERR_MODULE_NOT_FOUND'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 72,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 73,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 74,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/fleet-releases-http.test.mjs:55:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 75,
+      "kind": "stdout",
+      "text": "✖ HTTP report cannot select another account/device or expose private backend diagnostics (1.204833ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 76,
+      "kind": "stdout",
+      "text": "  Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 77,
+      "kind": "stdout",
+      "text": "      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 78,
+      "kind": "stdout",
+      "text": "      at packageResolve (node:internal/modules/esm/resolve:784:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 79,
+      "kind": "stdout",
+      "text": "      at moduleResolve (node:internal/modules/esm/resolve:873:18)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 80,
+      "kind": "stdout",
+      "text": "      at defaultResolve (node:internal/modules/esm/resolve:1006:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 81,
+      "kind": "stdout",
+      "text": "      at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 82,
+      "kind": "stdout",
+      "text": "      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 83,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 84,
+      "kind": "stdout",
+      "text": "      at #resolve (node:internal/modules/esm/loader:690:17)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 85,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 86,
+      "kind": "stdout",
+      "text": "      at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 87,
+      "kind": "stdout",
+      "text": "    code: 'ERR_MODULE_NOT_FOUND'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 88,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 89,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 90,
+      "kind": "stdout",
+      "text": "test at cloud/connection/tests/fleet-releases-http.test.mjs:61:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 91,
+      "kind": "stdout",
+      "text": "✖ HTTP owner status explicitly labels endpoint reports as observations (1.03425ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 92,
+      "kind": "stdout",
+      "text": "  Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 93,
+      "kind": "stdout",
+      "text": "      at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 94,
+      "kind": "stdout",
+      "text": "      at packageResolve (node:internal/modules/esm/resolve:784:25)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 95,
+      "kind": "stdout",
+      "text": "      at moduleResolve (node:internal/modules/esm/resolve:873:18)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 96,
+      "kind": "stdout",
+      "text": "      at defaultResolve (node:internal/modules/esm/resolve:1006:11)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 97,
+      "kind": "stdout",
+      "text": "      at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 98,
+      "kind": "stdout",
+      "text": "      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 99,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 100,
+      "kind": "stdout",
+      "text": "      at #resolve (node:internal/modules/esm/loader:690:17)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 101,
+      "kind": "stdout",
+      "text": "      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 102,
+      "kind": "stdout",
+      "text": "      at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 103,
+      "kind": "stdout",
+      "text": "    code: 'ERR_MODULE_NOT_FOUND'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 104,
+      "kind": "stdout",
+      "text": "  }",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:13:16.058Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793355196056,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 105,
+  "rendered": "[stdout] ✔ verified archive remains non-executable until complete authenticated mode restoration and atomic publication (200.306125ms)\n[stdout] ✔ fabricated accepted metadata cannot allocate or inspect a stage (6.919958ms)\n[stdout] ✔ publisher rejects stale native bundle hashes and never leaves a partial package (59.693458ms)\n[stdout] ✔ publisher never includes .env or untracked mode metadata (13.148042ms)\n[stdout] ✔ authenticated but malformed mode tables cannot enable unlisted or broad permissions (154.023667ms)\n[stdout] ✔ Mac package requires external matching native identity pins, preserves the pinned tree and denies substituted binaries (242.481917ms)\n[stdout] ✔ a failed atomic publication retains no runnable partial root and a later retry succeeds (188.656208ms)\n[stdout] ✔ an abandoned private extraction tree is never treated as a runnable retained release (148.985917ms)\n[stdout] ✔ mode drift on a retained executable is rejected rather than silently repaired (153.904041ms)\n[stdout] ✔ only inventoried internal node_modules file links are materialized (143.753041ms)\n[stdout] ✖ HTTP publication requires existing owner authentication before any release persistence (5.673709ms)\n[stdout] ✖ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (2.16675ms)\n[stdout] ✖ HTTP report cannot select another account/device or expose private backend diagnostics (1.204833ms)\n[stdout] ✖ HTTP owner status explicitly labels endpoint reports as observations (1.03425ms)\n[stdout] ▶ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound\n[stdout]   ✔ tables are inaccessible and both transport and exact bound owner are required (50.134709ms)\n[stdout]   ✔ owner publication is immutable and a lost reply can be reconciled without a new release (63.948167ms)\n[stdout]   ✔ existing/offline fleet is assigned one source and Linux is explicitly unsupported (26.182458ms)\n[stdout]   ✔ feed authenticates exact device/session, future enrollment and exact audience (118.104541ms)\n[stdout]   ✔ reports enforce durable identity, monotonic current-session counters and observed active equality (143.9285ms)\n[stdout]   ✔ concurrent expiry catch-up renews one global sequence and leaves earlier offers immutable (135.694166ms)\n[stdout] ✔ owned PostgreSQL release service keeps fleet publication, enrollment, renewal and reports account/session bound (2208.977917ms)\n[stdout] ✔ cloud and endpoint agree on the signed immutable release wire format (7.233375ms)\n[stdout] ✔ release service refuses tampering, unknown signer and noncanonical signed payloads (0.350958ms)\n[stdout] ✔ release signer configuration must match an independently pinned public key (2.370208ms)\n[stdout] ✔ future compatible device gets an exact-audience derivative of only the approved template (2.027792ms)\n[stdout] ✔ unconfigured signer does not broaden audience and unsupported components get explicit reasons (1.113958ms)\n[stdout] ✔ renewal advances sequence while preserving every approved source, artifact and audience field (1.16775ms)\n[stdout] ✔ expired offers never activate without a signer renewal and reports cannot fabricate an offline phase (0.665625ms)\n[stdout] ✔ publication verifies before storage and forbids caller-selected account metadata (0.714875ms)\n[stdout] ✔ release persistence is a fixed separate RPC and transport ambiguity is never retried (0.317875ms)\n[stdout] ℹ tests 30\n[stdout] ℹ suites 0\n[stdout] ℹ pass 26\n[stdout] ℹ fail 4\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 2276.113709\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at cloud/connection/tests/fleet-releases-http.test.mjs:38:1\n[stdout] ✖ HTTP publication requires existing owner authentication before any release persistence (5.673709ms)\n[stdout]   Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs\n[stdout]       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\n[stdout]       at packageResolve (node:internal/modules/esm/resolve:784:25)\n[stdout]       at moduleResolve (node:internal/modules/esm/resolve:873:18)\n[stdout]       at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n[stdout]       at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)\n[stdout]       at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)\n[stdout]       at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)\n[stdout]       at #resolve (node:internal/modules/esm/loader:690:17)\n[stdout]       at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)\n[stdout]       at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {\n[stdout]     code: 'ERR_MODULE_NOT_FOUND'\n[stdout]   }\n[stdout] \n[stdout] test at cloud/connection/tests/fleet-releases-http.test.mjs:45:1\n[stdout] ✖ HTTP feed binds URL device, bearer token, current session and unique bounded query fields (2.16675ms)\n[stdout]   Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs\n[stdout]       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\n[stdout]       at packageResolve (node:internal/modules/esm/resolve:784:25)\n[stdout]       at moduleResolve (node:internal/modules/esm/resolve:873:18)\n[stdout]       at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n[stdout]       at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)\n[stdout]       at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)\n[stdout]       at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)\n[stdout]       at #resolve (node:internal/modules/esm/loader:690:17)\n[stdout]       at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)\n[stdout]       at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {\n[stdout]     code: 'ERR_MODULE_NOT_FOUND'\n[stdout]   }\n[stdout] \n[stdout] test at cloud/connection/tests/fleet-releases-http.test.mjs:55:1\n[stdout] ✖ HTTP report cannot select another account/device or expose private backend diagnostics (1.204833ms)\n[stdout]   Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs\n[stdout]       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\n[stdout]       at packageResolve (node:internal/modules/esm/resolve:784:25)\n[stdout]       at moduleResolve (node:internal/modules/esm/resolve:873:18)\n[stdout]       at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n[stdout]       at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)\n[stdout]       at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)\n[stdout]       at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)\n[stdout]       at #resolve (node:internal/modules/esm/loader:690:17)\n[stdout]       at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)\n[stdout]       at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {\n[stdout]     code: 'ERR_MODULE_NOT_FOUND'\n[stdout]   }\n[stdout] \n[stdout] test at cloud/connection/tests/fleet-releases-http.test.mjs:61:1\n[stdout] ✖ HTTP owner status explicitly labels endpoint reports as observations (1.03425ms)\n[stdout]   Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@modelcontextprotocol/server' imported from /Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/cloud/connection/src/mcp.mjs\n[stdout]       at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)\n[stdout]       at packageResolve (node:internal/modules/esm/resolve:784:25)\n[stdout]       at moduleResolve (node:internal/modules/esm/resolve:873:18)\n[stdout]       at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n[stdout]       at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)\n[stdout]       at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)\n[stdout]       at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)\n[stdout]       at #resolve (node:internal/modules/esm/loader:690:17)\n[stdout]       at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)\n[stdout]       at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {\n[stdout]     code: 'ERR_MODULE_NOT_FOUND'\n[stdout]   }",
+  "timedOut": false,
+  "sessionId": "e6c97730-9c64-4e93-b4c9-3fbe7d6dfd14",
+  "startedAt": "2026-10-30T10:13:13.696Z",
+  "truncated": false,
+  "durationMs": 2366,
+  "executable": "node",
+  "nextOffset": 105,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 8027,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 8027
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110030",
+  "requestState": "completed"
+}

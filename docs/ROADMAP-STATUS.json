@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
+        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let\u2019s defer G2. and continue with other tasks",
+          "instruction": "Let’s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
+          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
         }
       ]
     },
@@ -523,32 +523,19 @@
     },
     {
       "id": "AUTH-01",
-      "ownerFullDelegation20261029": {
-        "status": "MAC_INSTALLED_AND_LIVE_SUPABASE_VERIFIED_WINDOWS_SOURCE_QUALIFIED",
+      "ownerFullDelegationReconciliation20261030": {
+        "scopeId": "SCOPE-079",
+        "sourceCommit": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+        "status": "THREE_WAY_SOURCE_RECONCILED_GLOBAL_ROLLOUT_PENDING",
         "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
-        "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
-        "mac": {
-          "tests": 1504,
-          "pass": 1285,
+        "originalSourceEvidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
+        "focusedComposedAuthLoginBootstrapChecks": {
+          "pass": 38,
           "fail": 0,
-          "skipped": 219
-        },
-        "windowsSharedLogic": {
-          "tests": 122,
-          "pass": 122,
-          "fail": 0,
-          "skipped": 0,
-          "nativeProcessHostBuilt": true
+          "skip": 0
         },
         "ownerSettingsChanged": false,
-        "liveAcceptancePending": false,
-        "parentGateClosed": false,
-        "sourceFileCount": 26,
-        "sourceSha256Match": true,
-        "moduleCheck": 515,
-        "installedMacSource": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
-        "windowsRuntimeUpdated": false,
-        "installedEvidence": "docs/evidence/2026-10-29/owner-full-delegation/installed-acceptance.json"
+        "composedFleetInstalled": false
       },
       "title": "Persistent low-friction Trusted Owner",
       "gate": "G1",
@@ -587,6 +574,35 @@
         "report": "docs/AI-OPEN-PERSONAL-COMMANDS-2026-10-16.md",
         "evidence": "docs/evidence/2026-10-16/ai-open-control-app-dev-tests.json",
         "ownerTrustActive": false
+      },
+      "ownerFullDelegation20261029": {
+        "status": "MAC_INSTALLED_AND_LIVE_SUPABASE_VERIFIED_WINDOWS_SOURCE_QUALIFIED",
+        "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
+        "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
+        "mac": {
+          "tests": 1504,
+          "pass": 1285,
+          "fail": 0,
+          "skipped": 219
+        },
+        "windowsSharedLogic": {
+          "tests": 122,
+          "pass": 122,
+          "fail": 0,
+          "skipped": 0,
+          "nativeProcessHostBuilt": true
+        },
+        "ownerSettingsChanged": false,
+        "liveAcceptancePending": false,
+        "parentGateClosed": false,
+        "sourceFileCount": 26,
+        "sourceSha256Match": true,
+        "moduleCheck": 515,
+        "installedMacSource": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+        "windowsRuntimeUpdated": false,
+        "installedEvidence": "docs/evidence/2026-10-29/owner-full-delegation/installed-acceptance.json",
+        "scope": "SCOPE-079",
+        "historicalBranchScope": "SCOPE-077 on the separate Full Control branch; reconciled to079 in the shared updater."
       }
     },
     {
@@ -4557,7 +4573,7 @@
       "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
     },
     "ownerPublicInstallationDeferral20261020": {
-      "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
+      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
       "privatePluginVersion": "1.0.5",
@@ -6555,8 +6571,305 @@
     "windows11Installed": false,
     "cloudChangeRequired": false
   },
+  "accountUpdatePrototype20261026": {
+    "initialMigrationCorrections20261030": {
+      "status": "SOURCE_AND_NATIVE_QUALIFICATION_IN_PROGRESS_NOT_INSTALLED",
+      "report": "docs/FLEET-INITIAL-MIGRATION-CORRECTIONS-2026-10-30.md",
+      "priorDeviceHoldsReleasedByOwner": true,
+      "formerWindows10ActualOs": "WINDOWS_11_NATIVE_READBACK_VERIFIED",
+      "historicalMaintenanceOutcomesPreserved": true,
+      "macNativeIdentityReplacementAuthorized": false,
+      "fullFleetCompletionClaimed": false,
+      "resumedQualification20261102": {
+        "candidateWindowsFocused": {
+          "pass": 25,
+          "fail": 0,
+          "skip": 2
+        },
+        "candidateMacFocused": {
+          "pass": 27,
+          "fail": 0,
+          "skip": 0
+        },
+        "candidateLinuxFocused": {
+          "pass": 26,
+          "fail": 0,
+          "skip": 1
+        },
+        "selectedMacLinuxSourceFiles": 241,
+        "windowsColdCorrectionsCheckpoint": {
+          "pass": 54,
+          "fail": 0,
+          "skip": 0
+        },
+        "newerPolicyFixImported": "f56d7647345cfd60fbb690f9a26938627d87af77",
+        "newerMacBrowserChangesUnderReview": "880a69a4b70f8b1389d331191210e752063ca418",
+        "laterBrowserChangesQualifiedByEarlierSnapshot": false,
+        "laterGuardFocused": {
+          "pass": 49,
+          "fail": 0,
+          "skip": 0
+        },
+        "windowsRecoveryFocused": {
+          "pass": 78,
+          "fail": 0,
+          "skip": 0
+        },
+        "windowsRecoveryNativeHighAndSchedulerQualified": false,
+        "fullWindowsBaseline": {
+          "pass": 1712,
+          "fail": 5,
+          "skip": 164
+        },
+        "baselineFailuresResolvedInFocusedChecks": 2,
+        "remainingNativeForegroundChecks": 3,
+        "currentMacNativeNineVerified": true,
+        "currentMacFourProfileNativeAbsenceObserved": true,
+        "currentMacFourSessionsReportClosed": true,
+        "guardDynamicPrepatchValidationPerformed": false,
+        "guardStaticSecurityFindings": 3,
+        "guardDeferredDownloadHypotheses": 1,
+        "sourceFrozen": false,
+        "installedByThisContinuation": false
+      }
+    },
+    "status": "ADVERSARIAL_REPAIRS_AND_REAL_RUNTIME_INTEGRATION_IN_PROGRESS",
+    "prototypeMeasurementsAreHistorical": true,
+    "prototypeMeasurementDate": "2026-10-26",
+    "customerCount": 0,
+    "scope": "OWNER_ACCOUNT_FIRST",
+    "sourceBase": "1047e70e2f6db66cfa79eed2d32ef5af5bfab7c6",
+    "scopeChange": "SCOPE-077",
+    "installed": false,
+    "cloudDeployed": false,
+    "macPrototype": {
+      "pass": 39,
+      "fail": 0,
+      "skip": 0
+    },
+    "report": "docs/ACCOUNT-UPDATES-PROTOTYPE-2026-10-26.md",
+    "evidence": "docs/evidence/2026-10-26/account-updates/verification.json",
+    "sourceCommit": "3df52e04005a872b9770d84b6f6491eb188c668a",
+    "windows11Prototype": {
+      "pass": 39,
+      "fail": 0,
+      "skip": 0
+    },
+    "windows10Prototype": {
+      "pass": 39,
+      "fail": 0,
+      "skip": 0
+    },
+    "macFull": {
+      "pass": 1056,
+      "fail": 0,
+      "skip": 161
+    },
+    "nativeContinuityDemos": 3,
+    "unexpectedFixtureConnectionClosures": 0,
+    "actualCloudContinuityQualified": false,
+    "actualResourceGateIntegrated": false,
+    "reconciledMain": "e84afcbd021df7e8ed17fc5ad403aba2bcfd5756",
+    "finalCombinedEvidence": "docs/evidence/2026-10-26/account-updates/reconciled-verification.json",
+    "pullRequest": 49,
+    "repairReport": "docs/ACCOUNT-UPDATES-REPAIR-AND-INTEGRATION-2026-10-29.md",
+    "repairQualification20261029": {
+      "reconciledMain": "85497a07be8ee59942a53434963fde54f2b6e80a",
+      "coreCheckpoint": "fc8423e9c7e29e8276f977c49a7f646b810f0409",
+      "macCore": {
+        "pass": 78,
+        "fail": 0,
+        "skip": 0
+      },
+      "actualResourceGateSourceIntegrated": true,
+      "actualDeviceWorkerComposition": "EXPLICIT_OPT_IN_SOURCE",
+      "candidateCheckpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+      "combinedImmutableQualification": "MAC_SHIPPING_EQUIVALENCE_VERIFIED_WINDOWS11_FOUR_FAILURES_WINDOWS10_DEFERRED",
+      "macQualifiedFull": {
+        "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+        "pass": 1400,
+        "fail": 0,
+        "skip": 219,
+        "evidence": "docs/evidence/2026-10-29/account-updates/mac-final-aa1686bb/qualification-readback.json"
+      },
+      "macUpdaterFocus": {
+        "checkpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+        "pass": 160,
+        "fail": 0,
+        "skip": 0
+      },
+      "macCandidateFixtureDelta": {
+        "checkpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+        "pass": 5,
+        "fail": 0,
+        "skip": 3
+      },
+      "macCandidateShippingEquivalence": {
+        "baseCheckpoint": "aa1686bbec7131e2f49015840f42ab464fbfcd13",
+        "shippingFileCount": 682,
+        "shippingCodeIdentical": true,
+        "inventorySha256": "d70bdf0342281b94618f970a2654fd05e4652662cd41fdc934f2bf2f8bd0088e",
+        "candidateFullSuiteRepeated": false,
+        "originalRunsRetainOriginalSourceIdentity": true,
+        "evidence": "docs/evidence/2026-10-29/account-updates/mac-fixture-delta-6e4aadf3/qualification-readback.json"
+      },
+      "windows11FrozenFull": {
+        "checkpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+        "pass": 1450,
+        "fail": 4,
+        "skip": 156,
+        "status": "COMPLETE_WITH_FOUR_RECORDED_FAILURES_NOT_FULL_PASS",
+        "trackedAgentSourceUnchanged": true,
+        "policyChanged": false,
+        "evidence": "docs/evidence/2026-10-29/account-updates/windows11-6e4aadf-frozen/qualification.json",
+        "gateTimeoutReview": "docs/evidence/2026-10-29/account-updates/gate-timeout-6e4-review/review-status.json",
+        "originalGateTimeoutFailureResolved": false
+      },
+      "windows10Qualification": {
+        "targetCheckpoint": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+        "status": "DEFERRED_EXTERNAL_OWNER_WORK",
+        "reason": "Wait for owner confirmation that the separately managed Windows22H2 upgrade has finished before continuing native qualification.",
+        "fullSuiteExecuted": false,
+        "testCounts": null,
+        "unknownSourceTransferReplayed": false,
+        "evidence": "docs/evidence/2026-10-29/account-updates/windows10-6e4aadf-deferred/qualification-deferred.json"
+      },
+      "laterWindowsSilentInstallerRootFix": {
+        "baseCommit": "f7a036e1170193e86e04ac6bcbcef25ad297953e",
+        "sourceIdentity": "WORKING_TREE_FILE_HASHES_AFTER_BASE",
+        "sourceFile": "agent/native/windows/installer-handoff.ps1",
+        "sourceSha256": "a093efcf5aedf606f56b5ee44de9d1374c5db19a63177ab007deefbc8d7bf893",
+        "regressionFile": "agent/tests/windows-installer-release-root.test.mjs",
+        "regressionSha256": "ed503cd49b47d45d49f801462150ecd82ee6152dff741684f265bfe05b6691f0",
+        "qualification": "FOCUSED_ONLY_NOT_FULL_SUITE_OR_LIVE_INSTALLATION",
+        "actualVerifierScenarios": 16,
+        "regression": {
+          "pass": 1,
+          "fail": 0,
+          "skip": 0
+        },
+        "combinedReceiptRootFocus": {
+          "pass": 2,
+          "fail": 0,
+          "skip": 0
+        },
+        "taskConnectionControlDependenciesMocked": true,
+        "installerExecuted": false,
+        "latestSourceFullSuiteQualified": false,
+        "latestSourceMacShippingEquivalenceEstablished": false,
+        "earlierFrozenFailuresRemainOpen": true,
+        "evidence": "docs/evidence/2026-10-29/account-updates/silent-installer-root-fix/qualification.json"
+      },
+      "laterWindowsMaintenanceStateFix": {
+        "baseCommit": "d6f79c731a185ac9456a12ce018de9cc5af3de55",
+        "sourceIdentity": "WORKING_TREE_FILE_HASHES_AFTER_BASE",
+        "sourceHashes": "docs/evidence/2026-10-29/account-updates/windows-maintenance-state-fix/source-hashes.json",
+        "qualification": "NATIVE_FOCUSED_SOURCE_ONLY_STABLE_CANDIDATE_QUALIFIED_SEPARATELY",
+        "updaterNativeRegression": {
+          "pass": 2,
+          "fail": 0,
+          "skip": 0
+        },
+        "actualControlScriptblocksExecuted": true,
+        "helperScenarios": 8,
+        "formsConstructed": false,
+        "uacRequestedByTests": false,
+        "independentReview": "LOOKUP_ERROR_FINDING_FIXED_AND_RE_REVIEWED",
+        "stableOnlyCandidate": {
+          "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+          "baseCommit": "85497a07be8ee59942a53434963fde54f2b6e80a",
+          "distribution": "development",
+          "publisherAuthenticated": false,
+          "unreleasedUpdaterIntegrationIncluded": false,
+          "focused": {
+            "pass": 60,
+            "fail": 0,
+            "skip": 0
+          },
+          "staticModules": 509,
+          "nativePreflightComponents": 4,
+          "nativePreflightPassed": true,
+          "payloadFiles": 1657,
+          "payloadTreeDigest": "144219dfa9dc4a4bbd4d84502a55c8106b39e601878842dc3659754599fc7a6e",
+          "installerSha256": "ada3c95bf674fef53811f02689281e9a86f0b020535be71048787109fadc0a17",
+          "allFourNativeBinariesUnchanged": true,
+          "prepared11HelperBrokerPacketBytesPreserved": true,
+          "published": false,
+          "installedReadbackStatus": "VERIFIED",
+          "installedEvidence": "docs/evidence/2026-10-29/account-updates/windows11-parity-installed/installed-readback.json",
+          "connectedWorkerPid": 11268,
+          "ownerSelectedFullVerified": true,
+          "signedAdministratorBrokerPid": 4084,
+          "signedAdminProbeExitCode": 0,
+          "nativeControlMaintenanceReady": true,
+          "nativeControlSetupButtonEnabled": false,
+          "credentialMetadataQaPendingRootAppend": false,
+          "credentialMetadataQaStatus": "VERIFIED",
+          "credentialMetadataEvidence": "docs/evidence/2026-10-29/account-updates/windows11-parity-installed/credential-controls-preservation.json",
+          "passwordNativeQaPendingRootAppend": false,
+          "passwordNativeQaStatus": "VERIFIED",
+          "passwordNativeQaChecks": 9,
+          "passwordNativeQaOwnedCleanupClosed": true,
+          "passwordNativeQaEvidence": "docs/evidence/2026-10-29/account-updates/windows11-parity-installed/password-canary/qualification.json",
+          "earlierPasswordFixtureDiscoveryFailureRetained": true
+        },
+        "latestGlobalSourceFullSuiteQualified": false,
+        "newMacQualification": false,
+        "newWindows10Qualification": false,
+        "earlierFrozenFailuresRemainOpen": true,
+        "securityPolicyChanged": false,
+        "evidence": "docs/evidence/2026-10-29/account-updates/windows-maintenance-state-fix/qualification.json"
+      },
+      "installedBootstrapEnabled": true,
+      "installedBootstrapGapEvidence": "docs/evidence/2026-10-29/account-updates/installed-bootstrap-gap-assessment-aa1686bb.json",
+      "productionReleasePublished": true,
+      "actualCloudContinuityQualified": false,
+      "publicInstallersUpdated": false,
+      "sharedFleetRollout20261030": {
+        "scopeId": "SCOPE-078",
+        "status": "WINDOWS11_AND_LINUX_D_ACTIVE_WINDOWS_RETAINED_LIFETIME_REPAIR_IN_PROGRESS_OTHER_DEVICES_HELD",
+        "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
+        "macFocused": {
+          "pass": 65,
+          "fail": 0,
+          "skip": 0
+        },
+        "actualDisposablePostgresQualified": true,
+        "productionMigrationApplied": true,
+        "productionSupervisorObservationsMigrationApplied": true,
+        "releaseSigningConfigured": true,
+        "cloudReleaseServiceDeployed": true,
+        "cloudReleaseServiceSource": "6fa2a289e2b98b511c1c90d8c88479f8309e0b48",
+        "cloudReleaseServiceDeployment": "dpl_EWi1pDRQakm2o7FV2Qa4nu9o4FA9",
+        "laterLinuxApiSourceDeployed": true,
+        "applicationSource": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+        "publishedReleaseId": "fleet-14f95ab880e4-20261030",
+        "publishedSequence": 3,
+        "publishedTemplateDigest": "f13677b1bd43809d17eb4b9c20308c3de72b1a238b5448b9ed31b72bf2581417",
+        "allThreeHostedArtifactsVerified": true,
+        "automaticOfferRenewalEnabled": true,
+        "fleetActivated": false,
+        "windows10InstallDeferredForSeparateUpgrade": true,
+        "linuxBrowserWorkerAdapterDelivered": true,
+        "installedUpdaterDeviceIds": [
+          "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+          "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf"
+        ],
+        "automaticNextReleaseDeliveryQualified": false,
+        "closedHistoryReadinessFixFocused": {
+          "pass": 17,
+          "fail": 0,
+          "skip": 0
+        },
+        "linuxOldDisconnectedBrowserSupportedRecoveryClosed": true,
+        "linuxHistoricalUnknownOperationsPreserved": true,
+        "evidence": "docs/evidence/2026-10-30/fleet-live-rollout/"
+      },
+      "evidence": "docs/evidence/2026-10-29/account-updates/"
+    }
+  },
   "macBrowserDiscoveryP020261102": {
-    "scope": "SCOPE-078",
+    "scope": "SCOPE-080",
     "status": "MAC_INSTALLED_EXISTING_CHROME_ACCEPTANCE_PASSED_OS_RECOVERY_CAUSE_UNESTABLISHED",
     "report": "docs/MAC-BROWSER-DISCOVERY-P0-2026-11-02.md",
     "installed": true,
@@ -6570,6 +6883,7 @@
     "otherApplicationInterruptionObserved": false,
     "installedEvidence": "docs/evidence/2026-11-02/mac-browser-p0/installed-acceptance.json",
     "publicPublisherSigningQualified": false,
-    "windowsReleaseInstalled": false
+    "windowsReleaseInstalled": false,
+    "historicalBranchScope": "SCOPE-078 on PR85; mapped to080 because global078 already tracks the shared fleet."
   }
 }

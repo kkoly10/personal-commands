@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "release_staging",
+  "installedRollout": false,
+  "qualifiedRuns": [
+    {
+      "receipt": "../fleet-updater-release-profile/mac-focused-final.json",
+      "tests": 65,
+      "pass": 65,
+      "fail": 0,
+      "skip": 0,
+      "scope": "Original executable/archive/publisher and first cloud migration/HTTP qualification; earlier frozen source"
+    },
+    {
+      "receipt": "mac-fixed-teardown-green.json",
+      "tests": 1,
+      "pass": 1,
+      "scope": "Actual Mac real OS custody and no clean receipt after owned teardown failure"
+    },
+    {
+      "receipt": "mac-monitor-mesh-original-temp-alias-red.json",
+      "tests": 48,
+      "pass": 45,
+      "fail": 3,
+      "scope": "Mesh24 and executable/Linux13 passed; three handoff fixture paths rejected by strict ancestry"
+    },
+    {
+      "receipt": "mac-monitor-mesh-fixture-fixed-green.json",
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skip": 0,
+      "scope": "All handoff cases after test-only temporary directory canonicalization"
+    },
+    {
+      "receipt": "mac-linux-producer-readiness-fresh-final-green.json",
+      "tests": 52,
+      "pass": 52,
+      "fail": 0,
+      "skip": 0,
+      "scope": "Final signed Linux package staging, browser-role readiness, release offers and fresh bootstrap resume"
+    },
+    {
+      "receipt": "mac-http-and-linux-publication-final-green.json",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "scope": "Actual HTTP catalog subscriptions2 and prior publisher7"
+    },
+    {
+      "receipt": "mac-hosted-artifact-publication-final-green.json",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "scope": "Final hosted-byte/no-redirect publisher verification8"
+    }
+  ],
+  "counting": "Runs overlap and use explicit source snapshots; do not sum them into a unique test total or infer a full composed-suite result.",
+  "findings": [
+    {
+      "id": "MAC_TEARDOWN_CUSTODY",
+      "closed": true,
+      "issue": "Mac allSettled teardown released OS authority before checking rejected cleanup promises.",
+      "closure": "Throw before release; actual Mac contender remains excluded and clean receipt absent."
+    },
+    {
+      "id": "MONITOR_ORPHAN_HOOK",
+      "closed": true,
+      "issue": "Explicit orphan retirement had no production IPC-disconnect caller.",
+      "closure": "Watcher runs before effectful imports, latches orphan state and waits ingress/native drain; actual fork before/init/active cases passed on Mac."
+    },
+    {
+      "id": "PRISTINE_INITIAL_RESTART",
+      "closed": true,
+      "issue": "Persisted selected:null during first initialization could not restart from valid bootstrap.",
+      "closure": "Only checksummed audience-bound pristine history-free state may retry fresh signed initial package with watermark checks."
+    },
+    {
+      "id": "MISSING_CHANNEL_HISTORY",
+      "closed": true,
+      "issue": "Entirely missing channel metadata could bypass the pristine-history gate.",
+      "closure": "Shared pristine check rejects custody/dispatch history on missing state and selected:null paths."
+    },
+    {
+      "id": "LINUX_UNSUPPORTED_MANAGERS",
+      "closed": true,
+      "issue": "Browser-only role lacked desktop managers, which made every readiness snapshot unknown.",
+      "closure": "Unsupported zero counts require exact Linux browser registry; active browser, leaked tools and durable legacy pending receipts still block. Actual Windows/Mac service-role configuration selection rejected."
+    },
+    {
+      "id": "SUPERVISOR_SQL_GENERATION",
+      "closed": true,
+      "issue": "A JS replacement expansion corrupted the new observation migration SQL.",
+      "closure": "Callback replacement fixed exact SQL; actual isolated PostgreSQL17 seven-case pass; no production DDL by this reviewer."
+    },
+    {
+      "id": "MAC_TEMP_ALIAS_FIXTURE",
+      "closed": true,
+      "issue": "New fixture /var paths included a symlink ancestor and correctly failed private-state validation.",
+      "closure": "Only newly created test root was canonicalized using realpath; production safety checks unchanged."
+    }
+  ],
+  "linuxPolicyReview": {
+    "allowlist": "13 browser/status tools",
+    "noDesktopGrant": true,
+    "configuration": "Linux role requires actual Linux in loadConfig; local bootstrap role is explicit and platform-bound, offered releases cannot select role.",
+    "dispatch": "Both cloud and host-operation paths enforce the fixed browser allowlist; runtime-child omits desktop extra catalog.",
+    "limits": "Actual Linux VM browser startup, enrolled installation and native Node execution remain separate owner rollout checks."
+  },
+  "handoffReview": {
+    "result": "No remaining reproducible finding at qualified snapshots",
+    "checks": [
+      "Signature/account/device/channel/platform/native pins and independent retained digest",
+      "High-watermark downgrade/equivocation handling including pristine first initialization",
+      "Nonce/PID-bound clean handoff record and actual OS exit before next selection/launch",
+      "NODE_OPTIONS/NODE_PATH excluded across supervisor launch",
+      "Live stdio/HTTP stream and Mesh receipt/socket drain deferral",
+      "Actual monitor disconnect before construction, during initialization and during owned process work"
+    ]
+  },
+  "httpReview": {
+    "result": "No additional reproducible auth/generation/lifetime finding at qualified snapshot",
+    "proof": "One actual SDK HTTP subscription survives hot catalog/schema/removal updates and closes before revoked metadata; listener cleanup verified."
+  },
+  "sourceReceipts": [
+    "mac-final-focused-source-hashes.json",
+    "../fleet-updater-release-profile/source-hashes.json"
+  ],
+  "remainingForRoot": [
+    "Freeze and qualify full composed Mac/Windows source tree; these focused runs are not a substitute.",
+    "Build actual signed/audience-bound release artifacts, publish reviewed release and install bootstrap on enrolled owner devices.",
+    "Actual Linux VM and installed native acceptance; no live services were changed by this reviewer.",
+    "Windows10 remains outside this child work while the unrelated OS upgrade is pending.",
+    "Read back public download payload/version separately from source publication."
+  ]
+}

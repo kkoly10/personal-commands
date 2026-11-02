@@ -1,0 +1,12 @@
+✔ publisher produces one audience-bound signed release for both actual inspected platform trees (70.572ms)
+✔ publisher refuses a missing platform or drifted source without publishing (26.3093ms)
+✔ publisher rejects local configuration and changed runtime bytes even when archive bytes exist (33.4666ms)
+✔ publisher inputs are bounded private regular files read through one identity-bound handle (18.3612ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269.6808

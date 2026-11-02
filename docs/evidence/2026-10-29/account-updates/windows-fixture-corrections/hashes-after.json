@@ -1,0 +1,18 @@
+[
+  {
+    "path": "agent/tests/mesh-recovery-health.test.mjs",
+    "sha256": "d568e51a432004be7372960d831d7952235316f72338af294234e860519a141a"
+  },
+  {
+    "path": "agent/tests/windows-process-creation-job.test.mjs",
+    "sha256": "1f931e6b7008eb63e7362c4ff67e7b41250fcd750aaad7c1bea0f46079f88f8e"
+  },
+  {
+    "path": "agent/native/windows/ProcessHost.cs",
+    "sha256": "ca21c092397a4d4c6100ac692698c3f79630b7481d47a9df659b7f3486fd2f7c"
+  },
+  {
+    "path": "agent/native/windows/process-job.ps1",
+    "sha256": "40b35ca7bb63a335ae56d2f48756b4e94f72f2ba758439e85fccf1ee3802edf0"
+  }
+]

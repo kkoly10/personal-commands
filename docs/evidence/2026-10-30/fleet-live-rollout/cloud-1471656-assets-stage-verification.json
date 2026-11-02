@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "hosted-fleet-byte-verification",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "deploymentId": "dpl_59RX641kot1Y83wi7s48SsZNhHGt",
+  "origin": "https://personal-commands-connection-84w3vc7e8-komlan-kouhikos-projects.vercel.app",
+  "verifiedAt": "2026-10-30T13:21:43.781Z",
+  "expectedOwnerDevicesVerified": 4,
+  "releasePublished": false,
+  "results": [
+    {
+      "route": "/health",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/admin/devices",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/admin/releases/status?channel=owner-development",
+      "status": 400,
+      "code": "RELEASE_ACCOUNT_MISMATCH"
+    },
+    {
+      "route": "/setup/windows-release.json",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "artifacts": [
+    {
+      "route": "/releases/personal-commands-07a1aa112e82-macos-arm64.tar.gz",
+      "bytes": 43928060,
+      "sha256": "c969c88275c29939f0090462dc3d42314491350ae6744d6fd5c5a21d4b4a5a5c"
+    },
+    {
+      "route": "/releases/personal-commands-07a1aa112e82-win32-x64.tar.gz",
+      "bytes": 39398415,
+      "sha256": "32eece27fd07272899152f0d8b2eb492594777efcf33de8f7026c4a6366d0853"
+    },
+    {
+      "route": "/releases/personal-commands-07a1aa112e82-linux-x64.tar.gz",
+      "bytes": 50112190,
+      "sha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1"
+    },
+    {
+      "route": "/setup/PersonalCommands-Setup-07a1aa112e82-x64.exe",
+      "bytes": 25586688,
+      "sha256": "8e86a99acb97520942d8c7d669c72b16b692820eb05d2e252c9008af7bc50d6a"
+    }
+  ]
+}

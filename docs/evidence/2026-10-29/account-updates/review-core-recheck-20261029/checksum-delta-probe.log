@@ -1,0 +1,5 @@
+{"probe":"archive_root_checksum","corruption":"delete-single-shard","result":"UPDATE_JOURNAL_INVALID","archivedOperationEffects":1}
+{"probe":"archive_root_checksum","corruption":"delete-whole-index","result":"UPDATE_JOURNAL_INVALID","archivedOperationEffects":1}
+{"probe":"archive_root_checksum","corruption":"delete-checksum","result":"UPDATE_JOURNAL_INVALID","archivedOperationEffects":1}
+{"probe":"archive_root_checksum","corruption":"none","replayed":true,"archivedOperationEffects":1}
+{"cleanupChildren":0}

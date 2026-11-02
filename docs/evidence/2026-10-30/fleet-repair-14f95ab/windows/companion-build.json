@@ -1,0 +1,13 @@
+{
+  "output": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-build-14f95ab-windows\\payload",
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "treeDigest": "d159663a3109b2548727c3a4db5c0ba2a15b6f5c804dc5361ed61598fb384dcd",
+  "createdAt": "2026-10-30T14:36:11.113Z",
+  "fileCount": 2014,
+  "distribution": "development",
+  "publisherAuthenticated": false,
+  "sourceDirty": false,
+  "platform": "win32",
+  "arch": "x64",
+  "nodeVersion": "v24.22.2"
+}

@@ -11,6 +11,10 @@
 >
 > Do **not** design weaker long-term autonomy stages, and do not optimize the architecture around ChatGPT as the permanent brain. ChatGPT is a current operator/development client. Preserve all older evidence and verified requirements below, but when an older product-direction note conflicts with this vision, this vision controls unless the owner explicitly changes it.
 
+## Current test audience — owner clarification October 26, 2026
+
+There are **no customers**. Personal Commands is in owner-operated development/testing. The primary MSP vision above defines the target architecture; the owner's devices are the first update qualification audience. Preserve installed work and recovery, but do not frame hypothetical customer disruption as a present blocker. Historical rollout notes below are not current installed-version evidence.
+
 Current developer-blocker delivery: SCOPE-053 through SCOPE-059 are source-corrected and frozen Windows delivery d8e6b71 is installed on Windows10 in connected Full mode. Complete local Windows 1039 passed /164 skipped and Mac 1027 /185, zero failures. Actual selected npm test produces exactly one effect; native source inspection and PowerShell modules work; updater task is removed and owner controls/protected maintenance are preserved. Earlier automatic Reconnect refusal is superseded by the installed single-click proof. See docs/DEVELOPER-BLOCKER-REPAIRS-2026-10-26.md and its final acceptance for exact source histories, original reds, missing-rg fallback, signing/foreground limits and separate public-installer/plugin/mobile/commercial acceptance. Preserve newer maintenance/TLS repairs when deploying Windows. Earlier status paragraphs below are historical.
 
 <!-- Historical installed checkpoints retained during reconciliation. -->

@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash,generateKeyPairSync,randomUUID} from 'node:crypto';
+import {FleetReleases,releaseConfigFromEnv,verifyFleetEnvelope} from '../src/fleet-releases.mjs';
+import {signReleaseOffer,verifyReleaseOffer} from '../../../agent/src/updates/release-offer.mjs';
+import {ConnectionStore} from '../src/store.mjs';
+
+const {publicKey,privateKey}=generateKeyPairSync('ed25519'),keys=new Map([['release-test',publicKey]]),accountId='a'.repeat(64),deviceId=randomUUID(),otherDevice=randomUUID();
+const now=Date.now(),artifactOrigins=['https://release.invalid'];
+const manifest=(changes={})=>({schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'owner-release-1',sourceCommit:'b'.repeat(40),sequence:1,channel:'stable',accountId,deviceIds:[deviceId],issuedAt:now-1000,expiresAt:now+604799000,protocolVersion:1,stateVersion:1,artifacts:[{platform:'win32',arch:'x64',format:'tar.gz',url:'https://release.invalid/owner-release-1.tar.gz',bytes:1024,sha256:'c'.repeat(64),treeDigest:'d'.repeat(64),entrypoint:'src/devices/runtime-child.mjs'}],...changes});
+const signed=m=>signReleaseOffer(m,{keyId:'release-test',privateKey});
+const context={keys,accountId,channel:'stable',artifactOrigins,now};
+const offerQuery={session:'active-session',channel:'stable',arch:'x64',protocolVersion:1,stateVersion:1};
+const template=m=>({manifest:m,envelope:signed(m),digest:createHash('sha256').update(Buffer.from(signed(m).payload,'base64')).digest('hex')});
+
+test('cloud and endpoint agree on the signed immutable release wire format',()=>{
+ const envelope=signed(manifest());
+ const cloud=verifyFleetEnvelope(envelope,context),endpoint=verifyReleaseOffer(envelope,{...context,deviceId,platform:'win32',arch:'x64'});
+ assert.deepEqual(cloud.manifest,endpoint.manifest);assert.equal(cloud.digest,endpoint.digest);
+ for(const change of [{extra:true},{accountId:'f'.repeat(64)},{channel:'other'},{protocolVersion:2},{sequence:0},{deviceIds:[]},{expiresAt:now-1},{artifacts:[{...manifest().artifacts[0],url:'https://untrusted.invalid/release.tar.gz'}]}]){
+  const candidate=signed(manifest(change));assert.throws(()=>verifyFleetEnvelope(candidate,context));assert.throws(()=>verifyReleaseOffer(candidate,{...context,deviceId,platform:'win32',arch:'x64'}));
+ }
+});
+
+test('a signed Linux browser artifact has the same wire verification and truthful compatibility status',async()=>{
+ const linux=manifest({artifacts:[{...manifest().artifacts[0],platform:'linux',arch:'x64'}]}),approved=template(linux);
+ const cloud=verifyFleetEnvelope(approved.envelope,context),endpoint=verifyReleaseOffer(approved.envelope,{...context,deviceId,platform:'linux',arch:'x64'});assert.equal(cloud.digest,endpoint.digest);
+ assert.throws(()=>verifyFleetEnvelope(signed({...linux,artifacts:[{...linux.artifacts[0],arch:'arm64'}]}),context),{code:'RELEASE_ARTIFACT_INVALID'});
+ const service=new FleetReleases({store:{releaseRpc:async()=>({template:approved,devices:[{platform:'linux',desiredDigest:approved.digest,compatibility:'RELEASE_PLATFORM_UNSUPPORTED'},{platform:'darwin',desiredDigest:null}]})},...context,now:()=>now});
+ const status=await service.status('stable');assert.equal(status.devices[0].compatibility,'compatible');assert.equal(status.devices[1].compatibility,'RELEASE_PLATFORM_UNSUPPORTED');
+});
+test('release service refuses tampering, unknown signer and noncanonical signed payloads',()=>{
+ const original=signed(manifest());assert.throws(()=>verifyFleetEnvelope({...original,signature:'A'.repeat(88)},context),{code:'RELEASE_SIGNATURE_INVALID'});
+ assert.throws(()=>verifyFleetEnvelope({...original,keyId:'unknown'},context),{code:'RELEASE_SIGNER_UNTRUSTED'});
+ assert.throws(()=>verifyFleetEnvelope({...original,extra:true},context),{code:'RELEASE_ENVELOPE_INVALID'});
+});
+test('release signer configuration must match an independently pinned public key',()=>{
+ const pem=publicKey.export({type:'spki',format:'pem'}),secret=privateKey.export({type:'pkcs8',format:'pem'});
+ const env={PC_RELEASE_PUBLIC_KEYS:JSON.stringify({'release-test':pem}),PC_RELEASE_ARTIFACT_ORIGINS:JSON.stringify(artifactOrigins),PC_RELEASE_SIGNING_KEY:secret,PC_RELEASE_SIGNING_KEY_ID:'release-test'};
+ assert.equal(releaseConfigFromEnv(env).signer.keyId,'release-test');
+ const other=generateKeyPairSync('ed25519').privateKey.export({type:'pkcs8',format:'pem'});
+ assert.throws(()=>releaseConfigFromEnv({...env,PC_RELEASE_SIGNING_KEY:other}),{code:'RELEASE_SIGNER_CONFIG_INVALID'});
+ assert.throws(()=>releaseConfigFromEnv({PC_RELEASE_PUBLIC_KEYS:'invalid'}),{code:'RELEASE_TRUST_CONFIG_INVALID'});
+});
+test('future compatible device gets an exact-audience derivative of only the approved template',async()=>{
+ const approved=template(manifest());let saved;
+ const store={releaseRpc:async(action,body)=>{if(action==='current')return {platform:'win32',template:approved,offer:saved};assert.equal(action,'offer');saved=body;return {envelope:body.envelope,digest:body.digest};}};
+ const service=new FleetReleases({store,...context,signer:{keyId:'release-test',privateKey},now:()=>now});
+ const result=await service.offer(otherDevice,'synthetic-device-token',offerQuery);
+ assert.equal(result.assigned,true);const accepted=verifyReleaseOffer(result.envelope,{...context,deviceId:otherDevice,platform:'win32',arch:'x64'});
+ assert.deepEqual(accepted.manifest.deviceIds,[otherDevice]);
+ assert.deepEqual({...accepted.manifest,deviceIds:manifest().deviceIds},manifest());
+ assert.equal(saved.templateDigest,approved.digest);
+ assert.equal((await service.offer(otherDevice,'synthetic-device-token',offerQuery)).digest,result.digest);
+});
+test('unconfigured signer does not broaden audience and unsupported components get explicit reasons',async()=>{
+ const approved=template(manifest()),store={releaseRpc:async()=>({platform:'win32',template:approved})};
+ const service=new FleetReleases({store,...context,now:()=>now});
+ assert.equal((await service.offer(otherDevice,'synthetic-device-token',offerQuery)).reason,'RELEASE_AUDIENCE_PENDING');
+ const browser=new FleetReleases({store:{releaseRpc:async()=>({platform:'linux',template:approved})},...context,now:()=>now});
+ assert.equal((await browser.offer(otherDevice,'synthetic-device-token',offerQuery)).reason,'RELEASE_PLATFORM_UNSUPPORTED');
+ assert.equal((await service.offer(deviceId,'synthetic-device-token',{...offerQuery,protocolVersion:2})).reason,'RELEASE_COMPATIBILITY_BLOCKED');
+});
+test('renewal advances sequence while preserving every approved source, artifact and audience field',async()=>{
+ let approved=template(manifest({issuedAt:now-604000000,expiresAt:now+800000}));const previous=approved;let renewals=0;
+ const store={releaseRpc:async(action,body)=>{
+  if(action==='current')return {platform:'win32',template:approved};
+  if(action==='renew'){renewals++;assert.equal(body.expectedDigest,previous.digest);approved=body;return {renewed:true};}
+  else if(action==='offer')return body;
+  else assert.fail(action);
+ }};
+ const service=new FleetReleases({store,...context,signer:{keyId:'release-test',privateKey},now:()=>now});
+ const result=await service.offer(deviceId,'synthetic-device-token',offerQuery);
+ assert.equal(renewals,1);assert.equal(result.sequence,2);assert.notEqual(result.digest,previous.digest);
+ const {sequence,issuedAt,expiresAt,...rest}=approved.manifest;
+ const {sequence:oldSequence,issuedAt:oldIssuedAt,expiresAt:oldExpiresAt,...oldRest}=previous.manifest;
+ assert.deepEqual(rest,oldRest);assert.equal(sequence,oldSequence+1);assert.equal(expiresAt-issuedAt,604800000);
+});
+test('expired offers never activate without a signer renewal and reports cannot fabricate an offline phase',async()=>{
+ const approved=template(manifest({issuedAt:now-604800000,expiresAt:now-1}));const calls=[];
+ const service=new FleetReleases({store:{releaseRpc:async(action,body)=>{calls.push(action);return {platform:'win32',template:approved};}},...context,now:()=>now});
+ assert.equal((await service.offer(deviceId,'synthetic-device-token',offerQuery)).reason,'RELEASE_EXPIRED');assert.deepEqual(calls,['current']);
+ await assert.rejects(service.report(deviceId,'synthetic-device-token',{session:'active-session',channel:'stable',reportId:randomUUID(),counter:1,desiredDigest:null,phase:'offline',actualSourceCommit:null,actualReleaseDigest:null,reasonCode:null}),{code:'RELEASE_REPORT_INVALID'});
+});
+test('publication verifies before storage and forbids caller-selected account metadata',async()=>{
+ let calls=0;const service=new FleetReleases({store:{releaseRpc:async()=>{calls++;return {published:true};}},...context,now:()=>now});
+ await assert.rejects(service.publish({channel:'stable',envelope:signed(manifest({accountId:'f'.repeat(64)}))}),{code:'RELEASE_ACCOUNT_MISMATCH'});
+ await assert.rejects(service.publish({channel:'stable',envelope:signed(manifest()),accountId}),{code:'RELEASE_PUBLICATION_INVALID'});assert.equal(calls,0);
+ assert.equal((await service.publish({channel:'stable',envelope:signed(manifest())})).published,true);assert.equal(calls,1);
+});
+test('release persistence is a fixed separate RPC and transport ambiguity is never retried',async()=>{
+ let count=0;const store=new ConnectionStore({url:'https://db.invalid',key:'synthetic',transport:'synthetic',fetchImpl:async(url,options)=>{count++;assert.equal(url,'https://db.invalid/rest/v1/rpc/pc_release_dispatch');assert.equal(JSON.parse(options.body).p_action,'publish');throw new DOMException('synthetic lost reply','TimeoutError');}});
+ await assert.rejects(store.releaseRpc('publish',{}),{code:'CONNECTION_DATABASE_TIMEOUT'});assert.equal(count,1);
+});
+test('supervisor observations are an optional complete typed group, never a partially accepted identity',async()=>{
+ const calls=[],service=new FleetReleases({store:{releaseRpc:async(action,body)=>{calls.push(body);return {accepted:true};}},...context});
+ const body={session:'current-session',channel:'stable',reportId:randomUUID(),counter:1,desiredDigest:null,phase:'pending',actualSourceCommit:null,actualReleaseDigest:null,reasonCode:null};
+ await assert.rejects(service.report(deviceId,'synthetic-device-token',{...body,supervisorSourceCommit:'b'.repeat(40)}),{code:'RELEASE_REPORT_INVALID'});
+ await assert.rejects(service.report(deviceId,'synthetic-device-token',{...body,supervisorSourceCommit:['b'.repeat(40)],supervisorReleaseDigest:'c'.repeat(64),supervisorTreeDigest:'d'.repeat(64)}),{code:'RELEASE_REPORT_INVALID'});
+ assert.equal(calls.length,0);
+ await service.report(deviceId,'synthetic-device-token',{...body,supervisorSourceCommit:null,supervisorReleaseDigest:null,supervisorTreeDigest:null});
+ assert.equal(calls.length,1);assert.equal(calls[0].supervisorSourceCommit,null);
+});

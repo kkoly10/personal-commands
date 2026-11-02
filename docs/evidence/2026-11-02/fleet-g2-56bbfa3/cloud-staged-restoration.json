@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "kind": "staged-cloud-fleet-restoration-readback",
+  "deploymentId": "dpl_6iR1ZFnWS1gfUj1dHN2VEdtUJ7zd",
+  "deployment": "https://personal-commands-connection-9j8e3ubcf-komlan-kouhikos-projects.vercel.app",
+  "sourceCommit": "56bbfa3c6032e132e4f549ca64a855c8ca0b8107",
+  "startedAt": "2026-11-02T20:14:10.820Z",
+  "checks": [
+    {
+      "route": "/health",
+      "result": {
+        "service": "Personal Commands Connection",
+        "protocolVersion": 1,
+        "liveness": "alive",
+        "readiness": "not_checked"
+      }
+    },
+    {
+      "route": "/ready",
+      "result": {
+        "ready": true,
+        "database": "available",
+        "deviceReachability": "not_probed"
+      }
+    }
+  ],
+  "fleet": {
+    "template": {
+      "releaseId": "fleet-ae2f2269b265-20261030",
+      "sourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+      "sequence": 5,
+      "digest": "0be3474cb47c0f5a4f2a98d7c0a8a7b61f64884afe4f42a40385ebc29777a72e",
+      "expiresAt": 1793990072218
+    },
+    "automaticRenewal": true,
+    "devices": [
+      {
+        "label": "Komlan’s Windows PC",
+        "phase": "active",
+        "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+        "lastSeen": "2026-11-02T20:14:07.435865+00:00",
+        "platform": "win32",
+        "reasonCode": null,
+        "reportedAt": "2026-10-31T16:16:01.567979+00:00",
+        "connectivity": "online",
+        "compatibility": "compatible",
+        "desiredDigest": "56fcd1a91b6c9150f910fae640ac7c6767d1e0ad80d8f8454be4ccb245a56b0e",
+        "reportedPhase": "active",
+        "desiredSequence": 5,
+        "desiredReleaseId": "fleet-ae2f2269b265-20261030",
+        "actualSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorObserved": true,
+        "actualReleaseDigest": "56fcd1a91b6c9150f910fae640ac7c6767d1e0ad80d8f8454be4ccb245a56b0e",
+        "desiredSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorConverged": true,
+        "currentSessionReport": true,
+        "supervisorTreeDigest": "f3d754859ef80e413d35323066cd1c551d504795aa68287e00e8b41e04fd6f49",
+        "supervisorSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorReleaseDigest": "56fcd1a91b6c9150f910fae640ac7c6767d1e0ad80d8f8454be4ccb245a56b0e"
+      },
+      {
+        "label": "Komlan’s Mac",
+        "phase": "pending",
+        "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+        "lastSeen": "2026-11-02T20:14:17.783776+00:00",
+        "platform": "darwin",
+        "reasonCode": null,
+        "reportedAt": null,
+        "connectivity": "online",
+        "compatibility": "device_arch_not_yet_observed",
+        "desiredDigest": null,
+        "reportedPhase": null,
+        "desiredSequence": 5,
+        "desiredReleaseId": "fleet-ae2f2269b265-20261030",
+        "actualSourceCommit": null,
+        "supervisorObserved": false,
+        "actualReleaseDigest": null,
+        "desiredSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorConverged": false,
+        "currentSessionReport": false,
+        "supervisorTreeDigest": null,
+        "supervisorSourceCommit": null,
+        "supervisorReleaseDigest": null
+      },
+      {
+        "label": "Browser cloud development · NYC1",
+        "phase": "active",
+        "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+        "lastSeen": "2026-11-02T20:14:14.216206+00:00",
+        "platform": "linux",
+        "reasonCode": null,
+        "reportedAt": "2026-10-31T16:15:22.231565+00:00",
+        "connectivity": "online",
+        "compatibility": "compatible",
+        "desiredDigest": "3a9a36f01a7832f15bf760ee997518a06192e0321bbd3ae699507661ec8add3d",
+        "reportedPhase": "active",
+        "desiredSequence": 5,
+        "desiredReleaseId": "fleet-ae2f2269b265-20261030",
+        "actualSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorObserved": true,
+        "actualReleaseDigest": "3a9a36f01a7832f15bf760ee997518a06192e0321bbd3ae699507661ec8add3d",
+        "desiredSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorConverged": true,
+        "currentSessionReport": true,
+        "supervisorTreeDigest": "f678c27938d2e68c0f45bfd288f4c606a94c577ea55e514609b592a0e05c94f2",
+        "supervisorSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorReleaseDigest": "3a9a36f01a7832f15bf760ee997518a06192e0321bbd3ae699507661ec8add3d"
+      },
+      {
+        "label": "home desktop windows 10",
+        "phase": "pending",
+        "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+        "lastSeen": "2026-11-02T20:14:15.209765+00:00",
+        "platform": "win32",
+        "reasonCode": null,
+        "reportedAt": null,
+        "connectivity": "online",
+        "compatibility": "device_arch_not_yet_observed",
+        "desiredDigest": null,
+        "reportedPhase": null,
+        "desiredSequence": 5,
+        "desiredReleaseId": "fleet-ae2f2269b265-20261030",
+        "actualSourceCommit": null,
+        "supervisorObserved": false,
+        "actualReleaseDigest": null,
+        "desiredSourceCommit": "ae2f2269b26561d33ad330d1e56323ce00cbccf0",
+        "supervisorConverged": false,
+        "currentSessionReport": false,
+        "supervisorTreeDigest": null,
+        "supervisorSourceCommit": null,
+        "supervisorReleaseDigest": null
+      }
+    ],
+    "deviceReports": "observations_not_attestations"
+  },
+  "artifacts": [
+    {
+      "file": "releases/personal-commands-ae2f2269b265-macos-arm64.tar.gz",
+      "bytes": 43954565,
+      "sha256": "697c66f21e7f689be8ae894a64f0363c015cbf06f1c0ae17d2e391f13b511856",
+      "verified": true
+    },
+    {
+      "file": "releases/personal-commands-ae2f2269b265-win32-x64.tar.gz",
+      "bytes": 39415482,
+      "sha256": "05c5ac17a499549ecd9af8c05cfe6c3e4a328266920dc9ecd1890bb875daa44d",
+      "verified": true
+    },
+    {
+      "file": "releases/personal-commands-ae2f2269b265-linux-x64.tar.gz",
+      "bytes": 50136168,
+      "sha256": "4d293b729c50a08001e31cca4fce6354374fa001a81d47634b1061e3a146d2ce",
+      "verified": true
+    },
+    {
+      "file": "setup/PersonalCommands-Setup-ae2f2269b265-x64.exe",
+      "bytes": 25607565,
+      "sha256": "38b36154867b886c846985c27d5526e1e082fb06f966d4e2dc2284a43058f96e",
+      "verified": true
+    }
+  ],
+  "defaultPointer": {
+    "sha256": "efa27f71240aa7bd4565d1f38d599285d8039c79868b6d711827812c66fe8be6",
+    "unchanged": true
+  },
+  "finishedAt": "2026-11-02T20:14:56.502Z",
+  "passed": true,
+  "newApplicationReleasePublished": false,
+  "canonicalAliasPromoted": false
+}

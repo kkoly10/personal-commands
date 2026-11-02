@@ -1,0 +1,12 @@
+{
+  "branch": "artifacts/fleet-14f95ab-macos-20261030",
+  "commit": "78edf09f3435e1f31e57706b46f16aa01d864e55",
+  "sourceCommit": "14f95ab880e44c37c0513ad767d16d2220e2d550",
+  "relative": "cloud/connection/public/releases/personal-commands-14f95ab880e4-macos-arm64.tar.gz",
+  "bytes": 43932402,
+  "sha256": "e7ee498ddee2e4258b629163fdb062fe7582b2fa6199fb925939a1b3643bf8d6",
+  "blob": "f17dd691ca62687a871830aefe1352b3eac7a13b",
+  "roadmapPassed": true,
+  "push": "verified",
+  "remoteCommit": "78edf09f3435e1f31e57706b46f16aa01d864e55"
+}

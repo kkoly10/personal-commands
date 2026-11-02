@@ -1,0 +1,297 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27235,
+  "args": [
+    "--test",
+    "agent/tests/hosted-custody-failure.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/runtime.mjs:368",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "<<<<<<< ours",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "^^",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "SyntaxError: Unexpected token '<<'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:90:18)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "    at #translate (node:internal/modules/esm/loader:441:20)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "    at afterLoad (node:internal/modules/esm/loader:509:29)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "    at afterResolve (node:internal/modules/esm/loader:614:52)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "    at ModuleJob.link (node:internal/modules/esm/module_job:389:17)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "Node.js v26.7.0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 17,
+      "kind": "stdout",
+      "text": "✖ agent/tests/hosted-custody-failure.test.mjs (46.217416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 18,
+      "kind": "stdout",
+      "text": "ℹ tests 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 19,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 20,
+      "kind": "stdout",
+      "text": "ℹ pass 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 21,
+      "kind": "stdout",
+      "text": "ℹ fail 1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 22,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 23,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 24,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 25,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 51.45375",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 26,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 27,
+      "kind": "stdout",
+      "text": "✖ failing tests:",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 28,
+      "kind": "stdout",
+      "text": "",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 29,
+      "kind": "stdout",
+      "text": "test at agent/tests/hosted-custody-failure.test.mjs:1:1",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 30,
+      "kind": "stdout",
+      "text": "✖ agent/tests/hosted-custody-failure.test.mjs (46.217416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 31,
+      "kind": "stdout",
+      "text": "  'test failed'",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T10:22:58.233Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793355778231,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 1,
+  "nextLine": 32,
+  "rendered": "[stdout] file:///Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030/agent/src/runtime.mjs:368\n[stdout] <<<<<<< ours\n[stdout] ^^\n[stdout] \n[stdout] SyntaxError: Unexpected token '<<'\n[stdout]     at compileSourceTextModule (node:internal/modules/esm/utils:355:16)\n[stdout]     at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:90:18)\n[stdout]     at #translate (node:internal/modules/esm/loader:441:20)\n[stdout]     at afterLoad (node:internal/modules/esm/loader:509:29)\n[stdout]     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)\n[stdout]     at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)\n[stdout]     at afterResolve (node:internal/modules/esm/loader:614:52)\n[stdout]     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)\n[stdout]     at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)\n[stdout]     at ModuleJob.link (node:internal/modules/esm/module_job:389:17)\n[stdout] \n[stdout] Node.js v26.7.0\n[stdout] ✖ agent/tests/hosted-custody-failure.test.mjs (46.217416ms)\n[stdout] ℹ tests 1\n[stdout] ℹ suites 0\n[stdout] ℹ pass 0\n[stdout] ℹ fail 1\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 51.45375\n[stdout] \n[stdout] ✖ failing tests:\n[stdout] \n[stdout] test at agent/tests/hosted-custody-failure.test.mjs:1:1\n[stdout] ✖ agent/tests/hosted-custody-failure.test.mjs (46.217416ms)\n[stdout]   'test failed'",
+  "timedOut": false,
+  "sessionId": "69323ebb-081d-4451-8d2b-c687c3f2866b",
+  "startedAt": "2026-10-30T10:22:58.101Z",
+  "truncated": false,
+  "durationMs": 134,
+  "executable": "node",
+  "nextOffset": 32,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 1247,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 1247
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110050",
+  "requestState": "completed"
+}

@@ -12,6 +12,7 @@ import {nativeBundleReady} from '../platform/windows-native-bundle.mjs';
 
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const agentRoot=fileURLToPath(new URL('../../',import.meta.url));
+export const companionTarArguments=({file,temporary,name,platform=process.platform})=>[...(platform==='darwin'?['--no-xattrs']:[]),'-czf',file,'-C',temporary,'--',name];
 export async function archiveCompanion({root,output}){
  const input=await fs.realpath(root),verified=await verifyCompanion(input);
  if(!path.isAbsolute(output)||/[\x00-\x1f]/.test(output)||!output.endsWith('.tar.gz'))fail('COMPANION_ARCHIVE_PATH_INVALID');
@@ -25,10 +26,10 @@ export async function archiveCompanion({root,output}){
   const copied=await verifyCompanion(snapshot);
   if(copied.sourceCommit!==verified.sourceCommit||copied.treeDigest!==verified.treeDigest)fail('COMPANION_ARCHIVE_COPY_CHANGED');
   const file=path.join(temporary,'companion.tar.gz');
-  // macOS tar otherwise emits unlisted AppleDouble files for extended
-  // attributes. A cross-platform extractor would retain those as code drift.
-  // This changes archive construction, never Gatekeeper or source attributes.
-  execFileSync(process.platform==='win32'?path.join(process.env.SystemRoot??'C:\\Windows','System32/tar.exe'):'/usr/bin/tar',['-czf',file,'-C',temporary,'--',path.basename(input)],{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+  // COPYFILE_DISABLE prevents AppleDouble files; --no-xattrs additionally
+  // prevents opaque provenance PAX attributes in macOS libarchive output.
+  // These affect archive construction, never Gatekeeper or source attributes.
+  execFileSync(process.platform==='win32'?path.join(process.env.SystemRoot??'C:\\Windows','System32/tar.exe'):'/usr/bin/tar',companionTarArguments({file,temporary,name:path.basename(input)}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
   const data=await fs.readFile(file);
   await fs.link(file,target); // publish without replacing a concurrent file
   return {archive:target,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};
@@ -71,13 +72,13 @@ export async function buildCompanion({root=agentRoot,output,node=process.execPat
   // evidence or build tools are distributed. Native source is retained only
   // for the existing source/binary consistency checks, never recipient builds.
   const windowsFiles=[...['DesktopAgent.cs','ProcessHost.cs','UtilityAgent.cs','system.ps1','secret.ps1','capture.ps1','device-lifecycle.ps1','process-job.ps1','launch-device.ps1','launch-mesh-kvm-sidecar.ps1','local-control.ps1','maintenance-setup.ps1','installer-handoff.ps1','open-device-control.ps1'].map(n=>'native/windows/'+n),...['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe','NATIVE-FEATURES.json'].map(n=>'bin/windows/'+n)];
-  const names=['src','cli','protocol','node_modules','package.json','package-lock.json',...(process.platform==='win32'?windowsFiles:['native/Accessibility.swift','native/SystemDialogs.swift','native/DocumentOCR.swift','bin/pc-document-ocr','bin/document-ocr-build.json','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'])];
+  const names=['src','cli','protocol','apps/mcp-http/src','apps/mcp-stdio/src','scripts/adopt-existing-fleet.mjs','scripts/repair-offline-fleet.mjs','node_modules','package.json','package-lock.json',...(process.platform==='win32'?windowsFiles:['native/Accessibility.swift','native/SystemDialogs.swift','native/DocumentOCR.swift','bin/pc-document-ocr','bin/document-ocr-build.json','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'])];
   const include=source=>isShippingSource(path.relative(root,source))&&!/(^|\/)(tests?|__tests__|coverage|\.github|\.DS_Store)(\/|$)/.test(path.relative(root,source).split(path.sep).join('/'));
   for(const name of names){await fs.mkdir(path.dirname(path.join(stage,name)),{recursive:true});await fs.cp(path.join(root,name),path.join(stage,name),{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false,filter:include});}
   if(windowsService){
    // The installer uses the same worker, supervisor and local controls. Ship
    // this bounded list, never the checkout's build scripts or QA evidence.
-   await fs.mkdir(path.join(stage,'scripts'));
+   await fs.mkdir(path.join(stage,'scripts'),{recursive:true});
    for(const name of ['start-device.mjs','start-mesh-kvm-sidecar.mjs','cloud-device.mjs','device-worker.mjs','mcp-client.mjs','device-control.ps1','enroll-cloud-device.mjs','preflight-windows-native.mjs','verify-windows-service.mjs','verify-mesh-kvm-release.mjs','install-windows-device.ps1','uninstall-windows-device.ps1','install-windows-mesh-kvm-sidecar.ps1','uninstall-windows-mesh-kvm-sidecar.ps1','setup-windows-maintenance.ps1','install-windows-maintenance.ps1','update-windows-maintenance.ps1'])await fs.copyFile(path.join(root,'scripts',name),path.join(stage,'scripts',name));
   }
   const runtimeName=process.platform==='win32'?'runtime/node.exe':'runtime/node';await fs.mkdir(path.join(stage,'runtime'));await fs.copyFile(node,path.join(stage,runtimeName));await fs.chmod(path.join(stage,runtimeName),0o755);await fs.writeFile(path.join(stage,'runtime/LICENSE'),license);

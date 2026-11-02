@@ -1,0 +1,17 @@
+{
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "requestId": "c0dfa064-6e4a-4000-8000-000000000000",
+  "receipt": {
+    "state": "unknown",
+    "result": {
+      "error": {
+        "code": "DEVICE_REQUEST_TIMEOUT",
+        "outcome": "unknown",
+        "retrySafe": false
+      }
+    },
+    "deadline": 1793334698884,
+    "requestId": "c0dfa064-6e4a-4000-8000-000000000000"
+  },
+  "interpretation": "Unknown remains unknown; no replay or executed/unexecuted claim."
+}

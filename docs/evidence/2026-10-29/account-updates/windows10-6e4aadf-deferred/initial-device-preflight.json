@@ -1,0 +1,69 @@
+{
+  "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+  "observedAt": "2026-10-30T03:50:21.985Z",
+  "status": "SOURCE_PREPARATION_PENDING",
+  "targetCommit": "6e4aadf3849dcb20495dadc630480aa627b898fe",
+  "device": {
+    "hostname": "DESKTOP-MROET3A",
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.22.1",
+    "osRelease": "10.0.18363",
+    "home": "C:\\Users\\Komlan"
+  },
+  "controls": {
+    "mode": "full",
+    "localConsentStatus": "LOCAL_USER_FULL_CONTROL",
+    "authorizationBasis": "owner_selected_windows_install",
+    "killSwitch": {
+      "active": false,
+      "reason": "MARKER_ABSENT",
+      "safetyHoldActive": false,
+      "ownerEmergencyStopActive": false
+    },
+    "nativeReadOnlyFrontmost": "succeeded through normal authorization; no window content was read"
+  },
+  "installed": {
+    "processId": 12372,
+    "release": null,
+    "runtimeProvenance": {
+      "state": "verified",
+      "createdAt": "2026-10-29T01:44:36.720Z",
+      "composition": "source-overlay-with-rebuilt-native",
+      "sourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "integrityBasis": "local_install_record",
+      "nativeVerified": true,
+      "sourceVerified": true,
+      "nativeFileCount": 19,
+      "sourceFileCount": 310,
+      "immutableRelease": false,
+      "publisherAuthenticated": false
+    },
+    "elevatedToken": false,
+    "existingAdministratorExecutorReady": true,
+    "administratorExecutorUsed": false
+  },
+  "prerequisites": {
+    "git": "2.56.0.windows.3",
+    "systemPowerShell": true,
+    "framework64Compiler": true,
+    "npmCli": "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "npmVersion": "11.6.2"
+  },
+  "sourcePreparation": {
+    "ownedNetworkClone": "terminated and root exit reconciled after credential-manager stall; no Git objects received",
+    "credentialProcessAfterStop": "observed absent",
+    "existingGitBase": "4378634978d021aa387295e06b4d93807640e7eb",
+    "existingGitHead": "95cfa312b356ecfb0e63ee7430e86c9b637a1da5",
+    "existingRepoShallow": true,
+    "existingRepoConnectivity": "git fsck --connectivity-only --no-dangling exited 0",
+    "existingRepoModified": false,
+    "newIsolatedCheckout": "C:\\Users\\Komlan\\Documents\\PersonalCommands-Updater-Win10-20261029-6e4aadf3-bundle",
+    "boundedPatchTransfer": "awaiting root verified payload"
+  },
+  "limitations": [
+    "OS build is Windows10 1909; no unavailable feature will be force-enabled or assigned an invented skip",
+    "No native build, fixture, or whole suite has run yet",
+    "No installed runtime/service/pairing/owner settings changed"
+  ]
+}

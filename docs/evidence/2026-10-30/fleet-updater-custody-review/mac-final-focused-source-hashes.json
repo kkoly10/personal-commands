@@ -1,0 +1,312 @@
+{
+  "node": "v26.7.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "files": [
+    {
+      "file": "agent/src/authorization/action-manifest.mjs",
+      "bytes": 9848,
+      "sha256": "ed5bc5b44a982ce5ccfb75feda77d182cef07afbb3ed6fb4b8e53f129faacff5"
+    },
+    {
+      "file": "agent/src/authorization/data-inspection-command.mjs",
+      "bytes": 6049,
+      "sha256": "59b241ab4b258d1610f57284a35d903eb65cd7a3b1eac491899e73d756625604"
+    },
+    {
+      "file": "agent/src/authorization/decision-engine.mjs",
+      "bytes": 7539,
+      "sha256": "7169212b01f61a40f15eb30a96979d5a2573c0586926a6f195bfeaa503951b1d"
+    },
+    {
+      "file": "agent/src/authorization/direct-process-classification.mjs",
+      "bytes": 3807,
+      "sha256": "100c0135c37eec7e8220fa3b8a87329a2fd57974a3fcc442cf6d17c1f5801c41"
+    },
+    {
+      "file": "agent/src/authorization/effective-config.mjs",
+      "bytes": 2243,
+      "sha256": "3fe9a48121ba7fde450331ad64f1dcd43cfc8f08c3fb27b8dcd28b128d646742"
+    },
+    {
+      "file": "agent/src/authorization/policy-gate.mjs",
+      "bytes": 2809,
+      "sha256": "ea8d5d6615d7144017c506f24d4e2f900d21c35c4d1d8a9d039e696591bc91eb"
+    },
+    {
+      "file": "agent/src/authorization/target-registry.mjs",
+      "bytes": 9486,
+      "sha256": "848d1df2e393316bc08357bfe24e975590173c9f15920dc7b4d023c0128029e9"
+    },
+    {
+      "file": "agent/src/browser/sessions.mjs",
+      "bytes": 47821,
+      "sha256": "a1b93fe32e67323c46ae27dc3ffc11cf4f4722cb36df3de19d4cf24fc261aef2"
+    },
+    {
+      "file": "agent/src/native-ui.mjs",
+      "bytes": 1669,
+      "sha256": "b0d95856def5e6444c8e2b2b7162ee2a9994feafaabae6d03e4491517d7debaf"
+    },
+    {
+      "file": "agent/src/policy.mjs",
+      "bytes": 23772,
+      "sha256": "6727f4b3bbd61392f3c30f9b34bb56d2491da8c05c59e93916ed9d91b5518b11"
+    },
+    {
+      "file": "agent/src/registry.mjs",
+      "bytes": 63695,
+      "sha256": "3dc60f13e87e3cc4d7e998b6824c3620e08e4ee9e6eeb966c3981b9870224406"
+    },
+    {
+      "file": "agent/src/runtime.mjs",
+      "bytes": 44874,
+      "sha256": "0ef5ccd3f48998884d7312b785029d4415293921308dc66098c77a1fadd32885"
+    },
+    {
+      "file": "agent/src/sensitive-surface.mjs",
+      "bytes": 6792,
+      "sha256": "9c3b5c37e7384976a105793874a47fe85271c9c9a8268f7d81c87426e0cb0e5c"
+    },
+    {
+      "file": "agent/src/tools/browser.mjs",
+      "bytes": 10561,
+      "sha256": "95d5518da0abd06953d34dfe863bdcb0c8be3d6c7f96fe1a7e3a71c9e3164a95"
+    },
+    {
+      "file": "agent/src/updates/native-paths.mjs",
+      "bytes": 3031,
+      "sha256": "16054c2c39bc97e05d6dad1ae540d2aad35bf609640a2a7ddb331437bc44cbb2"
+    },
+    {
+      "file": "agent/src/tools/system-dialogs.mjs",
+      "bytes": 2895,
+      "sha256": "2693ce2ac307f18d13d94c6c8c1e3751e5703bafaf24f78b58cd5bf64d64cc1e"
+    },
+    {
+      "file": "agent/src/documents/isolated-runtime.mjs",
+      "bytes": 3202,
+      "sha256": "fd25f4dd427f5f15c22a550d5c713be410b71b669c1632f1596f44710e8eb156"
+    },
+    {
+      "file": "agent/src/companion/installed-host.mjs",
+      "bytes": 8072,
+      "sha256": "979ff444274157afa6a0a4d0b61dbc04f4e4ef23f96a6ae19f7b7e70c999f769"
+    },
+    {
+      "file": "agent/src/companion/updating-connection.mjs",
+      "bytes": 16299,
+      "sha256": "0129a7aa7570162126be3d39ec8e6e6703640db9765a1c80a8a3294d968fad4f"
+    },
+    {
+      "file": "agent/src/companion/supervisor-handoff.mjs",
+      "bytes": 13567,
+      "sha256": "be957d6064c71307d06df079a84626a0d154e475c906bb8bd193419b73186db4"
+    },
+    {
+      "file": "agent/src/companion/bootstrap-config.mjs",
+      "bytes": 7955,
+      "sha256": "f257fe86254d92d8a24b092229e4a83efc7b1c6980c232bfc0b873a64257900f"
+    },
+    {
+      "file": "agent/src/companion/fleet-updater.mjs",
+      "bytes": 12263,
+      "sha256": "5fac91aacdf2d0a09108d7943f2c740dbfe1fa64561366593572965e78f1b0af"
+    },
+    {
+      "file": "agent/src/devices/runtime-bridge.mjs",
+      "bytes": 26342,
+      "sha256": "c0bf6521d4d0d1c48555c25ca8ccacd071139d42443f8feb9ec271f63345fe17"
+    },
+    {
+      "file": "agent/src/devices/runtime-child.mjs",
+      "bytes": 8890,
+      "sha256": "d39e04dcd329cc97eef3a08f8bfbe01bbd34b8dc081e05f31938f3dda2e6cc7b"
+    },
+    {
+      "file": "agent/src/devices/hosted-runtime.mjs",
+      "bytes": 6815,
+      "sha256": "d0784ab7d50b1cac6e4a00d708bb7eb0845fde493d5ec290643f95bad93aba8d"
+    },
+    {
+      "file": "agent/src/devices/runtime-worker.mjs",
+      "bytes": 3827,
+      "sha256": "78cb1076df748c0f939c2537b350d2a626224aa0258f62a8d35b9c55c90a9663"
+    },
+    {
+      "file": "agent/src/devices/worker.mjs",
+      "bytes": 11400,
+      "sha256": "e0ef1bae96ade51f19f8c6dd332e1d8b8e9c8b3b7f4f0620210668e95dfe9c7a"
+    },
+    {
+      "file": "agent/src/devices/mesh-recovery-loopback.mjs",
+      "bytes": 10267,
+      "sha256": "4d058e3fa7af58b5c89e3d4be3e5aebfb7b5e7c5e95f12f8dc0ad605b6fa4fc8"
+    },
+    {
+      "file": "agent/src/client-http.mjs",
+      "bytes": 6399,
+      "sha256": "cadf8b93a840b74d7a4eefadaa0d228de461f5592d677019a503b02f5fc71172"
+    },
+    {
+      "file": "agent/src/mcp-server.mjs",
+      "bytes": 9535,
+      "sha256": "f8f37d3ecf0ac7e3ab4c8bca12fd13154cb9dd7d4a24b06a9d6646894dc0f950"
+    },
+    {
+      "file": "agent/tests/installed-host.test.mjs",
+      "bytes": 11908,
+      "sha256": "60f26e2e7640da9a50515dd9c6916e599112dc4fba2f43e6725a237b35aae0fd"
+    },
+    {
+      "file": "agent/tests/mcp-live-catalog.test.mjs",
+      "bytes": 2946,
+      "sha256": "73501bf8d46a0e272ba0b54944a391ca1a6f50452379d78f37b2a0a3b760d7b3"
+    },
+    {
+      "file": "cloud/connection/src/fleet-releases.mjs",
+      "bytes": 11941,
+      "sha256": "0fa80ca10aabaf4b1b2f060b806ed16273ddc10fc085a24fecee2f6bb7b85aea"
+    },
+    {
+      "file": "cloud/connection/tests/fleet-releases.test.mjs",
+      "bytes": 9703,
+      "sha256": "75a039255413f3030f676dd880c7da3b9b5c2898ea0d7060dfc60042f343752f"
+    },
+    {
+      "file": "cloud/connection/tests/fleet-releases-postgres.test.mjs",
+      "bytes": 12987,
+      "sha256": "acce83f4d40a4bf0f57626f768b7d63d65eb6fa51ae7cc0ae787cb2fb35a7919"
+    },
+    {
+      "file": "cloud/connection/supabase/migrations/20261030102606_shared_fleet_supervisor_observations.sql",
+      "bytes": 14471,
+      "sha256": "311e58e4057472d9886d1684ab17f1abb139a2a5d683c8fabd49ef0c75a8bd1d"
+    },
+    {
+      "file": "agent/tests/hosted-custody-failure.test.mjs",
+      "bytes": 2351,
+      "sha256": "1a07e5df2b26ab3cc9ba5f583a7668e233038b07f014a7b9ff34ceb19b6ce985"
+    },
+    {
+      "file": "agent/src/updates/executable-release.mjs",
+      "bytes": 20948,
+      "sha256": "ea784f7ba541c5a05353da7430a5a1e769da1507a66e61b56dff58919dc012a2"
+    },
+    {
+      "file": "agent/tests/executable-release.test.mjs",
+      "bytes": 17494,
+      "sha256": "99d0b4f6b58452937418176f7443e01d558b2790ba464ecbb1d2199ee1cd3726"
+    },
+    {
+      "file": "agent/src/companion/supervisor-bootstrap.mjs",
+      "bytes": 3550,
+      "sha256": "b7c1669014eeccf21e5e6afe9edb5a32f8c80cfd0d5d604974b5295003204c3f"
+    },
+    {
+      "file": "agent/src/companion/supervisor-entry.mjs",
+      "bytes": 519,
+      "sha256": "f6517630a59ae5c03a4902655d765494b047e6f74480fc4d9cfafdb14d6ae651"
+    },
+    {
+      "file": "agent/tests/supervisor-handoff.test.mjs",
+      "bytes": 22331,
+      "sha256": "d1ca4c7703fd9b7f3b9184390ea463e79f8aff2befec79912f98563bbffec47f"
+    },
+    {
+      "file": "agent/src/devices/mesh-recovery-lifecycle.mjs",
+      "bytes": 4321,
+      "sha256": "dae589c0ad6d2a8653762332001bd24df10a37beb902f7e37531205244f66ca3"
+    },
+    {
+      "file": "agent/tests/mesh-recovery-loopback.test.mjs",
+      "bytes": 18355,
+      "sha256": "7a8d3a15bf736d76dcf96761eb7bc92c05dea374c98c265a6c1d70d9a5e550eb"
+    },
+    {
+      "file": "agent/tests/mesh-recovery-lifecycle.test.mjs",
+      "bytes": 7070,
+      "sha256": "ab3c81a44776e134e81f192a5e6ab6e631fc4604a723baeee51184ac1b8975a4"
+    },
+    {
+      "file": "agent/src/updates/fleet-release-publication.mjs",
+      "bytes": 16827,
+      "sha256": "018ef5b7fad1156235cb028e633358aabd2ffb635784fe5a10ac435912c280c0"
+    },
+    {
+      "file": "agent/scripts/publish-fleet-release.mjs",
+      "bytes": 3842,
+      "sha256": "9aee6ed2ddb3abe3fff2b0829b843423cf1c2a02230e40950a25d2a12afce3e2"
+    },
+    {
+      "file": "agent/src/companion/fresh-fleet-bootstrap.mjs",
+      "bytes": 12507,
+      "sha256": "1afa2a1d3218b00ca90b4b2a7941c7cae507a983b3585c7a9a6213ab5c7e231e"
+    },
+    {
+      "file": "agent/protocol/fleet-release-trust.json",
+      "bytes": 423,
+      "sha256": "fffe7f617a47be828db733b99dd7e12f651c1c4a21536922a33e4dd7b3560ef7"
+    },
+    {
+      "file": "agent/src/devices/browser-hosted-runtime.mjs",
+      "bytes": 2201,
+      "sha256": "1c70c0ec27a95c6c7433de4a1879e246a6de6485b01604cb5c008d27dcee9c1c"
+    },
+    {
+      "file": "agent/tests/fleet-release-publication.test.mjs",
+      "bytes": 12754,
+      "sha256": "bbe906b1075fdc7850b2addb4eaf13243bd3b5916fd06895b20eaaf2fef0ddf8"
+    },
+    {
+      "file": "agent/tests/fresh-fleet-bootstrap.test.mjs",
+      "bytes": 12664,
+      "sha256": "08c55e91160945cfc74fdd8d5581a7ed1eb68e86db18ba2b89bb2d764938950f"
+    },
+    {
+      "file": "agent/tests/browser-hosted-runtime.test.mjs",
+      "bytes": 2236,
+      "sha256": "1935de44602168523a41221debd9ed379f719d75cfb15dc516d9f3b188d0ec88"
+    },
+    {
+      "file": "agent/tests/fleet-updater-adversarial.test.mjs",
+      "bytes": 7407,
+      "sha256": "9cb7803c09cfe6de067d4c5f6c9aedd0fc416570d4109eb6db4783742e4cbc2d"
+    },
+    {
+      "file": "agent/src/updates/runtime-readiness.mjs",
+      "bytes": 18619,
+      "sha256": "7fe7d65a4f14bc4f416e59c69fd182c6b50fda7bef5ded41dafdf438708a2031"
+    },
+    {
+      "file": "agent/tests/browser-update-readiness.test.mjs",
+      "bytes": 2836,
+      "sha256": "b5c6e92f52026023af793a086da846ae8bae17b5bd360f74925a6eb7b4978e18"
+    },
+    {
+      "file": "agent/src/config.mjs",
+      "bytes": 9406,
+      "sha256": "9875e7ae4a459c4583e4cf6cba0899842bf690af42a50bd5fea122ad65730ea9"
+    },
+    {
+      "file": "agent/src/updates/release-offer.mjs",
+      "bytes": 10822,
+      "sha256": "c1bfc2bcd561a7153a6c391e9f9dfafeebbf40a3f9d6e2113e0a9961a7861959"
+    },
+    {
+      "file": "agent/tests/release-offer.test.mjs",
+      "bytes": 10779,
+      "sha256": "90c08733d1f5491c81955e9839578e91844103a37f7cb761ded524b90d0c340e"
+    },
+    {
+      "file": "agent/scripts/enroll-cloud-device.mjs",
+      "bytes": 3066,
+      "sha256": "aa0488c0e32ca77579a52c0c37c1369dab088a13ec5c86225d588c44551a4979"
+    },
+    {
+      "file": "agent/tests/mcp-http-live-catalog.test.mjs",
+      "bytes": 6473,
+      "sha256": "f00267ff8a04be851800db91b3a62b4e8c8bc5abbd9fa29c442089492bce63d3"
+    }
+  ]
+}

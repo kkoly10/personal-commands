@@ -29,12 +29,18 @@ import {assertNoUnmanagedMeshInstall} from './platform/windows-installer-guard.m
 import {policyReadiness} from './capability-contracts.mjs';
 import {taskSchema,expectationsMatch} from './tasks/task-schema.mjs';
 import {taskRequestReceipt,taskConsentContract} from './tasks/task-request-context.mjs';
+import {runtimeUpdateReadiness} from './updates/runtime-readiness.mjs';
+import {watch as watchState} from 'node:fs';
 
 export class AgentRuntime {
   #principals=new WeakMap();
-  constructor(config,{ownerAuthority=null,targetResolver=null,authenticateClient=null,registryFactory=buildRegistry,capabilityProviders=[]}={}){
+  #updateAdmission={held:false,active:0,permit:null};
+  constructor(config,{ownerAuthority=null,targetResolver=null,authenticateClient=null,registryFactory=buildRegistry,capabilityProviders=[],deviceAuthority=null}={}){
     this.config=config;this.authenticateClient=authenticateClient;this.liveClients=new Map();this.activeTasks=new Map();
-    this.authority=new DeviceAuthority(config);
+    this.updateReadinessActivity={generation:0,active:new Map()};
+    // Only the installed host's private IPC adapter supplies a delegated lease.
+    // This cannot be selected through config, a tool argument or client metadata.
+    this.authority=deviceAuthority??new DeviceAuthority(config);
     this.ownerAuthority=ownerAuthority??new LocalConsentAuthority({stateDir:config.stateDir});
     this.profilePolicy=new ProfilePolicyGate(config,{ownerAuthority:this.ownerAuthority,targetResolver:targetResolver??new VerifiedTargetRegistry(config.trustedTargets??[])});
     this.coordinator=new ResourceArbiter();this.processManager=new ProcessManager(config);
@@ -57,11 +63,29 @@ export class AgentRuntime {
     });
     this.idempotency=new IdempotencyStore(config);this.closed=false;this.tasks=new TaskJournal(config);this.downloadOwners=new Map();
     this.routines=new RoutineStore(config,{validatePath:p=>assertAllowedPath(p,config,{mustExist:false}),preflight:(owner,definition)=>this._routinePreflight(owner,definition),execute:(owner,request)=>this._routineExecute(owner,request),pollDownload:(owner,id)=>this._withRoutineOwner(owner,proof=>this.call('download.status',{id},{principalToken:proof}))});
+    // Count the complete public operation, including authentication, journal
+    // writes and work before a coordinator lease exists. This is a local host
+    // lifecycle fence; invocation metadata cannot acquire or release it.
+    const track=(object,name)=>{
+      const original=object[name];
+      object[name]=(...args)=>{
+        const admission=this.#updateAdmission;
+        if(admission.held){const error=new AgentError('Runtime replacement admission is held.','RUNTIME_UPDATE_ADMISSION_HELD');if(original.constructor.name==='AsyncFunction')return Promise.reject(error);throw error;}
+        admission.active++;
+        try{const result=original.apply(object,args);if(result&&typeof result.then==='function')return Promise.resolve(result).finally(()=>admission.active--);admission.active--;return result;}
+        catch(error){admission.active--;throw error;}
+      };
+    };
+    for(const name of ['call','runTask','resumeTask','workflow','routine','taskStatus','cancelTask','connectClient','humanBrowser','assertAiMetadataAccess','describeTools','_routinePreflight','_withRoutineOwner'])track(this,name);
+    for(const name of ['createPairing','redeemPairing','setMode','acquireControl','validateInput'])track(this.remoteSessions,name);
   }
-  async init(){
+  async init({pauseRoutines=false}={}){
+    if(pauseRoutines)this.routines.pauseAdmission();
     await this.authority.acquire();
     try{await this.idempotency.init();await this.tasks.init();this.privacy.init();await this.routines.init();this.initialized=true;}
     catch(error){await this.authority.release();this.privacy.close();throw error;}
+    this.updateControlEpoch=0;this.updateControlFaulted=false;
+    try{this.updateControlWatcher=watchState(this.config.stateDir,{persistent:false},(_event,name)=>{if(name==null||['PRIVATE_HUMAN','PRIVATE_REMOTE.json','CONNECTION_PAUSED','full-control.json',this.config.killSwitchFile.split(/[\\/]/).at(-1)].includes(String(name)))this.updateControlEpoch++;});this.updateControlWatcher.on('error',()=>{this.updateControlFaulted=true;this.updateControlEpoch++;});}catch{this.updateControlFaulted=true;}
     this.killWatcher=setInterval(async()=>{
       if(this.checkingKill||this.closed)return;this.checkingKill=true;
       try{
@@ -76,8 +100,39 @@ export class AgentRuntime {
     },100);this.killWatcher.unref();return this;
   }
   async _stopDownloads({includeHuman=false}={}){this.registry.maintenance?.cancelAll({includeHuman});this.registry.admin?.cancelAll({includeHuman});this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.registry.maintenance?.close();this.registry.admin?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const preserveBrowsers=process.platform==='darwin'&&(this.config.platform??process.platform)==='darwin'&&this.config.managedBrowserHeadless!==true;const browsersClosed=preserveBrowsers?Promise.resolve().then(()=>this.registry.browserSessions?.shutdown({preserveBrowsers:true})):Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));const pending=[this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed];return this.closing=preserveBrowsers?Promise.allSettled(pending).then(async results=>{const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason);try{await this.authority.release();}catch(error){failures.push(error);}if(failures.length)throw new AggregateError(failures,'Agent teardown incomplete');}):Promise.all(pending).then(()=>this.authority.release());}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.updateControlWatcher?.close();this.registry.maintenance?.close();this.registry.admin?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const preserveBrowsers=process.platform==='darwin'&&(this.config.platform??process.platform)==='darwin'&&this.config.managedBrowserHeadless!==true;const browsersClosed=preserveBrowsers?Promise.resolve().then(()=>this.registry.browserSessions?.shutdown({preserveBrowsers:true})):Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));const pending=[this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed];return this.closing=preserveBrowsers?Promise.allSettled(pending).then(async results=>{const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason);if(failures.length)throw new AggregateError(failures,'Agent teardown incomplete');await this.authority.release();}):Promise.all(pending).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
+  updateReadinessSnapshot(){return runtimeUpdateReadiness(this);}
+  async tryQuiesceForUpdate(){
+    const admission=this.#updateAdmission;
+    // Never hold admission across already-admitted work: its nested operations
+    // and ordinary routine occurrences must finish normally.
+    if(admission.held||admission.active||this.routines.ticking)return {decision:'defer',reason:'RUNTIME_BUSY'};
+    const epoch=this.#updateEpoch();admission.held=true;this.routines.pauseAdmission();
+    try{
+      const readiness=await this.updateReadinessSnapshot();
+      if(!this.#sameUpdateEpoch(epoch)||!admission.held||admission.active||readiness.resourceState!=='observed_idle'||readiness.reasons.some(r=>r!=='STABLE_TRANSPORT_NOT_INTEGRATED')){
+        this.resumeAfterUpdateDeferral();return {decision:'defer',readiness};
+      }
+      const permit=Object.freeze({});admission.permit=permit;admission.epoch=epoch;
+      return {decision:'quiesced',permit,readiness};
+    }catch(error){this.resumeAfterUpdateDeferral();throw error;}
+  }
+  resumeAfterUpdateDeferral(){const admission=this.#updateAdmission;admission.permit=null;admission.held=false;if(!this.closed)this.routines.resumeAdmission();}
+  #updateEpoch(){this.authority.assertHeld();this.privacy.refresh();return {control:this.updateControlEpoch,privacy:this.privacy.generation,server:this.authority.server,lock:this.authority.lockFile};}
+  #sameUpdateEpoch(epoch){try{const now=this.#updateEpoch();return !this.updateControlFaulted&&Object.keys(epoch).every(key=>epoch[key]===now[key]);}catch{return false;}}
+  async retireForUpdate(permit){
+    const admission=this.#updateAdmission;
+    if(!admission.held||!permit||permit!==admission.permit||admission.active)throw new AgentError('Replacement permit unavailable.','RUNTIME_UPDATE_PERMIT_INVALID');
+    const readiness=await this.updateReadinessSnapshot();
+    if(!this.#sameUpdateEpoch(admission.epoch)||readiness.resourceState!=='observed_idle'||readiness.reasons.some(r=>r!=='STABLE_TRANSPORT_NOT_INTEGRATED')){
+      this.resumeAfterUpdateDeferral();return {decision:'defer',readiness};
+    }
+    admission.permit=null;
+    // close() terminates managed resources. It is reached only after the real
+    // runtime proved all resources idle while new admission remained held.
+    this.authority.markCleanRetirement?.();await this.close();return {decision:'retired'};
+  }
   listTools(){return [...this.registry.values()].map(({name,description,meta,inputSchema})=>({name,description,annotations:meta.annotations,inputSchema,availability:this.nativeProviders.has(name)?{supported:true,provider:this.config.platform??process.platform,verification:'REGISTERED_PROVIDER_REQUIRES_LIVE_ACCEPTANCE'}:capabilityAvailability(name,this.config.platform??process.platform)}));}
   async describeTools(){const effective=await effectiveAuthorizationConfig(this.config,this.ownerAuthority);return this.listTools().map(t=>({...t,readiness:policyReadiness(effective,this.registry.get(t.name).meta,t.availability)}));}
 
@@ -92,20 +147,20 @@ export class AgentRuntime {
     let revoked=false;
     return Object.freeze({
       identity:Object.freeze({clientId:p.clientId,kind:p.kind,generation:p.generation??1}),
-      call:(name,args)=>{if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));return this.call(name,args,{principalToken:token});},
+      call:(name,args,options={})=>{if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));return this.call(name,args,{principalToken:token,signal:options.signal});},
       // Signed-job metadata belongs to the authenticated transport, not tool
       // arguments. Retain this client's opaque runtime authority in the closure.
-      callSignedAdmin:(args,adminJob)=>{
+      callSignedAdmin:(args,adminJob,options={})=>{
         if(revoked)return Promise.reject(new PolicyError('Client has been revoked.','CLIENT_REVOKED'));
         if(typeof adminJob?.principal!=='string'||!/^[a-f0-9]{64}$/.test(adminJob.principal)||p.clientId!=='hub-'+adminJob.principal)return Promise.reject(new PolicyError('Signed administrator job required.','ADMIN_JOB_TRANSPORT_INVALID'));
-        return this.call('system.admin.exec',args,{principalToken:token,adminJob});
+        return this.call('system.admin.exec',args,{principalToken:token,adminJob,signal:options.signal});
       },
-      runTask:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));return this.runTask(request,{principalToken:token});},
-      resumeTask:request=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.runTask(request,{principalToken:token,resume:true}),
-      taskStatus:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.taskStatus(operationId,{principalToken:token}),
-      cancelTask:operationId=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.cancelTask(operationId,{principalToken:token}),
-      workflow:request=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));const {tool,args}=prepareWorkflow(request);return this.call(tool,args,{principalToken:token});},
-      routine:(action,args={})=>this.routine(action,args,{principalToken:token}),
+      runTask:(request,options={})=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));return this.runTask(request,{principalToken:token,signal:options.signal});},
+      resumeTask:(request,options={})=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.runTask(request,{principalToken:token,resume:true,signal:options.signal}),
+      taskStatus:(operationId,options={})=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.taskStatus(operationId,{principalToken:token,signal:options.signal}),
+      cancelTask:(operationId,options={})=>revoked?Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED')):this.cancelTask(operationId,{principalToken:token,signal:options.signal}),
+      workflow:(request,options={})=>{if(revoked)return Promise.reject(new PolicyError('Client revoked.','CLIENT_REVOKED'));const {tool,args}=prepareWorkflow(request);return this.call(tool,args,{principalToken:token,signal:options.signal});},
+      routine:(action,args={},options={})=>this.routine(action,args,{principalToken:token,signal:options.signal}),
       browser:(action,args={})=>this.humanBrowser(action,args,{principalToken:token}),
       setPrivateHuman:active=>{if(revoked)throw new PolicyError('Client revoked.','CLIENT_REVOKED');const c=this._context({principalToken:token});if(c.kind!=='human')throw new PolicyError('Only the authenticated human path may select privacy.','HUMAN_REQUIRED');this.privacy.setRemote(active);this.remoteSessions.privateLatch=Boolean(active);return this.privacy.snapshot();},
       revoke:()=>{revoked=true;this.#principals.delete(token);this.revokeClient(p.clientId);}
@@ -113,10 +168,11 @@ export class AgentRuntime {
     });
   }
   _context(invocation){
+    const assertDeadline=()=>{if(invocation?.signal?.aborted)throw new AgentError('Operation cancelled before execution.','ACTION_CANCELLED');};assertDeadline();
     const proof=invocation?.principalToken;
-    if(proof!==undefined){const p=this.#principals.get(proof);if(!p)throw new PolicyError('Unrecognized client authority.','CLIENT_AUTHENTICATION_REQUIRED');p.assertTransport?.();return {...p,assertActive:()=>{p.assertTransport?.();if(!this.#principals.has(proof))throw new PolicyError('Client revoked during operation.','CLIENT_REVOKED');}};}
+    if(proof!==undefined){const p=this.#principals.get(proof);if(!p)throw new PolicyError('Unrecognized client authority.','CLIENT_AUTHENTICATION_REQUIRED');p.assertTransport?.();return {...p,signal:invocation.signal,assertActive:()=>{assertDeadline();p.assertTransport?.();if(!this.#principals.has(proof))throw new PolicyError('Client revoked during operation.','CLIENT_REVOKED');}};}
     const clientId=typeof invocation?.clientId==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,79}$/.test(invocation.clientId)?invocation.clientId:'legacy-mcp';
-    return {kind:'ai',clientId};
+    return {kind:'ai',clientId,signal:invocation?.signal,assertActive:assertDeadline};
   }
   async humanBrowser(action,args,invocation){
     const c=this._context(invocation);if(c.kind!=='human')throw new PolicyError('Human browser route required.','HUMAN_REQUIRED');
@@ -265,6 +321,7 @@ export class AgentRuntime {
   async _execute(tool,args,context){
     const started=performance.now();let ok=false,reserved=false,error,local,remote;
     const toolName=tool.name,isAi=context.kind!=='human';
+    const readinessToken=Symbol();this.updateReadinessActivity.active.set(readinessToken,toolName);this.updateReadinessActivity.generation++;
     // Session/job managers own durable dispatch and fresh receipt reconciliation.
     // Wrapping their operation IDs caches stale submissions and makes cancel
     // collide with the run it is meant to target.
@@ -306,8 +363,13 @@ export class AgentRuntime {
         const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic','allowUnlistedExecutables'].map(key=>[key,effective[key]])):{};
         const localConsent=await readLocalControl(this.config.stateDir);
         const runtimeProvenance=this.config.runtimeProvenanceRoot?await readRuntimeProvenance(this.config.runtimeProvenanceRoot):this.config.runtimeProvenance??{state:'unrecorded',sourceVerified:false,nativeVerified:false,immutableRelease:false,publisherAuthenticated:false};
+        const updateReadiness=toolName==='system.health'?await this.updateReadinessSnapshot():null;
+        // Parent provenance is distinct from this execution child's release.
+        // Only the verified installed supervisor injects this immutable config;
+        // ordinary startup and incomplete metadata report no parent provenance.
+        const supervisor=/^[a-f0-9]{40}$/.test(this.config.supervisorSourceCommit??'')&&/^[a-f0-9]{64}$/.test(this.config.supervisorReleaseDigest??'')&&/^[a-f0-9]{64}$/.test(this.config.supervisorTreeDigest??'')?{sourceCommit:this.config.supervisorSourceCommit,releaseDigest:this.config.supervisorReleaseDigest,treeDigest:this.config.supervisorTreeDigest,processId:Number.isSafeInteger(this.config.supervisorProcessId)&&this.config.supervisorProcessId>0?this.config.supervisorProcessId:null}:null;
         await fence();
-        return {...result,...flags,...(toolName==='policy.status'?{allowedExecutables:[...(effective.allowedExecutables??[])].sort(),toolReadiness:Object.fromEntries(this.listTools().map(t=>[t.name,policyReadiness(effective,this.registry.get(t.name).meta,t.availability)])),transportLimits:{local:{maxReadBytes:this.config.maxReadBytes,maxWriteBytes:this.config.maxWriteBytes,maxToolOutputBytes:this.config.maxToolOutputBytes},cloud:{maximumArgumentsBytes:65536,maximumResponseBytes:4194304,largeTextStrategy:'Write bounded chunks to a new owned staging file, verify its hash, then publish by filesystem.move; do not append blindly after a lost response.'}}}:{}),controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',localConsentStatus:localConsent.reasonCode,release:this.config.release??null,runtimeProvenance,processId:process.pid};
+        return {...result,...flags,...(updateReadiness?{updateReadiness}:{}),...(toolName==='policy.status'?{allowedExecutables:[...(effective.allowedExecutables??[])].sort(),toolReadiness:Object.fromEntries(this.listTools().map(t=>[t.name,policyReadiness(effective,this.registry.get(t.name).meta,t.availability)])),transportLimits:{local:{maxReadBytes:this.config.maxReadBytes,maxWriteBytes:this.config.maxWriteBytes,maxToolOutputBytes:this.config.maxToolOutputBytes},cloud:{maximumArgumentsBytes:65536,maximumResponseBytes:4194304,largeTextStrategy:'Write bounded chunks to a new owned staging file, verify its hash, then publish by filesystem.move; do not append blindly after a lost response.'}}}:{}),controlLimits:desktopControlLimits(effective),mode:effective.mode,configuredMode:this.config.mode,policyProfile:this.config.policyProfile,ownerTrustActive:effective.mode==='full'&&this.config.policyProfile==='personal_trusted_owner',authorizationBasis:this.config.controlBasis??'legacy_configuration',localConsentStatus:localConsent.reasonCode,release:this.config.release??null,runtimeProvenance,supervisor,processId:process.pid};
       }
       return result;
     }catch(e){
@@ -320,8 +382,10 @@ export class AgentRuntime {
       if(isAi&&toolName!=='system.health'){this.privacy.assertCurrent(local);this.remoteSessions.assertAiCompletionAllowed(remote);}
       e.message=redactText(e.message??'Operation failed.');if(e.details)e.details=publicOutput(e.details);throw e;
     }finally{
-      if(remote)this.remoteSessions.endAiOperation(remote);
-      await writeAudit(this.config,{tool:toolName,clientId:context.clientId,actorKind:context.kind,args:sanitizeAuditArgs(toolName,args),ok,...(error?{error}:{}),durationMs:Math.round(performance.now()-started)}).catch(()=>{});
+      try{
+        if(remote)this.remoteSessions.endAiOperation(remote);
+        await writeAudit(this.config,{tool:toolName,clientId:context.clientId,actorKind:context.kind,args:sanitizeAuditArgs(toolName,args),ok,...(error?{error}:{}),durationMs:Math.round(performance.now()-started)}).catch(()=>{});
+      }finally{this.updateReadinessActivity.active.delete(readinessToken);this.updateReadinessActivity.generation++;}
     }
   }
 }

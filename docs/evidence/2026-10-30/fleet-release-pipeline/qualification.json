@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "WORKING_TREE_FILE_HASHES_AFTER_BASE",
+  "baseCommit": "ccb945562799d6075a29ba7493f4f37ef477f48c",
+  "at": "2026-10-30T11:03:15.657Z",
+  "platform": "win32",
+  "node": "v24.15.0",
+  "args": [
+    "--test",
+    "agent/tests/fleet-release-publication.test.mjs",
+    "agent/tests/fresh-fleet-bootstrap.test.mjs",
+    "agent/tests/browser-hosted-runtime.test.mjs",
+    "agent/tests/windows-enrollment-fleet-recovery.test.mjs"
+  ],
+  "exitCode": 0,
+  "sourceUnchangedDuringTests": true,
+  "tests": 19,
+  "pass": 19,
+  "fail": 0,
+  "skip": 0,
+  "realWindowsPowerShellFixtureExecuted": true,
+  "installerExecuted": false,
+  "liveCloudOrDeviceMutation": false,
+  "realPrivateMaterialRead": false,
+  "network": "INJECTED_SYNTHETIC_ONLY",
+  "sourceHashes": [
+    {
+      "path": "agent/src/updates/fleet-release-publication.mjs",
+      "bytes": 17907,
+      "sha256": "29a76efa15a391332c865d5b744832b042908a06dc29ecc7c1bd0a8273eeb11c"
+    },
+    {
+      "path": "agent/scripts/publish-fleet-release.mjs",
+      "bytes": 3842,
+      "sha256": "9aee6ed2ddb3abe3fff2b0829b843423cf1c2a02230e40950a25d2a12afce3e2"
+    },
+    {
+      "path": "agent/tests/fleet-release-publication.test.mjs",
+      "bytes": 13911,
+      "sha256": "5e8d9e0f9537f189b42ecd6d900354da411a2552141f0a99853ca6621c7071f0"
+    },
+    {
+      "path": "agent/src/companion/fresh-fleet-bootstrap.mjs",
+      "bytes": 12507,
+      "sha256": "1afa2a1d3218b00ca90b4b2a7941c7cae507a983b3585c7a9a6213ab5c7e231e"
+    },
+    {
+      "path": "agent/protocol/fleet-release-trust.json",
+      "bytes": 423,
+      "sha256": "fffe7f617a47be828db733b99dd7e12f651c1c4a21536922a33e4dd7b3560ef7"
+    },
+    {
+      "path": "agent/scripts/enroll-cloud-device.mjs",
+      "bytes": 3066,
+      "sha256": "aa0488c0e32ca77579a52c0c37c1369dab088a13ec5c86225d588c44551a4979"
+    },
+    {
+      "path": "agent/tests/fresh-fleet-bootstrap.test.mjs",
+      "bytes": 12664,
+      "sha256": "08c55e91160945cfc74fdd8d5581a7ed1eb68e86db18ba2b89bb2d764938950f"
+    },
+    {
+      "path": "agent/src/devices/browser-hosted-runtime.mjs",
+      "bytes": 2201,
+      "sha256": "1c70c0ec27a95c6c7433de4a1879e246a6de6485b01604cb5c008d27dcee9c1c"
+    },
+    {
+      "path": "agent/tests/browser-hosted-runtime.test.mjs",
+      "bytes": 2236,
+      "sha256": "1935de44602168523a41221debd9ed379f719d75cfb15dc516d9f3b188d0ec88"
+    },
+    {
+      "path": "agent/scripts/install-windows-device.ps1",
+      "bytes": 11255,
+      "sha256": "2b80e797f39a9817869aabaecf327485203e52471bff14d5076e58729c3dcb34"
+    },
+    {
+      "path": "agent/tests/windows-enrollment-fleet-recovery.test.mjs",
+      "bytes": 4621,
+      "sha256": "63d3b213dfe728ba0890e4e1c35481d4fa0c7eb4c24e683903706beaa61cbab2"
+    },
+    {
+      "path": "docs/SHARED-FLEET-RELEASE-PUBLISHING.md",
+      "bytes": 7083,
+      "sha256": "75e0b6e642eb7d840ce99ce9c672ce8fb11afcfe2a6307d58dba8f04d681ed82"
+    },
+    {
+      "path": "agent/src/updates/executable-release.mjs",
+      "bytes": 20948,
+      "sha256": "ea784f7ba541c5a05353da7430a5a1e769da1507a66e61b56dff58919dc012a2"
+    },
+    {
+      "path": "agent/src/updates/release-offer.mjs",
+      "bytes": 10822,
+      "sha256": "c1bfc2bcd561a7153a6c391e9f9dfafeebbf40a3f9d6e2113e0a9961a7861959"
+    },
+    {
+      "path": "agent/src/updates/release-publisher.mjs",
+      "bytes": 6250,
+      "sha256": "fc6fadfe2a9d75949846390a7c2824b11e7a98deedf550be9ba85e7e24f57818"
+    },
+    {
+      "path": "agent/src/updates/release-archive.mjs",
+      "bytes": 12495,
+      "sha256": "aad5db2e790584dbfbbe9389b588de90ac69b7fcb9f1e310c5d9f2c47fbd9266"
+    },
+    {
+      "path": "agent/src/companion/bootstrap-config.mjs",
+      "bytes": 7955,
+      "sha256": "f257fe86254d92d8a24b092229e4a83efc7b1c6980c232bfc0b873a64257900f"
+    },
+    {
+      "path": "agent/src/device-authority.mjs",
+      "bytes": 4272,
+      "sha256": "751578333e5979848a4eb97d24d79081f701bd85b7541c32cf993c4764762bcc"
+    }
+  ]
+}

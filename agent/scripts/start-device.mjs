@@ -5,7 +5,17 @@ import os from 'node:os';
 // import failure otherwise exits before the startup record can be written.
 let terminalWorkerExitCode=()=>0;
 const state=process.env.PC_DEVICE_STATE??path.join(os.homedir(),'.personal-commands-device');
-try{({terminalWorkerExitCode}=await import('../src/devices/worker.mjs'));if(await fs.access(path.join(state,'cloud-connection.dpapi')).then(()=>true,()=>false)){process.argv[2]='run';await import('./cloud-device.mjs');}else await import('./device-worker.mjs');}
+try{
+ ({terminalWorkerExitCode}=await import('../src/devices/worker.mjs'));
+ if(await fs.access(path.join(state,'cloud-connection.dpapi')).then(()=>true,()=>false)){
+  const {windowsOwnerEnvironment}=await import('../src/platform/windows-profile.mjs');Object.assign(process.env,windowsOwnerEnvironment(path.join(state,'runtime')));
+  const {loadConfig}=await import('../src/config.mjs'),{loadInstalledHostConfig}=await import('../src/companion/bootstrap-config.mjs');
+  const config=await loadConfig();config.deviceConnectionStateDir=state;
+  const bootstrap=await loadInstalledHostConfig(config);
+  const monitor=bootstrap?await (await import('../src/companion/supervisor-bootstrap.mjs')).runSupervisorBootstrap({config,bootstrap,kind:'cloud'}):{handled:false};
+  if(monitor.handled)process.exitCode=monitor.exitCode;else{process.argv[2]='run';await import('./cloud-device.mjs');}
+ }else await import('./device-worker.mjs');
+}
 catch(error){
   await fs.mkdir(state,{recursive:true});
   // Tie this failure to the worker, not an arbitrary earlier installation.

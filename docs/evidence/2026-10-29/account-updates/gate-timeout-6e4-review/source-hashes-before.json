@@ -1,0 +1,14 @@
+[
+  {
+    "path": "agent/tests/account-updates-demo-manifest.test.mjs",
+    "sha256": "24f2c62302d589279ca802169dbfb9b3bd7e75745ccc2abdaa20b4e19456ae9c"
+  },
+  {
+    "path": "agent/scripts/prototype-account-updates.mjs",
+    "sha256": "05be97a7fd4997327211a88a56620a00c6ada1afc4887653c68128b8b5c841de"
+  },
+  {
+    "path": "agent/src/updates/prototype-supervisor.mjs",
+    "sha256": "4829187c42c39d46655de8b3de959b78d96afb8a98de1857c899144543a552d4"
+  }
+]

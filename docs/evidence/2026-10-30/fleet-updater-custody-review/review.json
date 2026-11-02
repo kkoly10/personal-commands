@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "scope": "Stable installed host teardown custody",
+  "finding": {
+    "severity": "high",
+    "path": "agent/src/runtime.mjs close() Mac browser-preserving branch",
+    "trigger": "An owned teardown promise rejects after retireForUpdate marks clean retirement",
+    "before": "Promise.allSettled collected failures but released DeviceAuthority before throwing. A new executor could acquire the lease despite unconfirmed teardown; a delegated release could write a clean receipt.",
+    "reproduction": "Actual Mac owner-only temp profile, idle AgentRuntime and real DeviceAuthority; injected browserSessions.shutdown rejection, no browser opened. Original 6e4 baseline reproduced premature OS lease release.",
+    "originalReceiptLimit": "The preserved pre-host baseline did not accept the new deviceAuthority constructor injection. Original red directly proves premature real OS lease release; clean-receipt risk there was source analysis of the new delegated-release integration, not an observed old-baseline receipt.",
+    "fix": "Throw AggregateError before authority.release when any Mac owned teardown promise rejects; retain OS custody and omit clean retirement receipt.",
+    "finalProof": "Current merged runtime with delegated-authority injection preserves real exclusion and emits no clean receipt after the same deterministic teardown failure.",
+    "closed": true
+  },
+  "tests": {
+    "macOriginalRed": {
+      "sessionId": "f056036c-c125-4ce3-9578-289825fb0782",
+      "exitCode": 1,
+      "assertion": "Contender unexpectedly acquired real OS authority"
+    },
+    "integrationRed": {
+      "sessionId": "69323ebb-081d-4451-8d2b-c687c3f2866b",
+      "cause": "Source transfer overlapped root three-way reconciliation and copied conflict markers. Parse failed; no fixture executed.",
+      "resolution": "Waited root composed freeze, transferred 17 clean source files and node --check verified all before rerun"
+    },
+    "macFixedGreen": {
+      "sessionId": "00f63d1a-e28d-4284-9550-01fe4e691035",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "contenderAcquired": false,
+      "cleanReceipt": false
+    }
+  },
+  "reviewedPaths": [
+    "agent/src/companion/installed-host.mjs",
+    "agent/src/companion/updating-connection.mjs",
+    "agent/src/devices/hosted-runtime.mjs",
+    "agent/src/devices/runtime-child.mjs",
+    "agent/src/devices/runtime-bridge.mjs",
+    "agent/src/runtime.mjs",
+    "agent/src/device-authority.mjs"
+  ],
+  "otherReviewNotes": [
+    "Parent owns transport/session and authority; child receives inherited custody and drains on IPC disconnect with routine admission paused.",
+    "Crash recovery requires exact clean custody receipts and no unresolved dispatch intents; unknown outcomes remain fail closed.",
+    "Client kind/generation restored by both parent and child; cloud principal and Mesh verified-ingress paths remain distinct.",
+    "Current installed configuration uses explicit legacy authority key; implicit Mac BSD inherited FD4 branch needs its own actual qualification if enabled."
+  ],
+  "installedServicesTouched": false,
+  "windows10Touched": false
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Narrow dual-close cleanup and Darwin companion archive producer followup after original Mac158 qualification failure",
+  "status": "Corrected source and Windows focus passed; new pushed-checkpoint Mac qualification remains separate",
+  "sourceHashes": {
+    "agent/src/updates/release-archive.mjs": "AAD5DB2E790584DBFBBE9389B588DE90AC69B7FCB9F1E310C5D9F2C47FBD9266",
+    "agent/src/companion/package.mjs": "918813A8C3134688DF8B169432957D80C3FFF685EFCABCF49EE1ED934C031C7D",
+    "agent/tests/release-archive.test.mjs": "7B0A9D908BD8D35431E8099D291FC702DA791175ED4561079A9341AB40B948A3",
+    "agent/src/updates/release-publisher.mjs": "FC6FADFE2A9D75949846390A7C2824B11E7A98DEEDF550BE9BA85E7E24F57818",
+    "agent/src/updates/release-offer.mjs": "AACA5F89FF8B1790D3AF3380968FAAE41981BD94705754FB736ABD7996433A93",
+    "agent/package-lock.json": "CC0BDD7030BD8B4E3EAA96DF1476E82B55FF5BCB01288E70E215FE4DF3AE0341"
+  },
+  "dualClose": {
+    "originalHelperSha256": "B638006D6D12A04CA645F77F608CCA0BF97809739971552F56C7D894396F4D70",
+    "originalProbe": "dual-close-original-red.tap",
+    "originalResult": "Input close fault skipped output close; outputCloseAttempts=0, expected1",
+    "correctedHelperSha256": "AAD5DB2E790584DBFBBE9389B588DE90AC69B7FCB9F1E310C5D9F2C47FBD9266",
+    "correctedProbe": "dual-close-corrected.tap",
+    "correctedResult": "Both handles always attempted through Promise.allSettled; standalone input-close fault preserved; primary archive hash mismatch preserved despite input-close fault; both owned stages absent"
+  },
+  "darwinArchive": {
+    "originalCheckpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+    "originalReason": "COPYFILE_DISABLE=1 did not suppress macOS provenance PAX extended attributes; strict metadata profile rejected them",
+    "observedKeys": [
+      "mtime",
+      "path",
+      "LIBARCHIVE.xattr.com.apple.provenance",
+      "SCHILY.xattr.com.apple.provenance"
+    ],
+    "correctedCommand": "Darwin only: --no-xattrs -czf OWNED_ARCHIVE -C OWNED_FIXTURE_ROOT -- package; COPYFILE_DISABLE=1 retained",
+    "correctedKeys": [
+      "path",
+      "mtime"
+    ],
+    "nativeProof": "../mac-bridge-15828725-red/mac-tar-no-xattrs-diagnostic.json",
+    "nativeProofSha256": "71D5AEAF1C13F4D480A2653CF9DD4FC88949CCFB1F9E00295C77C9BE95036AD9",
+    "nativeResult": "Actual darwinarm64 Node26.7.0 bsdtar3.5.3/libarchive3.7.4 accepted the signed inert tree using unchanged158 strict verifier; owned fixture removed",
+    "implementation": "Shared companionTarArguments used by archiveCompanion and actual archive compatibility test; Windows argv unchanged",
+    "permissions": "Archive construction omits opaque exported xattrs; source file attributes, existing owner files and Gatekeeper controls are unchanged; verifier allowlist was not weakened"
+  },
+  "windowsValidation": {
+    "log": "dual-close-and-producer-followup-52-pass.tap",
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "selection": "release-archive, release-publisher and release-offer tests",
+    "actualWindowsCompanionTar": "passed shared producer argv fixture"
+  },
+  "preservedLimitations": [
+    "Regular-file/directory tar.gz profile only; links and ZIP are refused.",
+    "Inspection files use0600 mode, not runnable or preserved executable permissions.",
+    "Native OS build/signing qualification and full newly frozen Mac/Windows suites are separately reported by root."
+  ]
+}

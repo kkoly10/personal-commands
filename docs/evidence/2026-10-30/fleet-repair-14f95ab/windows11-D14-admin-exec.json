@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-10-30T15:40:05.447Z",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+      },
+      {
+        "type": "text",
+        "text": "{\"state\":\"submitted\",\"pending\":true,\"requestId\":\"acba9d51-d4d7-466d-bcab-b6e4144ce4b2\",\"instruction\":\"Inspect this same operation with system.admin.status. Do not submit a new command to retry an unconfirmed effect.\",\"operationId\":\"fleet_D14_admin_whoami_20261030\",\"effectOutcome\":\"unconfirmed\",\"requestedOutcomeVerified\":false,\"requestState\":\"completed\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

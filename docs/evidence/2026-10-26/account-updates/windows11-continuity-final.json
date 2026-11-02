@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "scope": "ISOLATED_UPDATE_PROTOTYPE_NOT_INSTALLED",
+  "startedAt": "2026-10-26T17:56:31.756Z",
+  "hostname": "DESKTOP-GK1O0VJ",
+  "platform": "win32",
+  "osRelease": "10.0.26200",
+  "arch": "x64",
+  "node": "v24.15.0",
+  "status": "passed",
+  "installedServicesChanged": false,
+  "permissionChanges": false,
+  "samples": [
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    },
+    {
+      "supervisorPid": 20352,
+      "phase": "waiting",
+      "activeRelease": "v1",
+      "workerPid": 23300,
+      "generation": 1,
+      "staged": true,
+      "queued": 0,
+      "inflight": 1,
+      "gateClosed": false,
+      "blockers": [
+        "inflight-operations",
+        "human-browser"
+      ],
+      "transportOwner": "prototype-supervisor",
+      "liveCloudContinuityVerified": false,
+      "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+    }
+  ],
+  "cleanup": {
+    "fixtureDirectoryAbsent": true,
+    "remainingFixtureChildren": 0
+  },
+  "before": {
+    "supervisorPid": 20352,
+    "phase": "verified",
+    "activeRelease": "v1",
+    "workerPid": 23300,
+    "generation": 1,
+    "staged": false,
+    "queued": 0,
+    "inflight": 0,
+    "gateClosed": false,
+    "blockers": [],
+    "transportOwner": "prototype-supervisor",
+    "liveCloudContinuityVerified": false,
+    "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+  },
+  "offer": {
+    "publicationCount": 1,
+    "digest": "bb0ef2978ff8aea374226def6c24e40c679547e24fcf4a82d8b17baf74e540ce",
+    "sequence": 2,
+    "stagedWhileOldWorkRunning": true
+  },
+  "busy": {
+    "supervisorPid": 20352,
+    "phase": "waiting",
+    "activeRelease": "v1",
+    "workerPid": 23300,
+    "generation": 1,
+    "staged": true,
+    "queued": 0,
+    "inflight": 1,
+    "gateClosed": false,
+    "blockers": [
+      "inflight-operations",
+      "human-browser"
+    ],
+    "transportOwner": "prototype-supervisor",
+    "liveCloudContinuityVerified": false
+  },
+  "existingWork": {
+    "operationId": "demo-existing-work",
+    "marker": "started-before-offer",
+    "version": "v1",
+    "generation": 1,
+    "pid": 23300
+  },
+  "boundary": {
+    "supervisorPid": 20352,
+    "phase": "activating",
+    "activeRelease": "v1",
+    "workerPid": 23300,
+    "generation": 1,
+    "staged": true,
+    "queued": 1,
+    "inflight": 0,
+    "gateClosed": true,
+    "blockers": [
+      "recovery-required"
+    ],
+    "transportOwner": "prototype-supervisor",
+    "liveCloudContinuityVerified": false,
+    "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+  },
+  "queuedWork": {
+    "operationId": "demo-boundary-work",
+    "marker": "arrived-during-switch",
+    "version": "v2",
+    "generation": 2,
+    "pid": 12296
+  },
+  "after": {
+    "supervisorPid": 20352,
+    "phase": "verified",
+    "activeRelease": "v2",
+    "workerPid": 12296,
+    "generation": 2,
+    "staged": false,
+    "queued": 0,
+    "inflight": 0,
+    "gateClosed": false,
+    "blockers": [],
+    "transportOwner": "prototype-supervisor",
+    "liveCloudContinuityVerified": false,
+    "connectionId": "2c8b8a25-09ae-4793-a3fa-9b5763cd31c8"
+  },
+  "observedEffects": [
+    {
+      "operationId": "demo-existing-work",
+      "marker": "started-before-offer",
+      "version": "v1",
+      "generation": 1,
+      "pid": 23300
+    },
+    {
+      "operationId": "demo-boundary-work",
+      "marker": "arrived-during-switch",
+      "version": "v2",
+      "generation": 2,
+      "pid": 12296
+    }
+  ],
+  "connection": {
+    "sameConnection": true,
+    "sameSupervisor": true,
+    "workerChanged": true,
+    "unexpectedClosures": 0,
+    "healthSamples": 13
+  },
+  "events": [
+    {
+      "event": "staged",
+      "release": "v1",
+      "current": null
+    },
+    {
+      "event": "activated",
+      "release": "v1",
+      "previous": null,
+      "queued": 0
+    },
+    {
+      "event": "staged",
+      "release": "v2",
+      "current": "v1"
+    },
+    {
+      "event": "activated",
+      "release": "v2",
+      "previous": "v1",
+      "queued": 1
+    }
+  ],
+  "finalJournal": {
+    "accountId": "fixture-account",
+    "deviceId": "fixture-device",
+    "generation": 2,
+    "highestDigest": "bb0ef2978ff8aea374226def6c24e40c679547e24fcf4a82d8b17baf74e540ce",
+    "highestSequence": 2,
+    "phase": "verified",
+    "receipts": {
+      "demo-boundary-work": {
+        "fingerprint": "b81b497bdf46b38b7ff629be30ed62efbdb1257836c98c051a732c92fd08d6b4",
+        "result": {
+          "generation": 2,
+          "marker": "arrived-during-switch",
+          "operationId": "demo-boundary-work",
+          "pid": 12296,
+          "version": "v2"
+        },
+        "status": "completed"
+      },
+      "demo-existing-work": {
+        "fingerprint": "bffe3dac7eb9fdad38e2344e44aa4473d95a65ce890de996b0a0018abf429118",
+        "result": {
+          "generation": 1,
+          "marker": "started-before-offer",
+          "operationId": "demo-existing-work",
+          "pid": 23300,
+          "version": "v1"
+        },
+        "status": "completed"
+      }
+    },
+    "schema": 1,
+    "selected": {
+      "digest": "bb0ef2978ff8aea374226def6c24e40c679547e24fcf4a82d8b17baf74e540ce",
+      "envelope": {
+        "keyId": "fixture-key",
+        "payload": "eyJhY2NvdW50SWQiOiJmaXh0dXJlLWFjY291bnQiLCJhcnRpZmFjdHMiOlt7ImFyY2giOiJ4NjQiLCJieXRlcyI6MTYyNywicGxhdGZvcm0iOiJ3aW4zMiIsInNoYTI1NiI6ImMyZjZkOTBkMDM2YWNhYmU5YjczMThlYzlhOTVmY2E0ZmYzOGE1MzZiNzU1OTA1MjBhYzc3MmQ5NmU3N2FlOWYiLCJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjYzMDAzL2FydGlmYWN0cy9jMmY2ZDkwZDAzNmFjYWJlOWI3MzE4ZWM5YTk1ZmNhNGZmMzhhNTM2Yjc1NTkwNTIwYWM3NzJkOTZlNzdhZTlmLm1qcyJ9XSwiY2hhbm5lbCI6Im93bmVyLWRldmVsb3BtZW50LXByb3RvdHlwZSIsImRldmljZUlkcyI6WyJmaXh0dXJlLWRldmljZSJdLCJleHBpcmVzQXQiOjE3OTMwNDA5OTIwMjYsImlzc3VlZEF0IjoxNzkzMDM3MzkxMDI2LCJraW5kIjoib3duZWQtZml4dHVyZS1tanMtdjEiLCJwcm90b2NvbFZlcnNpb24iOjEsInJlbGVhc2VJZCI6InYyIiwicmVxdWlyZWRDYXBhYmlsaXRpZXMiOlsiY29tbWFuZHMiLCJyZWNlaXB0cyJdLCJzY2hlbWEiOjEsInNlcXVlbmNlIjoyLCJzdGF0ZVZlcnNpb24iOjF9",
+        "signature": "KXW6gU775tHaeos3NQcoIQ8g87IPdhzzKHHDNniwOzdxqoQoVtThmPjeH2F3jAk+fwgTiEv/R6eg9c5TOjpvBA=="
+      }
+    },
+    "staged": null,
+    "transaction": null
+  },
+  "sourceHashes": {
+    "src/updates/prototype-manifest.mjs": "06ee86d093e8f80ff123bc24ec9451c9bc0c38a9fdc75a3af9424c486c130e2a",
+    "src/updates/prototype-supervisor.mjs": "fb8f4c455146cc1453888c4349d113581057ecd7532977bab3f50da2b5ed8f42",
+    "tests/fixtures/account-update-fixture.mjs": "e821793ae9c784e6d29ba45cbb1f711ebffe5f7d9ff74f85d8e79f747f6fe1c2",
+    "scripts/prototype-account-updates.mjs": "2be2c14cf811c97e59f29188ac7c9ee8fff6923f8521335973d703c7f0d680b8"
+  },
+  "finishedAt": "2026-10-26T17:56:33.174Z"
+}

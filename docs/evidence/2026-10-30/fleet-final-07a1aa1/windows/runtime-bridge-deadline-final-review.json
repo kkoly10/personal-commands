@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "reviewState": "test_only_correction_verified_shipping_canonical_content_unchanged",
+  "sourceChanged": true,
+  "installedDevicesChanged": false,
+  "uiOrNativeCallsMade": false,
+  "fullSuiteDisturbed": false,
+  "testName": "original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free",
+  "sourceSha256": {
+    "agent/tests/runtime-bridge.test.mjs": "18fee47aea29de9fe4b90bcc3fb12554124c2bec91589fd7634ff9cf9ba406db",
+    "agent/src/devices/runtime-bridge.mjs": "ad157bbb89c1d47461e264d3f57b1990c740bc38e155dd7c04987930b0b4e8a1",
+    "agent/src/devices/runtime-child.mjs": "db31154a5c5054738ff453facbaa2fb69d3433d88133c3fb0d5c7cd99df76050"
+  },
+  "isolatedRun": {
+    "nodeVersion": "v24.22.2",
+    "nodeExeSha256": "1c331340fa6cac5e4294725959070a143fa0507195a78ad77eed7943f719aac9",
+    "sourceRoot": "C:/Users/Komlan/Documents/New project/outputs/fleet-final-07a1aa1",
+    "commandArguments": [
+      "--import",
+      "./tests/isolate-state-env.mjs",
+      "--test",
+      "--test-reporter=tap",
+      "--test-name-pattern",
+      "^original cloud deadline cancels a queued real filesystem effect before its retained workspace becomes free$",
+      "./tests/runtime-bridge.test.mjs"
+    ],
+    "exitCode": 1,
+    "passed": 0,
+    "failed": 1,
+    "testDurationMs": 2374.8515,
+    "rawPath": "runtime-bridge-deadline-unchanged-isolated.tap",
+    "rawSha256": "424440636678dcfb40500245420787c3fbb570c7f9f73eb0f76fecea634a3173",
+    "assertion": {
+      "file": "agent/tests/runtime-bridge.test.mjs",
+      "line": 165,
+      "column": 62,
+      "expression": "bridge.unknownJobs.size",
+      "actual": 0,
+      "expected": 1
+    },
+    "priorAssertionsPassed": [
+      "retained process wrote its finished marker",
+      "late filesystem effect path does not exist"
+    ]
+  },
+  "sourceDiagnosis": {
+    "confirmedChildCancellation": "An authenticated child error is annotated runtimeResponseConfirmed=true; call() durably writes a completed receipt and does not add unknownJobs.",
+    "unconfirmedIpcDeadline": "A parent RPC deadline without a confirmed child reply adds unknownJobs and durably writes unknown; retirement remains deferred.",
+    "fixtureConflict": "The fixture explicitly accepts ACTION_CANCELLED or RUNTIME_CHILD_OUTCOME_UNKNOWN but unconditionally requires unknownJobs.size=1 and defer for both.",
+    "isolatedConclusion": "The reproduced red is the unconditional unknown-state expectation. The child-confirmed branch follows from the accepted error-code predicate and zero unknown entries; no late effect occurred.",
+    "originalFullConclusion": "Original full and unchanged isolated runs failed the same unconditional unknownJobs=1 expectation. The absent late-effect assertion passed in both. Confirmed cancellation is correctly completed rather than unknown; no shipping code defect is indicated by this failure.",
+    "timingOrLoadCauseAssigned": false
+  },
+  "proposedCorrection": "Test-only: capture the observed code and confirmation, require the corresponding exact durable receipt and unknown count, retain independent absent-effect and blocker-finished checks, reject duplicate original job, and require idle retirement only for confirmed cancellation while unknown still defers.",
+  "originalFullRawPath": "agent-full.log",
+  "sourceChangesLimitedTo": [
+    "agent/tests/runtime-bridge.test.mjs"
+  ],
+  "originalFull": {
+    "rawPath": "agent-full.log",
+    "rawSha256": "cc3177f5976162c344277d069494c78562b09369b5e39f7c90525b47083de322",
+    "tests": 1764,
+    "pass": 1600,
+    "fail": 4,
+    "skip": 160,
+    "durationMs": 1201495.7445,
+    "deadlineAssertion": {
+      "actual": 0,
+      "expected": 1,
+      "line": 165,
+      "column": 62
+    }
+  },
+  "correctedFocus": {
+    "nodeVersion": "v24.22.2",
+    "rawPath": "runtime-bridge-deadline-corrected-focus.tap",
+    "rawSha256": "e54601b406c3c76b3e7ca3db3e87322849c0b1ae22104a9eb894d5372706e221",
+    "pass": 3,
+    "fail": 0,
+    "skip": 0,
+    "tests": [
+      "lost dispatch ACK/result remain unknown, nonreplayable across restart and replacement",
+      "original cloud deadline cancels queued effect with exact observed receipt semantics",
+      "confirmed child read-only error is completed and update-safe"
+    ],
+    "observedDeadlineBranch": {
+      "code": "RUNTIME_CHILD_OUTCOME_UNKNOWN",
+      "responseConfirmed": false,
+      "receiptState": "unknown",
+      "unknownJobs": 1,
+      "blockerRootExited": true,
+      "lateEffectAbsent": true,
+      "duplicateRejected": true,
+      "retirement": "defer"
+    }
+  },
+  "correctedTestSha256": "8882b7397ab123136447ade0b6322e248213ed0d443bde2ed4001043e675a717",
+  "shippingEquality": {
+    "receiptPath": "runtime-bridge-deadline-final-canonical-equality.json",
+    "receiptSha256": "865a5ab04f1bc154dceaeccf6be22f2ba80954a0da74cb28986c22cdedc0bbb3",
+    "comparedTrackedFiles": 3117,
+    "frozenCanonicalDifferences": [],
+    "canonicalWorkingDifferences": [
+      "agent/tests/runtime-bridge.test.mjs"
+    ],
+    "shippingCanonicalContentUnchanged": true,
+    "rawCheckoutLineEndingDifferencesDocumented": true
+  },
+  "shippingCodeChanged": false,
+  "sourceFrozen": true,
+  "independentReadOnlyDiagnosis": "dependency_review independently confirmed the receipt/error path and cleared the exact final fixture SHA8882b7397ab123136447ade0b6322e248213ed0d443bde2ed4001043e675a717 with no blocker. Read-only source review only; no tests or edits by reviewer. The corrected focus observed the unknown branch; the corrected confirmed-cancellation branch was not newly executed."
+}

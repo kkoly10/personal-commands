@@ -1,0 +1,49 @@
+{
+  "verdict": "PASS for reviewed isolated prototype source; no unresolved reproduced lifecycle or replay defect in scope",
+  "reviewScope": [
+    "agent/src/updates/prototype-supervisor.mjs",
+    "agent/src/updates/prototype-receipts.mjs",
+    "agent/tests/account-updates-lifecycle.test.mjs"
+  ],
+  "frozenSourceSha256": {
+    "agent/src/updates/prototype-supervisor.mjs": "4829187C42C39D46655DE8B3DE959B78D96AFB8A98DE1857C899144543A552D4",
+    "agent/src/updates/prototype-receipts.mjs": "7B34A73830914994B8F723A9EDFD32A16C0FB8471E24D3709A933A1FDF6D10CB",
+    "agent/tests/account-updates-lifecycle.test.mjs": "0250F841C9B9BB05D9F72C41B0AC97E96E606D80D09BFF081BA20162B0903F6F"
+  },
+  "checksumDelta": {
+    "result": "PASS",
+    "probes": [
+      "deleting one archived shard root rejects initialization",
+      "deleting archiveIndex rejects initialization",
+      "deleting checksum for a nonempty root table rejects initialization",
+      "intact roots replay completed archived operation without duplicate effect"
+    ],
+    "log": "checksum-delta-probe.log",
+    "cleanupChildren": 0
+  },
+  "earlierInTurnValidation": {
+    "sourceNote": "Executed before the final root checksum delta; source hashes below are distinct from the final frozen source.",
+    "supervisorSha256": "34F743B862C9E9D22A419B5317B505D8B016C41A3E69A726E112683BCBD9A8D6",
+    "receiptsSha256": "7B34A73830914994B8F723A9EDFD32A16C0FB8471E24D3709A933A1FDF6D10CB",
+    "lifecycleSha256": "0E5124B5E4AB15EBBB61C5ACD2792F2B05AF3BAE435C80EAE7D542378037B299",
+    "lifecycle": "12 passed, 0 failed, 0 skipped; pre-checksum-lifecycle-12-pass.tap",
+    "actualProcessCrashes": [
+      "before journal root publication: on-disk archivedReceipts=0, replay=true, total effects=2",
+      "after root publication, before GC: on-disk archivedReceipts=64, replay=true, total effects=2",
+      "after GC: on-disk archivedReceipts=64, replay=true, total effects=2"
+    ],
+    "crashSource": "archive-process-crash-probe.mjs",
+    "crashObservationSource": "functions.exec tool output from this review; observations transcribed here, no separate captured raw crash log",
+    "crashCleanupChildren": 0
+  },
+  "earlierReproducedDefectsNowCorrected": [
+    "Missing full archive root table admitted a duplicate completed operation; initialization now rejects it.",
+    "Missing individual shard root admitted a duplicate completed operation; root-table checksum now rejects it.",
+    "Initialization failure plus failed worker shutdown released authority with a live unretired child; init now retains retirement ownership and authority, with cleanupPending for retry."
+  ],
+  "limitations": [
+    "Process-crash checks do not establish machine power-loss durability. atomicPrivateWrite fsyncs the temporary file but does not fsync the containing directory after rename.",
+    "Root-table checksum detects accidental missing or changed metadata; it is not authenticated publisher identity or a boundary against the same trusted owner editing both data and checksum.",
+    "No installed agent, UI, service, account, or public release was changed. Only disposable fixture children ran."
+  ]
+}

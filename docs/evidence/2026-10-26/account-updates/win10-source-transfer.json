@@ -1,0 +1,111 @@
+{
+  "sourceCommit": "3df52e04005a872b9770d84b6f6491eb188c668a",
+  "targetDevice": "168acccf-016e-492c-8543-26b8b33c7049",
+  "targetRoot": "C:\\Users\\Komlan\\Documents\\PC-Account-Updates-FixtureSource-20261026",
+  "reason": "Copy owned prototype source through authenticated connection; no GitHub credentials are installed or exported.",
+  "files": {
+    "src/updates/prototype-manifest.mjs": {
+      "sha256": "06ee86d093e8f80ff123bc24ec9451c9bc0c38a9fdc75a3af9424c486c130e2a",
+      "bytes": 5051
+    },
+    "src/updates/prototype-supervisor.mjs": {
+      "sha256": "fb8f4c455146cc1453888c4349d113581057ecd7532977bab3f50da2b5ed8f42",
+      "bytes": 18468
+    },
+    "scripts/prototype-account-updates.mjs": {
+      "sha256": "2be2c14cf811c97e59f29188ac7c9ee8fff6923f8521335973d703c7f0d680b8",
+      "bytes": 5677
+    },
+    "tests/account-updates-prototype.test.mjs": {
+      "sha256": "b2010be572172cba08806f2cae8f05c0951b448c31c7cec800d0d8225e4d0784",
+      "bytes": 14597
+    },
+    "tests/account-updates-recovery.test.mjs": {
+      "sha256": "621da9c229bf4289da320c5a42515abfcee4cef3f8d6b31f5065f776ab436901",
+      "bytes": 4610
+    },
+    "tests/account-updates-boundaries.test.mjs": {
+      "sha256": "55a34d085554aad3b99cc7164a13ccb793ce9d15acf3a0911feabb393743c54f",
+      "bytes": 1805
+    },
+    "tests/fixtures/account-update-fixture.mjs": {
+      "sha256": "e821793ae9c784e6d29ba45cbb1f711ebffe5f7d9ff74f85d8e79f747f6fe1c2",
+      "bytes": 8051
+    },
+    "tests/fixtures/account-update-crash.mjs": {
+      "sha256": "2fb6b4f041357638cc1defe578d11c0f48f9cfacbd1f56243c7ffc30f648e75c",
+      "bytes": 1746
+    },
+    "src/device-authority.mjs": {
+      "sha256": "751578333e5979848a4eb97d24d79081f701bd85b7541c32cf993c4764762bcc",
+      "bytes": 4272
+    },
+    "src/errors.mjs": {
+      "sha256": "f22b91263c2ad2f5cd86e296ea9f7b4b2947289be4f49ab942e0f9c0db94d803",
+      "bytes": 403
+    },
+    "src/installation/release-kit.mjs": {
+      "sha256": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9",
+      "bytes": 8133
+    }
+  },
+  "calls": [
+    {
+      "tool": "system.info",
+      "requestId": "efbdd7e8-33d5-45ec-b429-654f65488f70"
+    },
+    {
+      "tool": "filesystem.mkdir",
+      "requestId": "3f2bfc10-4371-4e5f-9baa-f019a82f81e0"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "fb75e442-82a2-4adb-8036-c8b775c698fb"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "a300159c-ed5f-4444-8fb2-1044695ff3d6"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "f31aa15d-7fe3-472b-855a-05ac4c04f668"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "2767612e-936c-4925-9fd9-2774627bf1ce"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "76ca1d1e-5af9-434b-9b8b-8f563e441d35"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "f7086153-11ac-4320-af4d-398e4f00a164"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "b324e0e4-0772-4ea6-aafc-f9c023060f3f"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "c3d130d4-1e80-498f-86f1-968fb1a22a03"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "684f1c7b-be47-457a-8ac1-fb9eebe4574b"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "74f056d0-28d3-4815-bdcc-41e9af44d12c"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "9c39c680-fffd-4bfc-881d-835773b11d30"
+    },
+    {
+      "tool": "filesystem.write",
+      "requestId": "8ba48947-dd9a-4242-9078-f140eb460efc"
+    }
+  ],
+  "status": "copied-awaiting-independent-hash-check"
+}

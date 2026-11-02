@@ -1,0 +1,24 @@
+{
+  "name": "static-check",
+  "checkpoint": "15828725861ae1af94b84c05983e7cf812a6d49e",
+  "startedAt": "2026-10-30T02:53:53.424Z",
+  "endedAt": "2026-10-30T02:54:11.308Z",
+  "exitCode": 0,
+  "signal": null,
+  "args": [
+    "scripts/check.mjs"
+  ],
+  "summary": [],
+  "logs": [
+    {
+      "name": "static-check.stdout.log",
+      "bytes": 62,
+      "sha256": "ecc7f553ab38fe38e3a1586c015ff03f3beb228327a645aedc29c66fd5a0094f"
+    },
+    {
+      "name": "static-check.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

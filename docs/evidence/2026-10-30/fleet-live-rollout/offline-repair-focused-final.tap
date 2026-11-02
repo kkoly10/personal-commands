@@ -1,0 +1,21 @@
+✔ signed offline selection preserves HWM, tombstones and old custody without claiming clean retirement; exact lost ACK reconciles (568.9525ms)
+✔ real device authority excludes a still-running peer and prevents any repair publication (292.0041ms)
+✔ only exact fresh signed higher source, account and audience can select the repair target (1688.134ms)
+✔ every noncompleted global RPC row and every nonclosed browser lifecycle refuses without rewriting history (2867.3485ms)
+✔ Stop, privacy, malformed execution history and cold-proof failure never grant a repair (1117.4972ms)
+✔ a contradictory browser profile owner artifact refuses despite a closed lifecycle tombstone (327.4177ms)
+✔ a raced owner-control write is refused after recording intent and before selecting new code (386.8288ms)
+✔ a known failure after immutable intent publication resumes with the same repair ID and unchanged old channel (449.0095ms)
+✔ publication cannot commit a repair record larger than the startup reader supports (340.0952ms)
+✔ a new channel watermark or global dispatch after repair publication invalidates exact startup authorization (438.4453ms)
+✔ repair-bound startup permits only exact pre-enable staged retry; new custody consumes the authorization irrevocably (450.4766ms)
+✔ startup refuses history changes, foreign role and repair-record directory aliases (422.2347ms)
+✔ the native boundary cannot be replaced by an arbitrary empty cgroup or root claims in CLI arguments (0.8301ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9655.734

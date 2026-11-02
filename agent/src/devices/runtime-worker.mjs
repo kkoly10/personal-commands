@@ -20,6 +20,7 @@ export function dispatchRuntime(runtime,tool,args,invocation){
  return runtime.call(tool,args,invocation);
 }
 export function startRuntimeCloudWorker(runtime){
+ if(runtime?.installedHost)return Promise.resolve();
  if(typeof runtime?.config?.stateDir!=='string')return Promise.resolve();
  if(running.has(runtime))return running.get(runtime);
  const promise=(async()=>{let failures=0;while(!runtime.closed){try{

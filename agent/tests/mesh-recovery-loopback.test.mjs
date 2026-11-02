@@ -155,22 +155,40 @@ test('a privacy transition during one in-flight request suppresses the result',a
  }finally{release();await listener.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });
 
-test('reply timeout marks the outcome unknown and never replays an in-flight effect',async()=>{
- const c=await tempConfig({mode:'full'}),credential=token();let enter,release;
- const entered=new Promise(r=>enter=r),waiting=new Promise(r=>release=r),file=path.join(c.__root,'timeout.txt');
- const runtime=windowsCloudRuntime(c,{deviceToken:token(),capabilityProviders:[{tool:'filesystem.write',platform:process.platform,execute:async(_args,context)=>{enter();await waiting;await context.assertActive();await fs.writeFile(file,'once');return {ok:true};}}]});
+test('reply timeout marks the outcome unknown and never replays an in-flight effect',async t=>{
+ const c=await tempConfig({mode:'full'}),credential=token();let enter,release,enterReturn,releaseReturn,dispatches=0,effects=0;
+ const entered=new Promise(r=>enter=r),waiting=new Promise(r=>release=r),returnEntered=new Promise(r=>enterReturn=r),returnGate=new Promise(r=>releaseReturn=r),file=path.join(c.__root,'timeout.txt');
+ const runtime=windowsCloudRuntime(c,{deviceToken:token(),capabilityProviders:[{tool:'filesystem.write',platform:process.platform,execute:async(_args,context)=>{effects++;enter();await waiting;await context.assertActive();await fs.writeFile(file,'once');return {ok:true};}}]});
+ // A file effect is not completion of its enclosing dispatch or durable Mesh
+ // receipt. Hold that distinction explicitly instead of assuming all remaining
+ // policy/audit/journal work finishes within 100 ten-millisecond polls.
+ const call=runtime.call.bind(runtime);t.mock.method(runtime,'call',async(...args)=>{dispatches++;const result=await call(...args);enterReturn();await returnGate;return result;});
+ const within=async(promise,label)=>{let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Owned Mesh fixture did not reach '+label)),10000);})]);}finally{clearTimeout(timer);}};
  await runtime.agent.init();const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0,replyMs:35});await listener.start();
+ // Only the deliberately blocked first response has the short reply deadline.
+ // Duplicate observations use the ordinary budget and the same durable store.
+ const observer=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await observer.start();
+ const idle=async()=>{while(listener.handoffStatus().operations)await new Promise(r=>setTimeout(r,10));};
+ let request,phase='first-dispatch';
  try{
-  const request=signed(credential,'filesystem.write',{path:file,content:'once',operationId:'mesh-timeout-01'});
-  const pending=rpc(listener.address().port,request);await entered;
+  request=signed(credential,'filesystem.write',{path:file,content:'once',operationId:'mesh-timeout-01'});
+  const pending=rpc(listener.address().port,request);await within(entered,'effect admission');
   const timedOut=await pending;assert.equal(timedOut.error.code,'MESH_RECOVERY_REPLY_TIMEOUT');assert.equal(timedOut.effectOutcome,'unknown');
-  assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN');
-  release();
-  for(let i=0;i<100;i++){if(await fs.readFile(file,'utf8').catch(()=>null)==='once')break;await new Promise(r=>setTimeout(r,10));}
+  assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN');
+  phase='awaiting-runtime-return';release();await within(returnEntered,'completed runtime call');
   assert.equal(await fs.readFile(file,'utf8'),'once');
-  for(let i=0;i<100;i++){const replay=await rpc(listener.address().port,request);if(replay.error.code==='MESH_RECOVERY_RESULT_ALREADY_RECORDED')break;await new Promise(r=>setTimeout(r,10));}
-  assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');
- }finally{release();await listener.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
+  assert.equal(listener.handoffStatus().operations,1);
+  assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN','visible file bytes cannot complete the still-pending transport receipt');
+  t.diagnostic(JSON.stringify({completionOracleProof:{fileEffectObserved:true,meshOperations:1,receiptStillUnknown:true,dispatches,effects}}));
+  phase='awaiting-mesh-completion';releaseReturn();await within(idle(),'durable request completion');
+  const tombstone=JSON.parse(await fs.readFile(path.join(c.stateDir,'mesh-recovery-requests',createHash('sha256').update(request.requestId).digest('hex')+'.json'),'utf8'));
+  const canonicalRequest=JSON.stringify({args:{content:'once',operationId:'mesh-timeout-01',path:file},deviceId,principal,tool:'filesystem.write'});
+  assert.equal(tombstone.state,'completed');assert.equal(tombstone.fingerprint,createHash('sha256').update(canonicalRequest).digest('hex'));
+  phase='completed-replay-check';assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');assert.equal(dispatches,1);assert.equal(effects,1);
+ }catch(error){
+  let receiptState='unavailable';if(request)try{receiptState=JSON.parse(await fs.readFile(path.join(c.stateDir,'mesh-recovery-requests',createHash('sha256').update(request.requestId).digest('hex')+'.json'),'utf8')).state;}catch{}
+  t.diagnostic(JSON.stringify({ownedMeshTimeoutFixture:{phase,dispatches,effects,receiptState,listener:listener.handoffStatus(),errorCode:error.code??error.name}}));throw error;
+ }finally{release();releaseReturn();await within(idle(),'owned cleanup');await listener.close();await observer.close();await runtime.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });
 
 test('recovery credential is device-bound, sealed locally, and refreshed through device-authenticated route',async()=>{
@@ -187,4 +205,27 @@ test('initial cloud announce failure retries without ending the local recovery p
  const calls=[];let attempts=0;const worker={stopped:false,status:async(...args)=>calls.push(['status',...args]),run:async()=>calls.push(['run']),stop:code=>{calls.push(['stop',code]);}};
  await runAnnouncedWorker({worker,announce:async()=>{attempts++;if(attempts<3)throw Object.assign(Error('unavailable'),{code:'DEVICE_DATABASE_UNAVAILABLE'});calls.push(['announce']);},afterAnnounce:async()=>calls.push(['credential']),pause:async()=>{}});
  assert.equal(attempts,3);assert.deepEqual(calls.map(x=>x[0]),['status','status','announce','credential','run']);
+});
+
+test('supervisor handoff waits for receive, disconnected effects, durable tombstone and socket drain',async t=>{
+ const c=await tempConfig(),credential=token(),file=path.join(c.__root,'owned-handoff-effect.txt');
+ let enterEffect,releaseEffect,enterJournal,releaseJournal,effects=0;
+ const effectEntered=new Promise(resolve=>enterEffect=resolve),effectGate=new Promise(resolve=>releaseEffect=resolve),journalEntered=new Promise(resolve=>enterJournal=resolve),journalGate=new Promise(resolve=>releaseJournal=resolve);
+ const runtime={agent:{closed:false,registry:new Map([['owned.write',{meta:{sideEffect:true},inputSchema:{properties:{}}}]])},call:async()=>{effects++;enterEffect();await effectGate;await fs.writeFile(file,'once');return {ok:true};}};
+ const originalRename=fs.rename.bind(fs);t.mock.method(fs,'rename',async(from,to)=>{if(String(to).startsWith(path.join(c.stateDir,'mesh-recovery-requests'))){enterJournal();await journalGate;}return originalRename(from,to);});
+ const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await listener.start();
+ const request=signed(credential,'owned.write'),encoded=Buffer.from(JSON.stringify(request)+'\n'),socket=net.connect(listener.address().port,'127.0.0.1');socket.on('error',()=>{});
+ const until=async condition=>{for(let i=0;i<200;i++){if(condition())return;await new Promise(resolve=>setTimeout(resolve,5));}assert.fail('owned listener did not reach expected bounded state');};
+ try{
+  await new Promise(resolve=>socket.once('connect',resolve));socket.write(encoded.subarray(0,7));await until(()=>listener.handoffStatus().sockets===1);
+  assert.equal(listener.pauseForHandoff().decision,'defer');assert.equal(effects,0);
+  socket.write(encoded.subarray(7));await effectEntered;assert.equal(listener.pauseForHandoff().decision,'defer');
+  socket.destroy();await until(()=>listener.handoffStatus().sockets===0);assert.equal(listener.handoffStatus().operations,1);assert.equal(listener.pauseForHandoff().decision,'defer');
+  releaseEffect();await journalEntered;assert.equal(await fs.readFile(file,'utf8'),'once');assert.equal(listener.pauseForHandoff().decision,'defer');
+  releaseJournal();await until(()=>listener.handoffStatus().operations===0);
+  const lease=listener.pauseForHandoff();assert.equal(lease.decision,'quiesced');
+  await assert.rejects(rpc(listener.address().port,signed(credential,'owned.write')));assert.equal(effects,1);
+  const tombstone=JSON.parse(await fs.readFile(path.join(c.stateDir,'mesh-recovery-requests',createHash('sha256').update(request.requestId).digest('hex')+'.json'),'utf8'));assert.equal(tombstone.state,'completed');
+  lease.resume();assert.equal((await rpc(listener.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');assert.equal(effects,1);
+ }finally{socket.destroy();releaseEffect();releaseJournal();await listener.close();await fs.rm(c.__root,{recursive:true,force:true});}
 });

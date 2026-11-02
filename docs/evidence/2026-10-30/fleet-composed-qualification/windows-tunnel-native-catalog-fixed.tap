@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: standalone stdio is usable without an existing device authority and fails closed otherwise
+ok 1 - standalone stdio is usable without an existing device authority and fails closed otherwise
+  ---
+  duration_ms: 884.5188
+  type: 'test'
+  ...
+# {"localStdioCatalog":{"platform":"win32","native":152,"localRouting":4,"windowsAdmin":3,"total":159,"duplicates":0,"cloudOnlyAbsent":11}}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2522.2624

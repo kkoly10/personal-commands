@@ -1,0 +1,11 @@
+✔ browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch (3990.0489ms)
+✔ failed actual browser startup does not announce ready or leave the runtime mutex held (2278.252ms)
+✔ canary cleanup attempts its owned server and root after shutdown rejection while preserving the actual startup error (25.1346ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6982.3531

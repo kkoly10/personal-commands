@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-30T05:48:10.453Z",
+  "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+  "baseCommit": "85497a07be8ee59942a53434963fde54f2b6e80a",
+  "branch": "fix/windows11-stable-maintenance-20261030",
+  "sourceDirty": false,
+  "sourceFiles": [
+    {
+      "path": "agent/native/windows/installer-handoff.ps1",
+      "bytes": 17887,
+      "sha256": "a093efcf5aedf606f56b5ee44de9d1374c5db19a63177ab007deefbc8d7bf893"
+    },
+    {
+      "path": "agent/native/windows/maintenance-setup.ps1",
+      "bytes": 7085,
+      "sha256": "25f0d010794a7eaaf2394b896971a56f4ba9643f584102e92b3a9699ed89a213"
+    },
+    {
+      "path": "agent/scripts/device-control.ps1",
+      "bytes": 8201,
+      "sha256": "add18491717a152566e095f0a4ecf7ad4bab36e80339f549c0d858b08000f2e8"
+    },
+    {
+      "path": "agent/tests/windows-control-maintenance-state.test.mjs",
+      "bytes": 10366,
+      "sha256": "4fcd9fbb4a2b118270c7b400d053a11d804237790a321e6d028da33f068a3b91"
+    },
+    {
+      "path": "agent/tests/windows-installer-release-root.test.mjs",
+      "bytes": 7561,
+      "sha256": "ed503cd49b47d45d49f801462150ecd82ee6152dff741684f265bfe05b6691f0"
+    },
+    {
+      "path": "agent/tests/windows-maintenance-setup.test.mjs",
+      "bytes": 7161,
+      "sha256": "07efbd426a4ce606cd62a7191df6ad237e1d3b5363ed442e20a8670ffe0e7b5d"
+    }
+  ],
+  "installer": {
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\windows11-parity-20261030\\release-corrected\\installer\\PersonalCommands-Setup-1e73dad2bcf4-x64.exe",
+    "bytes": 24673577,
+    "sha256": "ada3c95bf674fef53811f02689281e9a86f0b020535be71048787109fadc0a17",
+    "publisherAuthenticated": false,
+    "executed": false
+  },
+  "payload": {
+    "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+    "treeDigest": "144219dfa9dc4a4bbd4d84502a55c8106b39e601878842dc3659754599fc7a6e",
+    "createdAt": "2026-10-30T05:43:51.112Z",
+    "fileCount": 1657,
+    "distribution": "development",
+    "publisherAuthenticated": false,
+    "sourceDirty": false,
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.15.0",
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\windows11-parity-20261030\\release-corrected\\payload-1e73dad2bcf4"
+  },
+  "embeddedPayload": {
+    "sourceCommit": "1e73dad2bcf4611f4ab1659b68e2923d9b397adf",
+    "treeDigest": "144219dfa9dc4a4bbd4d84502a55c8106b39e601878842dc3659754599fc7a6e",
+    "createdAt": "2026-10-30T05:43:51.112Z",
+    "fileCount": 1657,
+    "distribution": "development",
+    "publisherAuthenticated": false,
+    "sourceDirty": false,
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.15.0",
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\windows11-parity-20261030\\release-corrected\\extracted\\$PLUGINSDIR\\payload",
+    "matches": true,
+    "extractionMethod": "Read-only 7-Zip extraction; installer not executed"
+  },
+  "previousPayload": {
+    "sourceCommit": "85497a07be8ee59942a53434963fde54f2b6e80a",
+    "treeDigest": "783dcb046b32228243787d2fa64cbd46672e558a431d4135cc45cbc7af011aef",
+    "createdAt": "2026-10-30T05:03:31.120Z",
+    "fileCount": 1657,
+    "distribution": "development",
+    "publisherAuthenticated": false,
+    "sourceDirty": false,
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.15.0",
+    "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\windows11-parity-20261030\\release\\payload-85497a07be8e"
+  },
+  "payloadDifference": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "COMPANION.json",
+        "before": {
+          "path": "COMPANION.json",
+          "kind": "file",
+          "sha256": "49d5dc82d44d57a0a1e632e44db04dd6651c2f1ecb2af8c1c37e0e9afeeadee3",
+          "size": 236
+        },
+        "after": {
+          "path": "COMPANION.json",
+          "kind": "file",
+          "sha256": "a0fabd3f4c982cae81e66c375f9bb126e7dd5566fc810d959188a991da8a84b5",
+          "size": 236
+        }
+      },
+      {
+        "path": "native/windows/installer-handoff.ps1",
+        "before": {
+          "path": "native/windows/installer-handoff.ps1",
+          "kind": "file",
+          "sha256": "7dcdaa35235b299dc52ef0c27bf8abdbe7ee6d030e6c5272d89c6286411146af",
+          "size": 17728
+        },
+        "after": {
+          "path": "native/windows/installer-handoff.ps1",
+          "kind": "file",
+          "sha256": "a093efcf5aedf606f56b5ee44de9d1374c5db19a63177ab007deefbc8d7bf893",
+          "size": 17887
+        }
+      },
+      {
+        "path": "native/windows/maintenance-setup.ps1",
+        "before": {
+          "path": "native/windows/maintenance-setup.ps1",
+          "kind": "file",
+          "sha256": "d4ecebe46c0d9ba9a0e3941ea5fa5d9ae03beb7c599c4aafa11864ee3a77c5ea",
+          "size": 6091
+        },
+        "after": {
+          "path": "native/windows/maintenance-setup.ps1",
+          "kind": "file",
+          "sha256": "25f0d010794a7eaaf2394b896971a56f4ba9643f584102e92b3a9699ed89a213",
+          "size": 7085
+        }
+      },
+      {
+        "path": "scripts/device-control.ps1",
+        "before": {
+          "path": "scripts/device-control.ps1",
+          "kind": "file",
+          "sha256": "0e2f0d56370bac97d1187b6d5c06f25688f007098d9142ebeac722970227bf28",
+          "size": 8173
+        },
+        "after": {
+          "path": "scripts/device-control.ps1",
+          "kind": "file",
+          "sha256": "add18491717a152566e095f0a4ecf7ad4bab36e80339f549c0d858b08000f2e8",
+          "size": 8201
+        }
+      }
+    ]
+  },
+  "brokerCompatibility": {
+    "allPlatformPowerShellSourcesUnchanged": true,
+    "files": [
+      {
+        "path": "src/platform/windows-admin-exec.ps1",
+        "sha256": "41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c"
+      },
+      {
+        "path": "src/platform/windows-admin-operations.ps1",
+        "sha256": "5fb96636a5f8c683a5741d265b10fdfdbdb802653a311b3f4803803eb483a14a"
+      },
+      {
+        "path": "src/platform/windows-admin-ticket.ps1",
+        "sha256": "2f7866d8976833076beed0a550ea1ab6f2704f673f7d992b1ff792f98ab2262e"
+      },
+      {
+        "path": "src/platform/windows-command-analysis.ps1",
+        "sha256": "ce473e6dbaae3c7d2ca75af36098ee1ac968da778bfd0d16e6e01bba32f090f1"
+      },
+      {
+        "path": "src/platform/windows-driver-update.ps1",
+        "sha256": "68217ca6556924dc65b82aa8dbe72093ecf9a63446e459f64c1f6089e4b9620d"
+      },
+      {
+        "path": "src/platform/windows-maintenance-broker.ps1",
+        "sha256": "f7ee48ec52b9a59b8efddbb82efdd77a2b9219ad3416a9ea4c5721d110b786e8"
+      },
+      {
+        "path": "src/platform/windows-maintenance-readiness.ps1",
+        "sha256": "e8363985341157e2e3a73eda0dbe99383904f3c047196d330212db5fc4996027"
+      },
+      {
+        "path": "src/platform/windows-maintenance-wake.ps1",
+        "sha256": "8d36cfc079887cfcd1cb43dd6258df90196799f332b30f1457763ca1aa1f9b9b"
+      },
+      {
+        "path": "src/platform/windows-maintenance.ps1",
+        "sha256": "0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d"
+      },
+      {
+        "path": "src/platform/windows-portable-os.ps1",
+        "sha256": "c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97"
+      },
+      {
+        "path": "src/platform/windows-signed-driver.ps1",
+        "sha256": "c3715306cb35bd8da38a88c4ad42b440016bc9518ef7e1c6ac0c2b0617e1dea2"
+      },
+      {
+        "path": "src/platform/windows-upgrade-evidence.ps1",
+        "sha256": "b991c86849ef7140617c26009a29960e7bff38d6b16f4bd268ebde0004e7025c"
+      }
+    ],
+    "allNativeHelpersUnchanged": true
+  },
+  "qualification": {
+    "roadmap": true,
+    "staticModules": 509,
+    "focused": {
+      "tests": 60,
+      "pass": 60,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 23234.3631
+    },
+    "native": {
+      "ok": true,
+      "nativeComponents": 4,
+      "processLaunchVerified": true,
+      "profile": "extended"
+    },
+    "independentReview": "admin_public_verifier; lookup failure finding corrected and re-reviewed with no further blocker"
+  },
+  "defaultInstallRoot": "C:\\Users\\Komlan\\PersonalCommands\\releases\\1e73dad2bcf4611f4ab1659b68e2923d9b397adf\\agent",
+  "automaticUpdaterIntegrationIncluded": false,
+  "securityPolicyChanged": false,
+  "administratorSetupPerformed": false,
+  "installedCodeChanged": false,
+  "published": false
+}

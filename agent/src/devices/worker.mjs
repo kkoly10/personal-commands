@@ -22,9 +22,11 @@ export function cloudResult(result){
 }
 
 export class DeviceWorker {
-  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null}){
+  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null,statusPublisher=null}){
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
-    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;
+    if(statusPublisher!==null&&typeof statusPublisher!=='function')throw Object.assign(Error('DEVICE_STATUS_PUBLISHER_INVALID'),{code:'DEVICE_STATUS_PUBLISHER_INVALID'});
+    this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;this.statusPublisher=statusPublisher;
+    this.pollingPaused=false;this.inFlightPolls=0;this.inFlightAnnouncements=0;this.pollingWaiters=new Set();
   }
   status(status,extra={}){
     // Telemetry is not command execution. A Windows reader/virus scanner can
@@ -37,7 +39,9 @@ export class DeviceWorker {
         try{
           const terminal=this.terminalReason?{status:this.terminalReason==='DEVICE_SESSION_SUPERSEDED'?'replaced':'revoked_or_invalid',reasonCode:this.terminalReason}:{};
           let metadata;try{metadata=await this.statusMetadata?.();}catch{metadata={control:{effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE'}};}
-          await fs.writeFile(temporary,JSON.stringify({...(metadata?.control?{control:metadata.control}:{}),status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{})}}),{mode:0o600,flag:'wx'});
+          const body={...(metadata?.control?{control:metadata.control}:{}),status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{})}};
+          if(this.statusPublisher){await this.statusPublisher(body);return {written:true};}
+          await fs.writeFile(temporary,JSON.stringify(body),{mode:0o600,flag:'wx'});
           await fs.rename(temporary,target);return {written:true};
         }catch(error){
           if(attempt<3&&['EPERM','EACCES','EBUSY'].includes(error.code)){await delay([20,60,140][attempt]);continue;}
@@ -50,6 +54,9 @@ export class DeviceWorker {
     return this.statusWrites;
   }
   async once({background=false}={}){
+    if(this.pollingPaused)return {paused:true};
+    this.inFlightPolls++;
+    try{
     const {job}=await this.request(this.config,`/devices/${this.config.deviceId}/poll?session=${this.session}`,{timeoutMs:30000});
     this.failures=0;await this.status('connected');if(!job)return;
     if(!background)return this.execute(job);
@@ -61,6 +68,7 @@ export class DeviceWorker {
       await this.status('reconnecting',{reasonCode:error.code??'NETWORK_UNAVAILABLE',resultDeliveryUncertain:true}).catch(()=>{});
     }).finally(()=>this.activeJobs.delete(job.id));
     this.activeJobs.set(job.id,pending);
+    }finally{this.inFlightPolls--;}
   }
   async execute(job){
     let result;let beating=false;const timer=this.heartbeat?setInterval(async()=>{if(beating)return;beating=true;try{await this.heartbeat(this.session);await this.status('working');}catch(e){if(terminalReasons.has(e.code))this.stop(e.code);}finally{beating=false;}},10000):null;
@@ -76,13 +84,17 @@ export class DeviceWorker {
       // Preserve runtime policy, privacy, idempotency and per-client ownership.
       // The hub is a trusted transport, not a source of human authority.
       result=publicTransportOutput(job.tool,await this.runtime.call(job.tool,job.args,{clientId:this.clientIdForPrincipal(job.principal),
+        deviceJob:{requestId:job.id,deadline:job.deadline,principal:job.principal,deliveryTracked:true},
         ...(job.tool==='system.admin.exec'?{adminJob:{requestId:job.id,deviceId:this.config.deviceId,principal:job.principal,
           fingerprint:job.fingerprint,dispatchDeadline:job.dispatchDeadline,deadline:job.deadline,
           adminTicket:job.adminTicket,adminArgsCanonical:job.adminArgsCanonical}}:{})}));
-    }catch(e){result={error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message),
+    }catch(e){result={...(['RUNTIME_CHILD_OUTCOME_UNKNOWN','RUNTIME_JOB_ALREADY_DISPATCHED'].includes(e.code)?{effectOutcome:'unknown',retrySafe:false}:{}),error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message),
       ...(e.code==='WINDOWS_NATIVE_FAILED'&&typeof e.details?.nativeType==='string'&&/^[A-Za-z][A-Za-z0-9]{0,79}$/.test(e.details.nativeType)?{nativeType:e.details.nativeType}:{})}};}
     // One attempt only. A lost acknowledgement is uncertain, never redelivery.
-    await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result:cloudResult(result)}});
+    try{
+      await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result:cloudResult(result)}});
+    }catch(error){await this.runtime.noteDeviceJobDelivery?.(job.id,{confirmed:false});throw error;}
+    await this.runtime.noteDeviceJobDelivery?.(job.id,{confirmed:true});
     }finally{clearInterval(timer);}
   }
   async run(){
@@ -91,7 +103,8 @@ export class DeviceWorker {
       // Announcement is repeatable metadata for this SAME session, not a
       // command. A temporary TLS/network failure must not crash bootstrap or
       // permit polling before identity/catalog publication is acknowledged.
-      if(this.announce&&!this.announced){await this.announce(this.session);this.announced=true;}
+      if(this.pollingPaused){await new Promise(resolve=>this.pollingWaiters.add(resolve));continue;}
+      if(this.announce&&!this.announced){this.inFlightAnnouncements++;try{await this.announce(this.session);this.announced=true;}finally{this.inFlightAnnouncements--;}}
       if(this.stopped||this.isStopped())break;
       if(this.activeJobs.size>=this.maxConcurrent){await Promise.race(this.activeJobs.values());continue;}
       // The existing AgentRuntime arbitrates conflicting resources. Dispatch
@@ -107,5 +120,8 @@ export class DeviceWorker {
     if(this.terminalReason)await this.status('reconnecting');
     await this.statusWrites;
   }
-  stop(reason){if(terminalReasons.has(reason))this.terminalReason??=reason;this.stopped=true;}
+  pausePolling(){this.pollingPaused=true;return this.drainState();}
+  resumePolling(){this.pollingPaused=false;for(const resolve of this.pollingWaiters)resolve();this.pollingWaiters.clear();}
+  drainState(){return {paused:this.pollingPaused,inFlightPolls:this.inFlightPolls,inFlightAnnouncements:this.inFlightAnnouncements,activeJobs:this.activeJobs.size,drained:this.inFlightPolls===0&&this.inFlightAnnouncements===0&&this.activeJobs.size===0};}
+  stop(reason){if(terminalReasons.has(reason))this.terminalReason??=reason;this.stopped=true;this.resumePolling();}
 }

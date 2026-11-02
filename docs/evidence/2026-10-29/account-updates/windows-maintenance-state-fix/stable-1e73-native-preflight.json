@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-10-30T05:42:19.853Z",
+  "sourceChecks": [
+    {
+      "path": "native/windows/DesktopAgent.cs",
+      "sha256": "45c1033e0df51a067c5fb216f30641cad49422e84b3e14902d6b1cfd8dda25ca",
+      "exactMatch": true
+    },
+    {
+      "path": "native/windows/ProcessHost.cs",
+      "sha256": "ca21c092397a4d4c6100ac692698c3f79630b7481d47a9df659b7f3486fd2f7c",
+      "exactMatch": true
+    },
+    {
+      "path": "native/windows/UtilityAgent.cs",
+      "sha256": "d811e77df67e5f3e52f6f54fed499daa112f04794f253240742e6e40ff8d88ca",
+      "exactMatch": true
+    },
+    {
+      "path": "scripts/build-windows-native.ps1",
+      "sha256": "b437e4e33487e648ee85bab6cddeeffb61819612105d8a65d8525dc9762e30f0",
+      "exactMatch": true
+    }
+  ],
+  "binaries": [
+    {
+      "name": "DesktopAgent.exe",
+      "sha256": "b09a8980e163d89251e09f451ed70e525f75548e61a4d15d961c148a2462084d",
+      "bytes": 67072
+    },
+    {
+      "name": "ProcessHost.exe",
+      "sha256": "ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef",
+      "bytes": 9728
+    },
+    {
+      "name": "UtilityAgent.exe",
+      "sha256": "1c7e71b4f75dc1b86ff4f4fd22ea01ec488690e8b41fb1305ff84e602daedad0",
+      "bytes": 25600
+    },
+    {
+      "name": "MeshKvmHost.exe",
+      "sha256": "eeda1f558b5fe81acee04874f5ffdb0281b6cf010a5958a0bb14729c69f7c40b",
+      "bytes": 9728
+    }
+  ],
+  "activationPerformed": false,
+  "securityPolicyChanged": false,
+  "preflight": {
+    "ok": true,
+    "nativeComponents": 4,
+    "processLaunchVerified": true,
+    "profile": "extended"
+  }
+}

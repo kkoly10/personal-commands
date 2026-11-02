@@ -1,0 +1,193 @@
+{
+  "cwd": "/Users/komlankouhikocrecyolympe/Documents/PersonalCommands-Fleet-Updater-Qualification-20261030",
+  "pid": 27893,
+  "args": [
+    "--test",
+    "agent/tests/mcp-http-live-catalog.test.mjs",
+    "agent/tests/fleet-release-publication.test.mjs"
+  ],
+  "lines": [
+    {
+      "n": 0,
+      "kind": "stdout",
+      "text": "✔ one prepared publication binds both executable profiles, exact archives and one source without leaking local paths (444.483458ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 1,
+      "kind": "stdout",
+      "text": "✔ one source can include the restricted Linux browser component alongside both desktop platforms (577.074833ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 2,
+      "kind": "stdout",
+      "text": "✔ a missing platform, unknown origin or mismatched local qualification cannot reach signing/publication (366.338208ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 3,
+      "kind": "stdout",
+      "text": "✔ untrusted hub and mismatched owner refuse before a network call or intent write (411.794791ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 4,
+      "kind": "stdout",
+      "text": "✔ a protected broker or maintenance patch cannot silently leave an enrolled administrator component behind (407.882708ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 5,
+      "kind": "stdout",
+      "text": "✔ a lost publication acknowledgement reconciles the exact envelope/digest and never signs a new sequence (454.356416ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 6,
+      "kind": "stdout",
+      "text": "✔ when a receipt query cannot prove publication, retry uses the identical envelope and immutable sequence (475.787375ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 7,
+      "kind": "stdout",
+      "text": "✔ actual HTTP subscription and authenticated client survive catalog swaps on one event bus (67.524041ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 8,
+      "kind": "stdout",
+      "text": "✔ an already-open HTTP subscription closes on revocation before publishing another catalog notification (13.93275ms)",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 9,
+      "kind": "stdout",
+      "text": "ℹ tests 9",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 10,
+      "kind": "stdout",
+      "text": "ℹ suites 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 11,
+      "kind": "stdout",
+      "text": "ℹ pass 9",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 12,
+      "kind": "stdout",
+      "text": "ℹ fail 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 13,
+      "kind": "stdout",
+      "text": "ℹ cancelled 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 14,
+      "kind": "stdout",
+      "text": "ℹ skipped 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 15,
+      "kind": "stdout",
+      "text": "ℹ todo 0",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    },
+    {
+      "n": 16,
+      "kind": "stdout",
+      "text": "ℹ duration_ms 3208.044",
+      "bytesOmitted": 0,
+      "lineTruncated": false
+    }
+  ],
+  "stdin": {
+    "closed": false,
+    "available": false,
+    "errorCode": null,
+    "eofRequested": false,
+    "writableEnded": false,
+    "writableFinished": false
+  },
+  "offset": 0,
+  "signal": null,
+  "status": "exited",
+  "taskId": null,
+  "endedAt": "2026-10-30T11:00:19.268Z",
+  "activity": {
+    "state": "finished",
+    "confidence": "observed_exit",
+    "lastInputAt": null,
+    "lastOutputAt": 1793358019266,
+    "partialOutput": [],
+    "waitingForInput": "not_observed"
+  },
+  "exitCode": 0,
+  "nextLine": 17,
+  "rendered": "[stdout] ✔ one prepared publication binds both executable profiles, exact archives and one source without leaking local paths (444.483458ms)\n[stdout] ✔ one source can include the restricted Linux browser component alongside both desktop platforms (577.074833ms)\n[stdout] ✔ a missing platform, unknown origin or mismatched local qualification cannot reach signing/publication (366.338208ms)\n[stdout] ✔ untrusted hub and mismatched owner refuse before a network call or intent write (411.794791ms)\n[stdout] ✔ a protected broker or maintenance patch cannot silently leave an enrolled administrator component behind (407.882708ms)\n[stdout] ✔ a lost publication acknowledgement reconciles the exact envelope/digest and never signs a new sequence (454.356416ms)\n[stdout] ✔ when a receipt query cannot prove publication, retry uses the identical envelope and immutable sequence (475.787375ms)\n[stdout] ✔ actual HTTP subscription and authenticated client survive catalog swaps on one event bus (67.524041ms)\n[stdout] ✔ an already-open HTTP subscription closes on revocation before publishing another catalog notification (13.93275ms)\n[stdout] ℹ tests 9\n[stdout] ℹ suites 0\n[stdout] ℹ pass 9\n[stdout] ℹ fail 0\n[stdout] ℹ cancelled 0\n[stdout] ℹ skipped 0\n[stdout] ℹ todo 0\n[stdout] ℹ duration_ms 3208.044",
+  "timedOut": false,
+  "sessionId": "d9d8be99-bf5b-49cd-b8d9-b1885f62ec56",
+  "startedAt": "2026-10-30T11:00:15.982Z",
+  "truncated": false,
+  "durationMs": 3287,
+  "executable": "node",
+  "nextOffset": 17,
+  "rootExited": true,
+  "interactive": false,
+  "moreAvailable": false,
+  "outputCapture": {
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 0
+      },
+      "stdout": {
+        "bytes": 1176,
+        "truncated": false,
+        "unavailable": false,
+        "observedBytes": 1176
+      }
+    },
+    "available": true,
+    "maximumBytesPerStream": 8388608
+  },
+  "ownerClientId": "legacy-mcp",
+  "outputComplete": true,
+  "resourcePolicy": {
+    "nodeHeapLimitMb": 1024
+  },
+  "sourceTruncated": false,
+  "availableFromLine": 0,
+  "droppedBeforeOffset": false,
+  "resourceLimitExceeded": null,
+  "requestId": "019f8fec-7001-7000-a000-001111110340",
+  "requestState": "completed"
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-10-30T13:34:49.164Z",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "operation": "filesystem.info",
+  "path": "/Users/komlankouhikocrecyolympe/Library/Application Support/PersonalCommandsReleases/releases/d1cbc14a6e406b89dd1461590e91ba0f7a910ee5/bin/komlan-ax",
+  "outcome": "PATH_PROTECTED",
+  "requestId": "7498a37e-dfcf-4824-9849-b3d8f6e84987",
+  "nativeIdentityVerified": false,
+  "authenticationInteraction": false,
+  "alternateRouteAttempted": false
+}

@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-10-30T15:40:05.495Z",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"deviceId\":\"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf\"}"
+      },
+      {
+        "type": "text",
+        "text": "{\"broker\":{\"ready\":false,\"reasonCode\":\"WINDOWS_ADMINISTRATOR_EXECUTOR_NOT_RUNNING\",\"installRoot\":\"C:\\\\Program Files\\\\PersonalCommandsMaintenance\\\\S-1-5-21-1140182799-2732214060-109182170-1001\",\"storageVerified\":true},\"version\":1,\"elevated\":false,\"platform\":\"win32\",\"subjectPid\":11304,\"observation\":\"OS_PROCESS_TOKEN\",\"subjectStartTicks\":\"639289713566241876\",\"fixedMaintenanceReady\":false,\"administratorExecution\":\"executor_not_enrolled_or_unverified\",\"administrativeOperations\":{\"installed\":[],\"sourceSupported\":[\"network_adapter\",\"service_control\",\"driver_package_remove\"],\"perTaskElevationPrompt\":false,\"oneTimeExecutorUpdateMayBeRequired\":true},\"connectionLoginGrantsAdministrator\":false,\"requestId\":\"02537153-29f4-4cc0-b9bc-52cd86836362\",\"requestState\":\"completed\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -1,0 +1,29 @@
+✔ one signed release selects its exact Mac or Windows package and retains immutable metadata (8.3611ms)
+✔ unknown signer, signature corruption and unsigned instructions are rejected (1.8115ms)
+✔ release context rejects incompatible accountId (1.1089ms)
+✔ release context rejects incompatible deviceIds (0.7932ms)
+✔ release context rejects incompatible channel (0.7718ms)
+✔ release context rejects incompatible protocolVersion (0.8262ms)
+✔ release context rejects incompatible stateVersion (1.0142ms)
+✔ expiration, future issue time, rollback and equal-sequence equivocation are rejected (3.7316ms)
+✔ remote artifacts require exact trusted HTTPS origins, strings, unique targets and a supported architecture (6.4058ms)
+✔ verified artifact bytes stage without execution, redirect following or replacement (89.3065ms)
+✔ artifact oversize leaves no staged or partial files (6.8436ms)
+✔ artifact corrupt leaves no staged or partial files (6.8392ms)
+✔ artifact unavailable leaves no staged or partial files (6.6514ms)
+✔ a caller-fabricated frozen accepted value cannot stage or verify an executable tree (4.4769ms)
+✔ expiry during download refuses publication and cleans the partial file (13.6795ms)
+✔ interrupted streaming download cleans partial state and a verified retry can stage normally (17.6639ms)
+✔ staged tree source and inventory must match the signed package before child selection (46.7566ms)
+✔ retained rollback permits only the exact previously qualified offer without lowering a watermark (4.6053ms)
+✔ publisher produces one audience-bound signed release for both actual inspected platform trees (93.7012ms)
+✔ publisher refuses a missing platform or drifted source without publishing (28.8976ms)
+✔ publisher rejects local configuration and changed runtime bytes even when archive bytes exist (46.2706ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 369.8261

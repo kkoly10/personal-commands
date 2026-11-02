@@ -1,0 +1,1 @@
+{"probe":"concurrent_metadata_publication_and_activation","activation":{"decision":"defer","reason":"RUNTIME_TRANSITION_ACTIVE"},"activeGeneration":2,"catalogAfterActivation":1,"catalogAfterRetry":2,"retried":{"decision":"activated","metadataPublication":"confirmed","pid":6140,"generation":2,"releaseDigest":"11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"}}

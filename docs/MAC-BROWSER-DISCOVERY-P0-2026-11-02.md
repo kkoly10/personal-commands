@@ -1,5 +1,11 @@
 # macOS browser discovery P0 — 2026-11-02
 
+Integrated registry: SCOPE-080; this branch originally used SCOPE-078, which the
+shared release branch already uses for fleet delivery. This report retains the
+historical installed 880a69a acceptance. The later [shared migration correction](FLEET-INITIAL-MIGRATION-CORRECTIONS-2026-10-30.md)
+adds stronger profile-absence and verification-guard requirements; its source
+qualification and installation status are recorded separately.
+
 Status: Mac release `880a69a4b70f8b1389d331191210e752063ca418` is installed and independently verified. Native discovery, active title/URL, dedicated-tab interaction, stale-target rejection and four stale-session retirements pass on the existing Chrome. The earlier macOS authorization denial and its unexplained recovery remain recorded below; this release does not claim a permanent repair of that OS state.
 
 The initial installed Mac release was `2fdeeb454bf7c3ba9bab8905ce40e289e8ed7fc7`. On device `944ba56a-aa36-4e55-90d5-e3c143c5f5d5`, Chrome PID 58832, lifetime `1793448103.932256`, owns the normal Chrome Default profile lock. Stored account metadata exists; this is distinct from the four managed profile directories. Accessibility independently observes window 11544, “Google Gemini” and “Connecting GitHub Repositories to Gemini - Google Gemini,” with the latter active at `https://gemini.google.com/u/1/app/d4ecf7b123cbc2a8`. This does not establish every inactive URL or a native scripting tab ID.

@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "at": "2026-10-26T18:00:39.538Z",
+  "status": "passed",
+  "sourceCommit": "3df52e04005a872b9770d84b6f6491eb188c668a",
+  "customerCount": 0,
+  "scope": "OWNER_ACCOUNT_UPDATE_PROTOTYPE_NOT_DEPLOYED",
+  "sourceHashes": {
+    "src/updates/prototype-manifest.mjs": "06ee86d093e8f80ff123bc24ec9451c9bc0c38a9fdc75a3af9424c486c130e2a",
+    "src/updates/prototype-supervisor.mjs": "fb8f4c455146cc1453888c4349d113581057ecd7532977bab3f50da2b5ed8f42",
+    "scripts/prototype-account-updates.mjs": "2be2c14cf811c97e59f29188ac7c9ee8fff6923f8521335973d703c7f0d680b8",
+    "tests/account-updates-prototype.test.mjs": "b2010be572172cba08806f2cae8f05c0951b448c31c7cec800d0d8225e4d0784",
+    "tests/account-updates-recovery.test.mjs": "621da9c229bf4289da320c5a42515abfcee4cef3f8d6b31f5065f776ab436901",
+    "tests/account-updates-boundaries.test.mjs": "55a34d085554aad3b99cc7164a13ccb793ce9d15acf3a0911feabb393743c54f",
+    "tests/fixtures/account-update-fixture.mjs": "e821793ae9c784e6d29ba45cbb1f711ebffe5f7d9ff74f85d8e79f747f6fe1c2",
+    "tests/fixtures/account-update-crash.mjs": "2fb6b4f041357638cc1defe578d11c0f48f9cfacbd1f56243c7ffc30f648e75c",
+    "src/device-authority.mjs": "751578333e5979848a4eb97d24d79081f701bd85b7541c32cf993c4764762bcc",
+    "src/errors.mjs": "f22b91263c2ad2f5cd86e296ea9f7b4b2947289be4f49ab942e0f9c0db94d803",
+    "src/installation/release-kit.mjs": "2d81cb213eca1e6979dd1a75e97de861a7718b25b910fe3138f30c66839482b9"
+  },
+  "devices": {
+    "windows11": {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "hostname": "DESKTOP-GK1O0VJ",
+      "node": "v24.15.0",
+      "testLog": {
+        "path": "C:/Users/Komlan/Documents/PC-Account-Update-Evidence-20261026/windows11-prototype-final.tap",
+        "bytes": 8789,
+        "sha256": "c9d4b7f6fee39aa838c66261b502acbd32bfe54cb3d22e8bb3a7c3a935743c8d",
+        "counts": {
+          "tests": 39,
+          "pass": 39,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "originalDemo": {
+        "path": "C:/Users/Komlan/Documents/PC-Account-Update-Evidence-20261026/windows11-continuity-final.json",
+        "sha256": "2cafdf0df81b456f7633866c4d80b8ad10e131adaddae7e75918d3cb111cbda3",
+        "bytes": 10801
+      },
+      "sourceHashesMatch": true,
+      "demoFile": "windows11-continuity-final.json",
+      "connection": {
+        "sameConnection": true,
+        "sameSupervisor": true,
+        "workerChanged": true,
+        "unexpectedClosures": 0,
+        "healthSamples": 13
+      },
+      "cleanup": {
+        "fixtureDirectoryAbsent": true,
+        "remainingFixtureChildren": 0
+      }
+    },
+    "windows10": {
+      "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "hostname": "DESKTOP-MROET3A",
+      "node": "v24.15.0",
+      "testLog": {
+        "path": "C:/Users/Komlan/Documents/PC-Account-Update-Evidence-20261026/windows10-prototype-final.tap",
+        "bytes": 8790,
+        "sha256": "8b1e66d007d1694d96c3f961b43a1f27898d68392ba7fc5e60276dfcc5652126",
+        "counts": {
+          "tests": 39,
+          "pass": 39,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "originalDemo": {
+        "path": "C:/Users/Komlan/Documents/PC-Account-Update-Evidence-20261026/windows10-continuity-final.json",
+        "sha256": "de2d253bb9e4f915696a04b47d94884ba73fde27d6e86ed675d8d64fc2d289bf",
+        "bytes": 10797
+      },
+      "sourceHashesMatch": true,
+      "demoFile": "windows10-continuity-final.json",
+      "connection": {
+        "sameConnection": true,
+        "sameSupervisor": true,
+        "workerChanged": true,
+        "unexpectedClosures": 0,
+        "healthSamples": 13
+      },
+      "cleanup": {
+        "fixtureDirectoryAbsent": true,
+        "remainingFixtureChildren": 0
+      }
+    },
+    "mac": {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "hostname": "komlans-MacBook-Air.local",
+      "node": "v26.7.0",
+      "sourceHashesMatch": true,
+      "demoFile": "mac-continuity-final.json",
+      "connection": {
+        "sameConnection": true,
+        "sameSupervisor": true,
+        "workerChanged": true,
+        "unexpectedClosures": 0,
+        "healthSamples": 13
+      },
+      "cleanup": {
+        "fixtureDirectoryAbsent": true,
+        "remainingFixtureChildren": 0
+      }
+    }
+  },
+  "calls": [
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "process.exec",
+      "requestId": "ad418785-0296-4ed8-984b-6a79a499b80f"
+    },
+    {
+      "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "tool": "process.exec",
+      "requestId": "3f1ad6d4-90d4-4fea-b04a-092fda4255a4"
+    },
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "tool": "system.health",
+      "requestId": "2f266f25-dfa9-4751-bcd4-1446de5b689d"
+    },
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "tool": "system.health",
+      "requestId": "a5438499-6cc6-4fb1-b247-d2b11228d535"
+    },
+    {
+      "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "tool": "system.health",
+      "requestId": "0e1decc2-5349-460e-a7ad-f71cd3ac60f4"
+    }
+  ],
+  "liveAgents": {
+    "mac": {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "pid": 53668,
+      "mode": "full",
+      "stop": false,
+      "source": "3f49c1e6b9c369ae9665df08d564a051ecbcbcb8",
+      "sourceVerification": "unrecorded",
+      "connection": "connected",
+      "updatedByThisTask": false
+    },
+    "windows11": {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "pid": 1948,
+      "mode": "full",
+      "stop": false,
+      "source": "f30ca0a04aa87ab9fa418666611f168329e8df38",
+      "sourceVerification": "verified",
+      "connection": "connected",
+      "updatedByThisTask": false
+    },
+    "windows10": {
+      "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "pid": 1812,
+      "mode": "full",
+      "stop": false,
+      "source": "d8e6b71a4c21f66cf178083e1d1910ec5713577d",
+      "sourceVerification": "unrecorded",
+      "connection": "connected",
+      "updatedByThisTask": false
+    }
+  },
+  "logs": {
+    "mac-prototype-final.tap": {
+      "bytes": 8857,
+      "sha256": "5d1cc7400700bb069c835b9e8987ca0dcea106e67975e1102a9df9336b40034f",
+      "counts": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "mac-full-final.log": {
+      "bytes": 123174,
+      "sha256": "48a0da8dc557955abba760fb96eee29a6e385a81ab2249870dacb12cdc6a0ecf",
+      "counts": {
+        "tests": 1203,
+        "pass": 1044,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 159
+      }
+    },
+    "mac-full.log": {
+      "bytes": 122850,
+      "sha256": "efac02448f23d15ce3376ed5a95877ff652366ddf9f5f109b437b3ab478af31b",
+      "counts": {
+        "tests": 1200,
+        "pass": 1041,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 159
+      }
+    },
+    "win10-source-transfer.json": {
+      "bytes": 3601,
+      "sha256": "a874d96318bfbec33e9b7eea60187a4687c53c50c0ed7ce90ad3e9f23ca552dd",
+      "counts": {}
+    },
+    "mac-source-final-recheck.txt": {
+      "bytes": 62,
+      "sha256": "814e91c45e35bca84ac60d8281c32703dfa2cc7caf7d3d6e93f99605669e160e",
+      "counts": {}
+    }
+  },
+  "stage": "PROTOTYPE_NATIVE_ACCEPTANCE_COMPLETE_LIVE_INTEGRATION_NOT_ENABLED",
+  "tests": {
+    "newCasesPerPlatform": 39,
+    "nativePlatforms": [
+      "darwin-arm64",
+      "win32-x64-Windows11",
+      "win32-x64-Windows10"
+    ],
+    "macFull": {
+      "pass": 1044,
+      "fail": 0,
+      "skipped": 159
+    },
+    "selectionsOverlap": true
+  },
+  "demonstration": {
+    "centralOfferFanout": "One signed offer distributed to three isolated same-account supervisors; offline simulated by delayed polling.",
+    "nativeContinuity": "Three separate native demos retain one actual TCP client connection while replacing fixture child workers.",
+    "unexpectedConnectionClosures": [
+      0,
+      0,
+      0
+    ],
+    "verifiedUniqueEffectsPerDemo": 2,
+    "healthObservationsPerDemo": 13
+  },
+  "preservedFailures": [
+    "mac-prototype-first.tap: premature rollback after retirement failure, cleanup error and bounded runner timeout",
+    "mac-boundaries-red.tap: inherited operation-ID collision and unsupported continuity-status assertion",
+    "Win10 private Git clone unavailable without interactive credentials; copied only owned fixture source through existing authorized connection and independently hash-verified 11 files",
+    "A combined Mac demo/check command exceeded 30 seconds after the demo completed; repeated only the read-only source check using its own longer bounded process."
+  ],
+  "notDone": [
+    "No installed agent, supervisor, pairing, permission, maintenance process or cloud relay was updated/restarted.",
+    "No deployed cloud update channel is enabled.",
+    "Real AgentRuntime process/browser/document/download/maintenance ownership has not yet been integrated with the prototype gate.",
+    "Cloud Linux browser worker was not given shell access or updated; its native updater execution remains untested.",
+    "No real browser session or terminal process was migrated between installed runtime versions.",
+    "No cross-account publisher rollout, production signing keys, key rotation or global rollout was implemented."
+  ]
+}

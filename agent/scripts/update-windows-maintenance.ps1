@@ -11,6 +11,7 @@ $profile=[IO.Path]::GetFullPath([Environment]::GetFolderPath([Environment+Specia
 if(-not $state.StartsWith($profile,[StringComparison]::OrdinalIgnoreCase)){throw 'MAINTENANCE_OWNER_STATE_REQUIRED'}
 $agentRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $agentRoot 'src\platform\windows-maintenance-readiness.ps1')
+. (Join-Path $agentRoot 'src\platform\windows-maintenance-lifetime.ps1')
 Assert-MaintenanceCanonicalPath $state
 $root=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) ('PersonalCommandsMaintenance\'+$sid)
 $taskName='PersonalCommands-Maintenance-'+$sid
@@ -52,7 +53,7 @@ if(Test-Path -LiteralPath $updates){
   $expectedArguments='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$brokerPath+'" -InstallRoot "'+$root+'"'
   $taskAction=$task.Definition.Actions.Item(1)
   Assert-MaintenanceTaskDefinition -Definition $task.Definition -ExpectedSid $sid -InstallRoot $root
-  foreach($job in @(Get-ChildItem -LiteralPath (Join-Path $root 'runs') -Directory -Force)){if(-not (Test-Path -LiteralPath (Join-Path $job.FullName 'result.json')) -or (Read-MaintenanceJson (Join-Path $job.FullName 'result.json')).state -notin @('completed','failed','cancelled')){throw 'MAINTENANCE_JOB_UNCONFIRMED'}}
+  Assert-MaintenanceExecutionLifetimesIdle $state $root $sid
   $effectLock=New-Object Threading.Mutex($false,'Global\PersonalCommands.WindowsMaintenance');$effectHeld=$false
   try{$effectHeld=$effectLock.WaitOne(0)}catch [Threading.AbandonedMutexException]{$effectHeld=$true}
   if(-not $effectHeld){$effectLock.Dispose();throw 'MAINTENANCE_ACTIVE_EFFECT'}
@@ -62,7 +63,7 @@ if(Test-Path -LiteralPath $updates){
   try{
    try{$locked=$lock.WaitOne(15000)}catch [Threading.AbandonedMutexException]{$locked=$true}
    if(-not $locked){throw 'MAINTENANCE_BROKER_DID_NOT_STOP'}
-   foreach($job in @(Get-ChildItem -LiteralPath (Join-Path $root 'runs') -Directory -Force)){if(-not (Test-Path -LiteralPath (Join-Path $job.FullName 'result.json')) -or (Read-MaintenanceJson (Join-Path $job.FullName 'result.json')).state -notin @('completed','failed','cancelled')){throw 'MAINTENANCE_JOB_UNCONFIRMED'}}
+   Assert-MaintenanceExecutionLifetimesIdle $state $root $sid
    foreach($name in @($payloadNames)+@('broker-manifest.json')){
     $destination=Update-Destination $name
     $backupFile=Join-Path $backupRoot $name
@@ -95,12 +96,7 @@ foreach($name in $oldNames){
 $hostFile=Join-Path $root 'bin\windows\ProcessHost.exe'
 if(-not (Test-AdministratorOwnedPath $hostFile) -or (Get-FileHash -LiteralPath $hostFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $oldManifest.processHostSha256){throw 'MAINTENANCE_PROCESS_HOST_CHANGED'}
 function Assert-NoUnfinishedJobs {
- foreach($job in @(Get-ChildItem -LiteralPath (Join-Path $root 'runs') -Directory -Force)){
-  if(-not (Test-AdministratorOwnedPath $job.FullName)){throw 'MAINTENANCE_JOB_UNPROTECTED'}
-  $resultPath=Join-Path $job.FullName 'result.json'
-  if(-not (Test-Path -LiteralPath $resultPath)){throw 'MAINTENANCE_JOB_UNCONFIRMED'}
-  if(-not (Test-AdministratorOwnedPath $resultPath) -or (Read-MaintenanceJson $resultPath).state -notin @('completed','failed','cancelled')){throw 'MAINTENANCE_JOB_UNCONFIRMED'}
- }
+ Assert-MaintenanceExecutionLifetimesIdle $state $root $sid
 }
 # Refuse before stopping the service. Recheck under the broker mutex to close
 # the race with a newly claimed task, without interrupting active maintenance.

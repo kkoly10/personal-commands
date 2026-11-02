@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: reply timeout marks the outcome unknown and never replays an in-flight effect
+ok 1 - reply timeout marks the outcome unknown and never replays an in-flight effect
+  ---
+  duration_ms: 481.2992
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1305.9624

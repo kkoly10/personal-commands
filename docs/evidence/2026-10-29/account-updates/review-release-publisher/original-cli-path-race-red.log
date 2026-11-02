@@ -1,0 +1,2 @@
+{"probe":"publisher_cli_checked_path_replaced_before_read","mode":"key","exitStatus":0,"outputCreated":true,"actualPlanBytes":840,"usedReplacementKey":true,"error":null}
+{"probe":"publisher_cli_checked_path_replaced_before_read","mode":"plan","exitStatus":0,"outputCreated":true,"actualPlanBytes":70860,"usedReplacementKey":false,"error":null}

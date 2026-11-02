@@ -7,10 +7,11 @@ const fail=code=>Object.assign(Error(code),{code});
 const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
 export class ConnectionStore {
  constructor({url,key,transport,fetchImpl=fetch,wait=delay,adminTicketPrivateKey=null}){this.url=url;this.key=key;this.transport=transport;this.fetch=fetchImpl;this.wait=wait;this.adminTicketPrivateKey=adminTicketPrivateKey;}
- async rpc(action,body={}){
+ async rpc(action,body={},endpoint='pc_connection_dispatch'){
+  if(!['pc_connection_dispatch','pc_release_dispatch'].includes(endpoint))throw fail('CONNECTION_RPC_INVALID');
   let r,result;
   try{
-   r=await this.fetch(this.url+'/rest/v1/rpc/pc_connection_dispatch',{method:'POST',headers:{apikey:this.key,'content-type':'application/json'},body:JSON.stringify({p_transport:this.transport,p_action:action,p_body:body}),signal:AbortSignal.timeout(10000)});
+   r=await this.fetch(this.url+'/rest/v1/rpc/'+endpoint,{method:'POST',headers:{apikey:this.key,'content-type':'application/json'},body:JSON.stringify({p_transport:this.transport,p_action:action,p_body:body}),signal:AbortSignal.timeout(10000)});
    result=await r.json();
   }catch(error){
    // DOMException TimeoutError.code is the number 23, not a useful connection
@@ -20,6 +21,7 @@ export class ConnectionStore {
   }
   if(!r.ok)throw fail(typeof result?.message==='string'&&/^[A-Z_]+$/.test(result.message)?result.message:'CONNECTION_DATABASE_UNAVAILABLE');return result;
  }
+ releaseRpc(action,body={}){return this.rpc(action,body,'pc_release_dispatch');}
  list(){return this.rpc('list');}
  async invite({label,platform,ttlMs=86400000}){
   if(typeof label!=='string'||!label.trim()||label.length>80||!['darwin','win32','linux'].includes(platform))throw fail('PAIRING_INPUT_INVALID');

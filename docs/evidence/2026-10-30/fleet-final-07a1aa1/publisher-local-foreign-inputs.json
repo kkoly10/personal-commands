@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "kind": "FOREIGN-ARTIFACT-PUBLISHER-INPUTS-INSPECTION-ONLY",
+  "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+  "inspectionOnly": true,
+  "sourceRoot": "C:/Users/Komlan/Documents/New project/outputs/shared-fleet-build-07a1aa1-windows/source",
+  "macArtifactCommit": "decc5049a61219a56b51615be2360315a72d35d8",
+  "macNativeReferenceFile": "C:/Users/Komlan/Documents/New project/personal-commands-pr49-review/docs/evidence/2026-10-30/fleet-final-07a1aa1/mac-public-native-reference.json",
+  "macInstalledNativeIdentityProof": false,
+  "foreignBinariesExecuted": false,
+  "fleetSigned": false,
+  "apiCalled": false,
+  "installed": false,
+  "artifacts": [
+    {
+      "schemaVersion": 1,
+      "kind": "FOREIGN-ARTIFACT-INSPECTION-ONLY",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "platform": "darwin",
+      "arch": "arm64",
+      "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\macos-arm64\\runtime",
+      "archivePath": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\personal-commands-07a1aa112e82-macos-arm64.tar.gz",
+      "archiveBytes": 43928060,
+      "archiveSha256": "c969c88275c29939f0090462dc3d42314491350ae6744d6fd5c5a21d4b4a5a5c",
+      "treeDigest": "7762d647377035f0063a5b865c0b8b5b2fa060f90e802f5627dbc0bb50b049f6",
+      "verified": {
+        "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+        "treeDigest": "7762d647377035f0063a5b865c0b8b5b2fa060f90e802f5627dbc0bb50b049f6",
+        "createdAt": "2026-10-30T12:34:57.575Z",
+        "fileCount": 1984,
+        "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\macos-arm64\\runtime",
+        "executableProfile": "personal-commands-executable-v1",
+        "nativePins": {
+          "root": "C:\\Users\\Komlan\\Documents\\New project\\mac-public-native-reference-07a1aa1",
+          "files": [
+            {
+              "path": "bin/komlan-ax",
+              "sha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236",
+              "size": 203792
+            },
+            {
+              "path": "bin/native-build.json",
+              "sha256": "d5b316b5dea74b86631ad097987dffb5757778b742733c3f45d2cb5cf275607e",
+              "size": 165
+            },
+            {
+              "path": "native/Accessibility.swift",
+              "sha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+              "size": 28974
+            },
+            {
+              "path": "bin/komlan-dialogs",
+              "sha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177",
+              "size": 144368
+            },
+            {
+              "path": "bin/system-dialog-build.json",
+              "sha256": "5d1d275c1ea529d1ecae7441e61d442f303aa7b8200ad7dfba269dd57cebbf02",
+              "size": 166
+            },
+            {
+              "path": "native/SystemDialogs.swift",
+              "sha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+              "size": 9421
+            },
+            {
+              "path": "bin/pc-document-ocr",
+              "sha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87",
+              "size": 110912
+            },
+            {
+              "path": "bin/document-ocr-build.json",
+              "sha256": "5130af9dae0cd35d23c8a00421c0fc1cf35fe34ab4e5de34ac6349c83e7cf300",
+              "size": 177
+            },
+            {
+              "path": "native/DocumentOCR.swift",
+              "sha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+              "size": 3554
+            }
+          ]
+        }
+      },
+      "extraction": {
+        "childPath": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-release-archive-24KRkt\\tree\\src\\devices\\runtime-child.mjs",
+        "runtimeRoot": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-release-archive-24KRkt\\tree",
+        "releaseDigest": "2ba21a504efccdb2210598d825b82a088d1333517d28f4814e74c2a8ac3f9a2b",
+        "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+        "treeDigest": "7762d647377035f0063a5b865c0b8b5b2fa060f90e802f5627dbc0bb50b049f6",
+        "platformMetadataVerified": true
+      },
+      "executableProfile": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\macos-arm64\\runtime\\EXECUTABLE.json",
+        "size": 131661,
+        "sha256": "16a56c1f4c743c394c46cad9ece2a2567777ddbcc54362017e08874cdfdd9ba3"
+      },
+      "release": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\macos-arm64\\runtime\\RELEASE.json",
+        "size": 310564,
+        "sha256": "b61259b9f3ea0afb3fbaac3f12c21e3212ce2d37f39dfe71d71c78b808e65b6f"
+      },
+      "foreignNode": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\macos-arm64\\runtime\\runtime\\node",
+        "size": 122564432,
+        "sha256": "b6fb419f0f43bb2fbca273700294dd2f3b685a64b60e8417c295f47646a70e4a"
+      },
+      "foreignNodeLicense": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\macos-arm64\\runtime\\runtime\\LICENSE",
+        "size": 157609,
+        "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+      },
+      "nativePins": {
+        "root": "C:/Users/Komlan/Documents/New project/mac-public-native-reference-07a1aa1",
+        "files": [
+          {
+            "path": "bin/komlan-ax",
+            "sha256": "d462ad5a03741962d3a20237965ecc35c5ff8f55a798b8f1d974e99d95fe2236",
+            "size": 203792
+          },
+          {
+            "path": "bin/native-build.json",
+            "sha256": "d5b316b5dea74b86631ad097987dffb5757778b742733c3f45d2cb5cf275607e",
+            "size": 165
+          },
+          {
+            "path": "native/Accessibility.swift",
+            "sha256": "1dc5fb0be395bbe9b76b24726a9ffb07db6479eefd67816190f4d5e6feead245",
+            "size": 28974
+          },
+          {
+            "path": "bin/komlan-dialogs",
+            "sha256": "813938806d23961291ea9d00a92ee1d701424711a9ccf95c6793cc91e2eb2177",
+            "size": 144368
+          },
+          {
+            "path": "bin/system-dialog-build.json",
+            "sha256": "5d1d275c1ea529d1ecae7441e61d442f303aa7b8200ad7dfba269dd57cebbf02",
+            "size": 166
+          },
+          {
+            "path": "native/SystemDialogs.swift",
+            "sha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2",
+            "size": 9421
+          },
+          {
+            "path": "bin/pc-document-ocr",
+            "sha256": "9166761fb783ed92c5377098b33f15bbe1f56a1281f9ab0a73454a6e3ded7a87",
+            "size": 110912
+          },
+          {
+            "path": "bin/document-ocr-build.json",
+            "sha256": "5130af9dae0cd35d23c8a00421c0fc1cf35fe34ab4e5de34ac6349c83e7cf300",
+            "size": 177
+          },
+          {
+            "path": "native/DocumentOCR.swift",
+            "sha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1",
+            "size": 3554
+          }
+        ]
+      },
+      "nativePinsBasis": "public-git-build-reference-only-NOT-installed-Mac-identity-proof",
+      "installedNativeIdentityVerified": false,
+      "syntheticInspectionBinding": {
+        "keyId": "SYNTHETIC-INSPECTION-ONLY",
+        "publicKeySha256": "8d91778d65e6e654b54a5df0c485b2cbb41af79f20059a8c4afd449ac0cba0c6",
+        "releaseDigest": "2ba21a504efccdb2210598d825b82a088d1333517d28f4814e74c2a8ac3f9a2b",
+        "channel": "inspection-only",
+        "trustedForProduction": false,
+        "privateKeyPersisted": false
+      },
+      "foreignBinariesExecuted": false,
+      "fleetSigned": false,
+      "apiCalled": false,
+      "offerAssigned": false,
+      "watermarkChanged": false,
+      "installed": false
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "FOREIGN-ARTIFACT-INSPECTION-ONLY",
+      "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+      "platform": "linux",
+      "arch": "x64",
+      "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\linux-x64\\runtime",
+      "archivePath": "C:/Users/Komlan/Documents/New project/outputs/shared-fleet-updater-20261030/linux-qualification/linux-runtime-07a1aa1-node24.22.2.tar.gz",
+      "archiveBytes": 50112190,
+      "archiveSha256": "20b48b3f505ac701dbedf3a48ca15ab6ecf2cdfb3a37abe69fac9d88fc0e93f1",
+      "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+      "verified": {
+        "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+        "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+        "createdAt": "2026-10-30T12:32:43.932Z",
+        "fileCount": 1974,
+        "runtimeRoot": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\linux-x64\\runtime",
+        "executableProfile": "personal-commands-executable-v1",
+        "nativePins": null
+      },
+      "extraction": {
+        "childPath": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-release-archive-9ZpOTp\\tree\\src\\devices\\runtime-child.mjs",
+        "runtimeRoot": "C:\\Users\\Komlan\\AppData\\Local\\Temp\\pc-release-archive-9ZpOTp\\tree",
+        "releaseDigest": "8bd17cc4d8423642e814c50409219ee591992af5618cafdeb4ee71024794b8ee",
+        "sourceCommit": "07a1aa112e822bdd1e599314246e841522ea9aea",
+        "treeDigest": "cecedf7646aaa78097cb7bfdd687669f0c9e3d9d283db5b2a6292fc122301696",
+        "platformMetadataVerified": true
+      },
+      "executableProfile": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\linux-x64\\runtime\\EXECUTABLE.json",
+        "size": 130112,
+        "sha256": "4656270e37479e9fd7cf2c1f0ec6a846269e158ef4784bc861b33e84d4b21b74"
+      },
+      "release": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\linux-x64\\runtime\\RELEASE.json",
+        "size": 309209,
+        "sha256": "d538ce36dee4fae88dd77d611edd072a866cada9fbfe82256049fecc15a539fe"
+      },
+      "foreignNode": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\linux-x64\\runtime\\runtime\\node",
+        "size": 126881248,
+        "sha256": "904a6d3484241d466989f9df9ba3aab822b1496191bdb28230eb491a55c32a52"
+      },
+      "foreignNodeLicense": {
+        "path": "C:\\Users\\Komlan\\Documents\\New project\\outputs\\shared-fleet-publisher-materialized-07a1aa1\\linux-x64\\runtime\\runtime\\LICENSE",
+        "size": 157609,
+        "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+      },
+      "nativePins": null,
+      "nativePinsBasis": null,
+      "installedNativeIdentityVerified": false,
+      "syntheticInspectionBinding": {
+        "keyId": "SYNTHETIC-INSPECTION-ONLY",
+        "publicKeySha256": "8d91778d65e6e654b54a5df0c485b2cbb41af79f20059a8c4afd449ac0cba0c6",
+        "releaseDigest": "8bd17cc4d8423642e814c50409219ee591992af5618cafdeb4ee71024794b8ee",
+        "channel": "inspection-only",
+        "trustedForProduction": false,
+        "privateKeyPersisted": false
+      },
+      "foreignBinariesExecuted": false,
+      "fleetSigned": false,
+      "apiCalled": false,
+      "offerAssigned": false,
+      "watermarkChanged": false,
+      "installed": false
+    }
+  ]
+}
