@@ -1,0 +1,37 @@
+✔ a frozen legacy task checkpoint is business uncertainty, without claiming process exit or success (1.9284ms)
+✔ legacy click/type checkpoints stay uncertain without permanently blocking software updates (5.548ms)
+✔ unknown or automatic checkpoints remain blocking (0.5984ms)
+✔ reservations defer; closed-handler snapshots remain uncertain without claiming process exit (0.2925ms)
+✔ modern failure evidence remains frozen and strictly bound to the interrupted step (4.066ms)
+✔ owned checkpoint observation remains byte-exact and rejects changed asynchronous snapshots (28.3184ms)
+✔ caller flags, alias paths and filenames never supply a checkpoint permit (0.9384ms)
+✖ cold runtime keeps legacy UI uncertainty, refuses replay and still defers real active work (111.6159ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 548.7854
+
+✖ failing tests:
+
+test at tests\frozen-ui-checkpoint-runtime.test.mjs:11:1
+✖ cold runtime keeps legacy UI uncertainty, refuses replay and still defers real active work (111.6159ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'busy'
+  - 'observed_idle'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-prior-boot-lifetime-fix/agent/tests/frozen-ui-checkpoint-runtime.test.mjs:26:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'busy',
+    expected: 'observed_idle',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

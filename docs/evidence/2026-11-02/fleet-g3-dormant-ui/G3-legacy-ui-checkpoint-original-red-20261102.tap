@@ -1,0 +1,58 @@
+✔ a frozen legacy task checkpoint is business uncertainty, without claiming process exit or success (1.8862ms)
+✖ legacy click/type checkpoints stay uncertain without permanently blocking software updates (1.8827ms)
+✔ unknown or automatic checkpoints remain blocking (4.0274ms)
+✔ reservations defer; closed-handler snapshots remain uncertain without claiming process exit (0.4511ms)
+✔ modern failure evidence remains frozen and strictly bound to the interrupted step (7.3331ms)
+✔ owned checkpoint observation remains byte-exact and rejects changed asynchronous snapshots (37.1045ms)
+✔ caller flags, alias paths and filenames never supply a checkpoint permit (0.6256ms)
+✖ cold runtime keeps legacy UI uncertainty, refuses replay and still defers real active work (118.116ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 677.5178
+
+✖ failing tests:
+
+test at tests\frozen-task-checkpoint.test.mjs:18:1
+✖ legacy click/type checkpoints stay uncertain without permanently blocking software updates (1.8827ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-prior-boot-lifetime-fix/agent/tests/frozen-task-checkpoint.test.mjs:21:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frozen-ui-checkpoint-runtime.test.mjs:11:1
+✖ cold runtime keeps legacy UI uncertainty, refuses replay and still defers real active work (118.116ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'busy'
+  - 'observed_idle'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Komlan/Documents/New%20project/personal-commands-prior-boot-lifetime-fix/agent/tests/frozen-ui-checkpoint-runtime.test.mjs:26:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'busy',
+    expected: 'observed_idle',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
