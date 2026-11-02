@@ -131,9 +131,10 @@
     },
     "metadataOriginalSource": {
       "total": 8,
-      "passed": 6,
-      "failed": 2,
-      "source": "2fdeeb4"
+      "passed": 5,
+      "failed": 3,
+      "source": "2fdeeb4",
+      "note": "Two ambiguous-metadata guard cases and the newly recognized provider challenge location."
     }
   },
   "currentInstalledStaleClose": {
