@@ -109,7 +109,7 @@ test('explicit workspace grants cannot be widened by automatic verification',asy
   const grant={provider:'git',id:'https://github.com/example/testrepo.git',workspaceRoot:c.__root,
     environment:'development',allowedBranches:['feature/explicit-only']};
   const registry=new VerifiedTargetRegistry([grant],{ownerGithubVerifier});
-  assert.deepEqual(await registry.resolve({tool:'git.push',meta,args:args(c.__root)}),{});
+  assert.deepEqual(await registry.resolve({tool:'git.push',meta,args:args(c.__root)}),{ownerScopeRestricted:true});
   assert.equal(calls,0,'explicit owner decision should prevail');
   const other=new VerifiedTargetRegistry([],{ownerGithubVerifier});
   assert.equal((await other.resolve({tool:'git.push',meta,args:args(c.__root)})).verifiedExternalTarget,true);

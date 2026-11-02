@@ -24,9 +24,23 @@ export function validateMacBrowserTarget(instance,result,request){
  return result;
 }
 
-export function createMacBrowserRouter({query,now=Date.now,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
+export function createMacBrowserRouter({query,accessibilityQuery,now=Date.now,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
  const browserName=args=>{const browser=String(args.browser??'Safari');if(!Object.hasOwn(MAC_BROWSER_IDENTITIES,browser))throw failure('BROWSER_UNSUPPORTED');return browser;};
  const catalog=async browser=>validateMacInstances(await query({action:'instances',browser}),browser);
+ const fallbackErrors=new Set(['BROWSER_AUTOMATION_PERMISSION_DENIED','BROWSER_AUTOMATION_PERMISSION_REQUIRED','BROWSER_APPLE_EVENT_FAILED','BROWSER_COMMAND_FAILED','BROWSER_COMMAND_TIMEOUT','BROWSER_SCRIPTING_UNAVAILABLE']);
+ const diagnostics=error=>({code:error.code??'BROWSER_COMMAND_FAILED',...(error.details?.nativeError?{nativeError:error.details.nativeError}:{})});
+ async function accessibility(instance,browser,error){
+  if(!accessibilityQuery||!fallbackErrors.has(error.code)||!instance.processStart)throw error;
+  const value=await accessibilityQuery({browser,...targetFields(instance)});
+  const after=(await catalog(browser)).instances.find(row=>row.processId===instance.processId);
+  if(!identityMatches(instance,after))throw failure('APP_INSTANCE_CHANGED',{effectOutcome:'not_started',processId:instance.processId});
+  if(value?.provider!=='ACCESSIBILITY'||value.readOnly!==true||value.complete!==false||value.pid!==instance.processId||value.bundleId!==instance.bundleId||value.bundlePath!==instance.bundlePath||value.executablePath!==instance.executablePath||!Array.isArray(value.tabs)||value.tabs.length>2000)throw failure('BROWSER_RESPONSE_INVALID');
+  for(const row of value.tabs)if(row.windowId!==null||row.tabId!==null||row.readOnly!==true||!Number.isInteger(row.windowIndex)||row.windowIndex<1||!Number.isInteger(row.tabIndex)||row.tabIndex<1||!(row.windowNumber===null||Number.isSafeInteger(row.windowNumber)&&row.windowNumber>0)||typeof row.title!=='string'||typeof row.url!=='string'||typeof row.selected!=='boolean')throw failure('BROWSER_RESPONSE_INVALID');
+  let active=null;
+  if(value.active!==null){active=value.tabs.find(row=>['windowIndex','tabIndex','windowNumber','windowId','tabId','title','url','selected','readOnly'].every(key=>row[key]===value.active?.[key])&&row.selected&&row.url&&row.windowNumber!==null);if(!active)throw failure('BROWSER_RESPONSE_INVALID');}
+  const observation=row=>({...row,accessibilityWindowIndex:row.windowIndex,accessibilityTabIndex:row.tabIndex,windowIndex:null,tabIndex:null});
+  return {...value,tabs:value.tabs.map(observation),active:active?observation(active):null,windows:value.windows?.map(({windowIndex,...window})=>({...window,accessibilityWindowIndex:windowIndex})),nativeFailure:diagnostics(error)};
+ }
  async function selected(args,{mutation=false}={}){
   const browser=browserName(args),all=await catalog(browser),instances=all.instances;
   let instance;
@@ -66,7 +80,7 @@ export function createMacBrowserRouter({query,now=Date.now,wait=ms=>new Promise(
   const processIdentityComplete=instances.every(instance=>typeof instance.processStart==='string');
   // Safari has no stable native tab ID. Equal indices/URLs cannot establish
   // continuity when tabs with the same URL are reordered or replaced.
-  const snapshotContinuityVerified=processIdentityComplete&&browser!=='Safari';
+   let snapshotContinuityVerified=processIdentityComplete&&browser!=='Safari';
   if(args.expectedSnapshot&&!processIdentityComplete)throw failure('APP_PROCESS_IDENTITY_UNAVAILABLE',{effectOutcome:'not_started',snapshotContinuityVerified:false,recoveryTool:'browser.list_tabs'});
   if(args.expectedSnapshot&&!snapshotContinuityVerified)throw failure('BROWSER_TAB_IDENTITY_UNAVAILABLE',{effectOutcome:'not_started',snapshotContinuityVerified:false,recoveryTool:'browser.list_tabs'});
   const results=new Array(instances.length),deadline=now()+20000;let cursor=0;
@@ -84,19 +98,36 @@ export function createMacBrowserRouter({query,now=Date.now,wait=ms=>new Promise(
      }
      if(value.complete&&value.total!==value.tabs.length)throw failure('BROWSER_RESPONSE_INVALID');
      results[index]={instance,...value};
-    }catch(error){results[index]={instance,error:error.code??'BROWSER_COMMAND_FAILED'};}
+     }catch(error){
+      try{const fallback=await accessibility(instance,browser,error);results[index]={instance,tabs:fallback.tabs,identity:null,total:null,complete:false,provider:'ACCESSIBILITY',nativeFailure:fallback.nativeFailure,windows:fallback.windows,windowCount:fallback.windowCount};}
+      catch(fallbackError){results[index]={instance,error:fallbackError.code??'BROWSER_COMMAND_FAILED',nativeFailure:diagnostics(error),...(fallbackError!==error?{fallbackFailure:diagnostics(fallbackError)}:{})};}
+     }
    }
   }));
   const available=results.flatMap(result=>result.error?[]:result.tabs.map(tab=>({...tab,...targetFields(result.instance),processIdentityBasis:result.instance.processIdentityBasis})));
   const snapshot=results.map(result=>({instance:stableIdentity(result.instance),error:result.error??null,complete:result.complete??false,total:result.total??null,identity:result.identity??null}));
   const snapshotSha256=createHash('sha256').update(JSON.stringify(snapshot)).digest('hex');
+   snapshotContinuityVerified=snapshotContinuityVerified&&results.every(result=>!result.error&&result.complete&&result.provider!=='ACCESSIBILITY');
   if(args.expectedSnapshot&&args.expectedSnapshot!==snapshotSha256)throw failure('BROWSER_TAB_STALE');
+   if(args.expectedSnapshot&&!snapshotContinuityVerified)throw failure('BROWSER_TAB_IDENTITY_UNAVAILABLE',{snapshotContinuityVerified:false,effectOutcome:'not_started'});
   const tabs=available.slice(offset,offset+limit),complete=results.every(result=>!result.error&&result.complete),moreAvailable=offset+tabs.length<available.length;
-  return {browser,offset,count:tabs.length,totalTabs:results.reduce((total,result)=>total+(result.total??0),0),totalBasis:'OBSERVED_INSTANCES_ONLY',availableTabs:available.length,complete,moreAvailable,nextOffset:moreAvailable?offset+tabs.length:null,truncated:moreAvailable||!complete,snapshotSha256,processIdentityComplete,snapshotContinuityVerified,identityBasis:identityBasis(processIdentityComplete,browser),instances:results.map(result=>({...result.instance,status:result.error?'unavailable':'observed',complete:!result.error&&result.complete,totalTabs:result.total??null,...(result.error?{error:result.error}:{})})),tabs};
+   return {browser,offset,count:tabs.length,totalTabs:complete?results.reduce((total,result)=>total+result.total,0):null,totalBasis:complete?'VERIFIED_ENUMERATION':'UNKNOWN_INCOMPLETE_ENUMERATION',observedTabs:available.length,availableTabs:available.length,complete,moreAvailable,nextOffset:moreAvailable?offset+tabs.length:null,truncated:moreAvailable||!complete,snapshotSha256,processIdentityComplete,snapshotContinuityVerified,identityBasis:results.some(result=>result.provider==='ACCESSIBILITY')?'MIXED_PROVIDERS_READ_ONLY_ACCESSIBILITY':identityBasis(processIdentityComplete,browser),instances:results.map(result=>({...result.instance,status:result.error?'unavailable':result.provider==='ACCESSIBILITY'?'partial':'observed',provider:result.provider??'APPLE_EVENTS',complete:!result.error&&result.complete,totalTabs:result.complete?result.total:null,observedTabs:result.tabs?.length??0,...(result.error?{error:result.error}:{}),...(result.provider==='ACCESSIBILITY'?{windows:result.windows,windowCount:result.windowCount,readOnly:true}:{}),...(result.nativeFailure?{nativeFailure:result.nativeFailure}:{}),...(result.fallbackFailure?{fallbackFailure:result.fallbackFailure}:{})})),tabs};
  }
  async function read(args={}){
-  const {browser,result}=await boundQuery(args,'read');
-  return {...result,browser,...targetFields(result.instance),targetIdentityBound:Boolean(result.instance.processStart),identityBasis:identityBasis(Boolean(result.instance.processStart),browser)};
+   const bound=await selected(args),boundArgs={...args,browser:bound.browser,expectedPid:bound.instance.processId,...(bound.instance.processStart?{expectedProcessStart:bound.instance.processStart}:{})};
+   try{
+    const {browser,result}=await boundQuery(boundArgs,'read');
+    return {...result,browser,provider:'APPLE_EVENTS',...targetFields(result.instance),targetIdentityBound:Boolean(result.instance.processStart),identityBasis:identityBasis(Boolean(result.instance.processStart),browser)};
+   }catch(error){
+    // An AX row never resolves a native tab/window selector or enables an action.
+    if(args.windowId||args.tabId||args.tabIndex||args.windowIndex||!fallbackErrors.has(error.code))throw error;
+    const {browser,instance}=bound;let value;
+    try{value=await accessibility(instance,browser,error);}catch(fallbackError){if(fallbackError.code==='APP_INSTANCE_CHANGED')throw fallbackError;throw failure(error.code,{nativeFailure:diagnostics(error),fallbackFailure:diagnostics(fallbackError),effectOutcome:'not_started',processId:instance.processId});}
+    const active=value.active;
+    if(!active)throw failure('BROWSER_ACTIVE_DOCUMENT_UNAVAILABLE',{nativeFailure:diagnostics(error),effectOutcome:'not_started',processId:instance.processId});
+    if(args.expectedUrl&&args.expectedUrl!==active.url)throw failure('BROWSER_TAB_STALE',{effectOutcome:'not_started'});
+    return {...active,browser,...targetFields(instance),provider:'ACCESSIBILITY',complete:false,readOnly:true,nativeFailure:value.nativeFailure,targetIdentityBound:true,identityBasis:'PROCESS_LIFETIME_AND_ACCESSIBILITY_WINDOW_ACTIVE_DOCUMENT',effectOutcome:'not_started'};
+   }
  }
  async function action(args,kind){
   const bound=await boundQuery(args,kind);let result=bound.result;

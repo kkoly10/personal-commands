@@ -4,7 +4,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {createMacBrowserRouter,focusMacAppInstance} from '../src/tools/mac-browser-routing.mjs';
-import {createBrowserTools} from '../src/tools/browser.mjs';
+import {createBrowserTools as makeBrowserTools} from '../src/tools/browser.mjs';
+const createBrowserTools=(config,options)=>makeBrowserTools(config,{processExists:()=>true,...options});
 import {refineDescriptor} from '../src/capability-contracts.mjs';
 
 const instance=(pid,patch={})=>({app:'Google Chrome',processId:pid,processStart:'1792994003.000001',processIdentityBasis:'PROC_PIDTBSDINFO_START_TIME',bundleId:'com.google.Chrome',bundlePath:'/Applications/Google Chrome.app',executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',active:false,hidden:false,terminated:false,...patch});
@@ -36,7 +37,7 @@ test('all Chrome roots remain discoverable when native IDs collide and one root 
  const result=await f.router.listTabs({browser:'Google Chrome',limit:200});
  assert.deepEqual(result.tabs.map(row=>[row.processId,row.windowId,row.tabId]),[[10,'77','101'],[20,'77','101']]);
  assert.deepEqual(result.instances.map(row=>[row.processId,row.status,row.totalTabs]),[[10,'observed',1],[20,'observed',1],[30,'observed',0],[40,'unavailable',null]]);
- assert.equal(result.complete,false);assert.equal(result.totalTabs,2);assert.equal(result.totalBasis,'OBSERVED_INSTANCES_ONLY');assert.equal(writes(f).length,0);
+ assert.equal(result.complete,false);assert.equal(result.totalTabs,null);assert.equal(result.observedTabs,2);assert.equal(result.totalBasis,'UNKNOWN_INCOMPLETE_ENUMERATION');assert.equal(writes(f).length,0);
 });
 
 test('pagination binds lifetime and failure membership while focus-only changes preserve the snapshot',async()=>{
@@ -124,7 +125,7 @@ test('navigation reconciles the same existing tab with read-only retries and nev
 
 test('bounded unavailable metadata does not produce an impossible pagination continuation',async()=>{
  const f=fixture({roots:[instance(10)]}),base=f.query;f.router=createMacBrowserRouter({query:async request=>{const value=await base(request);return request.action==='list'?{...value,total:3000,complete:false}:value;}});
- const result=await f.router.listTabs({browser:'Google Chrome',offset:20});assert.equal(result.complete,false);assert.equal(result.totalTabs,3000);assert.equal(result.availableTabs,1);assert.equal(result.nextOffset,null);assert.equal(result.moreAvailable,false);
+ const result=await f.router.listTabs({browser:'Google Chrome',offset:20});assert.equal(result.complete,false);assert.equal(result.totalTabs,null);assert.equal(result.availableTabs,1);assert.equal(result.nextOffset,null);assert.equal(result.moreAvailable,false);
 });
 
 test('exact process focus and named Chrome open use only the selected native bridge target',async()=>{
@@ -179,7 +180,7 @@ test('Safari null native tab IDs do not clear another tab and legacy migration r
   let active=1,challenge=true;
   const rows=[tab('https://example.invalid/challenge',{tabId:null}),tab('https://example.invalid/other',{tabIndex:2,tabId:null})];
   const query=async request=>request.action==='instances'?{instances:[root],frontmostPid:10}:{instance:root,...rows[(request.tabIndex??active)-1],activeUrl:rows[active-1].url,activeTabId:null};
-  const tools=createBrowserTools({humanVerificationGuardFile:guard},{platform:'darwin',instanceQuery:query,nativeUi:async request=>request.action==='frontmost'?{pid:10}:{pid:10,elements:challenge?[{name:'CAPTCHA',description:''}]:[]}});
+  const tools=createBrowserTools({humanVerificationGuardFile:guard},{platform:'darwin',instanceQuery:query,nativeUi:async request=>request.action==='frontmost'?{pid:10}:{pid:10,elements:challenge?[{role:'AXGroup',name:'CAPTCHA',description:''}]:[]}});
   const args={browser:'Safari',expectedPid:10,expectedProcessStart:bound.expectedProcessStart};
   assert.equal((await tools.verificationStatus(args)).detected,true);assert.equal(JSON.parse(await fs.readFile(guard,'utf8')).tabIndex,1);
   challenge=false;active=2;assert.equal((await tools.verificationStatus(args)).automationPaused,true);assert.equal(JSON.parse(await fs.readFile(guard,'utf8')).tabIndex,1);

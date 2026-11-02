@@ -31,7 +31,7 @@ test('unverified CLI routing override cannot inherit a workspace standing grant'
   const registry=new VerifiedTargetRegistry([{provider:'supabase',id:'fixture',workspaceRoot:c.__root,environment:'development'}]);
   const base={tool:'process.exec',meta:{sideEffect:true},args:{cwd:c.__root,executable:'supabase',args:['db','push']}};
   assert.equal((await registry.resolve(base)).targetVerified,true);
-  for(const args of [['db','push','--db-url','https://example.invalid'],['db','push','--workdir=/different']])assert.deepEqual(await registry.resolve({...base,args:{...base.args,args}}),{});
+  for(const args of [['db','push','--db-url','https://example.invalid'],['db','push','--workdir=/different']])assert.deepEqual(await registry.resolve({...base,args:{...base.args,args}}),{ownerScopeRestricted:true});
  }finally{await fs.rm(c.__root,{recursive:true,force:true});}
 });
 

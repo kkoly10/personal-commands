@@ -9,6 +9,37 @@ const ENVIRONMENTS = new Set(['local', 'development', 'preview', 'staging', 'pro
 const SENSITIVE_ACTION = /(?:credential|password|secret|api[_-]?key|recovery[_-]?code).*(?:read|reveal|export|copy|dump)/i;
 const DESTRUCTIVE_ACTION = /(?:delete|drop|destroy|erase|truncate|reset|force[_-]?push|remove[_-]?project)/i;
 const BROWSER_APPS = new Set(['Safari', 'Google Chrome', 'Chromium', 'Brave Browser', 'Microsoft Edge', 'Firefox']);
+const GIT_GLOBAL_VALUE_OPTIONS = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--config-env', '--super-prefix']);
+const GIT_GLOBAL_SWITCHES = new Set(['-p', '-P', '--paginate', '--no-pager', '--bare', '--no-replace-objects', '--no-lazy-fetch', '--no-optional-locks', '--no-advice', '--literal-pathspecs', '--glob-pathspecs', '--noglob-pathspecs', '--icase-pathspecs']);
+
+function gitCommand(argv) {
+  // Parse only Git's global options. Once the subcommand is known, its search
+  // patterns, filenames and other operands are data, even when named "push".
+  for (let at = 0; at < argv.length; at++) {
+    const token = argv[at];
+    if (token === '--') return { name: argv[at + 1] ?? '', args: argv.slice(at + 2) };
+    if (['-h', '--help', '-v', '--version', '--html-path', '--man-path', '--info-path', '--exec-path'].includes(token)) return { name: 'help', args: [] };
+    if (GIT_GLOBAL_SWITCHES.has(token)) continue;
+    if (GIT_GLOBAL_VALUE_OPTIONS.has(token)) {
+      if (at + 1 >= argv.length) return null;
+      at++;
+      continue;
+    }
+    if (/^(?:-C|-c).+/.test(token) || /^(?:--git-dir|--work-tree|--namespace|--config-env|--super-prefix|--exec-path)=/.test(token)) continue;
+    // An unfamiliar global option must not hide a push from the existing gate.
+    if (token.startsWith('-')) return null;
+    return { name: token, args: argv.slice(at + 1) };
+  }
+  return { name: '', args: [] };
+}
+
+function rawGitPush(tool, args) {
+  if (!tool.startsWith('process.') || executableIdentity(args.executable) !== 'git') return null;
+  const argv = Array.isArray(args.args) ? args.args.map(String) : [];
+  const command = gitCommand(argv);
+  if (command?.name === 'push') return command.args;
+  return !command && argv.includes('push') ? argv : null;
+}
 
 function bounded(value, limit = 256) {
   return typeof value === 'string' ? value.trim().slice(0, limit) : '';
@@ -45,6 +76,13 @@ function kindOf(tool, args = {}) {
 }
 
 function actionImpact(tool, meta, args, context) {
+  // Trusted context takes precedence over CLI heuristics. A command name must
+  // not hide an already established disclosure, authentication or danger rule.
+  if (meta.risk === 'catastrophic' || context.catastrophic === true) return 'catastrophic';
+  if (SENSITIVE_ACTION.test(tool) || context.secretDisclosure === true) return 'secret_disclosure';
+  if (context.authenticationCeremony === true) return 'human_authentication';
+  if (context.destructive === true || DESTRUCTIVE_ACTION.test(tool) || args.force === true) return 'destructive';
+  if (context.securityPolicyChange === true || /^authorization\.(?:enable|disable|set|update)/.test(tool)) return 'trust_change';
   const exe = executableIdentity(args.executable);
   const argv = Array.isArray(args.args) ? args.args.map(String) : [];
   if (tool.startsWith('process.') && ['vercel','supabase','gh','stripe'].includes(exe)) {
@@ -71,12 +109,7 @@ function actionImpact(tool, meta, args, context) {
     if(readOnly && noMutationFlags)return 'read';
     return 'external_write';
   }
-  if (tool.startsWith('process.') && exe === 'git' && argv.includes('push')) return 'external_write';
-  if (meta.risk === 'catastrophic' || context.catastrophic === true) return 'catastrophic';
-  if (SENSITIVE_ACTION.test(tool) || context.secretDisclosure === true) return 'secret_disclosure';
-  if (context.authenticationCeremony === true) return 'human_authentication';
-  if (context.destructive === true || DESTRUCTIVE_ACTION.test(tool) || args.force === true) return 'destructive';
-  if (context.securityPolicyChange === true || /^authorization\.(?:enable|disable|set|update)/.test(tool)) return 'trust_change';
+  if (rawGitPush(tool, args) !== null) return 'external_write';
   if (context.externalWrite === true || meta.risk === 'external' || /(?:\.push|\.send|\.deploy|\.publish|\.transfer)$/.test(tool)) return 'external_write';
   if (meta.sideEffect) return 'local_change';
   return 'read';
@@ -91,6 +124,7 @@ export function createActionManifest({ tool, meta = {}, args = {}, context = {} 
   const origin = parsedOrigin(rawOrigin);
   const environment = verifiedEnvironment(context);
   const impact = actionImpact(name, meta, clean, context);
+  const gitPushArgs = rawGitPush(name, clean);
   const manifest = {
     schemaVersion: ACTION_SCHEMA_VERSION,
     tool: name,
@@ -105,6 +139,8 @@ export function createActionManifest({ tool, meta = {}, args = {}, context = {} 
       environment,
       claimedEnvironment: bounded(clean.environment, 32).toLowerCase(),
       targetVerified: Boolean(context.targetVerified),
+      ownerScopeRestricted: Boolean(context.ownerScopeRestricted),
+      ownerScopeSatisfied: Boolean(context.ownerScopeSatisfied),
       protectedTarget: Boolean(context.protectedTarget)
     }),
     operation: Object.freeze({
@@ -116,7 +152,7 @@ export function createActionManifest({ tool, meta = {}, args = {}, context = {} 
         ? createHash('sha256').update(String(clean.command ?? clean.body)).digest('hex') : '',
       executable: bounded(clean.executable, 96),
       branch: bounded(clean.branch, 140),
-      force: clean.force === true || /^[:+]/.test(String(clean.branch??'')) || (Array.isArray(clean.args) && clean.args.some(x=>/^(?:--force(?:-with-lease)?|-f)$/.test(String(x))||/^[:+]/.test(String(x))))
+      force: clean.force === true || /^[:+]/.test(String(clean.branch??'')) || (gitPushArgs !== null && gitPushArgs.some(x=>/^(?:--force(?:-with-lease(?:=.*)?|-if-includes)?|-f)$/.test(x)||/^[:+]/.test(x)))
     }),
     provenance: Object.freeze({
       originatedFromUntrustedContent: Boolean(context.untrustedContent),

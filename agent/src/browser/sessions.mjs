@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
-import {launchChromium,browserError} from './chromium.mjs';
+import {launchChromium,retireInactiveChromium,browserError} from './chromium.mjs';
 import {jsonStable} from '../utils.mjs';
 import {DeviceAuthority} from '../device-authority.mjs';
 import {readBrowserArtifact} from './artifacts.mjs';
@@ -11,6 +11,7 @@ import {assertNativeSnapshotSafe} from '../sensitive-surface.mjs';
 import {assertAllowedPath} from '../path-policy.mjs';
 import * as z from 'zod/v4';
 import browserInputSchema from '../../protocol/browser-input.v2.schema.json' with {type:'json'};
+import {verificationGuard} from '../policy.mjs';
 const parseInput=z.fromJSONSchema(browserInputSchema);
 
 const hash=value=>createHash('sha256').update(typeof value==='string'||Buffer.isBuffer(value)?value:jsonStable(value)).digest('hex');
@@ -27,7 +28,7 @@ export class BrowserSessions{
     await fs.mkdir(this.archive,{recursive:true,mode:0o700});this.authority=new DeviceAuthority({stateDir:this.root});await this.authority.acquire();
     try{const files=await fs.readdir(this.archive);if(files.length>256)throw browserError('BROWSER_SESSION_CAPACITY');for(const file of files){if(!/^[a-f0-9-]{36}\.json$/.test(file))continue;const bytes=await fs.readFile(path.join(this.archive,file));if(bytes.length>2*1024*1024)throw browserError('BROWSER_JOURNAL_INVALID');const r=JSON.parse(bytes);if(typeof r.owner!=='string'||!validId(r.profileId)||!validId(r.openOperationId)||!Array.isArray(r.operations)||r.sessionId+'.json'!==file)throw browserError('BROWSER_JOURNAL_INVALID');
       const s={id:r.sessionId,owner:r.owner,profileId:r.profileId,profileKey:hash(r.owner+'\0'+r.profileId),directory:path.join(this.root,hash(r.owner+'\0'+r.profileId)),state:r.state==='closed'?'closed':'recovery_required',controller:['agent','human','paused'].includes(r.controller)?r.controller:'paused',humanOwner:r.humanOwner,barrierController:r.barrierController,epoch:(r.epoch??0)+1,pageId:r.pageId,documentGeneration:(r.documentGeneration??0)+1,viewportGeneration:(r.viewportGeneration??0)+1,openOperationId:r.openOperationId,openFingerprint:r.openFingerprint,operations:new Map(r.operations.map(o=>[o.operationId,{...o,state:o.state==='dispatched'?'unknown':o.state}])),observations:new Map(),tail:Promise.resolve(),inputSequence:0,held:new Set(r.held??[])};
-      s.downloads=new Map((r.downloads??[]).map(({digestCache,...d})=>[d.artifactId,{...d,state:d.state==='inProgress'?'unknown':d.state}]));this.sessions.set(s.id,s);this.opens.set(r.owner+'\0'+r.openOperationId,{fingerprint:r.openFingerprint,promise:Promise.resolve({...this.summary(s),replayed:true,recoveryRequired:s.state==='recovery_required'})});
+      s.retirement=r.retirement;s.downloads=new Map((r.downloads??[]).map(({digestCache,...d})=>[d.artifactId,{...d,state:d.state==='inProgress'?'unknown':d.state}]));this.sessions.set(s.id,s);this.opens.set(r.owner+'\0'+r.openOperationId,{fingerprint:r.openFingerprint,promise:Promise.resolve({...this.summary(s),replayed:true,recoveryRequired:s.state==='recovery_required'})});
     }}catch(error){await this.authority.release();throw error;}
   })();}
   get activeCount(){return [...this.sessions.values()].filter(s=>s.state!=='closed').length;}
@@ -35,7 +36,7 @@ export class BrowserSessions{
   session(args,c){const s=this.sessions.get(args.sessionId);if(!s)throw browserError('BROWSER_SESSION_NOT_FOUND');if(s.owner!==owner(c)&&c.actorKind!=='human')throw browserError('BROWSER_OWNER_MISMATCH');return s;}
   summary(s){return {sessionId:s.id,runId:s.id,execution:'local',profileId:s.profileId,state:s.state,controller:s.controller,leaseEpoch:s.epoch,pageId:s.pageId,windowId:s.windowId,windowBounds:s.windowBounds,documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration,url:s.url,pid:s.browser?.pid,navigation:s.navigation,capabilities:{navigation:true,semantic:true,viewportCapture:true,localViewer:true,uploads:!!this.config.sourceConfig,downloads:true,mainFrameOnly:true,localRecovery:true,cloudRecovery:false,wholeDesktop:false},pages:[{pageId:s.pageId,url:s.url}],artifacts:[...(s.downloads?.values()??[])].map(({guid,urlHash,digestCache,...d})=>d)};}
   async window(s){const actual=await s.connection.send('Browser.getWindowForTarget',{targetId:s.pageId});if(s.windowId!==undefined&&actual.windowId!==s.windowId){s.viewportGeneration++;s.observations.clear();}s.windowId=actual.windowId;s.windowBounds=actual.bounds;return actual;}
-  save(s){const promise=(s.persistenceTail??Promise.resolve()).then(async()=>{const value={sessionId:s.id,owner:s.owner,profileId:s.profileId,state:s.state,controller:s.controller,humanOwner:s.humanOwner,barrierController:s.barrierController,epoch:s.epoch,held:[...s.held],openOperationId:s.openOperationId,openFingerprint:s.openFingerprint,pageId:s.pageId,documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration,downloads:[...(s.downloads?.values()??[])].map(({digestCache,...record})=>record),operations:[...s.operations.values()].map(({promise,...record})=>record)};for(const file of [path.join(this.archive,s.id+'.json'),path.join(s.directory,'session.json')]){const temporary=file+'.'+randomUUID()+'.tmp';await fs.writeFile(temporary,JSON.stringify(value),{mode:0o600,flag:'wx'});await fs.rename(temporary,file);}});s.persistenceTail=promise.catch(()=>{});return promise;}
+  save(s){const promise=(s.persistenceTail??Promise.resolve()).then(async()=>{const value={sessionId:s.id,owner:s.owner,profileId:s.profileId,state:s.state,retirement:s.retirement,controller:s.controller,humanOwner:s.humanOwner,barrierController:s.barrierController,epoch:s.epoch,held:[...s.held],openOperationId:s.openOperationId,openFingerprint:s.openFingerprint,pageId:s.pageId,documentGeneration:s.documentGeneration,viewportGeneration:s.viewportGeneration,downloads:[...(s.downloads?.values()??[])].map(({digestCache,...record})=>record),operations:[...s.operations.values()].map(({promise,...record})=>record)};for(const file of [path.join(this.archive,s.id+'.json'),path.join(s.directory,'session.json')]){const temporary=file+'.'+randomUUID()+'.tmp';await fs.writeFile(temporary,JSON.stringify(value),{mode:0o600,flag:'wx'});await fs.rename(temporary,file);}});s.persistenceTail=promise.catch(()=>{});return promise;}
   async open(args,c={}){
     await this.fence(c);if(!validId(args.profileId??'default')||!validId(args.operationId))throw browserError('BROWSER_ID_INVALID');
     const url=httpUrl(args.url),key=owner(c)+'\0'+args.operationId,fingerprint=hash(args);
@@ -210,13 +211,40 @@ export class BrowserSessions{
     await this.fence(c);const s=this.session(args,c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');
     await this.window(s);
     const generation=s.documentGeneration,viewportGeneration=s.viewportGeneration;
-    const result=await s.send('Accessibility.getFullAXTree',{depth:12});const id=randomUUID(),refs=new Map(),nodes=[];
-    for(const n of result.nodes){if(n.ignored||!n.backendDOMNodeId)continue;const role=n.role?.value??'',name=String(n.name?.value??'').slice(0,500);if(!name&&!['textbox','combobox','checkbox','radio','button','link'].includes(role))continue;const ref='e'+(nodes.length+1);refs.set(ref,n.backendDOMNodeId);nodes.push({ref,role,name,...(n.value?.value!==undefined?{value:String(n.value.value).slice(0,2000)}:{})});if(nodes.length>=300)break;}
+    const result=await s.send('Accessibility.getFullAXTree',{depth:12});const id=randomUUID(),refs=new Map(),axRefs=new Map(),nodes=[];
+    for(const n of result.nodes){if(n.ignored||!n.backendDOMNodeId)continue;const role=n.role?.value??'',name=String(n.name?.value??'').slice(0,500);if(!name&&!['textbox','combobox','checkbox','radio','button','link'].includes(role))continue;const ref='e'+(nodes.length+1);refs.set(ref,n.backendDOMNodeId);axRefs.set(ref,n.nodeId);nodes.push({ref,role,name,...(n.value?.value!==undefined?{value:String(n.value.value).slice(0,2000)}:{})});if(nodes.length>=300)break;}
+    // AX roles alone do not identify password inputs. Bind the native DOM
+    // metadata to the same backend node before returning any input values.
+    // On a password form, expose controls and labels without field values;
+    // this also excludes a revealed sibling beside a masked confirmation.
+    let passwordForm=false;const fieldAxIds=new Set();
+    for(const node of nodes){
+      if(!['textbox','combobox'].includes(node.role)&&node.value===undefined)continue;
+      const described=await s.send('DOM.describeNode',{backendNodeId:refs.get(node.ref),depth:0});
+      if(['INPUT','TEXTAREA'].includes(String(described.node?.nodeName).toUpperCase()))fieldAxIds.add(axRefs.get(node.ref));
+      const attributes=described.node?.attributes??[];let inputType='';
+      for(let i=0;i<attributes.length;i+=2)if(String(attributes[i]).toLowerCase()==='type')inputType=String(attributes[i+1]).toLowerCase();
+      if(String(described.node?.nodeName).toUpperCase()==='INPUT'&&inputType==='password'){
+        node.password=true;node.secureInput=true;delete node.value;passwordForm=true;
+      }
+    }
+    if(passwordForm){
+      const tree=new Map(result.nodes.map(node=>[node.nodeId,node])),fieldContent=new Set();
+      const pending=[...fieldAxIds].flatMap(nodeId=>tree.get(nodeId)?.childIds??[]);
+      while(pending.length){const nodeId=pending.pop();if(fieldContent.has(nodeId))continue;fieldContent.add(nodeId);pending.push(...(tree.get(nodeId)?.childIds??[]));}
+      // Chromium also repeats text-input contents as named AX descendants.
+      // Remove those content nodes and their action references, not just value.
+      for(let i=nodes.length-1;i>=0;i--){
+        const node=nodes[i];delete node.value;
+        if(fieldContent.has(axRefs.get(node.ref))){refs.delete(node.ref);nodes.splice(i,1);}
+      }
+    }
     const viewport=await this.evaluate(s,'({width:innerWidth,height:innerHeight,url:location.href,title:document.title})');await this.fence(c);
-    if(c.actorKind!=='human')assertNativeSnapshotSafe({action:'snapshot'},{window:viewport.title,document:viewport.url,elements:nodes});
+    const includeValues=nodes.some(node=>node.value!==undefined&&node.value!==''&&node.value!=='[REDACTED]');
+    if(c.actorKind!=='human')assertNativeSnapshotSafe({action:'snapshot',includeValues},{app:'Chromium',window:viewport.title,document:viewport.url,elements:nodes});
     if(generation!==s.documentGeneration||viewportGeneration!==s.viewportGeneration)throw browserError('BROWSER_OBSERVATION_STALE');
     s.observations.set(id,{generation,viewportGeneration,refs,at:Date.now()});while(s.observations.size>8)s.observations.delete(s.observations.keys().next().value);
-    await this.navigationState(s);return {...this.summary(s),...await this.pageCatalog(s),observationId:id,viewport,nodes,truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
+    await this.navigationState(s);return {...this.summary(s),...await this.pageCatalog(s),observationId:id,viewport,nodes,...(passwordForm?{valuesOmitted:true}:{}),truncated:result.nodes.length>300,contentTrust:'UNTRUSTED_PAGE_DATA',coordinateSpace:'page_viewport'};
   }
   enqueue(s,fn){const promise=s.tail.then(fn);s.tail=promise.catch(()=>{});return promise;}
   assertBinding(s,args){const o=s.observations.get(args.observationId);if(!o||o.generation!==s.documentGeneration||o.viewportGeneration!==s.viewportGeneration||Date.now()-o.at>60000)throw browserError('BROWSER_OBSERVATION_STALE');return o;}
@@ -296,7 +324,12 @@ export class BrowserSessions{
   }
   async capture(args,c={}){
     await this.fence(c);const s=this.session(args,c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');const generation=s.documentGeneration,vg=s.viewportGeneration;
-    if(c.actorKind!=='human')await this.observe(args,c);
+    if(c.actorKind!=='human'){
+      const observation=await this.observe(args,c);
+      // Value-free control metadata does not establish that the page pixels
+      // exclude a revealed password. Keep that separate image boundary.
+      if(observation.valuesOmitted)throw browserError('SENSITIVE_UI_BLOCKED');
+    }
     const bounds=await this.evaluate(s,'({width:innerWidth,height:innerHeight})');const result=await s.send('Page.captureScreenshot',{format:'jpeg',quality:65,captureBeyondViewport:false});await this.fence(c);
     if(generation!==s.documentGeneration||vg!==s.viewportGeneration)throw browserError('BROWSER_INPUT_STALE');
     return {sessionId:s.id,pageId:s.pageId,documentGeneration:generation,viewportGeneration:vg,coordinateSpace:'page_viewport',mimeType:'image/jpeg',...bounds,bytes:Buffer.from(result.data,'base64')};
@@ -321,7 +354,25 @@ export class BrowserSessions{
     const guard=async()=>{await this.fence(c);if(s.state!=='ready')throw browserError('BROWSER_SESSION_NOT_READY');if(s.controller!=='human'||s.humanOwner!==owner(c)||args.leaseEpoch!==epoch||s.epoch!==epoch)throw browserError('BROWSER_CONTROL_DENIED');if(args.pageId!==s.pageId||args.documentGeneration!==s.documentGeneration||args.viewportGeneration!==s.viewportGeneration||!Number.isInteger(args.sequence)||args.sequence<=s.inputSequence||!Number.isSafeInteger(args.deadline)||args.deadline<Date.now()||args.deadline>Date.now()+5000)throw browserError('BROWSER_INPUT_STALE');};
     return this.enqueue(s,async()=>{await guard();const active=async()=>{await this.fence(c);if(s.state!=='ready'||s.epoch!==epoch||s.controller!=='human'||s.humanOwner!==owner(c))throw browserError('BROWSER_CONTROL_DENIED');};const event=args.event;if(event.kind==='history'){await this.navigateHistory(s,event,active);}else if(event.kind==='reload'){await this.reload(s,active);}else if(event.kind==='navigate'){await this.navigate(s,event.url,{...c,assertActive:async()=>{await this.fence(c);if(s.epoch!==epoch||s.controller!=='human')throw browserError('BROWSER_CONTROL_DENIED');}});}else if(event.kind==='key')await this.key(s,event.key,guard);else if(event.kind==='text'){if(typeof event.text!=='string'||event.text.length>16000)throw browserError('BROWSER_TEXT_INVALID');await this.humanText(s,event.text,guard);}else if(event.kind==='click'){const size=await this.evaluate(s,'({width:innerWidth,height:innerHeight})');if(!Number.isFinite(event.x)||!Number.isFinite(event.y)||event.x<0||event.y<0||event.x>=size.width||event.y>=size.height)throw browserError('BROWSER_INPUT_INVALID');await guard();s.held.add('left');await this.save(s);await guard();await s.send('Input.dispatchMouseEvent',{type:'mousePressed',x:event.x,y:event.y,button:'left',clickCount:1});await guard();await s.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:event.x,y:event.y,button:'left',clickCount:1});s.held.delete('left');}else if(event.kind==='scroll'){await s.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:100,y:100,deltaX:0,deltaY:bound(event.deltaY,-10000,10000,500)});}else throw browserError('BROWSER_INPUT_INVALID');s.inputSequence=args.sequence;return {delivered:true,sequence:args.sequence};}).finally(()=>this.releaseInputs(s));
   }
-  async close(args,c={}){if(!c.cleanup)await this.fence(c);const s=this.session(args,c);if(s.state==='closed')return this.summary(s);if(s.state==='recovery_required')throw browserError('BROWSER_RESTART_RECOVERY_REQUIRED');await this.media?.disconnect(s.id);s.controller='transitioning';s.epoch++;await s.tail;await this.releaseInputs(s);await s.browser?.close();s.state='closed';this.profiles.delete(s.profileKey);await this.save(s);return this.summary(s);}
+  async close(args,c={}){
+    if(!c.cleanup)await this.fence(c);const s=this.session(args,c);
+    if(s.state==='closed')return {...this.summary(s),...(s.retirement?{retirement:s.retirement}:{})};
+    if(s.state==='recovery_required')return this.enqueue(s,async()=>{
+      await this.fence(c);if(s.state==='closed')return this.summary(s);
+      if(s.state!=='recovery_required'||this.profiles.has(s.profileKey))throw browserError('BROWSER_PROFILE_BUSY');
+      this.profiles.set(s.profileKey,s);
+      try{
+        const retirement=await retireInactiveChromium({directory:s.directory,expectedSession:{sessionId:s.id,owner:s.owner,profileId:s.profileId}});
+        s.state='closed';s.epoch++;s.observations.clear();s.held.clear();s.retirement=retirement;await this.save(s);
+        return {...this.summary(s),retirement};
+      }finally{if(this.profiles.get(s.profileKey)===s)this.profiles.delete(s.profileKey);}
+    });
+    // The registry permits no-input stale retirement through a verification
+    // guard. Closing a connected browser retains the ordinary challenge gate.
+    const file=this.config.sourceConfig?.humanVerificationGuardFile;
+    if(!c.cleanup&&file&&await verificationGuard(this.config.sourceConfig))throw browserError('HUMAN_VERIFICATION_REQUIRES_HUMAN');
+    await this.media?.disconnect(s.id);s.controller='transitioning';s.epoch++;await s.tail;await this.releaseInputs(s);await s.browser?.close();s.state='closed';this.profiles.delete(s.profileKey);await this.save(s);return this.summary(s);
+  }
   async viewerDisconnected(sessionId){const s=this.sessions.get(sessionId);if(!s||s.state!=='ready'||s.controller!=='human'&&!(s.controller==='transitioning'&&s.transitionHumanOwner))return;s.controller='human';s.humanOwner=s.transitionHumanOwner??s.humanOwner;delete s.transitionHumanOwner;s.epoch++;s.inputSequence=0;s.observations.clear();await this.save(s);await s.tail;await this.releaseInputs(s);}
   suspend({includeHuman=false}={}){for(const s of this.sessions.values()){if(s.state!=='ready'||s.controller==='paused'||s.controller==='human'&&!includeHuman)continue;s.barrierController=s.controller;s.controller='paused';s.epoch++;s.observations.clear();this.save(s).catch(()=>{});this.releaseInputs(s).catch(()=>{});}}
   resumeAfterBarrier(){for(const s of this.sessions.values())if(s.state==='ready'&&s.controller==='paused'&&s.barrierController){s.controller=s.barrierController;s.barrierController=null;s.epoch++;s.observations.clear();this.save(s).catch(()=>{});}}

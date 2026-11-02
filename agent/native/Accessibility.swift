@@ -176,8 +176,72 @@ func dismissStaleChromeSystemDialogs() throws -> [String: Any] {
     return ["recovery":"verified_chrome_crash_dialogs_only","attempts":attempts]
 }
 
+// Read browser chrome only. Never activate a window, select a tab, inspect page
+// contents, or invent a scripting ID from an AX/WindowServer identifier.
+func browserDiscovery(_ req:[String:Any]) throws -> [String:Any] {
+    guard AXIsProcessTrusted() else {try fail("ACCESSIBILITY_REQUIRED","Accessibility permission is required.")}
+    let identities=["Safari":"com.apple.Safari","Google Chrome":"com.google.Chrome","Chromium":"org.chromium.Chromium","Brave Browser":"com.brave.Browser","Microsoft Edge":"com.microsoft.edgemac"]
+    guard let pid=req["processId"] as? Int32, let name=req["browser"] as? String,
+          let bundle=identities[name],let app=NSRunningApplication(processIdentifier:pid),
+          !app.isTerminated,app.localizedName==name,app.bundleIdentifier==bundle,
+          let bundlePath=app.bundleURL?.path,let executable=app.executableURL?.path,
+          executable.hasPrefix(bundlePath+"/Contents/MacOS/") else {try fail("APP_INSTANCE_CHANGED","Browser process identity changed.")}
+    let launched=app.launchDate
+    if let expected=req["processStart"] as? String,let launched=launched,
+       String(format:"%.6f",launched.timeIntervalSince1970) != expected {try fail("APP_INSTANCE_CHANGED","Browser lifetime changed.")}
+    let ax=AXUIElementCreateApplication(pid);AXUIElementSetMessagingTimeout(ax,0.5)
+    _ = attr(ax,kAXRoleAttribute)
+    var raw:CFTypeRef?
+    let status=AXUIElementCopyAttributeValue(ax,kAXWindowsAttribute as CFString,&raw)
+    guard status == .success,let windows=raw as? [AXUIElement] else {try fail("BROWSER_ACCESSIBILITY_UNAVAILABLE","Browser windows could not be read.")}
+    let focused=element(ax,kAXFocusedWindowAttribute)
+    let cg=CGWindowListCopyWindowInfo([.optionAll,.excludeDesktopElements],kCGNullWindowID) as? [[String:Any]] ?? []
+    var rows=[[String:Any]](),windowRows=[[String:Any]](),active:[String:Any]?,activeWindow:AXUIElement?,activeTab:AXUIElement?,remaining=3000
+    for (wi,window) in windows.prefix(50).enumerated() {
+        var number=attr(window,"AXWindowNumber") as? NSNumber
+        if number == nil,let frame=frameOf(window) {
+            let candidates=cg.filter { row in
+                guard (row[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value==pid,
+                      (row[kCGWindowLayer as String] as? NSNumber)?.intValue==0,
+                      let b=row[kCGWindowBounds as String] as? [String:Any],let rect=CGRect(dictionaryRepresentation:b as CFDictionary) else {return false}
+                return abs(rect.minX-frame.minX)<2 && abs(rect.minY-frame.minY)<2 && abs(rect.width-frame.width)<2 && abs(rect.height-frame.height)<2
+            }
+            if candidates.count==1 {number=candidates[0][kCGWindowNumber as String] as? NSNumber}
+        }
+        var nodes=[AXUIElement](),queue=[window],seen=Set<CFHashCode>()
+        while !queue.isEmpty && remaining>0 && nodes.count<1500 {
+            let node=queue.removeFirst();if !seen.insert(CFHash(node)).inserted {continue}
+            remaining-=1;nodes.append(node)
+            if text(node,kAXRoleAttribute) != "AXWebArea" {queue.append(contentsOf:children(node))}
+        }
+        let tabs=nodes.filter {text($0,kAXSubroleAttribute)=="AXTabButton" || text($0,kAXRoleAttribute)=="AXTab"}
+        windowRows.append(["windowIndex":wi+1,"windowNumber":number as Any? ?? NSNull(),"title":text(window,kAXTitleAttribute),"observedTabCount":tabs.count,"traversalLimited":!queue.isEmpty])
+        let document=text(window,kAXDocumentAttribute)
+        let foreground=NSWorkspace.shared.frontmostApplication?.processIdentifier==pid && focused.map{CFEqual($0,window)}==true
+        let selected=tabs.filter {(attr($0,kAXValueAttribute) as? NSNumber)?.boolValue==true || (attr($0,kAXSelectedAttribute) as? NSNumber)?.boolValue==true}
+        for (ti,tab) in tabs.enumerated() {
+            let rawTitle=text(tab,kAXTitleAttribute).isEmpty ? text(tab,kAXDescriptionAttribute) : text(tab,kAXTitleAttribute)
+            let title=rawTitle.replacingOccurrences(of:" - Memory usage - .*$",with:"",options:.regularExpression)
+            let isSelected=selected.count==1 && CFEqual(selected[0],tab)
+            let url=isSelected && !document.isEmpty ? document : ""
+            let row:[String:Any]=["windowIndex":wi+1,"tabIndex":ti+1,"windowNumber":number as Any? ?? NSNull(),"windowId":NSNull(),"tabId":NSNull(),"title":title,"accessibilityLabel":rawTitle,"url":url,"urlAvailable":!url.isEmpty,"selected":isSelected,"readOnly":true]
+            rows.append(row)
+            if foreground && isSelected && !url.isEmpty && number != nil {active=row;activeWindow=window;activeTab=tab}
+        }
+    }
+    if let observed=active,let window=activeWindow,let tab=activeTab {
+        guard NSWorkspace.shared.frontmostApplication?.processIdentifier==pid,
+              element(ax,kAXFocusedWindowAttribute).map({CFEqual($0,window)})==true,
+              text(window,kAXDocumentAttribute)==observed["url"] as? String,
+              (attr(tab,kAXValueAttribute) as? NSNumber)?.boolValue==true || (attr(tab,kAXSelectedAttribute) as? NSNumber)?.boolValue==true else {try fail("BROWSER_TAB_STALE","Active browser document changed during observation.")}
+    }
+    guard let after=NSRunningApplication(processIdentifier:pid),!after.isTerminated,after==app,after.launchDate==launched else {try fail("APP_INSTANCE_CHANGED","Browser process changed during observation.")}
+    return ["pid":pid,"app":name,"bundleId":bundle,"bundlePath":bundlePath,"executablePath":executable,"provider":"ACCESSIBILITY","readOnly":true,"complete":false,"tabs":rows,"active":active as Any? ?? NSNull(),"windowCount":windows.count,"windows":windowRows,"reason":"Accessibility does not expose stable scripting tab IDs or every inactive tab URL."]
+}
+
 func main(_ req: [String: Any]) throws -> [String: Any] {
     let action = req["action"] as? String ?? "snapshot"
+    if action == "browser_discovery" {return try browserDiscovery(req)}
     if action == "trash" {
         try checkKill(req)
         guard let path = req["path"] as? String else { try fail("PATH_REQUIRED", "Path is required.") }

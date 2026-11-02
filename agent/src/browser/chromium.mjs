@@ -55,6 +55,34 @@ export async function settleOwnedBrowserChild(child,{graceMs=1000,forceMs=3000}=
   if(!gone())throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
 }
 
+// Retirement never launches a replacement, attaches to a page, sends input, or
+// signals a persisted PID. A live process must prove its profile and have zero
+// page targets twice before Browser.close is permitted.
+export async function retireInactiveChromium({directory,expectedSession,openConnection=endpoint=>BrowserConnection.open(endpoint),alive=isAlive}){
+  const authority=new DeviceAuthority({stateDir:directory});await authority.acquire();
+  let connection;
+  try{
+    if(expectedSession){const current=JSON.parse(await fs.readFile(path.join(directory,'session.json'),'utf8'));if(current.sessionId!==expectedSession.sessionId||current.owner!==expectedSession.owner||current.profileId!==expectedSession.profileId||current.state==='closed')throw browserError('BROWSER_SESSION_SUPERSEDED');}
+    const recordPath=path.join(directory,'process.json'),raw=await fs.readFile(recordPath,'utf8'),record=JSON.parse(raw);
+    if(!Number.isSafeInteger(record.pid)||record.pid<2)throw browserError('BROWSER_PROCESS_RECORD_INVALID');
+    const endpoint=endpointFromRecord(record),profile=path.join(directory,'profile');
+    let basis='RECORDED_PROCESS_EXITED';
+    if(alive(record.pid)){
+      connection=await openConnection(endpoint);await verifyConnection(connection,profile,record.pid);
+      const empty=async()=>{const value=await connection.send('Target.getTargets');if(!Array.isArray(value.targetInfos)||value.targetInfos.some(t=>!t||typeof t.type!=='string'))throw browserError('BROWSER_RESPONSE_INVALID');if(value.targetInfos.some(t=>t.type==='page'||t.type==='webview'))throw browserError('BROWSER_LIVE_PAGES_PRESENT');};
+      await empty();await verifyConnection(connection,profile,record.pid);await empty();
+      await connection.send('Browser.close').catch(error=>{if(!['BROWSER_CONNECTION_LOST','BROWSER_COMMAND_OUTCOME_UNCERTAIN'].includes(error.code))throw error;});
+      for(let i=0;i<100&&alive(record.pid);i++)await delay(50);
+      if(alive(record.pid))throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
+      basis='VERIFIED_OWNED_BROWSER_WITHOUT_PAGES';
+    }
+    // Do not remove a newer process record written during recovery.
+    if(await fs.readFile(recordPath,'utf8')!==raw)throw browserError('BROWSER_PROCESS_REPLACED');
+    await fs.rm(recordPath);
+    return {retired:true,processId:record.pid,livePages:0,verificationBasis:basis,profilePreserved:true,replacementLaunched:false};
+  }finally{connection?.close();await authority.release();}
+}
+
 export async function launchChromium({directory,executable,headless=false,width=1200,height=800,resume=false}){
   await fs.mkdir(directory,{recursive:true,mode:0o700});
   const authority=new DeviceAuthority({stateDir:directory});await authority.acquire();

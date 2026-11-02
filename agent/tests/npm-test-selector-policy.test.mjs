@@ -53,7 +53,10 @@ test('canonical npm test selectors and test filenames are data for ordinary side
 
 test('npm selector exception excludes custom code, shell/config options, ambiguous syntax and direct challenge automation',()=>{
  for(const command of unsupported)assert.equal(classifyCommand(command).level,'human_verification',command);
- for(const [label,level]of [['shutdown','catastrophic'],['sudo -n','privileged'],['curl','network'],['git push','external']])assert.equal(classifyCommand(`npm test -- --grep="playwright-captcha ${label}"`).level,level,label);
+ for(const [label,level]of [['shutdown','catastrophic'],['sudo -n','privileged'],['curl','network'],['git push','external']]){
+  assert.equal(classifyCommand(`npm test -- --grep="playwright-captcha ${label}"`).level,'normal',label+' is selector data');
+  assert.equal(classifyCommand(label).level,level,label+' is an invoked command');
+ }
 });
 
 test('actual Windows command analysis accepts canonical selector data while preserving unsupported automation',{skip:process.platform!=='win32',timeout:45000},async()=>{

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-10-28",
+  "asOf": "2026-11-02",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
+        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let’s defer G2. and continue with other tasks",
+          "instruction": "Let\u2019s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
+          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
         }
       ]
     },
@@ -523,6 +523,33 @@
     },
     {
       "id": "AUTH-01",
+      "ownerFullDelegation20261029": {
+        "status": "MAC_INSTALLED_AND_LIVE_SUPABASE_VERIFIED_WINDOWS_SOURCE_QUALIFIED",
+        "report": "docs/FULL-CONTROL-STANDING-DELEGATION-2026-10-29.md",
+        "evidence": "docs/evidence/2026-10-29/owner-full-delegation/qualification.json",
+        "mac": {
+          "tests": 1504,
+          "pass": 1285,
+          "fail": 0,
+          "skipped": 219
+        },
+        "windowsSharedLogic": {
+          "tests": 122,
+          "pass": 122,
+          "fail": 0,
+          "skipped": 0,
+          "nativeProcessHostBuilt": true
+        },
+        "ownerSettingsChanged": false,
+        "liveAcceptancePending": false,
+        "parentGateClosed": false,
+        "sourceFileCount": 26,
+        "sourceSha256Match": true,
+        "moduleCheck": 515,
+        "installedMacSource": "d1cbc14a6e406b89dd1461590e91ba0f7a910ee5",
+        "windowsRuntimeUpdated": false,
+        "installedEvidence": "docs/evidence/2026-10-29/owner-full-delegation/installed-acceptance.json"
+      },
       "title": "Persistent low-friction Trusted Owner",
       "gate": "G1",
       "implementation": "PARTIAL",
@@ -4530,7 +4557,7 @@
       "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
     },
     "ownerPublicInstallationDeferral20261020": {
-      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
+      "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
       "privatePluginVersion": "1.0.5",
@@ -6527,5 +6554,22 @@
     "liveInputEvidence": "docs/evidence/2026-10-28/password-input/win10-root-live-verification.json",
     "windows11Installed": false,
     "cloudChangeRequired": false
+  },
+  "macBrowserDiscoveryP020261102": {
+    "scope": "SCOPE-078",
+    "status": "MAC_INSTALLED_EXISTING_CHROME_ACCEPTANCE_PASSED_OS_RECOVERY_CAUSE_UNESTABLISHED",
+    "report": "docs/MAC-BROWSER-DISCOVERY-P0-2026-11-02.md",
+    "installed": true,
+    "nativeAppleEventsOnExistingChromeVerified": true,
+    "accessibilityReadOnlyOnExistingChromeVerified": true,
+    "fourStaleSessionsRetired": true,
+    "existingDevelopmentServerPreserved": false,
+    "installedDeviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+    "installedSourceCommit": "880a69a4b70f8b1389d331191210e752063ca418",
+    "ownerAuthorizedPayrollServerStop": true,
+    "otherApplicationInterruptionObserved": false,
+    "installedEvidence": "docs/evidence/2026-11-02/mac-browser-p0/installed-acceptance.json",
+    "publicPublisherSigningQualified": false,
+    "windowsReleaseInstalled": false
   }
 }
