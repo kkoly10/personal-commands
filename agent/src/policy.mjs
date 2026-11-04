@@ -10,6 +10,7 @@ import {isDataInspectionCommand} from './authorization/data-inspection-command.m
 import {isSourceFileLabelClick} from './authorization/source-file-label.mjs';
 import {isNpmTestSelectorCommand} from './authorization/npm-test-selector-command.mjs';
 import {classifyDirectProcess} from './authorization/direct-process-classification.mjs';
+import {readVerificationRecords,verificationRecords,verificationRecordActive} from './human-verification.mjs';
 
 const DANGEROUS_UI = /\b(send|submit|purchase|buy|pay|checkout|delete|remove|erase|deploy|publish|merge|approve|confirm|transfer|wire|withdraw|close account)\b/i;
 const HUMAN_VERIFICATION_UI = /\b(captcha|hcaptcha|recaptcha|turnstile|i\s*['’]?m\s+not\s+a\s+robot|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|human\s+verification)\b/i;
@@ -134,12 +135,8 @@ export async function assertAiAccess(config) {
 
 export async function verificationGuard(config) {
   try {
-    const raw = await fs.readFile(config.humanVerificationGuardFile, 'utf8');
-    const guard=JSON.parse(raw);
-    if(Number.isSafeInteger(guard?.processId)&&guard.processId>1){
-      try{process.kill(guard.processId,0);}catch(error){if(error.code==='ESRCH')return null;}
-    }
-    return guard;
+    const guards=(await readVerificationRecords(config.humanVerificationGuardFile)).filter(guard=>verificationRecordActive(guard));
+    return guards.length===0?null:guards.length===1?guards[0]:{version:1,guards};
   } catch(e) { if(e.code==='ENOENT')return null;return {reason:'Human-verification state could not be read; resolve it locally before browser automation.'}; }
 }
 
@@ -188,7 +185,7 @@ export async function authorize(config, meta, args = {}, context = {}) {
   if (meta.sideEffect && !meta.bypassVerificationGuard) {
     const guard = await verificationGuard(config);
     const targetApp = String(args.expectedApp ?? args.app ?? '');
-    const differentNativeProcess=guard&&['browser.navigate','browser.switch_tab','browser.open_url'].includes(meta.toolName)&&Number.isSafeInteger(args.expectedPid)&&typeof args.expectedProcessStart==='string'&&Number.isSafeInteger(guard.processId)&&typeof guard.processStart==='string'&&(args.expectedPid!==guard.processId||args.expectedProcessStart!==guard.processStart||typeof args.windowId==='string'&&typeof args.tabId==='string'&&typeof guard.windowId==='string'&&typeof guard.tabId==='string'&&(args.windowId!==guard.windowId||args.tabId!==guard.tabId));
+    const differentNativeProcess=guard&&['browser.navigate','browser.switch_tab','browser.open_url'].includes(meta.toolName)&&Number.isSafeInteger(args.expectedPid)&&typeof args.expectedProcessStart==='string'&&verificationRecords(guard).every(record=>Number.isSafeInteger(record.processId)&&typeof record.processStart==='string'&&(args.expectedPid!==record.processId||args.expectedProcessStart!==record.processStart||typeof args.windowId==='string'&&typeof args.tabId==='string'&&typeof record.windowId==='string'&&typeof record.tabId==='string'&&(args.windowId!==record.windowId||args.tabId!==record.tabId)));
     if (guard && !differentNativeProcess && ((meta.capability === 'browser') || (['ui','credential'].includes(meta.capability) && BROWSER_APPS.has(targetApp)))) {
       throw new PolicyError('Browser automation is paused because a human-verification challenge was detected. Complete it manually, then call browser.verification_status again.', 'HUMAN_VERIFICATION_REQUIRES_HUMAN', guard);
     }

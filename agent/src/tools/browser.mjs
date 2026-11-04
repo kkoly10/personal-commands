@@ -1,11 +1,9 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import {randomUUID} from 'node:crypto';
 import {macExecFile} from './mac-exec.mjs';
 import { AgentError } from '../errors.mjs';
 import {nativeUI} from '../native-ui.mjs';
 import {MAC_BROWSER_IDENTITIES,createMacInstanceBridge} from './mac-app-instances.mjs';
 import {createMacBrowserRouter} from './mac-browser-routing.mjs';
+import {recordVerification,resolveVerification,readVerificationRecords} from '../human-verification.mjs';
 
 const HUMAN_VERIFICATION = /\b(hcaptcha|recaptcha|captcha|turnstile|verify\s+(?:you\s+are|that\s+you\s+are)\s+human|i\s*['’]?m\s+not\s+a\s+robot|human\s+verification|checking\s+your\s+browser)\b/i;
 const CAPTCHA_PROVIDER = '(?:recaptcha|hcaptcha|(?:cloudflare\\s+)?turnstile)';
@@ -35,6 +33,10 @@ function benignVerificationMetadata(element,value){
 
 export function classifyVerification(current,elements){
  const prompt=/(?:^|[.!]\s*)(?:please\s+)?(?:verify\s+(?:that\s+)?you\s+are\s+(?:a\s+)?human\b|i\s*['’]?m\s+not\s+a\s+robot\b|i\s+am\s+human\b|checking\s+your\s+browser\b|complete\s+the\s+(?:captcha|challenge)\b|captcha\s+(?:challenge|verification)\b)/i;
+ // An explicit prompt on an input control is stronger evidence than provider
+ // attribution or documentary text. A prefix or incidental help/guide label
+ // must not conceal that control's human-verification request.
+ const controlPrompt=/\b(?:verify\s+(?:that\s+)?(?:you\s+are|you['’]re)\s+(?:a\s+)?human\b|i\s*['’]?m\s+not\s+a\s+robot\b|i\s+am\s+human\b|checking\s+your\s+browser\b|complete\s+the\s+(?:captcha|challenge)\b)/i;
  const isPrompt=value=>prompt.test(value)&&!(/\b(?:documentation|tutorial|guide|explained|examples?)\b|\bhow\s+to\b/i.test(value));
  const values=elements.flatMap(element=>[element.name,element.description].filter(value=>typeof value==='string'&&!benignVerificationMetadata(element,value)));
  let location=false;try{const url=new URL(current.url);location=/^(?:challenges\.cloudflare\.com)$/.test(url.hostname)||/(?:^|\.)google\.[a-z.]+$/.test(url.hostname)&&/^\/sorry(?:\/|$)/.test(url.pathname)||/^\/cdn-cgi\/challenge-platform\//.test(url.pathname);}catch{}
@@ -42,7 +44,7 @@ export function classifyVerification(current,elements){
  if(isPrompt(current.title))return {detected:true,basis:'CHALLENGE_DOCUMENT_TITLE'};
  for(const element of elements){
   const role=String(element.role??'').replace(/^AX/,'').toLowerCase(),label=[element.name,element.description].filter(v=>typeof v==='string').join(' ').trim();
-  if(['checkbox','radiobutton','button','textfield','textbox'].includes(role)&&(/^(?:recaptcha|hcaptcha|turnstile|captcha)\b/i.test(label)&&!(/\b(?:documentation|tutorial|guide|explained|example)\b/i.test(label))||isPrompt(label)))return {detected:true,basis:'VISIBLE_CHALLENGE_CONTROL'};
+  if(['checkbox','radiobutton','button','textfield','textbox'].includes(role)&&(/^(?:recaptcha|hcaptcha|turnstile|captcha)\b/i.test(label)&&!(/\b(?:documentation|tutorial|guide|explained|example)\b/i.test(label))||controlPrompt.test(label)))return {detected:true,basis:'VISIBLE_CHALLENGE_CONTROL'};
   if(role==='group'&&/^(?:captcha|recaptcha|hcaptcha|turnstile)(?:\s+challenge)?$/i.test(label))return {detected:true,basis:'VISIBLE_CHALLENGE_CONTAINER'};
  }
  for(let i=0;i<values.length;i++)for(let length=1;length<=3;length++)if(isPrompt(values.slice(i,i+length).join(' ')))return {detected:true,basis:'EXPLICIT_CHALLENGE_PROMPT'};
@@ -96,7 +98,7 @@ export function createBrowserTools(config,{commandRunner=execFile,platform=proce
  async function navigate(args){requireMac();return router.navigate({...args,url:httpUrl(args.url)});}
  async function switchTab(args){requireMac();return router.switchTab(args);}
  async function verificationStatus(args={}){
-  requireMac();const current=await router.read(args),browser=current.browser;
+  requireMac();const observedRecords=await readVerificationRecords(config.humanVerificationGuardFile),current=await router.read(args),browser=current.browser;
   const before=await nativeUi({action:'frontmost'});
   if(before.pid!==current.processId)return {detected:null,humanRequired:null,browser,processId:current.processId,processStart:current.processStart,complete:false,automationPaused:true,reason:'The selected instance is not foreground. Focus it by PID before checking its visible verification UI.'};
   const sameDocument=value=>value.processId===current.processId&&value.processStart===current.processStart&&value.provider===current.provider&&(current.provider==='ACCESSIBILITY'?value.windowNumber===current.windowNumber&&value.accessibilityTabIndex===current.accessibilityTabIndex:value.windowId===current.windowId&&(current.tabId!==null?value.tabId===current.tabId:value.tabIndex===current.tabIndex))&&value.url===current.url;
@@ -118,22 +120,12 @@ export function createBrowserTools(config,{commandRunner=execFile,platform=proce
   if(detected===null)return {detected:null,humanRequired:null,browser,processId:current.processId,processStart:current.processStart,automationPaused:true,complete:false,evidenceBasis:classification.basis,guardCreated:false,reason:'Verification-related metadata was observed without a confirmed live challenge. Existing guard state is unchanged.'};
   if(detected){
    const record={detectedAt:new Date().toISOString(),browser,processId:current.processId,processStart:current.processStart,windowId:current.windowId,windowNumber:current.windowNumber,provider:current.provider,tabId:current.tabId,tabIndex:current.tabIndex,accessibilityTabIndex:current.accessibilityTabIndex,url:current.url,title:current.title,evidenceBasis:classification.basis,reason:'human verification / CAPTCHA detected',action:'Complete the challenge manually, then call browser.verification_status again.'};
-   await fs.mkdir(path.dirname(config.humanVerificationGuardFile),{recursive:true,mode:0o700});
-   const temporary=config.humanVerificationGuardFile+'.tmp-'+randomUUID();await fs.writeFile(temporary,JSON.stringify(record,null,2),{mode:0o600});await fs.rename(temporary,config.humanVerificationGuardFile);
+   await recordVerification(config.humanVerificationGuardFile,record);
    return {detected:true,humanRequired:true,browser,processId:current.processId,processStart:current.processStart,automationPaused:true,complete:true};
   }
   if(snapshot.truncated===true||snapshot.count>=(args.maxElements??350))return {detected:null,humanRequired:null,browser,processId:current.processId,processStart:current.processStart,automationPaused:true,complete:false,reason:'The bounded Accessibility observation cannot establish absence of a challenge.'};
-  const existing=JSON.parse(await fs.readFile(config.humanVerificationGuardFile,'utf8').catch(()=>'null'));
-  let inactiveGuard=false;
-  if(Number.isSafeInteger(existing?.processId)&&existing.processId>1)inactiveGuard=!processExists(existing.processId);
-  const tabMatches=current.tabId!==null?existing?.tabId===current.tabId:existing?.tabId==null&&(current.provider==='ACCESSIBILITY'?existing?.accessibilityTabIndex===current.accessibilityTabIndex:existing?.tabIndex===current.tabIndex)&&existing?.url===current.url;
-  // Pre-instance releases stored browser/URL/title only. A fresh visible clear
-  // document with all three exact values can resolve that weaker old record;
-  // records without document metadata never earn a guessed process identity.
-  const legacyRecheck=existing&&existing.processId===undefined&&existing.processStart===undefined&&existing.windowId===undefined&&existing.browser===browser&&typeof existing.url==='string'&&existing.url===current.url&&typeof existing.title==='string'&&existing.title===current.title;
-  const sameGuard=!existing||inactiveGuard||legacyRecheck||existing.browser===browser&&existing.processId===current.processId&&existing.processStart===current.processStart&&existing.windowId===current.windowId&&(current.provider!=='ACCESSIBILITY'||existing.provider==='ACCESSIBILITY'&&existing.windowNumber===current.windowNumber)&&tabMatches;
-  if(sameGuard&&!inactiveGuard)await fs.rm(config.humanVerificationGuardFile,{force:true});
-  return {detected:false,humanRequired:!sameGuard,browser,processId:current.processId,processStart:current.processStart,automationPaused:!sameGuard,complete:true,currentDocumentHumanRequired:false,...(inactiveGuard?{guardResolution:'GUARDED_PROCESS_EXITED'}:legacyRecheck?{guardResolution:'LEGACY_VISIBLE_DOCUMENT_RECHECK'}:{}),...(!sameGuard?{guardScope:'OTHER_DOCUMENT',reason:'This document is clear; another document has an unresolved verification record. Use an exact native process target.'}:{})};
+  const resolution=await resolveVerification(config.humanVerificationGuardFile,current,{processExists,observedRecords}),paused=resolution.activeRecords.length>0;
+  return {detected:false,humanRequired:paused,browser,processId:current.processId,processStart:current.processStart,automationPaused:paused,complete:true,currentDocumentHumanRequired:false,...(!paused&&resolution.records.length?{guardResolution:'GUARDED_PROCESS_EXITED'}:{}),...(paused?{guardScope:'UNRESOLVED_DOCUMENTS',reason:'An unresolved verification record remains. Clearing it requires the same stable native document identity; Accessibility positions and legacy URL/title metadata cannot establish that identity.'}:{})};
  }
  return {openUrl,frontUrl,frontTitle,listTabs,verificationStatus,navigate,switchTab};
 }
