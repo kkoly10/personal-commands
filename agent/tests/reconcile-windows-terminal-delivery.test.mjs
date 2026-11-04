@@ -39,7 +39,14 @@ test('exact terminal result repairs old-host startup while retaining original by
 
 test('a linked backup is rejected even if its bytes match the expected original',async t=>{
  const f=await fixture(t),operation=path.join(f.stateDir,'terminal-delivery-reconciliation',f.jobSha256);
- await fs.mkdir(operation,{recursive:true});await fs.symlink(path.join(f.dispatch,f.jobSha256+'.json'),path.join(operation,'original.json'));
+ await fs.mkdir(operation,{recursive:true});
+ try{await fs.symlink(path.join(f.dispatch,f.jobSha256+'.json'),path.join(operation,'original.json'));}
+ catch(error){
+  // A standard Windows user may lack the symlink privilege. The same rejection
+  // assertion still runs on hosts that can create the fixture.
+  if(process.platform==='win32'&&error.code==='EPERM'){t.skip('Windows denied symlink fixture creation (EPERM)');return;}
+  throw error;
+ }
  await assert.rejects(reconcileWindowsTerminalDelivery(f.options),{code:'TERMINAL_DELIVERY_FILE_INVALID'});
  assert.deepEqual(await fs.readFile(path.join(f.dispatch,f.jobSha256+'.json')),f.row);
 });
