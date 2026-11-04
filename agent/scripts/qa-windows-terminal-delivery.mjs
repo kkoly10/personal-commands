@@ -30,5 +30,8 @@ try{
  const ledger=JSON.parse(await fs.readFile(done.ledger,'utf8'));assert.equal(ledger.kind,'runtime_result_confirmed_delivery_unconfirmed');
  await fs.writeFile(path.join(controlDir,'PRIVATE_HUMAN'),'1');
  await assert.rejects(reconcileWindowsTerminalDelivery(args),{code:'TERMINAL_DELIVERY_CONTROL_HOLD'});
+ await fs.rm(path.join(controlDir,'PRIVATE_HUMAN'));
+ await fs.writeFile(path.join(stateDir,'CONNECTION_PAUSED'),'1');
+ await assert.rejects(reconcileWindowsTerminalDelivery(args),{code:'TERMINAL_DELIVERY_CONTROL_HOLD'});
  process.stdout.write(JSON.stringify({windowsSmoke:true,cli:true,reconciled:true,idempotent:true,backupExact:true,ledgerRetained:true,privateControlHeld:true,liveStateTouched:false})+'\n');
 }finally{await fs.rm(root,{recursive:true,force:true});}
