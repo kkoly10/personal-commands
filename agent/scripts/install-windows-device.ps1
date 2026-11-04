@@ -1,11 +1,12 @@
 param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent",[string]$ConnectionFile,[string]$StateDir,[string]$TaskName='Personal Commands Device',[switch]$NoShortcut,[switch]$StageOnly)
 $ErrorActionPreference = 'Stop'
 function Invoke-PcNativeCommand {
- param([string]$Executable,[string[]]$Arguments)
+ param([string]$Executable,[string[]]$Arguments,[string]$WorkingDirectory)
  # A hosted PowerShell can leave LASTEXITCODE null and $? true even when a
  # native child exits nonzero. Read the actual process handle exactly once.
  $info=New-Object System.Diagnostics.ProcessStartInfo
  $info.FileName=$Executable
+ if($WorkingDirectory){$info.WorkingDirectory=$WorkingDirectory}
  $info.Arguments=(@($Arguments | ForEach-Object {
   if($_.Contains('"')){throw 'Invalid native command argument.'}
   '"'+$_+'"'
@@ -83,8 +84,10 @@ if($bundled){
  # Retained source-checkout developer path. Packaged setup never reaches it.
  foreach($item in @('src','native','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $sourceRoot $item) -Destination $InstallRoot -Recurse}
  $nodePath=(Get-Command node.exe).Source
- Push-Location $InstallRoot
- try{& npm.cmd ci --ignore-scripts;if($LASTEXITCODE -ne 0){throw 'Dependency installation failed'}}finally{Pop-Location}
+ $npmCli=Join-Path (Split-Path $nodePath -Parent) 'node_modules\npm\bin\npm-cli.js'
+ if(-not (Test-Path -LiteralPath $npmCli)){throw 'The local Node installation does not include npm CLI.'}
+ $installed=Invoke-PcNativeCommand -Executable $nodePath -Arguments @($npmCli,'ci','--ignore-scripts') -WorkingDirectory $InstallRoot
+ if($installed.ExitCode -ne 0){throw 'Dependency installation failed'}
  if((Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\UtilityAgent.exe')) -and (Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\MeshKvmHost.exe'))){Copy-Item -LiteralPath (Join-Path $sourceRoot 'bin') -Destination $InstallRoot -Recurse}else{& (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')}
  $preflight=Invoke-PcNativeCommand -Executable $nodePath -Arguments @((Join-Path $InstallRoot 'scripts\preflight-windows-native.mjs'),'--record-manifest')
  if($preflight.ExitCode -ne 0){throw 'Native startup failed. The previous installed task remains active.'}
