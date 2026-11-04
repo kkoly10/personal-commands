@@ -65,6 +65,23 @@ $result=switch($request.action){
   }catch [UnauthorizedAccessException]{@{state='access_denied'}}catch [Security.SecurityException]{@{state='access_denied'}}catch{@{state='unavailable'}}
  }
  'process_identity' { $workerId=[uint32]$request.pid;$process=Get-CimInstance Win32_Process -Filter "ProcessId=$workerId";if($process){@{pid=$process.ProcessId;executable=$process.ExecutablePath;commandLine=$process.CommandLine}}else{@{pid=$null}} }
+ 'browser_profile_occupants' {
+  $browser=[string]$request.browser
+  if($browser -notin @('chrome','edge')){throw 'BROWSER_OCCUPANCY_QUERY_INVALID'}
+  $profile=[string]$request.profile
+  if($profile.Length -lt 10 -or $profile.Length -gt 1024 -or -not [IO.Path]::IsPathRooted($profile)){throw 'BROWSER_OCCUPANCY_QUERY_INVALID'}
+  $profile=[IO.Path]::GetFullPath($profile)
+  if(-not $profile.EndsWith(('\browsers\'+$browser+'\profile'),[StringComparison]::OrdinalIgnoreCase)){throw 'BROWSER_OCCUPANCY_QUERY_INVALID'}
+  $name=if($browser -eq 'chrome'){'chrome.exe'}else{'msedge.exe'}
+  $needle='--user-data-dir='+$profile;$quoted='--user-data-dir="'+$profile+'"'
+  $pids=New-Object Collections.Generic.List[int];$complete=$true
+  foreach($process in @(Get-CimInstance Win32_Process -Filter "Name='$name'" -ErrorAction Stop)){
+   $line=[string]$process.CommandLine
+   if(-not $line){$complete=$false;continue}
+   if($line.IndexOf($needle,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $line.IndexOf($quoted,[StringComparison]::OrdinalIgnoreCase) -ge 0){$pids.Add([int]$process.ProcessId)}
+  }
+  @{complete=$complete;pids=@($pids.ToArray())}
+ }
  'processes' { @{processes=@(Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First ([Math]::Min(1000,[Math]::Max(1,$request.limit))) | ForEach-Object { @{pid=$_.Id;name=$_.ProcessName;workingSetBytes=$_.WorkingSet64;cpuSeconds=$_.CPU} })} }
  'storage' { @{volumes=@(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' | ForEach-Object { @{path=$_.DeviceID+'\';totalBytes=[long]$_.Size;availableBytes=[long]$_.FreeSpace;usedBytes=[long]$_.Size-[long]$_.FreeSpace} })} }
  'resources' { $memory=Get-CimInstance Win32_OperatingSystem; @{ramTotalMiB=[Math]::Round($memory.TotalVisibleMemorySize/1024);ramUnusedMiB=[Math]::Round($memory.FreePhysicalMemory/1024);processes=@(Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 12 | ForEach-Object { @{pid=$_.Id;name=$_.ProcessName;workingSetBytes=$_.WorkingSet64} });accounting='Working set can include shared pages; do not sum it as physical RAM.'} }
