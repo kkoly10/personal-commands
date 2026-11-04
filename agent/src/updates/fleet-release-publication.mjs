@@ -9,6 +9,8 @@ import {canonical,sha256,updateError} from './prototype-manifest.mjs';
 import {atomicPrivateWrite} from '../installation/release-kit.mjs';
 import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
 import {hubRequest} from '../devices/transport.mjs';
+import {protectedWindowsComponentPaths} from './protected-windows-paths.mjs';
+export {protectedWindowsComponentPaths} from './protected-windows-paths.mjs';
 
 const fail=code=>{throw updateError(code);};
 const id=value=>typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/.test(value);
@@ -17,7 +19,6 @@ const source=value=>typeof value==='string'&&/^[a-f0-9]{40}$/.test(value);
 const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value);
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')===keys.slice().sort().join(',');
 export const fleetPublicationHubOrigin='https://personal-commands-connection.vercel.app';
-export const protectedWindowsComponentPaths=Object.freeze(['bin/windows/ProcessHost.exe',...['windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1','windows-admin-operations.ps1','windows-admin-ticket.ps1','windows-admin-exec.ps1'].map(name=>'src/platform/'+name)]);
 const supervisorFiles=['src/companion/supervisor-entry.mjs','src/companion/supervisor-bootstrap.mjs','src/companion/supervisor-handoff.mjs','src/companion/installed-host.mjs','src/companion/bootstrap-config.mjs','src/companion/fleet-updater.mjs','apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs'];
 const browserSupervisorFiles=[...supervisorFiles.filter(name=>!name.startsWith('apps/')),'src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs'];
 
