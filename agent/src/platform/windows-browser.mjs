@@ -98,19 +98,33 @@ export class WindowsBrowser {
       const executable=await this.executable(name),directory=this.directory(name),profile=path.join(directory,'profile');
       await fs.mkdir(profile,{recursive:true,mode:0o700});
       const activePort=path.join(profile,'DevToolsActivePort');await fs.rm(activePort,{force:true});
-      const child=spawn(executable,['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--force-renderer-accessibility=complete','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:false,stdio:'ignore'});
-      let launchError;child.once('error',error=>{launchError=error;});child.unref();
-      for(let i=0;i<100;i++){
-        if(launchError||child.exitCode!==null)throw fail('BROWSER_START_FAILED');
+      const child=spawn(executable,['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--enable-automation','--force-renderer-accessibility=complete','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:false,stdio:'ignore'});
+      try{
+        let launchError;child.once('error',error=>{launchError=error;});child.unref();
+        for(let i=0;i<100;i++){
+          if(launchError||child.exitCode!==null)throw fail('BROWSER_START_FAILED');
+          try{
+            const [port,browserPath]=(await fs.readFile(activePort,'utf8')).trim().split(/\r?\n/);
+            if(!/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535||!/^\/devtools\/browser\/[a-zA-Z0-9-]+$/.test(browserPath))throw Error();
+            record={pid:child.pid,endpoint:'ws://127.0.0.1:'+port+browserPath};break;
+          }catch{await delay(100);}
+        }
+        if(!record)throw fail('BROWSER_START_TIMEOUT');
+        // A concurrent Chromium singleton may take this profile after the
+        // empty-occupancy scan. Bind the endpoint to our live child before
+        // recording it; a port file by itself is not ownership proof.
+        const proof=await BrowserConnection.open(record.endpoint);
         try{
-          const [port,browserPath]=(await fs.readFile(activePort,'utf8')).trim().split(/\r?\n/);
-          if(!/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535||!/^\/devtools\/browser\/[a-zA-Z0-9-]+$/.test(browserPath))throw Error();
-          record={pid:child.pid,endpoint:'ws://127.0.0.1:'+port+browserPath};break;
-        }catch{await delay(100);}
-      }
-      if(!record)throw fail('BROWSER_START_TIMEOUT');
-      const target=path.join(directory,'connection.json'),temporary=target+'.'+randomUUID()+'.tmp';
-      try{await fs.writeFile(temporary,JSON.stringify(record),{mode:0o600,flag:'wx'});await fs.rename(temporary,target);}finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
+          const identity=await this.processIdentity?.(child.pid);
+          const command=await proof.send('Browser.getBrowserCommandLine');
+          const processes=await proof.send('SystemInfo.getProcessInfo');
+          if(identity?.pid!==child.pid||String(identity.executable).toLowerCase()!==executable.toLowerCase()||!ownsProfile(identity.commandLine,profile)||
+            !Array.isArray(command.arguments)||!command.arguments.some(argument=>ownsProfile(argument,profile))||
+            !Array.isArray(processes.processInfo)||!processes.processInfo.some(process=>process.type==='browser'&&process.id===child.pid))throw fail('BROWSER_PROCESS_REPLACED');
+        }finally{proof.close();}
+        const target=path.join(directory,'connection.json'),temporary=target+'.'+randomUUID()+'.tmp';
+        try{await fs.writeFile(temporary,JSON.stringify(record),{mode:0o600,flag:'wx'});await fs.rename(temporary,target);}finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
+      }catch(error){if(child.exitCode===null)child.kill();throw error;}
     }
     const connection=await BrowserConnection.open(record.endpoint);
     let state=this.sessions.get(name);
