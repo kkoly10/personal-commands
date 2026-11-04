@@ -50,6 +50,9 @@ jobs:
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run roadmap:check
+      - name: Install cloud dependencies used by cross-package agent fixtures
+        working-directory: cloud/connection
+        run: npm ci --ignore-scripts
       - name: Validate Personal Commands plugin metadata and icons
         working-directory: .
         run: node plugins/personal-commands/validate.mjs
@@ -73,6 +76,9 @@ jobs:
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run roadmap:check
+      - name: Install cloud dependencies used by cross-package agent fixtures
+        working-directory: cloud/connection
+        run: npm ci --ignore-scripts
       - name: Build v0.5 ScreenCaptureKit helper
         working-directory: .
         run: swift build --package-path mac-helper -c release

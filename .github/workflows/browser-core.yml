@@ -25,6 +25,9 @@ jobs:
           mkdir -p output/browser-ci
           node -e 'const fs=require("node:fs"),os=require("node:os"),cp=require("node:child_process");const chrome=cp.execFileSync("/usr/bin/google-chrome",["--version"],{encoding:"utf8"}).trim();fs.writeFileSync("output/browser-ci/environment.json",JSON.stringify({node:process.version,platform:process.platform,release:os.release(),chrome,source:process.env.GITHUB_SHA},null,2)+"\n");'
       - run: node agent/scripts/check-roadmap.mjs
+      - name: Diagnose clean Chromium startup on this runner
+        continue-on-error: true
+        run: node agent/scripts/probe-browser-ci.mjs
       - name: Real Chromium, crashes, ownership, HTTP boundary and worker dispatch
         run: node --test --test-reporter=tap --test-concurrency=1 agent/tests/managed-browser*.test.mjs agent/tests/browser-cloud-worker.test.mjs agent/tests/browser-worker-package.test.mjs > output/browser-ci/results.tap 2>&1
       - name: Build committed private worker package
