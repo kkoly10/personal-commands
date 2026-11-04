@@ -7,23 +7,27 @@ Run the pipeline on the disposable Windows 11 x64 build computer from a **clean 
 ```powershell
 $git='C:\Program Files\Git\cmd\git.exe'
 $source=(Resolve-Path .).Path
-$sha=(& $git -C $source rev-parse HEAD).Trim()
+# Supply the independently reviewed, merged source commit. Do not assign this
+# from the checkout being built: a wrong checkout must fail this comparison.
+$reviewedSha='PASTE_FULL_40_CHARACTER_REVIEWED_COMMIT'
+$actualSha=(& $git -C $source rev-parse HEAD).Trim()
+if($actualSha -ne $reviewedSha){throw 'The checkout is not the reviewed source commit.'}
 $node='C:\Users\Komlan\Documents\New project\outputs\shared-fleet-node-v24.22.2\windows\node-v24.22.2-win-x64\node.exe'
 $license=Join-Path (Split-Path $node) 'LICENSE'
 $nsis='C:\Users\Komlan\PersonalCommands\qa\windows-installer-20261023\build-tools\nsis-3.13\makensis.exe'
 $pipeline=Join-Path $source 'cloud\connection\scripts\windows-development-release.mjs'
-$build=Join-Path $env:USERPROFILE "PersonalCommands\qa\release-$($sha.Substring(0,12))"
-& $node $pipeline build --source $source --expected-source $sha --build-root $build --node $node --node-license $license --makensis $nsis --git $git
+$build=Join-Path $env:USERPROFILE "PersonalCommands\qa\release-$($reviewedSha.Substring(0,12))"
+& $node $pipeline build --source $source --expected-source $reviewedSha --build-root $build --node $node --node-license $license --makensis $nsis --git $git
 ```
 
 `build` writes `windows-build-receipt.json` next to the prepared package and installer. It does not copy an EXE to the website. Stage in a fresh QA directory, with the existing device task still running. The stage command snapshots the selected owner control files and task XML, invokes NSIS `/S /STAGEONLY`, discovers the **actual** created root, verifies the full inventoried executable tree and companion, then proves the task and controls are unchanged. Earlier NSIS evidence showed `/D` could be ignored, so the requested destination alone is never treated as proof.
 
 ```powershell
-$stage=Join-Path $env:USERPROFILE "PersonalCommands\qa\stage-$($sha.Substring(0,12))"
+$stage=Join-Path $env:USERPROFILE "PersonalCommands\qa\stage-$($reviewedSha.Substring(0,12))"
 & $node $pipeline stage --build-receipt (Join-Path $build 'windows-build-receipt.json') --stage-root $stage
 ```
 
-Review `windows-stage-receipt.json`. Only then prepare the static publication files. This command rechecks the actual staged tree and candidate EXE, verifies the currently selected EXE remains byte-identical, copies the new EXE under an immutable SHA-bound name, and updates the development manifest and download page. It marks Windows 10, graphical installation and publisher signing **unqualified**. It writes `windows-publication-receipt.json` with `productionPublished:false`.
+Review `windows-stage-receipt.json`. Only then prepare the static publication files. This command rechecks the actual staged tree and candidate EXE, verifies the currently selected EXE remains byte-identical, copies the new EXE under an immutable SHA-bound name, and updates the development manifest and download page. A journal beside the build receipt lets a retry reconcile an interrupted copy or pointer update; contradictory files fail without overwriting them. It marks Windows 10, graphical installation and publisher signing **unqualified**. It writes `windows-publication-receipt.json` with `productionPublished:false`.
 
 ```powershell
 & $node $pipeline prepare-public --build-receipt (Join-Path $build 'windows-build-receipt.json') --stage-receipt (Join-Path $build 'windows-stage-receipt.json') --public-dir (Join-Path $source 'cloud\connection\public')
