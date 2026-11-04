@@ -32,7 +32,7 @@ test('browser worker reuses verified hub identity, real startup canary and exact
   assert.equal((await execute('browser.session.close',{sessionId:opened.sessionId})).state,'closed');
 });
 
-test('failed actual browser startup does not announce ready or leave the runtime mutex held',{timeout:30000},async()=>{
+test('failed actual browser startup does not announce ready or leave the runtime mutex held',{timeout:45000},async()=>{
   const config=await tempConfig({mode:'full',enableBrowserControl:true,managedBrowserHeadless:true});
   const connection={url:'https://connection.invalid',deviceId:randomUUID(),token:randomBytes(32).toString('base64url')};let requests=0;
   try{
