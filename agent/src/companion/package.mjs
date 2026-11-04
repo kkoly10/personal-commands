@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
+import {create as createTar} from 'tar';
 import {inventory,sha256,verifyRelease} from '../installation/release-kit.mjs';
 import {assertNativeBuild} from '../native-build-state.mjs';
 import {verifyDialogBuild} from '../tools/system-dialogs.mjs';
@@ -29,7 +30,13 @@ export async function archiveCompanion({root,output}){
   // COPYFILE_DISABLE prevents AppleDouble files; --no-xattrs additionally
   // prevents opaque provenance PAX attributes in macOS libarchive output.
   // These affect archive construction, never Gatekeeper or source attributes.
-  execFileSync(process.platform==='win32'?path.join(process.env.SystemRoot??'C:\\Windows','System32/tar.exe'):'/usr/bin/tar',companionTarArguments({file,temporary,name:path.basename(input)}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+  if(process.platform==='win32'){
+   // Windows tar.exe can crash when a package name contains Unicode outside
+   // the active console code page. Pack the verified snapshot directly as UTF-8.
+   await createTar({file,cwd:temporary,gzip:true,portable:true,strict:true},[path.basename(input)]);
+  }else{
+   execFileSync('/usr/bin/tar',companionTarArguments({file,temporary,name:path.basename(input)}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+  }
   const data=await fs.readFile(file);
   await fs.link(file,target); // publish without replacing a concurrent file
   return {archive:target,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};
