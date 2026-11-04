@@ -33,6 +33,8 @@ test('owned PostgreSQL release service keeps fleet publication, enrollment, rene
  sql(await fs.readFile(new URL('../supabase/migrations/20261030100219_shared_fleet_release_control.sql',import.meta.url),'utf8'));
  sql(await fs.readFile(new URL('../supabase/migrations/20261030102606_shared_fleet_supervisor_observations.sql',import.meta.url),'utf8'));
  sql(await fs.readFile(new URL('../supabase/migrations/20261104084420_targeted_release_audience.sql',import.meta.url),'utf8'));
+ sql(await fs.readFile(new URL('../supabase/rollback-targeted-release-audience-20261104.sql',import.meta.url),'utf8'));
+ sql(await fs.readFile(new URL('../supabase/migrations/20261104084420_targeted_release_audience.sql',import.meta.url),'utf8'));
  assert.equal(sql("select md5(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));"),dispatcherBefore);
  const transport='owned-fleet-transport',accountId=hash('owned-fleet-owner'),deviceId=randomUUID(),macId=randomUUID(),linuxId=randomUUID();
  const token='synthetic-fleet-device-token',session='session-1',artifactOrigins=['https://release.invalid'];
@@ -138,5 +140,7 @@ test('owned PostgreSQL release service keeps fleet publication, enrollment, rene
   assert.deepEqual(verifyFleetEnvelope(assigned.envelope,context).manifest.deviceIds,[deviceId]);
   await assert.rejects(service.publish({envelope:envelope({...targeted,sequence:13,deviceIds:[deviceId,linuxId]}),channel:'stable'}),{code:'RELEASE_ID_REUSED'});
   assert.equal((await service.status('stable')).template.sequence,12);
+  const rollback=await fs.readFile(new URL('../supabase/rollback-targeted-release-audience-20261104.sql',import.meta.url),'utf8');
+  assert.throws(()=>sql(rollback),/TARGETED_RELEASE_ROLLBACK_REQUIRES_REVIEW/);
  });
 });

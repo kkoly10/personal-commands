@@ -98,7 +98,7 @@ export class FleetReleases {
    offer=await this.rpc('offer',{...device,channel:query.channel,templateDigest:accepted.digest,...candidate});
   }
   const verified=this.verify(offer.envelope,query.channel);
-  if(verified.digest!==offer.digest||verified.manifest.sequence!==manifest.sequence||verified.manifest.sourceCommit!==manifest.sourceCommit||!verified.manifest.deviceIds.includes(deviceId))fail('RELEASE_STORAGE_CORRUPT');
+  if(verified.digest!==offer.digest||verified.manifest.sequence!==manifest.sequence||verified.manifest.sourceCommit!==manifest.sourceCommit||!verified.manifest.deviceIds.includes(deviceId)||listedAudience(manifest)&&(verified.manifest.deviceIds.length!==1||verified.manifest.deviceIds[0]!==deviceId))fail('RELEASE_STORAGE_CORRUPT');
   return {assigned:true,...base,digest:verified.digest,envelope:verified.envelope};
  }
  async report(deviceId,token,body){

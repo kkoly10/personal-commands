@@ -1,5 +1,18 @@
 -- Protocol v1 targeted releases use an owner-signed releaseId namespace.
 -- Historical shared releases retain compatible-fleet auto-assignment.
+do $preflight$
+begin
+ if md5(pg_get_functiondef('pc_releases.dispatch(text,text,jsonb)'::regprocedure))
+  <> '26bd809f6b867646feb1ac1b19e11856' then
+  raise exception 'RELEASE_BASELINE_MISMATCH';
+ end if;
+ if to_regprocedure('pc_releases.enforce_targeted_release_audience()') is not null
+  or to_regprocedure('pc_releases.enforce_targeted_offer_audience()') is not null
+  or exists(select 1 from pg_trigger where tgname in ('enforce_targeted_release_audience','enforce_targeted_offer_audience') and not tgisinternal) then
+  raise exception 'RELEASE_AUDIENCE_ALREADY_INSTALLED';
+ end if;
+end
+$preflight$;
 create function pc_releases.enforce_targeted_release_audience()
 returns trigger language plpgsql security invoker set search_path='pg_catalog'
 as $function$

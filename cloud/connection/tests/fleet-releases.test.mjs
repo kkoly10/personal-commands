@@ -55,9 +55,9 @@ test('future compatible device gets an exact-audience derivative of only the app
 });
 test('signed targeted-v1 release offers only listed devices while legacy releases retain fleet enrollment',async()=>{
  const mac=randomUUID(),linux=randomUUID(),offlineWindows=randomUUID(),fresh=randomUUID(),targeted=manifest({releaseId:'targeted-v1-owner-release-6',sequence:6,deviceIds:[deviceId],artifacts:[...manifest().artifacts,{...manifest().artifacts[0],platform:'linux',url:'https://release.invalid/linux.tar.gz'},{...manifest().artifacts[0],platform:'darwin',url:'https://release.invalid/mac.tar.gz'}]}),approved=template(targeted);
- const devices=new Map([[deviceId,'win32'],[mac,'darwin'],[linux,'linux'],[offlineWindows,'win32']]),offers=[];
+ const devices=new Map([[deviceId,'win32'],[mac,'darwin'],[linux,'linux'],[offlineWindows,'win32']]),offers=[];let cachedOffer=null;
  const store={releaseRpc:async(action,body)=>{
-  if(action==='current')return {platform:devices.get(body.deviceId),template:approved};
+  if(action==='current')return {platform:devices.get(body.deviceId),template:approved,offer:cachedOffer};
   if(action==='offer'){offers.push(body);return {envelope:body.envelope,digest:body.digest};}
   if(action==='status')return {template:approved,devices:[...devices].map(([id,platform])=>({deviceId:id,platform,desiredDigest:null,desiredReleaseId:targeted.releaseId,desiredSourceCommit:targeted.sourceCommit,desiredSequence:targeted.sequence}))};
   assert.fail(action);
@@ -68,6 +68,9 @@ test('signed targeted-v1 release offers only listed devices while legacy release
  assert.equal(offers.length,0);
  const result=await service.offer(deviceId,'synthetic-device-token',offerQuery);assert.equal(result.assigned,true);assert.equal(offers.length,1);
  assert.deepEqual(verifyFleetEnvelope(result.envelope,context).manifest.deviceIds,[deviceId]);
+ cachedOffer=template({...targeted,deviceIds:[deviceId,mac]});
+ await assert.rejects(service.offer(deviceId,'synthetic-device-token',offerQuery),{code:'RELEASE_STORAGE_CORRUPT'});
+ cachedOffer=null;
  const status=await service.status('stable');assert.equal(status.devices.find(d=>d.deviceId===deviceId).compatibility,'device_arch_not_yet_observed');
  for(const id of [mac,linux,offlineWindows,fresh]){
   const excluded=status.devices.find(d=>d.deviceId===id);
