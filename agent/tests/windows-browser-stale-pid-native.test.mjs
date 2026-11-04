@@ -32,11 +32,12 @@ test('Windows relaunches only its own disposable Chrome profile after a saved PI
  const processIdentity=pid=>system({action:'process_identity',pid});
  const profileOccupants=(browser,profile)=>system({action:'browser_profile_occupants',browser,profile});
  const browser=new WindowsBrowser(config,{processIdentity,profileOccupants});
- let recovered;
+ let recovered,foreign;
  const server=http.createServer((req,res)=>{res.writeHead(200,{'content-type':'text/html'});res.end('<!doctype html><title>Disposable browser fixture</title><h1>Disposable browser fixture</h1>');});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
  t.after(async()=>{
+  if(foreign?.exitCode===null)foreign.kill();
   for(const controller of [recovered,browser])if(controller){try{const {connection}=await controller.connect('chrome');try{await connection.send('Browser.close');}finally{connection.close();}}catch{}}
   server.closeAllConnections();await new Promise(resolve=>server.close(resolve));
   for(let i=0;i<20;i++){try{await fs.rm(stateDir,{recursive:true,force:true});break;}catch(error){if(i===19)throw error;await delay(200);}}
@@ -51,7 +52,13 @@ test('Windows relaunches only its own disposable Chrome profile after a saved PI
  for(let i=0;i<60&&(await processIdentity(prior.pid)).pid;i++)await delay(100);
  assert.equal((await processIdentity(prior.pid)).pid,null,'the disposable old browser must exit first');
  const profile=path.join(directory,'profile');
+ // An unrelated Chrome using a sibling profile must not be mistaken for the
+ // managed profile just because its command line starts with the same path.
+ foreign=spawn(await browser.executable('chrome'),['--user-data-dir='+profile+'-foreign','--headless=new','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:true,stdio:'ignore'});
+ for(let i=0;i<60&&!(await processIdentity(foreign.pid)).pid;i++)await delay(100);
+ assert.equal((await processIdentity(foreign.pid)).pid,foreign.pid,'the disposable sibling Chrome must be observable');
  assert.deepEqual(await profileOccupants('chrome',profile),{complete:true,pids:[]});
+ foreign.kill();for(let i=0;i<60&&(await processIdentity(foreign.pid)).pid;i++)await delay(100);
  recovered=new WindowsBrowser(config,{
   processIdentity:pid=>pid===prior.pid?Promise.resolve({pid,executable:'C:\\Windows\\System32\\cmd.exe',commandLine:'cmd.exe'}):processIdentity(pid),
   profileOccupants
