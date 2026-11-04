@@ -82,7 +82,7 @@ export async function buildFleetReleasePublication(input,{trust,keyId,privateKey
  // The existing publisher independently binds each archive to its inventoried
  // tree. No signed bytes leave this function until every association succeeds.
  const built=await buildReleaseOffer(plan,{keyId,privateKey});
- return {...built,summary:{...built.summary,executableProfileVerified:true,localQualificationReceiptsBound:true,qualificationIsAttestation:false,allCompatibleDevicesAssignedByService:true,publicInstallersVerified:false,protectedComponentsUnchanged:!protectedChanges,protectedNativeUpgradeVerified:protectedChanges,protectedComponentBaselineDeviceIds:[...new Set(plan.artifacts.filter(a=>a.componentBaseline).map(a=>a.componentBaseline.deviceId))],fleetProtectedComponentCoverageVerified:false}};
+ return {...built,summary:{...built.summary,executableProfileVerified:true,localQualificationReceiptsBound:true,qualificationIsAttestation:false,allCompatibleDevicesAssignedByService:!plan.releaseId.startsWith('targeted-v1-'),audienceScope:plan.releaseId.startsWith('targeted-v1-')?'signed_device_ids':'compatible_fleet',approvedDeviceIds:[...plan.deviceIds],publicInstallersVerified:false,protectedComponentsUnchanged:!protectedChanges,protectedNativeUpgradeVerified:protectedChanges,protectedComponentBaselineDeviceIds:[...new Set(plan.artifacts.filter(a=>a.componentBaseline).map(a=>a.componentBaseline.deviceId))],fleetProtectedComponentCoverageVerified:false}};
 }
 
 async function readReceipt(file){

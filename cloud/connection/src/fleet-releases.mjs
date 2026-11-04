@@ -4,6 +4,9 @@ const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+'
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const id=value=>typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/.test(value);
+// Protocol v1 has no audience-mode field. This signed releaseId namespace
+// opts into a listed-device rollout without changing older shared releases.
+const listedAudience=manifest=>manifest.releaseId.startsWith('targeted-v1-');
 const hex=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value);
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')===keys.slice().sort().join(',');
@@ -82,10 +85,14 @@ export class FleetReleases {
   if(query.protocolVersion!==1||query.stateVersion!==1)return {assigned:false,...base,reason:'RELEASE_COMPATIBILITY_BLOCKED'};
   if(!manifest.artifacts.some(a=>a.platform===current.platform&&a.arch===query.arch))return {assigned:false,...base,reason:'RELEASE_PLATFORM_UNSUPPORTED'};
   if(manifest.expiresAt<=this.now())return {assigned:false,...base,reason:'RELEASE_EXPIRED'};
+  // A targeted-v1 release binds its exact audience in the signed payload.
+  // Older shared releases retain their existing compatible-fleet semantics.
+  if(listedAudience(manifest)&&!manifest.deviceIds.includes(deviceId))return {assigned:false,...base,reason:'RELEASE_AUDIENCE_PENDING'};
   let offer=current.offer;
   if(!offer){
    let envelope;if(this.signer)envelope=this.sign({...manifest,deviceIds:[deviceId]});
-   else if(manifest.deviceIds.includes(deviceId))envelope=accepted.envelope;
+   else if(manifest.deviceIds.includes(deviceId)&&(!listedAudience(manifest)||manifest.deviceIds.length===1))envelope=accepted.envelope;
+   else if(listedAudience(manifest))return {assigned:false,...base,reason:'RELEASE_SIGNER_NOT_CONFIGURED'};
    else return {assigned:false,...base,reason:'RELEASE_AUDIENCE_PENDING'};
    const candidate=this.verify(envelope,query.channel);
    offer=await this.rpc('offer',{...device,channel:query.channel,templateDigest:accepted.digest,...candidate});
@@ -100,5 +107,8 @@ export class FleetReleases {
   if(!uuid(deviceId)||typeof token!=='string'||!(exact(body,fields)||withSupervisor)||!id(body.channel)||typeof body.session!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(body.session)||!uuid(body.reportId)||!Number.isSafeInteger(body.counter)||body.counter<1||!(body.desiredDigest===null||hex(body.desiredDigest))||!['pending','staging','staged','deferred_busy','activating','active','failed','blocked'].includes(body.phase)||!(body.actualSourceCommit===null||typeof body.actualSourceCommit==='string'&&/^[a-f0-9]{40}$/.test(body.actualSourceCommit))||!(body.actualReleaseDigest===null||hex(body.actualReleaseDigest))||!(body.reasonCode===null||typeof body.reasonCode==='string'&&/^[A-Z][A-Z0-9_]{1,79}$/.test(body.reasonCode))||withSupervisor&&(!(body.supervisorSourceCommit===null||typeof body.supervisorSourceCommit==='string'&&/^[a-f0-9]{40}$/.test(body.supervisorSourceCommit))||!supervisorFields.slice(1).every(field=>body[field]===null||hex(body[field]))))fail('RELEASE_REPORT_INVALID');
   return this.rpc('report',{deviceId,tokenHash:hash(token),...body,fingerprint:hash(canonical(body))});
  }
- async status(channel){const current=await this.current(channel);const template=current.template,platforms=new Set(template?.manifest.artifacts.map(a=>a.platform)??[]);return {...current,devices:current.devices?.map(device=>({...device,compatibility:!platforms.has(device.platform)?'RELEASE_PLATFORM_UNSUPPORTED':device.desiredDigest?'compatible':'device_arch_not_yet_observed'})),template:template?{releaseId:template.manifest.releaseId,sourceCommit:template.manifest.sourceCommit,sequence:template.manifest.sequence,digest:template.digest,expiresAt:template.manifest.expiresAt}:null,automaticRenewal:!!this.signer,deviceReports:'observations_not_attestations'};}
+ async status(channel){const current=await this.current(channel);const template=current.template,platforms=new Set(template?.manifest.artifacts.map(a=>a.platform)??[]),audience=new Set(template?.manifest.deviceIds??[]),targeted=template?listedAudience(template.manifest):false;return {...current,devices:current.devices?.map(device=>{
+  const excluded=targeted&&!audience.has(device.deviceId);
+  return {...device,...(excluded?{desiredReleaseId:null,desiredSourceCommit:null,desiredSequence:null}:{}),compatibility:excluded?'RELEASE_AUDIENCE_PENDING':!platforms.has(device.platform)?'RELEASE_PLATFORM_UNSUPPORTED':device.desiredDigest?'compatible':'device_arch_not_yet_observed'};
+ }),template:template?{releaseId:template.manifest.releaseId,sourceCommit:template.manifest.sourceCommit,sequence:template.manifest.sequence,digest:template.digest,expiresAt:template.manifest.expiresAt}:null,automaticRenewal:!!this.signer,deviceReports:'observations_not_attestations'};}
 }

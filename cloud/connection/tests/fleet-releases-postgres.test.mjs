@@ -32,6 +32,7 @@ test('owned PostgreSQL release service keeps fleet publication, enrollment, rene
  const dispatcherBefore=sql("select md5(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));");
  sql(await fs.readFile(new URL('../supabase/migrations/20261030100219_shared_fleet_release_control.sql',import.meta.url),'utf8'));
  sql(await fs.readFile(new URL('../supabase/migrations/20261030102606_shared_fleet_supervisor_observations.sql',import.meta.url),'utf8'));
+ sql(await fs.readFile(new URL('../supabase/migrations/20261104084420_targeted_release_audience.sql',import.meta.url),'utf8'));
  assert.equal(sql("select md5(pg_get_functiondef('public.pc_connection_dispatch(text,text,jsonb)'::regprocedure));"),dispatcherBefore);
  const transport='owned-fleet-transport',accountId=hash('owned-fleet-owner'),deviceId=randomUUID(),macId=randomUUID(),linuxId=randomUUID();
  const token='synthetic-fleet-device-token',session='session-1',artifactOrigins=['https://release.invalid'];
@@ -115,5 +116,27 @@ test('owned PostgreSQL release service keeps fleet publication, enrollment, rene
   const bad={...current.template.manifest,sourceCommit:'e'.repeat(40),sequence:12,issuedAt:Date.now(),expiresAt:Date.now()+604800000};
   const checked=verifyFleetEnvelope(envelope(bad),context);
   await assert.rejects(rpc('renew',{accountId,channel:'stable',expectedDigest:current.template.digest,...checked}),{code:'RELEASE_RENEWAL_INVALID'});
+ });
+ await t.test('targeted release leaves other enrolled and offline devices on their installed release',async()=>{
+  const otherWin=randomUUID();insertDevice(otherWin,'win32',"clock_timestamp()-interval '1 hour'");
+  const targeted=manifest({releaseId:'targeted-v1-release-12',sequence:12,deviceIds:[deviceId],artifacts:[...original.artifacts,{...original.artifacts[0],platform:'linux',url:'https://release.invalid/linux.tar.gz'}]});
+  await service.publish({envelope:envelope(targeted),channel:'stable'});
+  const fresh=randomUUID();insertDevice(fresh,'win32');
+  for(const id of [macId,linuxId,otherWin,fresh])assert.equal((await service.offer(id,token,query)).reason,'RELEASE_AUDIENCE_PENDING');
+  const status=await service.status('stable');
+  for(const id of [macId,linuxId,otherWin,fresh]){
+   const excluded=status.devices.find(d=>d.deviceId===id);
+   assert.equal(excluded.compatibility,'RELEASE_AUDIENCE_PENDING');
+   assert.equal(excluded.desiredReleaseId,null);assert.equal(excluded.desiredSourceCommit,null);assert.equal(excluded.desiredSequence,null);
+  }
+  const templateDigest=hash(Buffer.from(envelope(targeted).payload,'base64'));
+  const forbidden={...targeted,deviceIds:[linuxId]},forbiddenEnvelope=envelope(forbidden);
+  await assert.rejects(service.rpc('offer',{deviceId:linuxId,tokenHash:hash(token),session,channel:'stable',templateDigest,manifest:forbidden,envelope:forbiddenEnvelope,digest:hash(Buffer.from(forbiddenEnvelope.payload,'base64'))}),{code:'RELEASE_AUDIENCE_DENIED'});
+  const widened={...targeted,deviceIds:[deviceId,macId]},widenedEnvelope=envelope(widened);
+  await assert.rejects(service.rpc('offer',{deviceId,tokenHash:hash(token),session,channel:'stable',templateDigest,manifest:widened,envelope:widenedEnvelope,digest:hash(Buffer.from(widenedEnvelope.payload,'base64'))}),{code:'RELEASE_OFFER_INVALID'});
+  const assigned=await service.offer(deviceId,token,query);assert.equal(assigned.assigned,true);
+  assert.deepEqual(verifyFleetEnvelope(assigned.envelope,context).manifest.deviceIds,[deviceId]);
+  await assert.rejects(service.publish({envelope:envelope({...targeted,sequence:13,deviceIds:[deviceId,linuxId]}),channel:'stable'}),{code:'RELEASE_ID_REUSED'});
+  assert.equal((await service.status('stable')).template.sequence,12);
  });
 });
