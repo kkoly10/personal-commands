@@ -161,7 +161,23 @@ function publicationPaths(publicDir,receiptDir,next){
  return {current,page,destination:path.join(setup,next.file),versioned:path.join(setup,`windows-development-release-${suffix}.json`),copyPending:path.join(setup,`.pc-${suffix}-installer.pending`),manifestPending:current+'.pc-'+suffix+'.pending',pagePending:page+'.pc-'+suffix+'.pending',journal:path.join(receiptDir,'windows-publication-journal.json'),receipt:path.join(receiptDir,'windows-publication-receipt.json'),suffix};
 }
 function publicationReceipt(journal){return {schemaVersion:1,kind:'windows-development-publication-v1',sourceCommit:journal.manifest.sourceCommit,manifest:journal.manifest,previous:journal.previous,localBytesVerified:true,httpsVerified:false,productionPublished:false};}
-function ownerStillRunning(pid){try{process.kill(pid,0);return true;}catch(error){return error.code!=='ESRCH';}}
+async function processCreationIdentity(pid){
+ if(!Number.isSafeInteger(pid)||pid<1)fail('RELEASE_PROCESS_IDENTITY_INVALID');
+ if(process.platform==='win32'){
+  const powershell=path.join(process.env.SystemRoot??'C:\\Windows','System32/WindowsPowerShell/v1.0/powershell.exe');
+  const command=`$ErrorActionPreference='Stop';try{$p=[System.Diagnostics.Process]::GetProcessById(${pid});$p.StartTime.ToUniversalTime().Ticks.ToString()}catch [System.ArgumentException]{'ABSENT'}`;
+  const result=spawnSync(powershell,['-NoProfile','-NonInteractive','-Command',command],{encoding:'utf8',windowsHide:true,timeout:30000});
+  if(result.error||result.status!==0)fail('RELEASE_PROCESS_IDENTITY_UNAVAILABLE');
+  const value=result.stdout.trim();if(value==='ABSENT')return null;
+  if(!/^\d{15,20}$/.test(value))fail('RELEASE_PROCESS_IDENTITY_UNAVAILABLE');
+  return 'windows-start-ticks:'+value;
+ }
+ const result=spawnSync('/bin/ps',['-p',String(pid),'-o','lstart='],{encoding:'utf8',timeout:30000});
+ if(result.error||result.status!==0&&result.status!==1)fail('RELEASE_PROCESS_IDENTITY_UNAVAILABLE');
+ if(result.status===1)return null;
+ const value=result.stdout.trim();if(!value)fail('RELEASE_PROCESS_IDENTITY_UNAVAILABLE');
+ return 'ps-start:'+value;
+}
 async function verifyLocalPublication(paths,journal){
  if(await fs.readFile(paths.current,'utf8')!==journal.afterManifest||await fs.readFile(paths.page,'utf8')!==journal.afterPage||await fs.readFile(paths.versioned,'utf8')!==journal.afterManifest)fail('RELEASE_PUBLICATION_INCOMPLETE');
  const actual=await fileReceipt(paths.destination);if(actual.bytes!==journal.manifest.bytes||actual.sha256!==journal.manifest.sha256)fail('RELEASE_PUBLICATION_INCOMPLETE');
@@ -188,7 +204,7 @@ async function reconcilePublication(paths,journal){
 // All static candidates are preflighted before it is written. On retry an
 // interrupted publication is either completed from exact bytes or rolled back
 // to its original pointers before another copy begins.
-export async function prepareStaticPublication({publicDir,receiptDir,candidate,manifest,beforePublish=async()=>{},onStep=async()=>{}}){
+export async function prepareStaticPublication({publicDir,receiptDir,candidate,manifest,beforePublish=async()=>{},onStep=async()=>{},processIdentity=processCreationIdentity}){
  publicDir=requireAbsolute(publicDir,'publicDir');receiptDir=requireAbsolute(receiptDir,'receiptDir');candidate=requireAbsolute(candidate,'candidate');
  if(!sourcePattern.test(manifest?.sourceCommit??'')||!digestPattern.test(manifest?.sha256??'')||manifest.file!==`PersonalCommands-Setup-${manifest.sourceCommit.slice(0,12)}-x64.exe`||!Number.isSafeInteger(manifest.bytes)||manifest.bytes<1||manifest.bytes>maximumInstallerBytes)fail('RELEASE_PUBLICATION_INPUT_INVALID');
  installerDownload(manifest);
@@ -197,11 +213,14 @@ export async function prepareStaticPublication({publicDir,receiptDir,candidate,m
  let journal;
  if(await exists(paths.journal)){
   journal=await readJson(paths.journal);
-  if(journal.schemaVersion!==1||journal.kind!=='windows-development-publication-journal-v1'||!Number.isSafeInteger(journal.ownerPid)||journal.ownerPid<1||JSON.stringify(journal.manifest)!==JSON.stringify(manifest)||journal.candidate!==candidate||journal.afterManifest!==JSON.stringify(manifest,null,2)+'\n'||JSON.stringify(JSON.parse(journal.beforeManifest))!==JSON.stringify(journal.previous)||journal.afterPage!==updatedDownloadPage(journal.beforePage,journal.previous,manifest))fail('RELEASE_PUBLICATION_JOURNAL_CONFLICT');
+  if(journal.schemaVersion!==1||journal.kind!=='windows-development-publication-journal-v1'||!Number.isSafeInteger(journal.ownerPid)||journal.ownerPid<1||typeof journal.ownerIdentity!=='string'||!journal.ownerIdentity||JSON.stringify(journal.manifest)!==JSON.stringify(manifest)||journal.candidate!==candidate||journal.afterManifest!==JSON.stringify(manifest,null,2)+'\n'||JSON.stringify(JSON.parse(journal.beforeManifest))!==JSON.stringify(journal.previous)||journal.afterPage!==updatedDownloadPage(journal.beforePage,journal.previous,manifest))fail('RELEASE_PUBLICATION_JOURNAL_CONFLICT');
   installerDownload(journal.previous);
   const priorBytes=await fileReceipt(path.join(publicDir,'setup',journal.previous.file));
   if(priorBytes.bytes!==journal.previous.bytes||priorBytes.sha256!==journal.previous.sha256)fail('RELEASE_PREVIOUS_ARTIFACT_CHANGED');
-  if(!await exists(paths.receipt)&&journal.ownerPid!==process.pid&&ownerStillRunning(journal.ownerPid))fail('RELEASE_PUBLICATION_IN_PROGRESS');
+  if(!await exists(paths.receipt)){
+   const observed=await processIdentity(journal.ownerPid);
+   if(observed===journal.ownerIdentity&&journal.ownerPid!==process.pid)fail('RELEASE_PUBLICATION_IN_PROGRESS');
+  }
   const completed=await reconcilePublication(paths,journal);if(completed)return completed;
  }else{
   const beforeManifest=await fs.readFile(paths.current,'utf8'),previous=JSON.parse(beforeManifest),beforePage=await fs.readFile(paths.page,'utf8');
@@ -211,7 +230,9 @@ export async function prepareStaticPublication({publicDir,receiptDir,candidate,m
   const afterManifest=JSON.stringify(manifest,null,2)+'\n',afterPage=updatedDownloadPage(beforePage,previous,manifest);
   for(const file of [paths.destination,paths.versioned,paths.copyPending,paths.manifestPending,paths.pagePending,paths.receipt])if(await exists(file))fail('RELEASE_PUBLIC_ARTIFACT_EXISTS');
   await beforePublish();
-  journal={schemaVersion:1,kind:'windows-development-publication-journal-v1',ownerPid:process.pid,candidate,manifest,previous,beforeManifest,beforePage,afterManifest,afterPage};
+  const ownerIdentity=await processIdentity(process.pid);
+  if(typeof ownerIdentity!=='string'||!ownerIdentity)fail('RELEASE_PROCESS_IDENTITY_UNAVAILABLE');
+  journal={schemaVersion:1,kind:'windows-development-publication-journal-v1',ownerPid:process.pid,ownerIdentity,candidate,manifest,previous,beforeManifest,beforePage,afterManifest,afterPage};
   await writeReceipt(paths.journal,journal);
  }
  // Reconciliation may have restored the old pointers; prove the checkout is
