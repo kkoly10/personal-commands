@@ -14,6 +14,13 @@ async function fixture(t,changes={},options={}){
  const call=async(name,args={})=>{const wire=await rpc('tools/call',{name,arguments:args});return {wire:wire.result,value:JSON.parse(wire.result.content.filter(c=>c.type==='text').at(-1).text)};};return {rpc,call,calls,rows,store};
 }
 test('hub initialization and fresh tool listing explain explicit multi-computer routing',async t=>{const f=await fixture(t);const hello=await f.rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'fixture',version:'1'}});assert.match(hello.result.instructions,/multi-computer cloud hub/);assert.match(hello.result.instructions,/phone.*browser\.list_tabs/s);assert.match(hello.result.instructions,/separate managed browser profile/);const listed=await f.rpc('tools/list');assert.match(listed.result.tools.find(x=>x.name==='devices.call').description,/Mac.*browser\.list_tabs/);assert.match(listed.result.tools.find(x=>x.name==='browser.list_tabs').description,/already-open Mac Chrome tabs from any chat device/);});
+test('compact hub also explains how to inspect existing Chrome from a phone chat',async t=>{
+ const f=await fixture(t,{}, {surface:'hub'});
+ const hello=await f.rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'fixture',version:'1'}});
+ assert.match(hello.result.instructions,/phone.*browser\.list_tabs/s);
+ const listed=await f.rpc('tools/list');
+ assert.match(listed.result.tools.find(x=>x.name==='devices.call').description,/Mac.*browser\.list_tabs/);
+});
 test('existing Chrome tab results pass through the selected Mac binding without a managed session',async t=>{
  const tabs={browser:'Google Chrome',complete:true,totalTabs:2,instances:[{pid:1234,tabs:[{title:'Outlook',url:'https://outlook.office.com/'},{title:'SharePoint',url:'https://example.sharepoint.com/'}]}]};
  const f=await fixture(t,{call:async a=>{f.calls.push(a);return tabs;}});
