@@ -8,8 +8,9 @@ import {AgentError} from './errors.mjs';
 
 // Kernel-released mutex, not a credentials endpoint. Explicit owner-service
 // keys retain the legacy TCP guard for interoperability with installed releases.
-// Isolated state uses full-namespace pipes (Windows) or an inherited BSD flock
-// (Mac), so unrelated TCP ports cannot masquerade as another browser/helper.
+// Isolated state uses full-namespace pipes (Windows), Linux abstract sockets,
+// or an inherited BSD flock (Mac), so unrelated TCP ports cannot masquerade
+// as another browser/helper.
 export class DeviceAuthority {
   constructor(config){this.config=config;this.server=null;this.lockFile=null;}
   async acquireFile(state){
@@ -44,11 +45,13 @@ export class DeviceAuthority {
     const key=this.config.deviceAuthorityKey??(process.platform==='win32'?state.toLowerCase():state);
     const digest=createHash('sha256').update(key).digest();
     const endpoint=!explicitKey&&process.platform==='win32'?{path:'\\\\.\\pipe\\personal-commands-authority-'+digest.toString('hex'),exclusive:true}:
+      !explicitKey&&process.platform==='linux'?{path:'\0personal-commands-authority-'+digest.toString('hex'),exclusive:true}:
       {host:'127.0.0.1',port:20000+digest.readUInt32BE(0)%40000,exclusive:true};
     const server=net.createServer(socket=>socket.destroy());
     await new Promise((resolve,reject)=>{
       server.once('error',error=>reject(new AgentError(
-        error.code==='EADDRINUSE'?'Authority is held or its legacy TCP port is occupied. Inspect the existing service before recovery.':'Device authority mutex could not be acquired.',
+        error.code==='EADDRINUSE'&&process.platform==='linux'&&!explicitKey?'Authority is held by another process. Inspect the existing service before recovery.':
+          error.code==='EADDRINUSE'?'Authority is held or its legacy TCP port is occupied. Inspect the existing service before recovery.':'Device authority mutex could not be acquired.',
         error.code==='EADDRINUSE'?'DEVICE_AUTHORITY_BUSY':'DEVICE_AUTHORITY_UNAVAILABLE')));
       server.listen(endpoint,resolve);
     });
