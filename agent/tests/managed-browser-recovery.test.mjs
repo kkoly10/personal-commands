@@ -17,7 +17,8 @@ test('pre-command socket refusal retries the exact browser, while an identity co
     if(await fs.stat(path.join(directory,'process.json')).catch(()=>null)){
       const remaining=await launchChromium({directory,headless:true,resume:true});await remaining.close();
     }
-    await fs.rm(directory,{recursive:true,force:true});
+    // Windows may retain a Chrome profile log briefly after its browser PID exits.
+    await fs.rm(directory,{recursive:true,force:true,maxRetries:10,retryDelay:100});
   });
   const transient=()=>{
     let attempts=0;
