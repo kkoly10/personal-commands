@@ -41,6 +41,21 @@ function endpointFromRecord(record){
   return endpoint.href;
 }
 
+// A newly published DevToolsActivePort, or a browser kept alive after its
+// manager crashes, can briefly refuse a WebSocket handshake. Retry only this
+// pre-command connection step. Every attempt rechecks the candidate; browser
+// identity is still verified by CDP before any page command is sent.
+async function openExactEndpoint(endpoint,assertCandidate,openConnection){
+  for(let attempt=0;attempt<12;attempt++){
+    await assertCandidate();
+    try{return await openConnection(endpoint);}
+    catch(error){
+      if(error?.code!=='BROWSER_CONNECTION_UNAVAILABLE'||attempt===11)throw error;
+      await delay(100);
+    }
+  }
+}
+
 // Only a live ChildProcess held by this launcher may enter signal escalation.
 // Adopted/persisted PIDs continue to use verified CDP and never reach this path.
 export async function settleOwnedBrowserChild(child,{graceMs=1000,forceMs=3000}={}){
@@ -87,17 +102,21 @@ export async function retireInactiveChromium({directory,expectedSession,openConn
   }finally{connection?.close();await authority.release();}
 }
 
-export async function launchChromium({directory,executable,headless=false,width=1200,height=800,resume=false}){
+export async function launchChromium({directory,executable,headless=false,width=1200,height=800,resume=false,openConnection=endpoint=>BrowserConnection.open(endpoint)}){
   await fs.mkdir(directory,{recursive:true,mode:0o700});
   const authority=new DeviceAuthority({stateDir:directory});await authority.acquire();
   const recordPath=path.join(directory,'process.json'),profile=path.join(directory,'profile');
   let child,connection,pid,endpoint,reconnected=false;
   try{
-    const old=JSON.parse(await fs.readFile(recordPath,'utf8').catch(error=>{if(error.code==='ENOENT')return 'null';throw error;}));
+    const oldRaw=await fs.readFile(recordPath,'utf8').catch(error=>{if(error.code==='ENOENT')return 'null';throw error;});
+    const old=JSON.parse(oldRaw);
     if(old&&isAlive(old.pid)){
       if(!resume)throw browserError('BROWSER_PROFILE_BUSY');
       endpoint=endpointFromRecord(old);pid=old.pid;
-      connection=await BrowserConnection.open(endpoint);
+      connection=await openExactEndpoint(endpoint,async()=>{
+        if(!isAlive(pid))throw browserError('BROWSER_PROFILE_ABSENCE_UNVERIFIED');
+        if(await fs.readFile(recordPath,'utf8').catch(()=>null)!==oldRaw)throw browserError('BROWSER_PROCESS_REPLACED');
+      },openConnection);
       await verifyConnection(connection,profile,pid);
       reconnected=true;
     }else{
@@ -111,7 +130,9 @@ export async function launchChromium({directory,executable,headless=false,width=
         try{const [port,target]=(await fs.readFile(portFile,'utf8')).trim().split(/\r?\n/);if(!/^\d+$/.test(port)||+port<1||+port>65535||!/^\/devtools\/browser\/[\w-]+$/.test(target))throw Error();endpoint='ws://127.0.0.1:'+port+target;break;}catch{await delay(100);}
       }
       if(!endpoint)throw browserError('BROWSER_START_TIMEOUT');
-      connection=await BrowserConnection.open(endpoint);
+      connection=await openExactEndpoint(endpoint,()=>{
+        if(child.exitCode!==null||child.signalCode!==null||!isAlive(pid))throw browserError('BROWSER_START_FAILED');
+      },openConnection);
       await verifyConnection(connection,profile,pid);
       await fs.writeFile(recordPath,JSON.stringify({pid,endpoint}),{mode:0o600});
     }

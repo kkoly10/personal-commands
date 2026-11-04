@@ -9,6 +9,34 @@ import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 import {BrowserSessions} from '../src/browser/sessions.mjs';
 import {launchChromium} from '../src/browser/chromium.mjs';
+import {BrowserConnection} from '../src/platform/windows-browser.mjs';
+
+test('pre-command socket refusal retries the exact browser, while an identity contradiction never retries', {timeout:30000}, async t=>{
+  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-handshake-'));
+  t.after(async()=>{
+    if(await fs.stat(path.join(directory,'process.json')).catch(()=>null)){
+      const remaining=await launchChromium({directory,headless:true,resume:true});await remaining.close();
+    }
+    await fs.rm(directory,{recursive:true,force:true});
+  });
+  const transient=()=>{
+    let attempts=0;
+    return {openConnection:async endpoint=>{
+      if(++attempts===1)throw Object.assign(Error('Synthetic pre-command refusal'),{code:'BROWSER_CONNECTION_UNAVAILABLE'});
+      return BrowserConnection.open(endpoint);
+    },count:()=>attempts};
+  };
+  const first=transient(),opened=await launchChromium({directory,headless:true,openConnection:first.openConnection});
+  assert.equal(first.count(),2);const pid=opened.pid;await opened.detach();
+  const second=transient(),resumed=await launchChromium({directory,headless:true,resume:true,openConnection:second.openConnection});
+  assert.equal(second.count(),2);assert.equal(resumed.pid,pid);assert.equal(resumed.reconnected,true);
+  assert((await resumed.connection.send('Browser.getVersion')).product);await resumed.detach();
+  let contradictionAttempts=0;
+  await assert.rejects(launchChromium({directory,headless:true,resume:true,openConnection:async()=>{
+    contradictionAttempts++;throw Object.assign(Error('Synthetic identity contradiction'),{code:'BROWSER_PROCESS_REPLACED'});
+  }}),{code:'BROWSER_PROCESS_REPLACED'});
+  assert.equal(contradictionAttempts,1);
+});
 
 test('hard manager crash preserves the exact browser, unknown effects and human ownership', {timeout:60000}, async t=>{
   const stateDir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-recovery-'));

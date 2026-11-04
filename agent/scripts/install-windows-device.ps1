@@ -1,5 +1,29 @@
 param([string]$InstallRoot = "$env:USERPROFILE\PersonalCommands\agent",[string]$ConnectionFile,[string]$StateDir,[string]$TaskName='Personal Commands Device',[switch]$NoShortcut,[switch]$StageOnly)
 $ErrorActionPreference = 'Stop'
+function Invoke-PcNativeCommand {
+ param([string]$Executable,[string[]]$Arguments,[string]$WorkingDirectory)
+ # A hosted PowerShell can leave LASTEXITCODE null and $? true even when a
+ # native child exits nonzero. Read the actual process handle exactly once.
+ $info=New-Object System.Diagnostics.ProcessStartInfo
+ $info.FileName=$Executable
+ if($WorkingDirectory){$info.WorkingDirectory=$WorkingDirectory}
+ $info.Arguments=(@($Arguments | ForEach-Object {
+  if($_.Contains('"')){throw 'Invalid native command argument.'}
+  '"'+$_+'"'
+ }) -join ' ')
+ $info.UseShellExecute=$false
+ $info.CreateNoWindow=$true
+ $info.RedirectStandardOutput=$true
+ $info.RedirectStandardError=$true
+ $child=[Diagnostics.Process]::Start($info)
+ try{
+  $stdout=$child.StandardOutput.ReadToEndAsync()
+  $stderr=$child.StandardError.ReadToEndAsync()
+  $child.WaitForExit()
+  $lines=@(@($stdout.Result -split '\r?\n')+@($stderr.Result -split '\r?\n') | Where-Object {$_ -ne ''})
+  return [pscustomobject]@{ExitCode=$child.ExitCode;Lines=$lines}
+ }finally{$child.Dispose()}
+}
 function Get-PcEnrollmentFailureMessage {
  param([object[]]$Lines,[string]$NodePath,[string]$EnrollmentScript)
  foreach($line in $Lines){
@@ -13,17 +37,10 @@ function Get-PcEnrollmentFailureMessage {
 }
 function Invoke-PcEnrollmentCommand {
  param([string]$NodePath,[string]$EnrollmentScript,[string]$ConnectionFile)
- $preference=$ErrorActionPreference;$lines=@();$exitCode=$null;$launchFailed=$false
  try{
-  # Windows PowerShell can turn native stderr into ErrorRecords. Collect the
-  # sanitized receipt before restoring the surrounding fail-fast preference.
-  $ErrorActionPreference='Continue'
-  $lines=@(& $NodePath $EnrollmentScript $ConnectionFile 2>&1)
-  $exitCode=$LASTEXITCODE
- }catch{$lines=@($_);$launchFailed=$true}
- finally{$ErrorActionPreference=$preference}
- $launchFailed=$launchFailed -or (@($lines | Where-Object {$_ -is [System.Management.Automation.ErrorRecord] -and $_.FullyQualifiedErrorId -notin @('NativeCommandError','NativeCommandErrorMessage')}).Count -gt 0)
- [pscustomobject]@{Lines=$lines;ExitCode=$exitCode;LaunchFailed=$launchFailed}
+  $result=Invoke-PcNativeCommand -Executable $NodePath -Arguments @($EnrollmentScript,$ConnectionFile)
+  return [pscustomobject]@{Lines=$result.Lines;ExitCode=$result.ExitCode;LaunchFailed=$false}
+ }catch{return [pscustomobject]@{Lines=@($_);ExitCode=$null;LaunchFailed=$true}}
 }
 if($TaskName -notmatch '^[A-Za-z0-9 ._-]{1,120}$'){throw 'Invalid task name.'}
 $installMutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
@@ -51,8 +68,8 @@ $env:PC_DEVICE_STATE=$StateDir
 $bundled=Test-Path -LiteralPath (Join-Path $sourceRoot 'COMPANION.json')
 if($bundled){
  $sourceNode=Join-Path $sourceRoot 'runtime\node.exe'
- & $sourceNode (Join-Path $sourceRoot 'scripts\verify-windows-service.mjs')
- if($LASTEXITCODE -ne 0){throw 'The bundled release failed integrity or native startup verification. The installed task has not changed.'}
+ $verified=Invoke-PcNativeCommand -Executable $sourceNode -Arguments @((Join-Path $sourceRoot 'scripts\verify-windows-service.mjs'))
+ if($verified.ExitCode -ne 0){throw 'The bundled release failed integrity or native startup verification. The installed task has not changed.'}
  $sourceMeta=Get-Content -LiteralPath (Join-Path $sourceRoot 'COMPANION.json') -Raw | ConvertFrom-Json
 }
 if(-not $StageOnly -and -not ($ConnectionFile -or (Test-Path -LiteralPath (Join-Path $StateDir 'connection.dpapi')) -or (Test-Path -LiteralPath (Join-Path $StateDir 'cloud-connection.dpapi')))){throw 'Choose a connection.pcdevice file from your signed-in device page.'}
@@ -61,17 +78,19 @@ New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
 if($bundled){
  foreach($item in Get-ChildItem -LiteralPath $sourceRoot -Force){Copy-Item -LiteralPath $item.FullName -Destination $InstallRoot -Recurse}
  $nodePath=Join-Path $InstallRoot 'runtime\node.exe'
- & $nodePath (Join-Path $InstallRoot 'scripts\verify-windows-service.mjs')
- if($LASTEXITCODE -ne 0){throw 'The staged bundle changed or could not start. The previous installed task remains active.'}
+ $verified=Invoke-PcNativeCommand -Executable $nodePath -Arguments @((Join-Path $InstallRoot 'scripts\verify-windows-service.mjs'))
+ if($verified.ExitCode -ne 0){throw 'The staged bundle changed or could not start. The previous installed task remains active.'}
 }else{
  # Retained source-checkout developer path. Packaged setup never reaches it.
  foreach($item in @('src','native','scripts','protocol','package.json','package-lock.json')){Copy-Item -LiteralPath (Join-Path $sourceRoot $item) -Destination $InstallRoot -Recurse}
  $nodePath=(Get-Command node.exe).Source
- Push-Location $InstallRoot
- try{& npm.cmd ci --ignore-scripts;if($LASTEXITCODE -ne 0){throw 'Dependency installation failed'}}finally{Pop-Location}
+ $npmCli=Join-Path (Split-Path $nodePath -Parent) 'node_modules\npm\bin\npm-cli.js'
+ if(-not (Test-Path -LiteralPath $npmCli)){throw 'The local Node installation does not include npm CLI.'}
+ $installed=Invoke-PcNativeCommand -Executable $nodePath -Arguments @($npmCli,'ci','--ignore-scripts') -WorkingDirectory $InstallRoot
+ if($installed.ExitCode -ne 0){throw 'Dependency installation failed'}
  if((Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\UtilityAgent.exe')) -and (Test-Path -LiteralPath (Join-Path $sourceRoot 'bin\windows\MeshKvmHost.exe'))){Copy-Item -LiteralPath (Join-Path $sourceRoot 'bin') -Destination $InstallRoot -Recurse}else{& (Join-Path $InstallRoot 'scripts\build-windows-native.ps1')}
- & $nodePath (Join-Path $InstallRoot 'scripts\preflight-windows-native.mjs') --record-manifest
- if($LASTEXITCODE -ne 0){throw 'Native startup failed. The previous installed task remains active.'}
+ $preflight=Invoke-PcNativeCommand -Executable $nodePath -Arguments @((Join-Path $InstallRoot 'scripts\preflight-windows-native.mjs'),'--record-manifest')
+ if($preflight.ExitCode -ne 0){throw 'Native startup failed. The previous installed task remains active.'}
 }
 if($StageOnly){Write-Output 'Personal Commands bundle staged and verified. No connection, task or shortcut was changed.';return}
 New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
@@ -82,8 +101,8 @@ if($ConnectionFile){
  foreach($line in $enrollmentLines){Write-Output ([string]$line)}
  if($enrollmentAttempt.LaunchFailed -or $enrollmentExit -ne 0 -or $null -eq $enrollmentExit){throw (Get-PcEnrollmentFailureMessage -Lines $enrollmentLines -NodePath $nodePath -EnrollmentScript $enrollmentScript)}
 }elseif(Test-Path -LiteralPath (Join-Path $StateDir 'cloud-connection.dpapi')){
- & $nodePath (Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs') --check
- if($LASTEXITCODE -ne 0){throw 'Saved connection could not be read. The previous task is unchanged; inspect local connection diagnostics.'}
+ $checked=Invoke-PcNativeCommand -Executable $nodePath -Arguments @((Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs'),'--check')
+ if($checked.ExitCode -ne 0){throw 'Saved connection could not be read. The previous task is unchanged; inspect local connection diagnostics.'}
 }
 $activationStarted=[DateTime]::UtcNow
 $previousTask=Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
