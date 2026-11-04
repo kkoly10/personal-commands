@@ -7,6 +7,7 @@ import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {tempConfig} from './helpers.mjs';
 import {createBrowserCloudWorker,probeBrowserWorker} from '../src/browser/cloud-worker.mjs';
 import {BrowserSessions} from '../src/browser/sessions.mjs';
+import {browserError} from '../src/browser/chromium.mjs';
 
 test('browser worker reuses verified hub identity, real startup canary and exact browser-only dispatch',{timeout:60000},async t=>{
   const config=await tempConfig({mode:'full',enableBrowserControl:true,managedBrowserHeadless:true});
@@ -48,4 +49,30 @@ test('canary cleanup attempts its owned server and root after shutdown rejection
  BrowserSessions.prototype.shutdown=async function(...args){stateDir=this.config.stateDir;await shutdown.apply(this,args);throw Object.assign(Error('owned post-shutdown failure'),{code:'OWNED_SHUTDOWN_FAILURE'});};
  await assert.rejects(probeBrowserWorker({executable:path.join(config.__root,'missing-owned-browser')}),error=>error.code==='BROWSER_NOT_INSTALLED'&&error.cleanupErrors?.includes('OWNED_SHUTDOWN_FAILURE'));
  assert.equal(app.listening,false);await assert.rejects(fs.stat(stateDir),{code:'ENOENT'});
+});
+
+test('browser worker retries one disposable startup only after complete cleanup, never after a post-open failure',async()=>{
+ const open=BrowserSessions.prototype.open,observe=BrowserSessions.prototype.observe,shutdown=BrowserSessions.prototype.shutdown,roots=[];
+ try{
+  BrowserSessions.prototype.open=async function(){roots.push(this.config.stateDir);throw browserError(roots.length===1?'BROWSER_START_TIMEOUT':'BROWSER_CONNECTION_UNAVAILABLE');};
+  await assert.rejects(probeBrowserWorker(),{code:'BROWSER_CONNECTION_UNAVAILABLE'});
+  assert.equal(roots.length,2);assert.notEqual(roots[0],roots[1]);
+  for(const root of roots)await assert.rejects(fs.stat(root),{code:'ENOENT'});
+
+  roots.length=0;
+  BrowserSessions.prototype.open=async function(){roots.push(this.config.stateDir);return {sessionId:'synthetic-open'};};
+  BrowserSessions.prototype.observe=async()=>{throw browserError('BROWSER_CONNECTION_UNAVAILABLE');};
+  await assert.rejects(probeBrowserWorker(),{code:'BROWSER_CONNECTION_UNAVAILABLE'});
+  assert.equal(roots.length,1);await assert.rejects(fs.stat(roots[0]),{code:'ENOENT'});
+  roots.length=0;
+  BrowserSessions.prototype.open=async function(){roots.push(this.config.stateDir);throw browserError('BROWSER_START_TIMEOUT');};
+  BrowserSessions.prototype.shutdown=async()=>{throw browserError('BROWSER_CLEANUP_UNCONFIRMED');};
+  await assert.rejects(probeBrowserWorker(),error=>error.code==='BROWSER_START_TIMEOUT'&&error.cleanupErrors?.includes('BROWSER_CLEANUP_UNCONFIRMED'));
+  assert.equal(roots.length,1);await assert.rejects(fs.stat(roots[0]),{code:'ENOENT'});
+  BrowserSessions.prototype.shutdown=shutdown;
+  roots.length=0;
+  BrowserSessions.prototype.open=async function(){roots.push(this.config.stateDir);throw browserError('BROWSER_PROCESS_REPLACED');};
+  await assert.rejects(probeBrowserWorker(),{code:'BROWSER_PROCESS_REPLACED'});
+  assert.equal(roots.length,1);
+ }finally{BrowserSessions.prototype.open=open;BrowserSessions.prototype.observe=observe;BrowserSessions.prototype.shutdown=shutdown;}
 });
