@@ -56,10 +56,29 @@ jobs:
       - name: Validate Personal Commands plugin metadata and icons
         working-directory: .
         run: node plugins/personal-commands/validate.mjs
+      - name: Record Portable runner and Chrome
+        working-directory: .
+        run: |
+          mkdir -p output/browser-ci
+          node -e 'const fs=require("node:fs"),os=require("node:os"),cp=require("node:child_process");let chrome;try{chrome=cp.execFileSync("/usr/bin/google-chrome",["--version"],{encoding:"utf8"}).trim()}catch(error){chrome={error:error.code??"UNKNOWN"}}fs.writeFileSync("output/browser-ci/environment.json",JSON.stringify({node:process.version,platform:process.platform,release:os.release(),osRelease:fs.readFileSync("/etc/os-release","utf8"),chrome,source:process.env.GITHUB_SHA},null,2)+"\n");'
+      - name: Diagnose clean Chromium startup on Portable runner
+        continue-on-error: true
+        working-directory: .
+        run: node agent/scripts/probe-browser-ci.mjs
+      - name: Exercise browser worker on Portable runner
+        continue-on-error: true
+        working-directory: .
+        run: timeout --signal=TERM --kill-after=10s 90s node --test --test-reporter=tap agent/tests/browser-cloud-worker.test.mjs > output/browser-ci/portable-worker.tap 2>&1
       - run: npm test
       - run: npm run check
       - run: npm run self-test
       - run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: portable-browser-${{ github.sha }}
+          path: output/browser-ci
+          retention-days: 7
 
   macos:
     name: macOS native tests
