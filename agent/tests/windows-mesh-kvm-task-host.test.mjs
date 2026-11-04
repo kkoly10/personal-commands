@@ -36,7 +36,7 @@ test('Mesh KVM task uses a GUI-subsystem host with no console and kill-on-close 
  const build=await fs.readFile(new URL('../scripts/build-windows-native.ps1',import.meta.url),'utf8');
  const host=await fs.readFile(new URL('ProcessHost.cs',native),'utf8');
  const lifecycle=await fs.readFile(new URL('device-lifecycle.ps1',native),'utf8');
- assert.match(build,/\/target:winexe \/define:MESH_KVM_TASK_HOST/);
+ assert.match(build,/'\/target:winexe'\s*,\s*'\/define:MESH_KVM_TASK_HOST'/);
  assert.match(host,/#if MESH_KVM_TASK_HOST[\s\S]*GetConsoleWindow\(\)==IntPtr\.Zero/);
  assert.match(host,/0x08000004u/); // CREATE_NO_WINDOW | CREATE_SUSPENDED
  assert.match(host,/limits\.basic\.flags=0x2000/); // JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
