@@ -99,3 +99,15 @@ test('a terminated publisher reconciles a half-switched manifest or a fully swit
   }finally{await fs.rm(fixture.root,{recursive:true,force:true});}
  }
 });
+test('a recycled PID with a different creation identity cannot strand an interrupted publication',async()=>{
+ const fixture=await publicationFixture(),journalFile=path.join(fixture.receiptDir,'windows-publication-journal.json');
+ try{
+  await assert.rejects(prepareStaticPublication({...fixture,manifest,processIdentity:async()=> 'current-start',onStep(step){if(step==='manifest')throw Error('interrupted');}}),/interrupted/);
+  const journal=JSON.parse(await fs.readFile(journalFile,'utf8')),reusedPid=process.pid+100000;
+  journal.ownerPid=reusedPid;journal.ownerIdentity='old-start';await fs.writeFile(journalFile,JSON.stringify(journal,null,2)+'\n');
+  await assert.rejects(prepareStaticPublication({...fixture,manifest,processIdentity:async pid=>pid===reusedPid?'old-start':'current-start'}),{code:'RELEASE_PUBLICATION_IN_PROGRESS'});
+  assert.equal(await fs.readFile(fixture.current,'utf8'),JSON.stringify(previous,null,2)+'\n');
+  const recovered=await prepareStaticPublication({...fixture,manifest,processIdentity:async pid=>pid===reusedPid?'new-start':'current-start'});
+  assert.equal(recovered.manifest.sha256,manifest.sha256);assert.equal(hash(await fs.readFile(fixture.newFile)),manifest.sha256);
+ }finally{await fs.rm(fixture.root,{recursive:true,force:true});}
+});
