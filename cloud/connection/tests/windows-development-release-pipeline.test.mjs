@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {developmentManifest,prepareStaticPublication,updatedDownloadPage,verifiedTaskSnapshot,verifyWindowsDevelopmentHttps} from '../scripts/windows-development-release.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -17,6 +18,11 @@ const manifest=developmentManifest(build,stage);
 const pageTemplate=`<a href="/setup/${previous.file}">Download</a><p>${(previous.bytes/1e6).toFixed(1)} MB · Windows 10 or later, 64-bit</p><p><strong>This is an unsigned development installer.</strong> Previous note.</p><p>Source ${oldSource.slice(0,12)} · SHA-256: ${previous.sha256}</p>`;
 const page=updatedDownloadPage(pageTemplate,previous,manifest);
 const publication={kind:'windows-development-publication-v1',localBytesVerified:true,manifest,previous};
+test('protected baseline SHA-256 option reaches build validation',()=>{
+ const script=new URL('../scripts/windows-development-release.mjs',import.meta.url);
+ const child=spawnSync(process.execPath,[fileURLToPath(script),'build','--protected-baseline-sha256','a'.repeat(64)],{encoding:'utf8',timeout:10000});
+ assert.equal(child.status,1);assert.doesNotMatch(child.stderr,/"code":"RELEASE_USAGE"/);
+});
 function response(body,{attachment=false}={}){return new Response(body,{status:200,headers:attachment?{'content-disposition':'attachment; filename="installer.exe"'}:{}});}
 function fetchFixture({liveManifest=manifest,livePage=page,liveExe=newBytes,rollback=oldBytes}={}){
  return async url=>{

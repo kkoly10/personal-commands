@@ -326,7 +326,7 @@ function parseCli(argv){
  const [command,...rest]=argv,options={};
  if(!['build','stage','prepare-public','verify-public'].includes(command))fail('RELEASE_USAGE');
  const allowed={build:['source','expected-source','build-root','node','node-license','makensis','npm','powershell','git','protected-baseline','protected-baseline-sha256','protected-root','baseline-source-repo','expected-device-id'],stage:['build-receipt','stage-root'],'prepare-public':['build-receipt','stage-receipt','public-dir'],'verify-public':['publication-receipt','base-url']}[command];
- while(rest.length){const flag=rest.shift();if(!/^--[a-z-]+$/.test(flag)||!allowed.includes(flag.slice(2))||!rest.length||rest[0].startsWith('--')||Object.hasOwn(options,flag.slice(2)))fail('RELEASE_USAGE');options[flag.slice(2)]=rest.shift();}
+ while(rest.length){const flag=rest.shift();if(!/^--[a-z][a-z0-9-]*$/.test(flag)||!allowed.includes(flag.slice(2))||!rest.length||rest[0].startsWith('--')||Object.hasOwn(options,flag.slice(2)))fail('RELEASE_USAGE');options[flag.slice(2)]=rest.shift();}
  return {command,options};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
