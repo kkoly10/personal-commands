@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {protectedWindowsComponentPaths} from '../../../agent/src/updates/fleet-release-publication.mjs';
+import {protectedWindowsComponentPaths} from '../../../agent/src/updates/protected-windows-paths.mjs';
 import {parseProtectedBaseline,verifyProtectedInputs,preserveProtectedProcessHost,verifyPreparedProtectedComponents} from '../scripts/windows-protected-build.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');

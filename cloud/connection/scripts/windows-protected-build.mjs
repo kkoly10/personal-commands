@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {protectedWindowsComponentPaths} from '../../../agent/src/updates/fleet-release-publication.mjs';
+import {protectedWindowsComponentPaths} from '../../../agent/src/updates/protected-windows-paths.mjs';
 
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const fail=code=>{throw Object.assign(Error(code),{code});};
