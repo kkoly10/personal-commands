@@ -53,6 +53,31 @@ test('future compatible device gets an exact-audience derivative of only the app
  assert.equal(saved.templateDigest,approved.digest);
  assert.equal((await service.offer(otherDevice,'synthetic-device-token',offerQuery)).digest,result.digest);
 });
+test('signed targeted-v1 release offers only listed devices while legacy releases retain fleet enrollment',async()=>{
+ const mac=randomUUID(),linux=randomUUID(),offlineWindows=randomUUID(),fresh=randomUUID(),targeted=manifest({releaseId:'targeted-v1-owner-release-6',sequence:6,deviceIds:[deviceId],artifacts:[...manifest().artifacts,{...manifest().artifacts[0],platform:'linux',url:'https://release.invalid/linux.tar.gz'},{...manifest().artifacts[0],platform:'darwin',url:'https://release.invalid/mac.tar.gz'}]}),approved=template(targeted);
+ const devices=new Map([[deviceId,'win32'],[mac,'darwin'],[linux,'linux'],[offlineWindows,'win32']]),offers=[];let cachedOffer=null;
+ const store={releaseRpc:async(action,body)=>{
+  if(action==='current')return {platform:devices.get(body.deviceId),template:approved,offer:cachedOffer};
+  if(action==='offer'){offers.push(body);return {envelope:body.envelope,digest:body.digest};}
+  if(action==='status')return {template:approved,devices:[...devices].map(([id,platform])=>({deviceId:id,platform,desiredDigest:null,desiredReleaseId:targeted.releaseId,desiredSourceCommit:targeted.sourceCommit,desiredSequence:targeted.sequence}))};
+  assert.fail(action);
+ }};
+ const service=new FleetReleases({store,...context,signer:{keyId:'release-test',privateKey},now:()=>now});
+ devices.set(fresh,'win32'); // A later enrollment must not inherit the targeted channel head.
+ for(const id of [mac,linux,offlineWindows,fresh])assert.equal((await service.offer(id,'synthetic-device-token',offerQuery)).reason,'RELEASE_AUDIENCE_PENDING');
+ assert.equal(offers.length,0);
+ const result=await service.offer(deviceId,'synthetic-device-token',offerQuery);assert.equal(result.assigned,true);assert.equal(offers.length,1);
+ assert.deepEqual(verifyFleetEnvelope(result.envelope,context).manifest.deviceIds,[deviceId]);
+ cachedOffer=template({...targeted,deviceIds:[deviceId,mac]});
+ await assert.rejects(service.offer(deviceId,'synthetic-device-token',offerQuery),{code:'RELEASE_STORAGE_CORRUPT'});
+ cachedOffer=null;
+ const status=await service.status('stable');assert.equal(status.devices.find(d=>d.deviceId===deviceId).compatibility,'device_arch_not_yet_observed');
+ for(const id of [mac,linux,offlineWindows,fresh]){
+  const excluded=status.devices.find(d=>d.deviceId===id);
+  assert.equal(excluded.compatibility,'RELEASE_AUDIENCE_PENDING');
+  assert.equal(excluded.desiredReleaseId,null);assert.equal(excluded.desiredSourceCommit,null);assert.equal(excluded.desiredSequence,null);
+ }
+});
 test('unconfigured signer does not broaden audience and unsupported components get explicit reasons',async()=>{
  const approved=template(manifest()),store={releaseRpc:async()=>({platform:'win32',template:approved})};
  const service=new FleetReleases({store,...context,now:()=>now});
@@ -61,8 +86,8 @@ test('unconfigured signer does not broaden audience and unsupported components g
  assert.equal((await browser.offer(otherDevice,'synthetic-device-token',offerQuery)).reason,'RELEASE_PLATFORM_UNSUPPORTED');
  assert.equal((await service.offer(deviceId,'synthetic-device-token',{...offerQuery,protocolVersion:2})).reason,'RELEASE_COMPATIBILITY_BLOCKED');
 });
-test('renewal advances sequence while preserving every approved source, artifact and audience field',async()=>{
- let approved=template(manifest({issuedAt:now-604000000,expiresAt:now+800000}));const previous=approved;let renewals=0;
+test('targeted renewal advances sequence without widening its signed audience',async()=>{
+ let approved=template(manifest({releaseId:'targeted-v1-renewed-owner',issuedAt:now-604000000,expiresAt:now+800000}));const previous=approved;let renewals=0;
  const store={releaseRpc:async(action,body)=>{
   if(action==='current')return {platform:'win32',template:approved};
   if(action==='renew'){renewals++;assert.equal(body.expectedDigest,previous.digest);approved=body;return {renewed:true};}
@@ -75,6 +100,7 @@ test('renewal advances sequence while preserving every approved source, artifact
  const {sequence,issuedAt,expiresAt,...rest}=approved.manifest;
  const {sequence:oldSequence,issuedAt:oldIssuedAt,expiresAt:oldExpiresAt,...oldRest}=previous.manifest;
  assert.deepEqual(rest,oldRest);assert.equal(sequence,oldSequence+1);assert.equal(expiresAt-issuedAt,604800000);
+ assert.equal((await service.offer(otherDevice,'synthetic-device-token',offerQuery)).reason,'RELEASE_AUDIENCE_PENDING');
 });
 test('expired offers never activate without a signer renewal and reports cannot fabricate an offline phase',async()=>{
  const approved=template(manifest({issuedAt:now-604800000,expiresAt:now-1}));const calls=[];

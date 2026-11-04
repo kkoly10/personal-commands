@@ -39,7 +39,15 @@ async function fixture(t,{linux=false}={}){
 test('one prepared publication binds both executable profiles, exact archives and one source without leaking local paths',async t=>{
  const f=await fixture(t),built=await buildFleetReleasePublication(f.plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
  assert.equal(built.summary.executableProfileVerified,true);assert.equal(built.summary.localQualificationReceiptsBound,true);assert.equal(built.summary.protectedNativeUpgradeVerified,false);assert.equal(built.summary.published,false);assert.equal(built.summary.qualificationIsAttestation,false);
+ assert.equal(built.summary.audienceScope,'compatible_fleet');assert.equal(built.summary.allCompatibleDevicesAssignedByService,true);
  assert.ok(!JSON.stringify(built).includes(f.root));assert.ok(!JSON.stringify(built).includes('PRIVATE KEY'));const manifest=JSON.parse(Buffer.from(built.envelope.payload,'base64'));assert.equal(manifest.artifacts.length,2);assert.equal(manifest.sourceCommit,sourceCommit);
+});
+test('targeted-v1 publication summary identifies the exact signed rollout audience',async t=>{
+ const f=await fixture(t),plan={...f.plan,releaseId:'targeted-v1-owner-release-2'};
+ const built=await buildFleetReleasePublication(plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
+ assert.equal(built.summary.audienceScope,'signed_device_ids');assert.equal(built.summary.allCompatibleDevicesAssignedByService,false);
+ assert.deepEqual(built.summary.approvedDeviceIds,plan.deviceIds);
+ assert.deepEqual(JSON.parse(Buffer.from(built.envelope.payload,'base64')).deviceIds,plan.deviceIds);
 });
 test('one source can include the restricted Linux browser component alongside both desktop platforms',async t=>{
  const f=await fixture(t,{linux:true}),built=await buildFleetReleasePublication(f.plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
