@@ -77,7 +77,7 @@ func capture(displayId: String, outputPath: String) async throws {
 
     let filter = SCContentFilter(display: display, excludingWindows: [])
     let configuration = SCStreamConfiguration()
-    let scale = max(filter.pointPixelScale, 1)
+    let scale = CGFloat(max(filter.pointPixelScale, 1))
     configuration.width = max(1, Int(CGFloat(display.width) * scale))
     configuration.height = max(1, Int(CGFloat(display.height) * scale))
     configuration.showsCursor = true
