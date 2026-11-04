@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
 import {AgentRuntime} from '../src/runtime.mjs';
 import {DeviceAuthority} from '../src/device-authority.mjs';
 import {tempConfig} from './helpers.mjs';
@@ -10,7 +9,7 @@ import {tempConfig} from './helpers.mjs';
 // Real owner-only disposable profile and OS authority, with one deterministic
 // teardown fault. No browser is opened and no installed service is touched.
 test('failed Mac native-manager teardown retains OS custody and cannot emit a clean retirement receipt',{skip:process.platform!=='darwin'?'Mac browser-preserving teardown branch requires macOS':false,timeout:15000},async t=>{
- const config=await tempConfig();config.deviceAuthorityKey='owned-custody-failure:'+randomUUID();
+ const config=await tempConfig();
  const authority=new DeviceAuthority(config),release=authority.release.bind(authority),receipt=path.join(config.__root,'owned-custody.json');
  let clean=false;
  authority.markCleanRetirement=()=>{clean=true;};

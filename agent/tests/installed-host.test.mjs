@@ -16,7 +16,7 @@ import {createInstalledCloudShutdown} from '../src/companion/installed-entry.mjs
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 async function fixture(t,overrides={}){
- const config=await tempConfig(overrides);config.deviceAuthorityKey='owned-host-fixture:'+randomUUID();config.localMcpToken='local-host-fixture-credential-123456789';
+ const config=await tempConfig(overrides);config.localMcpToken='local-host-fixture-credential-123456789';
  const connection={url:'https://fixture.example.test',deviceId:randomUUID(),token:'owned-device-fixture-credential-123456789'},stateDir=path.join(config.__root,'host-state'),children=[];
  const {publicKey,privateKey}=generateKeyPairSync('ed25519');
  const releaseTrust={keys:new Map([['fixture-publisher',publicKey]]),accountId:'host-fixture',channel:'owner-development',artifactOrigins:['https://releases.example.test']};
