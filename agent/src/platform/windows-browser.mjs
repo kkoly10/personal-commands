@@ -15,6 +15,10 @@ function browserName(value){
   throw fail('BROWSER_UNSUPPORTED');
 }
 function httpUrl(value){const url=new URL(value);if(!['http:','https:'].includes(url.protocol))throw fail('URL_SCHEME_DENIED');return url.href;}
+function ownsProfile(commandLine,profile){
+  const escaped=profile.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(?:^|\\s|")--user-data-dir="?'+escaped+'(?:"(?=\\s|$)|(?=\\s|$))','i').test(String(commandLine??''));
+}
 
 // A bounded CDP transport. Callers expose fixed browser operations, never raw
 // protocol commands or arbitrary page scripts through the model tool surface.
@@ -56,7 +60,7 @@ export class BrowserConnection {
 }
 
 export class WindowsBrowser {
-  constructor(config,{processIdentity}={}){this.config=config;this.processIdentity=processIdentity;this.tail=Promise.resolve();this.sessions=new Map();}
+  constructor(config,{processIdentity,profileOccupants}={}){this.config=config;this.processIdentity=processIdentity;this.profileOccupants=profileOccupants;this.tail=Promise.resolve();this.sessions=new Map();}
   async executable(name){
     const candidates=name==='chrome'?
       [path.join(process.env.ProgramFiles??'','Google/Chrome/Application/chrome.exe'),path.join(process.env.LOCALAPPDATA??'','Google/Chrome/Application/chrome.exe')]:
@@ -71,10 +75,19 @@ export class WindowsBrowser {
     if(!Number.isSafeInteger(record.pid)||typeof record.endpoint!=='string')throw fail('BROWSER_CONNECTION_STATE_INVALID');
     const endpoint=new URL(record.endpoint);
     if(endpoint.protocol!=='ws:'||endpoint.hostname!=='127.0.0.1'||!/^\/devtools\/browser\/[a-zA-Z0-9-]+$/.test(endpoint.pathname))throw fail('BROWSER_CONNECTION_STATE_INVALID');
-    const identity=await this.processIdentity(record.pid);
-    if(!identity?.pid)return null;
     const executable=await this.executable(name),profile=path.join(directory,'profile');
-    if(String(identity.executable).toLowerCase()!==executable.toLowerCase()||!String(identity.commandLine).includes('--user-data-dir='+profile))throw fail('BROWSER_PROCESS_REPLACED');
+    const identity=await this.processIdentity(record.pid);
+    if(!identity?.pid||String(identity.executable).toLowerCase()!==executable.toLowerCase()||!ownsProfile(identity.commandLine,profile)){
+      // The saved PID may now belong to an unrelated process. Never attach to
+      // it, and never replace an active browser that still owns this profile.
+      // A verified empty occupancy permits the ordinary open_url path to
+      // launch the preserved profile again; list_tabs remains read-only.
+      let occupancy;
+      try{occupancy=await this.profileOccupants?.(name,profile);}catch{throw fail('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+      if(occupancy?.complete!==true||!Array.isArray(occupancy.pids)||occupancy.pids.some(pid=>!Number.isSafeInteger(pid)||pid<2))throw fail('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+      if(occupancy.pids.length)throw fail('BROWSER_PROCESS_REPLACED');
+      return null;
+    }
     const [port,browserPath]=(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).trim().split(/\r?\n/);
     if(record.endpoint!=='ws://127.0.0.1:'+port+browserPath)throw fail('BROWSER_CONNECTION_STATE_INVALID');
     return record;
