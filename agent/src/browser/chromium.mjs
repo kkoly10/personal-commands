@@ -13,7 +13,7 @@ export async function chromiumExecutable(explicit){
     path.join(process.env.ProgramFiles??'','Google/Chrome/Application/chrome.exe'),
     path.join(process.env['ProgramFiles(x86)']??'','Microsoft/Edge/Application/msedge.exe'),
     path.join(process.env.LOCALAPPDATA??'','Google/Chrome/Application/chrome.exe')
-  ]:process.platform==='darwin'?['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge','/Applications/Chromium.app/Contents/MacOS/Chromium']:['/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/google-chrome'];
+  ]:process.platform==='darwin'?['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge','/Applications/Chromium.app/Contents/MacOS/Chromium']:['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'];
   for(const candidate of candidates)if(await fs.stat(candidate).then(x=>x.isFile(),()=>false))return fs.realpath(candidate);
   throw browserError('BROWSER_NOT_INSTALLED');
 }

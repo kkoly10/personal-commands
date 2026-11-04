@@ -23,10 +23,10 @@ jobs:
           cache-dependency-path: agent/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm run roadmap:check
-      - name: Shared filesystem, process, policy, protocol and receipt tests
-        run: node --import ./tests/isolate-state-env.mjs --test tests/platform-core-smoke.test.mjs tests/cross-platform-foundation.test.mjs tests/local-http-reliability.test.mjs tests/idempotency.test.mjs tests/authorization-profiles.test.mjs tests/scoped-approvals.test.mjs tests/owner-target-repair.test.mjs tests/windows-cloud-runtime.test.mjs tests/state-file-platform.test.mjs tests/windows-native-bundle.test.mjs
       - name: Build native Windows components
         run: ./scripts/build-windows-native.ps1
+      - name: Shared filesystem, process, policy, protocol and receipt tests
+        run: node --import ./tests/isolate-state-env.mjs --test tests/platform-core-smoke.test.mjs tests/cross-platform-foundation.test.mjs tests/local-http-reliability.test.mjs tests/idempotency.test.mjs tests/authorization-profiles.test.mjs tests/scoped-approvals.test.mjs tests/owner-target-repair.test.mjs tests/windows-cloud-runtime.test.mjs tests/state-file-platform.test.mjs tests/windows-native-bundle.test.mjs
       - name: Durable task, privacy, authenticated routine and restart fixtures
         run: node --import ./tests/isolate-state-env.mjs --test tests/g3-runtime.test.mjs tests/routines.test.mjs tests/task-privacy-lifecycle.test.mjs
       - name: Native launch and process ownership

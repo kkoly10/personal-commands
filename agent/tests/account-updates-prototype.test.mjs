@@ -24,8 +24,10 @@ test('stage during a running operation, then replace worker without losing the c
 });
 
 for(const kind of ['process','browser','human-browser','download','document','maintenance','effect-unconfirmed'])test('an existing '+kind+' lease defers activation while connection remains usable',{timeout:10000},async t=>{
- const {supervisor:s,channel}=await rig(t,{autoActivate:true});const oldPid=s.current.child.pid,lease=s.acquire(kind);await s.receive(channel.offer('v2',2));await delay(100);assert.equal(s.current.child.pid,oldPid);assert(s.status().blockers.includes(kind));assert.equal(s.active.size,0);
- lease.release();await until(()=>s.status().activeRelease==='v2','automatic activation after release');assert.equal(s.status().phase,'verified');
+ const {supervisor:s,channel}=await rig(t,{autoActivate:true});const oldPid=s.current.child.pid,lease=s.acquire(kind);
+ try{await s.receive(channel.offer('v2',2));await delay(100);assert.equal(s.current.child.pid,oldPid);assert(s.status().blockers.includes(kind));assert.equal(s.active.size,0);}
+ finally{lease.release();}
+ await until(()=>s.status().activeRelease==='v2','automatic activation after release');assert.equal(s.status().phase,'verified');
 });
 
 test('a new operation arriving at the activation boundary queues once and runs on the new generation',{timeout:10000},async t=>{

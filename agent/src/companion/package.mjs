@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
+import {create as createTar} from 'tar';
 import {inventory,sha256,verifyRelease} from '../installation/release-kit.mjs';
 import {assertNativeBuild} from '../native-build-state.mjs';
 import {verifyDialogBuild} from '../tools/system-dialogs.mjs';
@@ -21,7 +22,11 @@ export async function archiveCompanion({root,output}){
  if(await fs.lstat(target).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;}))fail('COMPANION_ARCHIVE_EXISTS');
  const temporary=await fs.mkdtemp(path.join(parent,'.pc-archive-'));
  try{
-  const snapshot=path.join(temporary,path.basename(input));
+  // Windows' bundled tar.exe cannot extract a PAX header whose entry name
+  // contains characters outside its console code page. Keep the verified
+  // payload intact and use a stable ASCII directory name in that archive.
+  const archiveRootName=process.platform==='win32'&&/[^\x20-\x7e]/.test(path.basename(input))?'personal-commands':path.basename(input);
+  const snapshot=path.join(temporary,archiveRootName);
   await fs.cp(input,snapshot,{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false});
   const copied=await verifyCompanion(snapshot);
   if(copied.sourceCommit!==verified.sourceCommit||copied.treeDigest!==verified.treeDigest)fail('COMPANION_ARCHIVE_COPY_CHANGED');
@@ -29,10 +34,14 @@ export async function archiveCompanion({root,output}){
   // COPYFILE_DISABLE prevents AppleDouble files; --no-xattrs additionally
   // prevents opaque provenance PAX attributes in macOS libarchive output.
   // These affect archive construction, never Gatekeeper or source attributes.
-  execFileSync(process.platform==='win32'?path.join(process.env.SystemRoot??'C:\\Windows','System32/tar.exe'):'/usr/bin/tar',companionTarArguments({file,temporary,name:path.basename(input)}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+  if(process.platform==='win32'){
+   await createTar({file,cwd:temporary,gzip:true,portable:true,strict:true},[archiveRootName]);
+  }else{
+   execFileSync('/usr/bin/tar',companionTarArguments({file,temporary,name:archiveRootName}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+  }
   const data=await fs.readFile(file);
   await fs.link(file,target); // publish without replacing a concurrent file
-  return {archive:target,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};
+  return {archive:target,archiveRootName,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};
  }finally{await fs.rm(temporary,{recursive:true,force:true});}
 }
 export async function verifyCompanion(root){

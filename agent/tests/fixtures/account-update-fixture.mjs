@@ -44,10 +44,19 @@ export async function fixtureChannel(){
 export async function makeRoot(){const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-update-fixture-'));await fs.writeFile(path.join(root,'.prototype-only'),PROTOTYPE_MARKER,{flag:'wx'});return fs.realpath(root);}
 export async function rig(t,{channel,root,autoActivate=false,deviceId='fixture-device',hooks,capabilities=['commands','receipts','browser-media'],bootstrap=true}={}){
  const ownChannel=!channel;channel??=await fixtureChannel();root??=await makeRoot();
- const supervisor=await new PrototypeUpdateSupervisor({root,keys:channel.keys,origin:channel.origin,accountId:'fixture-account',deviceId,capabilities,hooks,autoActivate}).init();
+ const supervisor=new PrototypeUpdateSupervisor({root,keys:channel.keys,origin:channel.origin,accountId:'fixture-account',deviceId,capabilities,hooks,autoActivate});
+ try{await supervisor.init();}
+ catch(error){await supervisor.close().catch(()=>{});if(ownChannel)await channel.close().catch(()=>{});await fs.rm(root,{recursive:true,force:true});throw error;}
  let closed=false;const close=async()=>{if(closed)return;await supervisor.close();closed=true;};
- t?.after(async()=>{await close();if(ownChannel)await channel.close();await fs.rm(root,{recursive:true,force:true});});
- if(bootstrap){await supervisor.receive(channel.offer('v1',1,{deviceIds:[deviceId]}));await supervisor.activate();}
+ const cleanup=async()=>{let failure;
+  try{await close();}catch(error){failure=error;}
+  try{if(ownChannel)await channel.close();}catch(error){failure??=error;}
+  try{await fs.rm(root,{recursive:true,force:true});}catch(error){failure??=error;}
+  if(failure)throw failure;
+ };
+ try{if(bootstrap){await supervisor.receive(channel.offer('v1',1,{deviceIds:[deviceId]}));await supervisor.activate();}}
+ catch(error){await cleanup().catch(()=>{});throw error;}
+ t?.after(cleanup);
  return {supervisor,root,channel,close};
 }
 export async function until(predicate,label='condition',timeoutMs=6000){const start=Date.now();while(Date.now()-start<timeoutMs){if(await predicate())return;await delay(10);}throw Error('Timed out waiting for '+label);}
