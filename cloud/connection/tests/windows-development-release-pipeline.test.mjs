@@ -9,8 +9,9 @@ import {developmentManifest,prepareStaticPublication,updatedDownloadPage,verifie
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const source='a'.repeat(40),oldSource='b'.repeat(40),newBytes=Buffer.from('new executable bytes'),oldBytes=Buffer.from('retained previous executable');
-const build={kind:'windows-development-build-v1',sourceCommit:source,preparedTreeDigest:'c'.repeat(64),nodeVersion:'v24.22.2',sourceClean:true,installed:false,installer:{sourceCommit:source,payloadTreeDigest:'c'.repeat(64),publisherAuthenticated:false,distribution:'development',installer:'/tmp/PersonalCommands-Setup-aaaaaaaaaaaa-x64.exe',bytes:newBytes.length,sha256:hash(newBytes)}};
-const stage={kind:'windows-development-stage-v1',sourceCommit:source,preparedTreeDigest:build.preparedTreeDigest,installerSha256:build.installer.sha256,qualified:true,stageOnly:true,taskAndControlsUnchanged:true,installed:false};
+const protectedBaselineSha256='f'.repeat(64);
+const build={kind:'windows-development-build-v1',sourceCommit:source,preparedTreeDigest:'c'.repeat(64),nodeVersion:'v24.22.2',sourceClean:true,installed:false,protectedReuse:{kind:'windows-protected-byte-reuse-v1',checkedComponents:11,preparedComponents:11,baselineSha256:protectedBaselineSha256,processHost:{installedBytesReused:true}},installer:{sourceCommit:source,payloadTreeDigest:'c'.repeat(64),publisherAuthenticated:false,distribution:'development',installer:'/tmp/PersonalCommands-Setup-aaaaaaaaaaaa-x64.exe',bytes:newBytes.length,sha256:hash(newBytes)}};
+const stage={kind:'windows-development-stage-v1',sourceCommit:source,preparedTreeDigest:build.preparedTreeDigest,installerSha256:build.installer.sha256,qualified:true,stageOnly:true,taskAndControlsUnchanged:true,protectedComponentsMatched:11,protectedBaselineSha256,installed:false};
 const previous={schemaVersion:1,channel:'development',sourceCommit:oldSource,file:'PersonalCommands-Setup-bbbbbbbbbbbb-x64.exe',bytes:oldBytes.length,sha256:hash(oldBytes),architecture:'x64',publisherAuthenticated:false,windows10Qualified:false};
 const manifest=developmentManifest(build,stage);
 const pageTemplate=`<a href="/setup/${previous.file}">Download</a><p>${(previous.bytes/1e6).toFixed(1)} MB · Windows 10 or later, 64-bit</p><p><strong>This is an unsigned development installer.</strong> Previous note.</p><p>Source ${oldSource.slice(0,12)} · SHA-256: ${previous.sha256}</p>`;
@@ -29,7 +30,8 @@ function fetchFixture({liveManifest=manifest,livePage=page,liveExe=newBytes,roll
 
 test('publication requires the exact stage-only payload, installer hash and unchanged owner controls',()=>{
  assert.equal(manifest.sourceCommit,source);assert.equal(manifest.sha256,hash(newBytes));assert.equal(manifest.publisherAuthenticated,false);assert.equal(manifest.windows10Qualified,false);assert.equal(manifest.graphicalInstallationQualified,false);
- for(const patch of [{qualified:false},{stageOnly:false},{installed:true},{taskAndControlsUnchanged:false},{sourceCommit:oldSource},{installerSha256:previous.sha256},{preparedTreeDigest:'d'.repeat(64)}])assert.throws(()=>developmentManifest(build,{...stage,...patch}),{code:'RELEASE_STAGE_EVIDENCE_INVALID'});
+ for(const patch of [{qualified:false},{stageOnly:false},{installed:true},{taskAndControlsUnchanged:false},{protectedComponentsMatched:10},{protectedBaselineSha256:'0'.repeat(64)},{sourceCommit:oldSource},{installerSha256:previous.sha256},{preparedTreeDigest:'d'.repeat(64)}])assert.throws(()=>developmentManifest(build,{...stage,...patch}),{code:'RELEASE_STAGE_EVIDENCE_INVALID'});
+ assert.throws(()=>developmentManifest({...build,protectedReuse:{...build.protectedReuse,processHost:{installedBytesReused:false}}},stage),{code:'RELEASE_STAGE_EVIDENCE_INVALID'});
 });
 test('a failed or malformed scheduled-task query cannot qualify an unchanged task',()=>{
  const task=verifiedTaskSnapshot({status:0,stdout:'<?xml version="1.0"?><Task xmlns="urn:example" />'});

@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {installerDownload} from '../public/setup/windows-release.mjs';
+import {parseProtectedBaseline,verifyProtectedInputs,preserveProtectedProcessHost,verifyPreparedProtectedComponents} from './windows-protected-build.mjs';
 
 const scriptRoot=fileURLToPath(new URL('../../../',import.meta.url));
 const sourcePattern=/^[a-f0-9]{40}$/;
@@ -37,6 +38,14 @@ async function assertSource(source,expected,gitExe){
  if(!sourcePattern.test(expected)||git(source,gitExe,'rev-parse','HEAD')!==expected||git(source,gitExe,'status','--porcelain','--untracked-files=normal'))fail('RELEASE_SOURCE_NOT_FROZEN');
  if(await fs.realpath(source)!==await fs.realpath(scriptRoot))fail('RELEASE_SCRIPT_SOURCE_MISMATCH');
 }
+function assertProtectedRoot(protectedRoot,powershell,source,files){
+ // The protected bytes are read from the actual administrator-owned broker,
+ // never from a caller-controlled copy of an EXE or a development checkout.
+ const paths=[protectedRoot,path.join(protectedRoot,'bin'),path.join(protectedRoot,'bin/windows'),path.join(protectedRoot,'src'),path.join(protectedRoot,'src/platform'),...files.map(row=>path.join(protectedRoot,row.path))];
+ const input=Buffer.from(JSON.stringify({root:protectedRoot,readiness:path.join(source,'agent/src/platform/windows-maintenance-readiness.ps1'),paths})).toString('base64');
+ const script=`$ErrorActionPreference='Stop'; $i=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${input}')) | ConvertFrom-Json; . $i.readiness; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; $expected=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) ('PersonalCommandsMaintenance\\'+$sid); if([IO.Path]::GetFullPath($i.root) -ine $expected){throw 'RELEASE_PROTECTED_ROOT_INVALID'}; foreach($p in $i.paths){if(-not (Test-AdministratorOwnedPath $p)){throw 'RELEASE_PROTECTED_ACL_INVALID'}}; 'RELEASE_PROTECTED_ACL_VERIFIED'`;
+ if(run(powershell,['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')])!=='RELEASE_PROTECTED_ACL_VERIFIED')fail('RELEASE_PROTECTED_ACL_INVALID');
+}
 function assertInstaller(report,sourceCommit,treeDigest){
  if(report?.sourceCommit!==sourceCommit||report.payloadTreeDigest!==treeDigest||report.publisherAuthenticated!==false||report.distribution!=='development'||!digestPattern.test(report.sha256)||!Number.isSafeInteger(report.bytes)||report.bytes<1||report.bytes>maximumInstallerBytes||path.basename(report.installer)!==`PersonalCommands-Setup-${sourceCommit.slice(0,12)}-x64.exe`)fail('RELEASE_INSTALLER_RECEIPT_INVALID');
 }
@@ -47,7 +56,7 @@ async function verifyInstaller(report,sourceCommit,treeDigest){
  const handle=await fs.open(report.installer);try{const header=Buffer.alloc(128);await handle.read(header,0,128,0);const offset=header.readUInt32LE(0x3c);if(header.toString('ascii',0,2)!=='MZ'||offset>1024*1024)fail('RELEASE_INSTALLER_PE_INVALID');const pe=Buffer.alloc(4);await handle.read(pe,0,4,offset);if(pe.toString('ascii')!=='PE\0\0')fail('RELEASE_INSTALLER_PE_INVALID');}finally{await handle.close();}
 }
 
-export async function buildWindowsDevelopmentRelease({source=scriptRoot,expectedSource,buildRoot,node,nodeLicense,makensis,npmCli,powershell,gitExe}={}){
+export async function buildWindowsDevelopmentRelease({source=scriptRoot,expectedSource,buildRoot,node,nodeLicense,makensis,npmCli,powershell,gitExe,protectedBaseline,protectedBaselineSha256,protectedRoot,baselineSourceRepo,expectedDeviceId}={}){
  assertWindows();source=requireAbsolute(source,'source');buildRoot=requireAbsolute(buildRoot,'buildRoot');node=requireAbsolute(node,'node');nodeLicense=requireAbsolute(nodeLicense,'nodeLicense');makensis=requireAbsolute(makensis,'makensis');
  const {prepareExecutableReleasePackage,verifyExecutablePackage}=await import('../../../agent/src/updates/executable-release.mjs');
  if(isContained(source,buildRoot)||isContained(buildRoot,source)||await exists(buildRoot))fail('RELEASE_BUILD_ROOT_UNSAFE');
@@ -58,10 +67,20 @@ export async function buildWindowsDevelopmentRelease({source=scriptRoot,expected
  powershell=requireAbsolute(powershell??path.join(process.env.SystemRoot??'C:\\Windows','System32/WindowsPowerShell/v1.0/powershell.exe'),'powershell');
  for(const file of [node,nodeLicense,makensis,npmCli,powershell])if(!await exists(file))fail('RELEASE_BUILD_TOOL_MISSING',file);
  if(run(node,['--version'])!==process.version||!/^v24\./.test(process.version)||!/^v3\.\d+$/.test(run(makensis,['/VERSION'])))fail('RELEASE_BUILD_TOOL_VERSION');
- await fs.mkdir(buildRoot,{mode:0o700});
+ protectedBaseline=requireAbsolute(protectedBaseline,'protectedBaseline');protectedRoot=requireAbsolute(protectedRoot,'protectedRoot');baselineSourceRepo=requireAbsolute(baselineSourceRepo,'baselineSourceRepo');
+ const baselineBytes=await fs.readFile(protectedBaseline),baseline=parseProtectedBaseline(baselineBytes,{expectedSha256:protectedBaselineSha256,deviceId:expectedDeviceId});
+ assertProtectedRoot(protectedRoot,powershell,source,baseline.files);
  const agent=path.join(source,'agent');
+ const protectedChecked=await verifyProtectedInputs({baseline,sourceAgent:agent,protectedRoot});
+ if(git(baselineSourceRepo,gitExe,'cat-file','-t',baseline.sourceCommit)!=='commit')fail('RELEASE_BASELINE_SOURCE_MISSING');
+ const processHostSource='agent/native/windows/ProcessHost.cs';
+ const baselineSourceBlob=git(baselineSourceRepo,gitExe,'rev-parse',`${baseline.sourceCommit}:${processHostSource}`);
+ const candidateSourceBlob=git(source,gitExe,'hash-object',path.join(source,processHostSource));
+ if(!sourcePattern.test(baselineSourceBlob)||candidateSourceBlob!==baselineSourceBlob)fail('RELEASE_PROTECTED_SOURCE_CHANGED');
+ await fs.mkdir(buildRoot,{mode:0o700});
  run(node,[npmCli,'ci','--ignore-scripts','--no-audit','--fund=false'],{cwd:agent});
  run(powershell,['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(agent,'scripts/build-windows-native.ps1')],{cwd:agent});
+ const processHost=await preserveProtectedProcessHost({baseline,sourceAgent:agent,protectedRoot,buildRoot});
  run(node,[path.join(agent,'scripts/preflight-windows-native.mjs'),'--record-manifest'],{cwd:agent});
  await assertSource(source,expectedSource,gitExe);
  const payload=path.join(buildRoot,'payload');
@@ -71,11 +90,12 @@ export async function buildWindowsDevelopmentRelease({source=scriptRoot,expected
  const prepared=await prepareExecutableReleasePackage(payload,{directory:preparedDirectory,sourceCommit:expectedSource,platform:'win32',arch:'x64'});
  const verified=await verifyExecutablePackage(prepared.root,{sourceCommit:expectedSource,platform:'win32',arch:'x64',nativePins:null});
  if(verified.treeDigest!==prepared.treeDigest)fail('RELEASE_PREPARED_TREE_CHANGED');
+ const protectedPrepared=await verifyPreparedProtectedComponents(prepared.root,baseline);
  const installer=JSON.parse(run(node,[path.join(source,'cloud/connection/scripts/build-windows-installer.mjs'),'--payload',prepared.root,'--output',path.join(buildRoot,'installer'),'--makensis',makensis],{cwd:source}));
  await verifyInstaller(installer,expectedSource,prepared.treeDigest);
  if((await verifyExecutablePackage(prepared.root,{sourceCommit:expectedSource,platform:'win32',arch:'x64',nativePins:null})).treeDigest!==prepared.treeDigest)fail('RELEASE_PREPARED_TREE_CHANGED');
  await assertSource(source,expectedSource,gitExe);
- const receipt={schemaVersion:1,kind:'windows-development-build-v1',sourceCommit:expectedSource,nodeVersion:process.version,preparedRoot:prepared.root,preparedTreeDigest:prepared.treeDigest,installer,sourceClean:true,installed:false,published:false};
+ const receipt={schemaVersion:1,kind:'windows-development-build-v1',sourceCommit:expectedSource,nodeVersion:process.version,preparedRoot:prepared.root,preparedTreeDigest:prepared.treeDigest,installer,protectedReuse:{schemaVersion:1,kind:'windows-protected-byte-reuse-v1',deviceId:expectedDeviceId,baselineSourceCommit:baseline.sourceCommit,baselineSha256:protectedBaselineSha256,processHostSourceBlob:baselineSourceBlob,processHost,checkedComponents:protectedChecked.length,preparedComponents:protectedPrepared,protectedRoot,baselineFile:protectedBaseline,liveProtectedRootChanged:false},sourceClean:true,installed:false,published:false};
  await writeReceipt(path.join(buildRoot,'windows-build-receipt.json'),receipt);
  return receipt;
 }
@@ -100,9 +120,12 @@ export async function stageWindowsDevelopmentRelease({buildReceipt,stageRoot}={}
  const [{verifyExecutablePackage},{verifyCompanion}]=await Promise.all([import('../../../agent/src/updates/executable-release.mjs'),import('../../../agent/src/companion/package.mjs')]);
  const built=await readJson(buildReceipt),sourceCommit=built.sourceCommit;
  if(built.kind!=='windows-development-build-v1'||!sourcePattern.test(sourceCommit)||!digestPattern.test(built.preparedTreeDigest)||built.sourceClean!==true)fail('RELEASE_BUILD_RECEIPT_INVALID');
+ if(built.protectedReuse?.kind!=='windows-protected-byte-reuse-v1'||built.protectedReuse.checkedComponents!==11||built.protectedReuse.preparedComponents!==11||built.protectedReuse.processHost?.installedBytesReused!==true||built.protectedReuse.liveProtectedRootChanged!==false)fail('RELEASE_PROTECTED_REUSE_RECEIPT_INVALID');
  await verifyInstaller(built.installer,sourceCommit,built.preparedTreeDigest);
  const prepared=await verifyExecutablePackage(built.preparedRoot,{sourceCommit,platform:'win32',arch:'x64',nativePins:null});
  if(prepared.treeDigest!==built.preparedTreeDigest)fail('RELEASE_PREPARED_TREE_CHANGED');
+ const baseline=parseProtectedBaseline(await fs.readFile(built.protectedReuse.baselineFile),{expectedSha256:built.protectedReuse.baselineSha256,deviceId:built.protectedReuse.deviceId});
+ await verifyPreparedProtectedComponents(built.preparedRoot,baseline);
  if(!process.env.USERPROFILE)fail('RELEASE_USER_PROFILE_MISSING');
  const defaultRoot=path.join(process.env.USERPROFILE,'PersonalCommands','releases',sourceCommit);
  if(await exists(stageRoot)||stageRoot!==defaultRoot&&await exists(defaultRoot))fail('RELEASE_STAGE_ROOT_EXISTS');
@@ -116,14 +139,15 @@ export async function stageWindowsDevelopmentRelease({buildReceipt,stageRoot}={}
  const verified=await verifyExecutablePackage(actualRoot,{sourceCommit,platform:'win32',arch:'x64',nativePins:null});
  const companion=await verifyCompanion(actualRoot);
  if(verified.treeDigest!==built.preparedTreeDigest||companion.sourceCommit!==sourceCommit||companion.sourceDirty!==false)fail('RELEASE_STAGE_TREE_MISMATCH');
+ await verifyPreparedProtectedComponents(actualRoot,baseline);
  const after=await taskAndControls();if(JSON.stringify(after)!==JSON.stringify(before))fail('RELEASE_STAGE_CHANGED_LIVE_CONTROL');
- const receipt={schemaVersion:1,kind:'windows-development-stage-v1',sourceCommit,installerSha256:built.installer.sha256,preparedTreeDigest:built.preparedTreeDigest,requestedRoot:stageRoot,actualRoot,taskAndControlsUnchanged:true,stageOnly:true,qualified:true,installed:false};
+ const receipt={schemaVersion:1,kind:'windows-development-stage-v1',sourceCommit,installerSha256:built.installer.sha256,preparedTreeDigest:built.preparedTreeDigest,requestedRoot:stageRoot,actualRoot,protectedComponentsMatched:baseline.files.length,protectedBaselineSha256:built.protectedReuse.baselineSha256,taskAndControlsUnchanged:true,stageOnly:true,qualified:true,installed:false};
  await writeReceipt(path.join(path.dirname(buildReceipt),'windows-stage-receipt.json'),receipt);
  return receipt;
 }
 
 export function developmentManifest(built,stage){
- if(built?.kind!=='windows-development-build-v1'||built.sourceClean!==true||built.installed!==false||stage?.kind!=='windows-development-stage-v1'||stage.qualified!==true||stage.stageOnly!==true||stage.installed!==false||stage.taskAndControlsUnchanged!==true||built.sourceCommit!==stage.sourceCommit||built.preparedTreeDigest!==stage.preparedTreeDigest||built.installer.sha256!==stage.installerSha256)fail('RELEASE_STAGE_EVIDENCE_INVALID');
+ if(built?.kind!=='windows-development-build-v1'||built.sourceClean!==true||built.installed!==false||built.protectedReuse?.kind!=='windows-protected-byte-reuse-v1'||built.protectedReuse.checkedComponents!==11||built.protectedReuse.preparedComponents!==11||built.protectedReuse.processHost?.installedBytesReused!==true||stage?.kind!=='windows-development-stage-v1'||stage.qualified!==true||stage.stageOnly!==true||stage.installed!==false||stage.taskAndControlsUnchanged!==true||stage.protectedComponentsMatched!==11||stage.protectedBaselineSha256!==built.protectedReuse.baselineSha256||built.sourceCommit!==stage.sourceCommit||built.preparedTreeDigest!==stage.preparedTreeDigest||built.installer.sha256!==stage.installerSha256)fail('RELEASE_STAGE_EVIDENCE_INVALID');
  const {sourceCommit,preparedTreeDigest,installer,nodeVersion}=built;assertInstaller(installer,sourceCommit,preparedTreeDigest);
  return {schemaVersion:1,channel:'development',file:path.basename(installer.installer),sourceCommit,payloadTreeDigest:preparedTreeDigest,bytes:installer.bytes,sha256:installer.sha256,architecture:'x64',minimumOS:'Windows 10',nodeVersion:nodeVersion.replace(/^v/,''),publisherAuthenticated:false,windows10Qualified:false,graphicalInstallationQualified:false};
 }
@@ -301,14 +325,14 @@ export async function verifyWindowsDevelopmentHttps({publicationReceipt,baseUrl=
 function parseCli(argv){
  const [command,...rest]=argv,options={};
  if(!['build','stage','prepare-public','verify-public'].includes(command))fail('RELEASE_USAGE');
- const allowed={build:['source','expected-source','build-root','node','node-license','makensis','npm','powershell','git'],stage:['build-receipt','stage-root'],'prepare-public':['build-receipt','stage-receipt','public-dir'],'verify-public':['publication-receipt','base-url']}[command];
+ const allowed={build:['source','expected-source','build-root','node','node-license','makensis','npm','powershell','git','protected-baseline','protected-baseline-sha256','protected-root','baseline-source-repo','expected-device-id'],stage:['build-receipt','stage-root'],'prepare-public':['build-receipt','stage-receipt','public-dir'],'verify-public':['publication-receipt','base-url']}[command];
  while(rest.length){const flag=rest.shift();if(!/^--[a-z-]+$/.test(flag)||!allowed.includes(flag.slice(2))||!rest.length||rest[0].startsWith('--')||Object.hasOwn(options,flag.slice(2)))fail('RELEASE_USAGE');options[flag.slice(2)]=rest.shift();}
  return {command,options};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const {command,options}=parseCli(process.argv.slice(2));
-  const result=command==='build'?await buildWindowsDevelopmentRelease({source:options.source,expectedSource:options['expected-source'],buildRoot:options['build-root'],node:options.node,nodeLicense:options['node-license'],makensis:options.makensis,npmCli:options.npm,powershell:options.powershell,gitExe:options.git})
+  const result=command==='build'?await buildWindowsDevelopmentRelease({source:options.source,expectedSource:options['expected-source'],buildRoot:options['build-root'],node:options.node,nodeLicense:options['node-license'],makensis:options.makensis,npmCli:options.npm,powershell:options.powershell,gitExe:options.git,protectedBaseline:options['protected-baseline'],protectedBaselineSha256:options['protected-baseline-sha256'],protectedRoot:options['protected-root'],baselineSourceRepo:options['baseline-source-repo'],expectedDeviceId:options['expected-device-id']})
    :command==='stage'?await stageWindowsDevelopmentRelease({buildReceipt:options['build-receipt'],stageRoot:options['stage-root']})
    :command==='prepare-public'?await prepareWindowsDevelopmentPublication({buildReceipt:options['build-receipt'],stageReceipt:options['stage-receipt'],publicDir:options['public-dir']})
    :await verifyWindowsDevelopmentHttps({publicationReceipt:options['publication-receipt'],baseUrl:options['base-url']});
