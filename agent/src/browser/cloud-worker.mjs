@@ -24,7 +24,7 @@ async function probeBrowserWorkerOnce({executable}={}){
     const owner={ownerClientId:'worker-probe',actorKind:'ai'};
     let s;
     try{s=await manager.open({profileId:'startup',operationId:'startup-'+randomUUID(),url:'http://127.0.0.1:'+app.address().port},owner);}
-    catch(error){error[startupAttempt]=true;throw error;}
+    catch(error){if(error&&typeof error==='object'&&Object.isExtensible(error))error[startupAttempt]=true;throw error;}
     const binding={sessionId:s.sessionId},observation=await manager.observe(binding,owner);
     const input=observation.nodes.find(n=>n.role==='textbox');if(!input)throw browserError('BROWSER_WORKER_PROBE_FAILED');
     const marker='Worker café 日本語';
