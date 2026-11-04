@@ -58,7 +58,6 @@ async function verifyInstaller(report,sourceCommit,treeDigest){
 
 export async function buildWindowsDevelopmentRelease({source=scriptRoot,expectedSource,buildRoot,node,nodeLicense,makensis,npmCli,powershell,gitExe,protectedBaseline,protectedBaselineSha256,protectedRoot,baselineSourceRepo,expectedDeviceId}={}){
  assertWindows();source=requireAbsolute(source,'source');buildRoot=requireAbsolute(buildRoot,'buildRoot');node=requireAbsolute(node,'node');nodeLicense=requireAbsolute(nodeLicense,'nodeLicense');makensis=requireAbsolute(makensis,'makensis');
- const {prepareExecutableReleasePackage,verifyExecutablePackage}=await import('../../../agent/src/updates/executable-release.mjs');
  if(isContained(source,buildRoot)||isContained(buildRoot,source)||await exists(buildRoot))fail('RELEASE_BUILD_ROOT_UNSAFE');
  gitExe=gitExe??path.join(process.env.ProgramFiles??'C:\\Program Files','Git/cmd/git.exe');
  gitExe=requireAbsolute(gitExe,'git');
@@ -79,6 +78,9 @@ export async function buildWindowsDevelopmentRelease({source=scriptRoot,expected
  if(!sourcePattern.test(baselineSourceBlob)||candidateSourceBlob!==baselineSourceBlob)fail('RELEASE_PROTECTED_SOURCE_CHANGED');
  await fs.mkdir(buildRoot,{mode:0o700});
  run(node,[npmCli,'ci','--ignore-scripts','--no-audit','--fund=false'],{cwd:agent});
+ // This module loads the locked `tar` dependency. Import only after npm ci in
+ // a clean producer checkout; an installed agent's node_modules is not input.
+ const {prepareExecutableReleasePackage,verifyExecutablePackage}=await import('../../../agent/src/updates/executable-release.mjs');
  run(powershell,['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(agent,'scripts/build-windows-native.ps1')],{cwd:agent});
  const processHost=await preserveProtectedProcessHost({baseline,sourceAgent:agent,protectedRoot,buildRoot});
  run(node,[path.join(agent,'scripts/preflight-windows-native.mjs'),'--record-manifest'],{cwd:agent});
