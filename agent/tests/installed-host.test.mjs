@@ -16,7 +16,7 @@ import {createInstalledCloudShutdown} from '../src/companion/installed-entry.mjs
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 async function fixture(t,overrides={}){
- const config=await tempConfig(overrides);config.deviceAuthorityKey='owned-host-fixture:'+randomUUID();config.localMcpToken='local-host-fixture-credential-123456789';
+ const config=await tempConfig(overrides);config.localMcpToken='local-host-fixture-credential-123456789';
  const connection={url:'https://fixture.example.test',deviceId:randomUUID(),token:'owned-device-fixture-credential-123456789'},stateDir=path.join(config.__root,'host-state'),children=[];
  const {publicKey,privateKey}=generateKeyPairSync('ed25519');
  const releaseTrust={keys:new Map([['fixture-publisher',publicKey]]),accountId:'host-fixture',channel:'owner-development',artifactOrigins:['https://releases.example.test']};
@@ -57,7 +57,20 @@ test('hosted human identity stays human, AI cannot select privacy, revocation su
  const selected=await human.setPrivateHuman(true);assert.equal(selected.privateHuman,true);
  assert.equal((await human.personalStatus()).privacy.privateHuman,true);
  await human.setPrivateHuman(false);
- assert.equal((await h.close()).closed,true);
+ // The privacy-file watcher may deliver its final event during the
+ // non-atomic retirement scan. A changed control epoch must defer that scan;
+ // retry only after the same idle, privacy-off state has been observed.
+ let closing;
+ for(let attempt=0;attempt<20;attempt++){
+  closing=await h.close();
+  if(closing.closed)break;
+  assert.equal(closing.decision,'defer');
+  assert.equal(closing.readiness?.resourceState,'observed_idle');
+  assert.equal(closing.readiness?.controls?.privateHuman,false);
+  assert.equal(closing.readiness?.reasons?.every(reason=>['OBSERVATION_CHANGED','STABLE_TRANSPORT_NOT_INTEGRATED'].includes(reason)),true);
+  await pause(20);
+ }
+ assert.equal(closing.closed,true);
 });
 
 test('clean child retirement receipts permit exact retained restart; missing receipt fails before effects',{timeout:30000},async t=>{

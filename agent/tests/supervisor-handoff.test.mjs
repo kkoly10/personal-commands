@@ -134,7 +134,7 @@ test('actual supervisor IPC loss is latched before construction, during init, an
   "if(mode==='active'){attachSupervisorHost(host,{bootstrap:{stateDir,connection,releaseTrust,initialRelease}});setSupervisorIngressHooks(host,{prepare:async()=>await fs.access(path.join(config.__root,'release-ingress')).then(()=>({decision:'quiesced',resume:()=>{}}),()=>({decision:'defer',reason:'OWNED_RECEIPT_PENDING'})),close:()=>log('ingress-closed')});const client=await host.connectClient(config.localMcpToken),target=path.join(config.__root,'one-effect.txt');await client.call('process.start',{executable:'node',cwd:config.__root,args:['-e',\"setTimeout(()=>require('node:fs').writeFileSync(process.argv[1],'one retained effect'),900)\",target],operationId:'owned-real-supervisor-disconnect'});process.send({phase:'active'});await new Promise(()=>{});}}"
  ].join('\n'));
  for(const mode of ['before','init','active']){
-  const config=await tempConfig();config.deviceAuthorityKey='supervisor-event-fixture:'+randomUUID();config.localMcpToken='owned-supervisor-event-credential-123456789';
+  const config=await tempConfig();config.localMcpToken='owned-supervisor-event-credential-123456789';
   t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));
   const connection={url:'https://hub.invalid',deviceId:randomUUID(),token:'owned-supervisor-device-credential-123456789'},child=fork(entry,[mode],{stdio:['ignore','ignore','pipe','ipc'],serialization:'advanced',windowsHide:true});
   let diagnostics='';child.stderr.on('data',bytes=>diagnostics=(diagnostics+bytes).slice(-4096));t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill();});

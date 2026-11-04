@@ -40,7 +40,7 @@ async function fixture(t,platform='win32'){
  const connection={url:origin,deviceId:randomUUID(),token:'synthetic-existing-device-credential-never-a-real-token'},now=Date.now();
  const manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'owned-existing-release',sourceCommit,sequence:1,channel:publicTrust.channel,accountId,deviceIds:[connection.deviceId],issuedAt:now-1000,expiresAt:now+3600000,protocolVersion:1,stateVersion:1,artifacts:[{platform,arch:'x64',format:'tar.gz',url:origin+'/releases/owned.tar.gz',bytes:1,sha256:'c'.repeat(64),treeDigest:built.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}]};
  const sign=value=>signReleaseOffer(value,{keyId:'fixture',privateKey}),runtimeRole=platform==='linux'?'browser-only-worker':'desktop';
- const config={stateDir:runtime,deviceConnectionStateDir:state,platform,arch:'x64',runtimeRole,deviceAuthorityKey:'owned-existing-bootstrap:'+randomUUID(),killSwitchFile:path.join(runtime,'STOP')};
+ const config={stateDir:runtime,deviceConnectionStateDir:state,platform,arch:'x64',runtimeRole,killSwitchFile:path.join(runtime,'STOP')};
  const nativePins=platform==='darwin'?{root:input,files:JSON.parse(await fs.readFile(path.join(built.root,'EXECUTABLE.json'),'utf8')).native}:null;
  const options={config,connectionStateDir:state,installedRoot:built.root,envelope:sign(manifest),accountId,nativePins,runtimeRole,publicTrust,readConnection:async()=>({...connection})};
  await write(state,'connection-status.json',JSON.stringify({state:'connected',session:'historical legacy observation'}));
