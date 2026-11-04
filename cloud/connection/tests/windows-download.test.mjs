@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {createHash} from 'node:crypto';import vm from 'node:vm';
 import {installerDownload} from '../public/setup/windows-release.mjs';
 const manifest=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
-const expected='be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c'; // Independently frozen native Windows payload and Windows-compiled NSIS bytes, before web publication.
+const frozenA53='be9531485010af759883fe1c4b92973ab243ae5fcb1ce3abcb8898a146b05c1c'; // Independently frozen native Windows payload and Windows-compiled NSIS bytes, before web publication.
 test('installed versioned 7c Windows installer retains the frozen native bytes',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release-7c4e5f6.json',import.meta.url),'utf8'));
  const release=installerDownload(meta),data=await fs.readFile(new URL('../public'+release.url,import.meta.url));
@@ -16,18 +16,24 @@ test('installed versioned 7c Windows installer retains the frozen native bytes',
 test('previous recovery download stays immutable and is no longer selected',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-x64.exe',import.meta.url));
  assert.equal(data.length,80351);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.sha256,'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/older installed agents must not launch their replacement remotely/);assert.match(page,/Source a53ae0e5e390/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/older installed agents must not launch their replacement remotely/);assert.match(page,new RegExp('Source '+manifest.sourceCommit.slice(0,12)));
 });
 test('v2 recovery download binds actual missing and partial payload qualification to exact executable bytes',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025-v2.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-v2-x64.exe',import.meta.url));
  assert.equal(meta.schemaVersion,2);assert.equal(data.length,24879663);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf');assert.equal(meta.sha256,'5acb66ee269f116b68e115a8025f7dcf022092e3664adb1be0f5f4f1db3081cf');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);assert.match(meta.qualification,/missing.*partial/);
  const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/missing or incomplete/);assert.match(page,/24\.9 MB/);assert.doesNotMatch(page,/80 KB/);
 });
-test('published executable matches the frozen real Windows artifact, manifest and public page',async()=>{
+test('selected executable matches its manifest and public page',async()=>{
  const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));
- assert.equal(bytes.length,24657551);assert.equal(bytes.length,manifest.bytes);assert.equal(manifest.sourceCommit,'a53ae0e5e3908fa91288a94591267b543f874961');assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);assert.equal(manifest.sha256,expected);
+ assert.equal(bytes.length,manifest.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.sha256);
  assert.equal(bytes.subarray(0,2).toString(),'MZ');assert.equal(bytes.subarray(bytes.readUInt32LE(0x3c),bytes.readUInt32LE(0x3c)+4).toString(),'PE\0\0');
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(expected));assert.match(page,/unsigned development installer/);assert.match(page,/stage-only installation on Windows 11/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(manifest.sha256));assert.match(page,/unsigned development installer/);assert.match(page,/stage-only (?:installation|check) on Windows 11/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/);
+});
+test('the former a53 installer remains independently frozen for rollback',async()=>{
+ const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release-a53ae0e.json',import.meta.url),'utf8'));
+ const bytes=await fs.readFile(new URL('../public/setup/'+meta.file,import.meta.url));
+ assert.equal(meta.sourceCommit,'a53ae0e5e3908fa91288a94591267b543f874961');assert.equal(meta.bytes,24657551);assert.equal(bytes.length,meta.bytes);
+ assert.equal(meta.sha256,frozenA53);assert.equal(createHash('sha256').update(bytes).digest('hex'),frozenA53);
 });
 test('prior 6b development download remains byte-identical and unselected',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release-6b29614.json',import.meta.url),'utf8'));
