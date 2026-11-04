@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "662538f61369faa24b7e33d71b69ec4d5b131bc3",
+  "nodeVersion": "24.22.2",
+  "distribution": "owner-development",
+  "publisherAuthenticated": false,
+  "artifacts": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "file": "releases/personal-commands-662538f61369-macos-arm64.tar.gz",
+      "treeDigest": "9212686b24648f04a964ee2f2a3bc451ee3fbe6ac6f9027b66d34b48f56c3974",
+      "bytes": 43967167,
+      "sha256": "d413b3559a71f290f92392f4aa7db7ce219066de8e7a3a721360b9cf02f5aeb7"
+    },
+    {
+      "platform": "win32",
+      "arch": "x64",
+      "file": "releases/personal-commands-662538f61369-win32-x64.tar.gz",
+      "treeDigest": "a03df1ca8269e19110f47fd5055e5e86bbfd29e83a1eab141cc6df1335f52130",
+      "bytes": 39428707,
+      "sha256": "5b3de387731bf56e667725437e46795ef3dda336bee5cc80fd2bf0e394b24555"
+    },
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "file": "releases/personal-commands-662538f61369-linux-x64.tar.gz",
+      "treeDigest": "543261fc1fc927558fcc12ea1b9eb29e0a5ec51401e79880259a9a58021c4c88",
+      "bytes": 49203520,
+      "sha256": "9ca815baa97b900d848b2312ac975289c647c348ca0c4adfc3481cdb654a748c"
+    },
+    {
+      "platform": "win32",
+      "arch": "x64",
+      "file": "setup/PersonalCommands-Setup-662538f61369-x64.exe",
+      "treeDigest": "a03df1ca8269e19110f47fd5055e5e86bbfd29e83a1eab141cc6df1335f52130",
+      "bytes": 25618414,
+      "sha256": "a93cc513542259af23716cbd08b1c3f3e9a55e8fedecd611fda1425ac42b188a"
+    }
+  ]
+}
