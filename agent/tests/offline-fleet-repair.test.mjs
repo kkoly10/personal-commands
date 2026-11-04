@@ -35,7 +35,7 @@ async function fixture(t){
  const original=channelText(prior);await write(state,'release-channel.json',original);await fs.mkdir(path.join(state,'runtime-dispatch'),{mode:0o700});await fs.mkdir(path.join(state,'runtime-custody'),{mode:0o700});
  const browserId=randomUUID(),browser={sessionId:browserId,owner:'unit-owner',profileId:'unit-profile',openOperationId:'unit-open-operation',state:'closed',controller:'transitioning',operations:[{operationId:'old-uncertain-operation',fingerprint:'e'.repeat(64),state:'unknown'}],downloads:[]};
  const browserFile=await write(runtime,'managed-browser/receipts/'+browserId+'.json',JSON.stringify(browser));
- const config={stateDir:runtime,deviceConnectionStateDir:state,platform:'linux',arch:'x64',runtimeRole:'browser-only-worker',deviceAuthorityKey:'offline-repair-test:'+randomUUID(),killSwitchFile:path.join(runtime,'KILL_SWITCH'),idempotencyFile:path.join(runtime,'idempotency.jsonl')};
+ const config={stateDir:runtime,deviceConnectionStateDir:state,platform:'linux',arch:'x64',runtimeRole:'browser-only-worker',killSwitchFile:path.join(runtime,'KILL_SWITCH'),idempotencyFile:path.join(runtime,'idempotency.jsonl')};
  const cold={cgroup:'/sys/fs/cgroup/system.slice/pc-browser-worker.service',retiredProcesses:[{pid:999998,startTicks:'1'},{pid:999999,startTicks:'2'}]};
  const verifyBoundary=async()=>({kind:'observed-linux-cold-boundary',...cold,observedAt:'2026-10-30T00:00:00.000Z',oldOwnedProcesses:0,browserProcesses:0});
  const options={config,stateDir:state,installedRoot:packages[1].root,envelope:offers[1],releaseTrust,readConnection:async()=>({...connection}),expectedChannelSha256:sha256(original),repairId:randomUUID(),...cold,verifyBoundary};
