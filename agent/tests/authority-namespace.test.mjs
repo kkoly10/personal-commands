@@ -1,10 +1,22 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import net from 'node:net';import {createHash,randomUUID} from 'node:crypto';import {spawn} from 'node:child_process';import {setTimeout as delay} from 'node:timers/promises';import {DeviceAuthority} from '../src/device-authority.mjs';import {directoryAlias} from './helpers.mjs';
-const native=['darwin','win32'].includes(process.platform),oldPort=key=>20000+createHash('sha256').update(key).digest().readUInt32BE(0)%40000;
+const native=['darwin','win32','linux'].includes(process.platform),oldPort=key=>20000+createHash('sha256').update(key).digest().readUInt32BE(0)%40000;
 async function fixture(t){const stateDir=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-kernel-authority-')));t.after(()=>fs.rm(stateDir,{recursive:true,force:true}));return stateDir;}
 test('unrelated TCP occupancy cannot block an isolated browser/helper authority',{skip:!native},async t=>{
  let stateDir,server;
  for(let i=0;i<50;i++){stateDir=await fixture(t);server=net.createServer(s=>s.destroy());try{await new Promise((r,j)=>{server.once('error',j);server.listen(oldPort(stateDir),'127.0.0.1',r);});break;}catch{server=null;}}
  assert(server,'fixture needs one owned legacy port');t.after(()=>new Promise(r=>server.close(r)));const a=new DeviceAuthority({stateDir});t.after(()=>a.release());await a.acquire();a.assertHeld();
+});
+test('two Linux helper states in one legacy TCP bucket retain independent authorities',{skip:process.platform!=='linux'},async t=>{
+ const root=await fixture(t),ports=new Map();let pair;
+ for(let i=0;i<2000;i++){
+  const state=path.join(root,'state-'+i),port=oldPort(state),prior=ports.get(port);
+  if(prior){pair=[prior,state];break;}ports.set(port,state);
+ }
+ assert(pair,'fixture requires two distinct states in one legacy TCP bucket');
+ await Promise.all(pair.map(state=>fs.mkdir(state)));
+ const authorities=pair.map(stateDir=>new DeviceAuthority({stateDir}));
+ t.after(async()=>{for(const authority of authorities)await authority.release();});
+ for(const authority of authorities){await authority.acquire();authority.assertHeld();}
 });
 test('a stale regular lock artifact is never mistaken for a held lock or removed',{skip:process.platform!=='darwin'},async t=>{
  const stateDir=await fixture(t),file=path.join(stateDir,'.personal-commands-authority.lock');await fs.writeFile(file,'owned preserved artifact');
