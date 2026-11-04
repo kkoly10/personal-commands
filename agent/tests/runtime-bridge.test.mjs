@@ -287,7 +287,11 @@ test('transient privacy and Stop changes during sampling or after permit issuanc
   const q=await runtime.tryQuiesceForUpdate();assert.equal(q.decision,'quiesced');runtime.privacy.setRemote(true);runtime.privacy.setRemote(false);
   assert.equal((await runtime.retireForUpdate(q.permit)).decision,'defer');assert.equal(runtime.closed,false);
   const stopPermit=await runtime.tryQuiesceForUpdate();assert.equal(stopPermit.decision,'quiesced');
-  await fs.writeFile(config.killSwitchFile,'synthetic-transient-stop',{mode:0o600});await pause(10);await fs.rm(config.killSwitchFile);await pause(10);
+  const observeControlChange=async previous=>{const deadline=Date.now()+2000;while(runtime.updateControlEpoch===previous&&Date.now()<deadline)await pause(5);assert.notEqual(runtime.updateControlEpoch,previous,'the fixture must observe the control change before clearing it');};
+  const beforeStop=runtime.updateControlEpoch;
+  await fs.writeFile(config.killSwitchFile,'synthetic-transient-stop',{mode:0o600});await observeControlChange(beforeStop);
+  const duringStop=runtime.updateControlEpoch;
+  await fs.rm(config.killSwitchFile);await observeControlChange(duringStop);
   assert.equal((await runtime.retireForUpdate(stopPermit.permit)).decision,'defer');assert.equal(runtime.closed,false);assert.ok(await runtime.call('system.info',{}));
 });
 
