@@ -118,7 +118,8 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
     let value;try{value=await call({deviceId:defaultDeviceId,tool:tool.name,args});}catch(error){value=connectionFailure(error);}
     return {...value,connection:await connectionDiscovery(store,defaultDeviceId)};
    };
-   server.registerTool(tool.name,{description:tool.description+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(legacyCall,tool.name));
+   const existingChromeHint=tool.name==='browser.list_tabs'?' [Enumerates the owner’s already-open Mac Chrome tabs from any chat device. ChatGPT need not be open in Chrome on the Mac. A browser.workspace session is a separate managed profile.]':'';
+   server.registerTool(tool.name,{description:tool.description+existingChromeHint+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(legacyCall,tool.name));
   }
   return server;
  };
