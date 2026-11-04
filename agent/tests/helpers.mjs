@@ -5,7 +5,7 @@ import path from 'node:path';
 export async function tempConfig(overrides = {}) {
   const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'komlan-agent-test-')));
   const stateDir = path.join(root, '.state');
-  await fs.mkdir(stateDir, { recursive: true });
+  await fs.mkdir(stateDir, { recursive: true, mode: 0o700 });
   return {
     name: 'test-agent', version: '0.4.0', hostname: 'test', platform: process.platform, arch: process.arch,
     accessScope: 'custom', mode: 'developer', allowedRoots: [await fs.realpath(root)], protectedRoots: [stateDir],
