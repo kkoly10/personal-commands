@@ -121,7 +121,7 @@ test('expired jobs and model-selected principal/actor overrides cannot cross the
   assert.equal((await bridge.retire()).decision,'retired');
 });
 
-test('parent cloud result delivery remains busy through ACK; lost upload ACK is durable unknown with no automatic replay',async t=>{
+test('parent cloud result delivery remains busy through ACK; a lost upload ACK retains replay protection but permits idle replacement',async t=>{
   const {config,bridge,stage}=await fixture(t);await bridge.activateVerifiedRelease(await stage());
   const pid=bridge.childPid,candidate=await stage(),entered=deferred(),ack=deferred(),target=path.join(config.__root,'upload-ack-once.txt');
   let uploads=0;
@@ -132,9 +132,15 @@ test('parent cloud result delivery remains busy through ACK; lost upload ACK is 
   const execution=worker.once();await entered.promise;assert.equal(bridge.pendingJobs.size,0);assert.equal(bridge.awaitingDelivery.size,1);
   assert.equal((await bridge.activateVerifiedRelease(candidate)).reason,'RUNTIME_BUSY');assert.equal(bridge.childPid,pid);
   ack.resolve();await assert.rejects(execution,{code:'DEVICE_NETWORK_TIMEOUT'});
-  assert.equal((await bridge.activateVerifiedRelease(candidate)).reason,'RUNTIME_OUTCOME_UNKNOWN');assert.equal(bridge.childPid,pid);assert.equal(uploads,1);
+  assert.equal(bridge.unknownJobs.size,0);assert.equal(bridge.deliveryUnknownJobs.size,1);
+  await assert.rejects(bridge.call('filesystem.write',{path:target,content:'REPLAY'},metadata(job.id)),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});
+  const restart=await new RuntimeBridge({config,deviceToken,stateDir:bridge.stateDir,verifyRelease:bridge.verifyRelease,hosted:{}}).init();t.after(()=>restart.controlWatcher?.close());
+  assert.equal(restart.unknownJobs.size,0);assert.equal(restart.deliveryUnknownJobs.size,1);
+  assert.equal((await bridge.activateVerifiedRelease(candidate)).decision,'activated');assert.notEqual(bridge.childPid,pid);assert.equal(uploads,1);
+  await assert.rejects(bridge.call('filesystem.write',{path:target,content:'REPLAY AFTER UPDATE'},metadata(job.id)),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});
   assert.equal(await fs.readFile(target,'utf8'),'single cloud fixture effect');
   assert.equal(JSON.parse(await fs.readFile(path.join(bridge.stateDir,digest(job.id)+'.json'),'utf8')).state,'unknown');
+  assert.equal((await bridge.retire()).decision,'retired');
 });
 
 test('stale generation and wrong-nonce IPC replies cannot complete an actual runtime job',async t=>{
