@@ -73,12 +73,14 @@ $result=switch($request.action){
   $profile=[IO.Path]::GetFullPath($profile)
   if(-not $profile.EndsWith(('\browsers\'+$browser+'\profile'),[StringComparison]::OrdinalIgnoreCase)){throw 'BROWSER_OCCUPANCY_QUERY_INVALID'}
   $name=if($browser -eq 'chrome'){'chrome.exe'}else{'msedge.exe'}
-  $needle='--user-data-dir='+$profile;$quoted='--user-data-dir="'+$profile+'"'
+  # Match a complete command-line argument, not a prefix such as profile-foreign.
+  $escaped=[regex]::Escape($profile)
+  $pattern='(?:^|\s)(?:"--user-data-dir='+$escaped+'"|--user-data-dir="'+$escaped+'"|--user-data-dir='+$escaped+')(?=\s|$)'
   $pids=New-Object Collections.Generic.List[int];$complete=$true
   foreach($process in @(Get-CimInstance Win32_Process -Filter "Name='$name'" -ErrorAction Stop)){
    $line=[string]$process.CommandLine
    if(-not $line){$complete=$false;continue}
-   if($line.IndexOf($needle,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $line.IndexOf($quoted,[StringComparison]::OrdinalIgnoreCase) -ge 0){$pids.Add([int]$process.ProcessId)}
+   if([regex]::IsMatch($line,$pattern,[Text.RegularExpressions.RegexOptions]::IgnoreCase)){$pids.Add([int]$process.ProcessId)}
   }
   @{complete=$complete;pids=@($pids.ToArray())}
  }
