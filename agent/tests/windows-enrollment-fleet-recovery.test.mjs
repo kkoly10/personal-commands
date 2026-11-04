@@ -16,7 +16,7 @@ test('native installer receipt preserves saved enrollment, native stderr/exit an
 $tokens=$null;$errors=$null
 $tree=[System.Management.Automation.Language.Parser]::ParseFile(${literal(installer)},[ref]$tokens,[ref]$errors)
 if($errors.Count){throw 'Installer parse failed'}
-foreach($name in @('Get-PcEnrollmentFailureMessage','Invoke-PcEnrollmentCommand')){
+foreach($name in @('Invoke-PcNativeCommand','Get-PcEnrollmentFailureMessage','Invoke-PcEnrollmentCommand')){
  $function=$tree.Find({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name},$true)
  if(-not $function){throw 'Enrollment helper missing'}
  . ([ScriptBlock]::Create($function.Extent.Text))
@@ -34,6 +34,9 @@ foreach($unknown in @('not JSON','{"error":{"code":"PAIRING_OUTCOME_UNKNOWN"}}',
 }
 $actual=Invoke-PcEnrollmentCommand -NodePath ${literal(process.execPath)} -EnrollmentScript ${literal(nativeFixture)} -ConnectionFile 'owned-unused-setup.pcdevice'
 if($actual.ExitCode -ne 23 -or $actual.LaunchFailed){throw 'Native stderr receipt and original nonzero exit must survive capture'}
+$success=Invoke-PcNativeCommand -Executable ${literal(process.execPath)} -Arguments @('-e','process.exit(0)')
+$failure=Invoke-PcNativeCommand -Executable ${literal(process.execPath)} -Arguments @('-e','process.exit(7)')
+if($success.ExitCode -ne 0 -or $failure.ExitCode -ne 7){throw 'Native success and failure must use the child process handle'}
 $message=Get-PcEnrollmentFailureMessage -Lines $actual.Lines -NodePath $node -EnrollmentScript $entry
 if($message -notmatch 'Pairing is saved'){throw 'Actual native stderr JSON must reach the saved-enrollment renderer'}
 $missing=Invoke-PcEnrollmentCommand -NodePath ${literal(path.join(root,'missing-node.exe'))} -EnrollmentScript ${literal(nativeFixture)} -ConnectionFile 'owned-unused-setup.pcdevice'
