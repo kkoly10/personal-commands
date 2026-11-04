@@ -42,9 +42,9 @@ function journalRow(bytes,name){
  if(!exactKeys(row,['version','jobSha256','dispatchSha256','generation','state','resultSha256'])||row.version!==1||row.jobSha256+'.json'!==name||!hex.test(row.jobSha256)||!hex.test(row.dispatchSha256)||!hex.test(row.resultSha256)||!Number.isSafeInteger(row.generation)||row.generation<1||!['unknown','awaiting_delivery','completed'].includes(row.state))fail('TERMINAL_DELIVERY_JOURNAL_INVALID');
  return row;
 }
-async function liveControls(controlDir){
+async function liveControls(controlDir,stateDir){
  await noLinkedAncestors(controlDir);
- for(const marker of ['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED'])if(await fs.lstat(path.join(controlDir,marker)).then(()=>true,e=>e.code==='ENOENT'?false:fail('TERMINAL_DELIVERY_CONTROL_INVALID')))fail('TERMINAL_DELIVERY_CONTROL_HOLD');
+ for(const directory of new Set([controlDir,stateDir]))for(const marker of ['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED'])if(await fs.lstat(path.join(directory,marker)).then(()=>true,e=>e.code==='ENOENT'?false:fail('TERMINAL_DELIVERY_CONTROL_INVALID')))fail('TERMINAL_DELIVERY_CONTROL_HOLD');
  const remote=path.join(controlDir,'PRIVATE_REMOTE.json');
  if(await fs.lstat(remote).then(()=>true,e=>e.code==='ENOENT'?false:fail('TERMINAL_DELIVERY_CONTROL_INVALID'))){
   await regular(remote,4096);let state;try{state=JSON.parse(await fs.readFile(remote,'utf8'));}catch{fail('TERMINAL_DELIVERY_CONTROL_INVALID');}
@@ -76,7 +76,7 @@ async function inventory(dispatchDir,targetSha,selfSha){
 
 export async function reconcileWindowsTerminalDelivery({stateDir,controlDir,deviceId,requestId,selfRequestId=null,dispatchSha256,resultSha256,originalSha256}){
  if(typeof stateDir!=='string'||!path.isAbsolute(stateDir)||typeof controlDir!=='string'||!path.isAbsolute(controlDir)||!uuid.test(deviceId??'')||!uuid.test(requestId??'')||selfRequestId!==null&&!uuid.test(selfRequestId)||![dispatchSha256,resultSha256,originalSha256].every(v=>hex.test(v??''))||requestId===selfRequestId)fail('TERMINAL_DELIVERY_ARGUMENTS_INVALID');
- await noLinkedAncestors(stateDir);await liveControls(controlDir);
+ await noLinkedAncestors(stateDir);await liveControls(controlDir,stateDir);
  const dispatchDir=path.join(stateDir,'runtime-dispatch');await directory(dispatchDir);
  const jobSha256=sha(requestId),selfSha=selfRequestId===null?null:sha(selfRequestId),name=jobSha256+'.json';
  const target=path.join(dispatchDir,name),beforeStat=await regular(target,2048),before=await fs.readFile(target),row=journalRow(before,name);
@@ -111,7 +111,7 @@ export async function reconcileWindowsTerminalDelivery({stateDir,controlDir,devi
   if(sha(before)!==sha(completed))fail('TERMINAL_DELIVERY_TARGET_CHANGED');
   return {reconciled:true,idempotent:true,deviceId,jobSha256,originalSha256,completedSha256:sha(completed),resultSha256,deliveryConfirmed:false,backup,ledger,restartPerformed:false,directoryFsync:process.platform!=='win32'};
  }
- await liveControls(controlDir);await inventory(dispatchDir,jobSha256,selfSha);
+ await liveControls(controlDir,stateDir);await inventory(dispatchDir,jobSha256,selfSha);
  const again=await fs.readFile(target);if(sha(again)!==originalSha256)fail('TERMINAL_DELIVERY_TARGET_CHANGED');
  const temporary=target+'.'+randomUUID()+'.tmp';
  try{await durableNew(temporary,completed);await fs.rename(temporary,target);await syncDirectory(dispatchDir);}finally{await fs.rm(temporary,{force:true}).catch(()=>{});}

@@ -49,7 +49,8 @@ test('unconfirmed runtime effect, another live job, changed row or owner control
   async f=>{const file=path.join(f.dispatch,f.jobSha256+'.json');const row=JSON.parse(await fs.readFile(file,'utf8'));delete row.resultSha256;await fs.writeFile(file,JSON.stringify(row));},
   async f=>{const other=sha('other');await fs.writeFile(path.join(f.dispatch,other+'.json'),JSON.stringify({version:1,jobSha256:other,dispatchSha256:'a'.repeat(64),generation:1,state:'intent'}));},
   async f=>{await fs.writeFile(path.join(f.dispatch,f.jobSha256+'.json'),JSON.stringify({...JSON.parse(f.row),resultSha256:'e'.repeat(64)}));},
-  async f=>{await fs.writeFile(path.join(f.controlDir,'PRIVATE_HUMAN'),'1');}
+  async f=>{await fs.writeFile(path.join(f.controlDir,'PRIVATE_HUMAN'),'1');},
+  async f=>{await fs.writeFile(path.join(f.stateDir,'CONNECTION_PAUSED'),'1');}
  ]){
   await t.test('negative '+String(change).slice(0,32),async sub=>{
    const f=await fixture(sub);await change(f);const before=await fs.readFile(path.join(f.dispatch,f.jobSha256+'.json'));
