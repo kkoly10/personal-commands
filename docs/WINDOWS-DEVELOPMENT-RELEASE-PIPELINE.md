@@ -2,7 +2,7 @@
 
 This is a source-bound owner development workflow. It does not sign an installer, qualify Windows 10, activate a staged agent, update an enrolled computer, deploy a website, or claim a commercial release. Keep the previous immutable EXE and the current connection intact until later installed acceptance.
 
-Run the pipeline on the disposable Windows 11 x64 build computer from a **clean checkout at the exact merged commit**. Use Node 24 with its matching LICENSE, NSIS 3, and Windows PowerShell. The `build` step runs locked `npm ci`, compiles the Windows native helpers, runs their startup preflight, builds and inventories the per-user service payload, prepares and independently verifies its executable tree, then compiles and hashes the NSIS EXE. It refuses a dirty or different checkout and an existing build root.
+Run the pipeline on the disposable Windows 11 x64 build computer from a **clean checkout at the exact merged commit**. Use Node 24 with its matching LICENSE, NSIS 3, and Windows PowerShell. The `build` step requires the SHA-256-pinned protected-component baseline for that same Windows device, checks all 11 installed administrator-owned protected components and the ten protected PowerShell files in the candidate source, and proves `ProcessHost.cs` is the identical Git blob at the baseline commit. It runs locked `npm ci`, compiles the native helpers, retains the rebuilt `ProcessHost.exe` as a diagnostic, then copies the exact trusted installed `ProcessHost.exe` into the disposable source tree. It verifies this copied binary and all protected files in the prepared inventory, runs native startup preflight, builds and inventories the per-user service payload, prepares and independently verifies its executable tree, then compiles and hashes the NSIS EXE. It never modifies the live protected root. It refuses a dirty or different checkout, a changed baseline, missing administrator ownership, or an existing build root.
 
 ```powershell
 $git='C:\Program Files\Git\cmd\git.exe'
@@ -15,12 +15,19 @@ if($actualSha -ne $reviewedSha){throw 'The checkout is not the reviewed source c
 $node='C:\Users\Komlan\Documents\New project\outputs\shared-fleet-node-v24.22.2\windows\node-v24.22.2-win-x64\node.exe'
 $license=Join-Path (Split-Path $node) 'LICENSE'
 $nsis='C:\Users\Komlan\PersonalCommands\qa\windows-installer-20261023\build-tools\nsis-3.13\makensis.exe'
+$baseline='C:\Users\Komlan\Documents\New project\outputs\shared-fleet-release-readiness-20261030\win11-protected-components-1e73dad2.json'
+# Pin this digest from the independently reviewed baseline record, never from
+# the file being read during this build.
+$baselineSha='42ceee36f01ebaa05c839fef6898a74bd442120a85ecbabfe42fca9d61d8ae63'
+$deviceId='cdd440c8-12f0-4ef0-9dfe-f021f012c8cf'
+$protectedRoot='C:\Program Files\PersonalCommandsMaintenance\S-1-5-21-1140182799-2732214060-109182170-1001'
+$baselineSourceRepo='C:\Users\Komlan\Documents\New project\personal-commands'
 $pipeline=Join-Path $source 'cloud\connection\scripts\windows-development-release.mjs'
 $build=Join-Path $env:USERPROFILE "PersonalCommands\qa\release-$($reviewedSha.Substring(0,12))"
-& $node $pipeline build --source $source --expected-source $reviewedSha --build-root $build --node $node --node-license $license --makensis $nsis --git $git
+& $node $pipeline build --source $source --expected-source $reviewedSha --build-root $build --node $node --node-license $license --makensis $nsis --git $git --protected-baseline $baseline --protected-baseline-sha256 $baselineSha --protected-root $protectedRoot --baseline-source-repo $baselineSourceRepo --expected-device-id $deviceId
 ```
 
-`build` writes `windows-build-receipt.json` next to the prepared package and installer. It does not copy an EXE to the website. Stage in a fresh QA directory, with the existing device task still running. The stage command snapshots the selected owner control files and task XML, invokes NSIS `/S /STAGEONLY`, discovers the **actual** created root, verifies the full inventoried executable tree and companion, then proves the task and controls are unchanged. Earlier NSIS evidence showed `/D` could be ignored, so the requested destination alone is never treated as proof.
+`build` writes `windows-build-receipt.json` next to the prepared package and installer, including the baseline digest, source Git blob, rebuilt binary digest and exact reused binary digest. It does not copy an EXE to the website. Stage in a fresh QA directory, with the existing device task still running. The stage command snapshots the selected owner control files and task XML, invokes NSIS `/S /STAGEONLY`, discovers the **actual** created root, verifies the full inventoried executable tree, all 11 protected rows and companion, then proves the task and controls are unchanged. Earlier NSIS evidence showed `/D` could be ignored, so the requested destination alone is never treated as proof.
 
 ```powershell
 $stage=Join-Path $env:USERPROFILE "PersonalCommands\qa\stage-$($reviewedSha.Substring(0,12))"
