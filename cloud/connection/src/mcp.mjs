@@ -3,12 +3,13 @@ import {toNodeHandler} from '@modelcontextprotocol/node';
 import * as z from 'zod/v4';
 import {createHash} from 'node:crypto';
 import {connectionFailure} from './errors.mjs';
+import {requireMacBrowserSelection} from './mac-browser-selection.mjs';
 import catalog from '../tool-catalog.json' with {type:'json'};
 import {registerBrowserApp} from './browser-mcp.mjs';
 import {registerRemoteDesktopTools} from './remote-desktop-mcp.mjs';
 import {registerMeshKvmTools} from './mesh-kvm-mcp.mjs';
 
-const browserRoutingInstructions=' A chat on a phone can inspect a connected computer through its tools. For tabs already open in the owner’s Mac Chrome, select that Mac and call its native browser.list_tabs; ChatGPT need not be open in Chrome on the Mac. browser.workspace and browser.session.* use a separate managed browser profile and cannot enumerate those existing Mac Chrome tabs. If Mac browser.list_tabs reports zero despite a visible Mac Chrome window, inspect the exact process and window with ui.frontmost or ui.snapshot, then retry or report the mismatch; do not claim the chat location prevents access. Windows browser tools use their advertised managed browser provider; do not infer access to existing Windows Chrome tabs.';
+const browserRoutingInstructions=' A chat on a phone can inspect a connected computer through its tools. For tabs already open in the owner’s Mac Chrome, select that Mac and call devices.call with its explicit deviceId, tool:"browser.list_tabs", args:{browser:"Google Chrome"}; a directly bound Mac browser.list_tabs takes {browser:"Google Chrome"}. This cloud connection rejects an omitted Mac browser before dispatch because the native adapter historically defaults to Safari; an empty Safari result says nothing about Chrome. Verify the result browser is exactly "Google Chrome" and inspect complete, instances and tabs before reporting Chrome availability. ChatGPT need not be open in Chrome on the Mac. browser.workspace and browser.session.* use a separate managed browser profile and cannot enumerate those existing Mac Chrome tabs. If the exact Mac Chrome read is incomplete or shows zero despite a visible Chrome window, inspect the exact process and window with ui.frontmost or ui.snapshot, then retry or report the mismatch; do not claim the chat location prevents access. Windows browser tools use their advertised managed browser provider; do not infer access to existing Windows Chrome tabs.';
 const deviceInstructions='Personal Commands is a multi-computer cloud hub. Discover with devices.list; inspect devices.capabilities; execute devices.call with an explicit deviceId. Original tools target the Mac. If a requested feature or argument is missing from a directly bound schema, inspect the current device catalog and call its native tool via devices.call; do not abandon the supported narrow route or ask the owner to teach tool names. To refresh hub status and capability metadata, call agent.capabilities with {refreshConnections:true}; this read-only action does not reload ChatGPT tool definitions. Missing devices.* bindings require ChatGPT connection Refresh. Never infer that a missing binding means Windows is disconnected.'+browserRoutingInstructions;
 async function connectionDiscovery(store,defaultDeviceId){
  try{
@@ -66,7 +67,8 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
   const wrap=(fn,tool)=>async args=>{try{const result=await fn(args);return {content:content(result,tool),...(result?.error?{isError:true}:{})};}catch(error){return {isError:true,content:content(connectionFailure(error))};}};
   const resolve=async id=>{const device=(await store.list()).find(d=>d.id===id);if(!device)throw Object.assign(Error('Unknown device'),{code:'DEVICE_UNKNOWN'});return device;};
   const call=async args=>{
-   await resolve(args.deviceId);
+   const device=await resolve(args.deviceId);
+   requireMacBrowserSelection(device.platform,args.tool,args.args);
    return store.call({...args,args:args.args??{},principal});
   };
   registerRemoteDesktopTools(server,store,{ownerToken,wrap});
@@ -79,13 +81,14 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
    return {...device,nativeMcpUrl:url.origin+'/mcp/device/'+a.deviceId,specialization:'Optionally append ?tools=filesystem.read,filesystem.write with exact advertised tool names. This filters presentation, not permissions.',instruction:'Use this native MCP URL for direct tools, or pass deviceId on every devices.call.'};
   }));
   server.registerTool('devices.capabilities',{description:'Read the selected computer’s current native tool descriptions and argument schemas. Use devices.call when the host-bound tools are missing newer arguments.',inputSchema:z.strictObject({deviceId:id}),annotations:read},wrap(async a=>{const d=await resolve(a.deviceId),native=await store.describe(a.deviceId),tools=native?.length?native:catalog.filter(t=>d.capabilities.includes(t.name));return {device:d,tools,catalogSource:native?.length?'DEVICE_ANNOUNCEMENT':'CONNECTION_FALLBACK_NOT_DEVICE_VERIFIED',catalogSha256:createHash('sha256').update(JSON.stringify(tools)).digest('hex')};}));
-  server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. For the owner’s already-open Mac Chrome tabs, select the Mac and call its native browser.list_tabs; a phone chat does not require ChatGPT in that Mac Chrome window, and browser.workspace is a separate managed profile. Windows browser tools use their advertised managed provider, which does not imply access to existing Windows Chrome tabs. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. If device discovery fails before any command dispatch because its database is unavailable, an enrolled Windows device with a supplied requestId may use the exact-device Mesh relay. A later unknown dispatch never automatically falls back or retries. Never selects another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
+  server.registerTool('devices.call',{description:'Execute one tool on an explicit computer. Inspect devices.capabilities first. For the owner’s already-open Mac Chrome tabs, call this tool with the Mac deviceId, tool:"browser.list_tabs", args:{browser:"Google Chrome"}; omitted Mac browser is rejected before dispatch. Verify the returned browser is "Google Chrome" and inspect complete, instances and tabs before reporting Chrome availability. A phone chat does not require ChatGPT in that Mac Chrome window; browser.workspace is a separate managed profile. Windows browser tools use their advertised managed provider, which does not imply access to existing Windows Chrome tabs. Use a stable UUID requestId to reconcile a lost response: within 24 hours an identical replay returns the existing receipt and never executes twice. If device discovery fails before any command dispatch because its database is unavailable, an enrolled Windows device with a supplied requestId may use the exact-device Mesh relay. A later unknown dispatch never automatically falls back or retries. Never selects another device.',inputSchema:z.strictObject({deviceId:id,tool:z.string().min(1).max(100),args:z.record(z.string(),z.unknown()).optional(),requestId:id.optional()}),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:false,openWorldHint:true}},async a=>{
    const predispatchCall=async()=>{
-    try{await resolve(a.deviceId);}catch(error){
+    let device;try{device=await resolve(a.deviceId);}catch(error){
      if(['CONNECTION_DATABASE_UNAVAILABLE','CONNECTION_DATABASE_TIMEOUT'].includes(error?.code)&&a.requestId&&meshRecovery?.call)
       return meshRecovery.call({...a,args:a.args??{},principal});
      throw error;
     }
+    requireMacBrowserSelection(device.platform,a.tool,a.args);
     return store.call({...a,args:a.args??{},principal});
    };
    const r=await wrap(predispatchCall,a.tool)(a);r.content.unshift({type:'text',text:JSON.stringify({deviceId:a.deviceId})});return r;
@@ -104,6 +107,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
   // address every enrolled computer. There is no mutable global default.
   for(const tool of surface==='hub'?[]:catalog){
    const legacyCall=async args=>{
+    requireMacBrowserSelection('darwin',tool.name,args);
     if(tool.name==='agent.capabilities'&&Object.hasOwn(args,'refreshConnections'))return refreshConnectionMetadata(store,defaultDeviceId,args);
     // Preserve the existing target/schema and device privacy errors. Discovery
     // is read-only owner hub metadata, never a fallback action on another PC.
@@ -118,7 +122,7 @@ export function connectionMcpHandler(store,{defaultDeviceId,ownerToken,surface='
     let value;try{value=await call({deviceId:defaultDeviceId,tool:tool.name,args});}catch(error){value=connectionFailure(error);}
     return {...value,connection:await connectionDiscovery(store,defaultDeviceId)};
    };
-   const existingChromeHint=tool.name==='browser.list_tabs'?' [Enumerates the owner’s already-open Mac Chrome tabs from any chat device. ChatGPT need not be open in Chrome on the Mac. A browser.workspace session is a separate managed profile.]':'';
+   const existingChromeHint=tool.name==='browser.list_tabs'?' [To enumerate the owner’s already-open Mac Chrome tabs from any chat device, pass {browser:"Google Chrome"}. Omitted browser is rejected before dispatch. Check the returned browser, complete, instances and tabs. ChatGPT need not be open in Chrome on the Mac. A browser.workspace session is a separate managed profile.]':'';
    server.registerTool(tool.name,{description:tool.description+existingChromeHint+' [Original connection target: Mac.]',inputSchema:z.fromJSONSchema(tool.inputSchema),annotations:tool.annotations},wrap(legacyCall,tool.name));
   }
   return server;

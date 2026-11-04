@@ -12,9 +12,9 @@ async function fixture(t){
  const prior=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
  t.after(()=>{for(const [k,v]of Object.entries(prior))if(v===undefined)delete process.env[k];else process.env[k]=v;});
  const calls=[],receipts=[],rows=[{id:mac,label:'Mac',platform:'darwin',status:'online',capabilities:['facetime.status']},{id:win,label:'Windows',platform:'win32',status:'online',capabilities:[read.name,write.name]}];
- let catalog=[read,write],outcome={encoding:'utf8',content:'fixture café'},fault;
+ let catalog=[read,write],macCatalog=[],outcome={encoding:'utf8',content:'fixture café'},fault;
  t.mock.method(ConnectionStore.prototype,'list',async()=>rows);
- t.mock.method(ConnectionStore.prototype,'describe',async id=>id===win?catalog:[]);
+ t.mock.method(ConnectionStore.prototype,'describe',async id=>id===win?catalog:macCatalog);
  t.mock.method(ConnectionStore.prototype,'call',async a=>{calls.push(a);if(fault)throw fault;return {...outcome,requestId:a.requestId,requestState:'completed'};});
  t.mock.method(ConnectionStore.prototype,'receipt',async (...a)=>{receipts.push(a);return {state:'completed',result:{ok:true}};});
  const {default:handler}=await import('../api/index.mjs?bound='+randomUUID());
@@ -25,7 +25,7 @@ async function fixture(t){
   const text=await response.text();return {status:response.status,body:JSON.parse(text.includes('data:')?text.split('\n').findLast(x=>x.startsWith('data:')).slice(5):text)};
  }
  const call=(name,args={},options={})=>rpc('tools/call',{name,arguments:args,...(options.meta?{_meta:options.meta}:{})},options);
- return {rpc,call,calls,receipts,rows,setCatalog:v=>{catalog=v;},setOutcome:v=>{outcome=v;},setFault:v=>{fault=v;}};
+ return {rpc,call,calls,receipts,rows,setCatalog:v=>{catalog=v;},setMacCatalog:v=>{macCatalog=v;},setOutcome:v=>{outcome=v;},setFault:v=>{fault=v;}};
 }
 const value=r=>JSON.parse(r.body.result.content.filter(c=>c.type==='text').at(-1).text);
 
@@ -40,6 +40,18 @@ test('a normal native call binds Windows, validates native arguments and retains
  const r=await f.call(read.name,args,{meta:{'personalcommands/requestId':requestId}});assert.equal(r.status,200);assert(!r.body.result.isError);assert.equal(value(r).text,'fixture café');
  assert.equal(value(r).deviceId,win);assert.equal(f.calls.length,1);assert.equal(f.calls[0].deviceId,win);assert.equal(f.calls[0].requestId,requestId);assert.deepEqual(f.calls[0].args,args);
  await f.call(write.name,{path:'owned-file',content:7});assert.equal(f.calls.length,1);
+});
+test('direct Mac browser listing requires explicit browser before dispatch',async t=>{
+ const f=await fixture(t),tool={name:'browser.list_tabs',description:'List native Mac browser tabs',inputSchema:{type:'object',properties:{browser:{type:'string'}},additionalProperties:false}};
+ f.rows[0].capabilities.push(tool.name);f.setMacCatalog([tool]);f.setOutcome({browser:'Google Chrome',complete:true,tabs:[{title:'Outlook'}]});
+ const target={path:'/mcp/device/'+mac};
+ const omitted=await f.call(tool.name,{},target);
+ assert.equal(omitted.body.result.isError,true);assert.equal(value(omitted).error.code,'BROWSER_SELECTION_REQUIRED');assert.equal(value(omitted).effectOutcome,'not_started');assert.equal(f.calls.length,0);
+ const chrome=await f.call(tool.name,{browser:'Google Chrome'},target);
+ assert.equal(value(chrome).browser,'Google Chrome');assert.equal(f.calls.length,1);assert.deepEqual(f.calls[0].args,{browser:'Google Chrome'});
+ f.setOutcome({browser:'Safari',complete:true,tabs:[]});
+ const safari=await f.call(tool.name,{browser:'Safari'},target);
+ assert.equal(value(safari).browser,'Safari');assert.equal(f.calls.length,2);assert.deepEqual(f.calls[1].args,{browser:'Safari'});
 });
 test('compact hub removes legacy schema load while preserving the old endpoint',async t=>{
  const f=await fixture(t),small=await f.rpc('tools/list',{}, {path:'/mcp/hub'}),legacy=await f.rpc('tools/list',{}, {path:'/mcp'});

@@ -4,6 +4,7 @@ import * as z from 'zod/v4';
 import {createHash,randomUUID} from 'node:crypto';
 import {content} from './mcp.mjs';
 import {connectionFailure} from './errors.mjs';
+import {requireMacBrowserSelection} from './mac-browser-selection.mjs';
 
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const uuid=z.string().uuid();
@@ -45,6 +46,7 @@ export async function boundMcpHandler(store,{deviceId,ownerToken,toolNames=null}
   for(const t of tools.filter(t=>toolNames===null||toolNames.includes(t.name))){
    server.registerTool(t.name,{description:t.description,inputSchema:t.schema,annotations:t.annotations},async(args,ctx)=>{
     try{
+     requireMacBrowserSelection(device.platform,t.name,args);
      const requested=ctx.mcpReq._meta?.['personalcommands/requestId'];
      if(requested!==undefined&&!uuid.safeParse(requested).success)fail('DEVICE_REQUEST_ID_INVALID');
      const requestId=requested?.toLowerCase()??randomUUID();
