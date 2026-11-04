@@ -15,6 +15,10 @@ function browserName(value){
   throw fail('BROWSER_UNSUPPORTED');
 }
 function httpUrl(value){const url=new URL(value);if(!['http:','https:'].includes(url.protocol))throw fail('URL_SCHEME_DENIED');return url.href;}
+function ownsProfile(commandLine,profile){
+  const escaped=profile.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(?:^|\\s|")--user-data-dir="?'+escaped+'(?:"(?=\\s|$)|(?=\\s|$))','i').test(String(commandLine??''));
+}
 
 // A bounded CDP transport. Callers expose fixed browser operations, never raw
 // protocol commands or arbitrary page scripts through the model tool surface.
@@ -56,7 +60,7 @@ export class BrowserConnection {
 }
 
 export class WindowsBrowser {
-  constructor(config,{processIdentity}={}){this.config=config;this.processIdentity=processIdentity;this.tail=Promise.resolve();this.sessions=new Map();}
+  constructor(config,{processIdentity,profileOccupants}={}){this.config=config;this.processIdentity=processIdentity;this.profileOccupants=profileOccupants;this.tail=Promise.resolve();this.sessions=new Map();}
   async executable(name){
     const candidates=name==='chrome'?
       [path.join(process.env.ProgramFiles??'','Google/Chrome/Application/chrome.exe'),path.join(process.env.LOCALAPPDATA??'','Google/Chrome/Application/chrome.exe')]:
@@ -71,10 +75,19 @@ export class WindowsBrowser {
     if(!Number.isSafeInteger(record.pid)||typeof record.endpoint!=='string')throw fail('BROWSER_CONNECTION_STATE_INVALID');
     const endpoint=new URL(record.endpoint);
     if(endpoint.protocol!=='ws:'||endpoint.hostname!=='127.0.0.1'||!/^\/devtools\/browser\/[a-zA-Z0-9-]+$/.test(endpoint.pathname))throw fail('BROWSER_CONNECTION_STATE_INVALID');
-    const identity=await this.processIdentity(record.pid);
-    if(!identity?.pid)return null;
     const executable=await this.executable(name),profile=path.join(directory,'profile');
-    if(String(identity.executable).toLowerCase()!==executable.toLowerCase()||!String(identity.commandLine).includes('--user-data-dir='+profile))throw fail('BROWSER_PROCESS_REPLACED');
+    const identity=await this.processIdentity(record.pid);
+    if(!identity?.pid||String(identity.executable).toLowerCase()!==executable.toLowerCase()||!ownsProfile(identity.commandLine,profile)){
+      // The saved PID may now belong to an unrelated process. Never attach to
+      // it, and never replace an active browser that still owns this profile.
+      // A verified empty occupancy permits the ordinary open_url path to
+      // launch the preserved profile again; list_tabs remains read-only.
+      let occupancy;
+      try{occupancy=await this.profileOccupants?.(name,profile);}catch{throw fail('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+      if(occupancy?.complete!==true||!Array.isArray(occupancy.pids)||occupancy.pids.some(pid=>!Number.isSafeInteger(pid)||pid<2))throw fail('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+      if(occupancy.pids.length)throw fail('BROWSER_PROCESS_REPLACED');
+      return null;
+    }
     const [port,browserPath]=(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).trim().split(/\r?\n/);
     if(record.endpoint!=='ws://127.0.0.1:'+port+browserPath)throw fail('BROWSER_CONNECTION_STATE_INVALID');
     return record;
@@ -86,19 +99,33 @@ export class WindowsBrowser {
       const executable=await this.executable(name),directory=this.directory(name),profile=path.join(directory,'profile');
       await fs.mkdir(profile,{recursive:true,mode:0o700});
       const activePort=path.join(profile,'DevToolsActivePort');await fs.rm(activePort,{force:true});
-      const child=spawn(executable,['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--force-renderer-accessibility=complete','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:false,stdio:'ignore'});
-      let launchError;child.once('error',error=>{launchError=error;});child.unref();
-      for(let i=0;i<100;i++){
-        if(launchError||child.exitCode!==null)throw fail('BROWSER_START_FAILED');
+      const child=spawn(executable,['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--enable-automation','--force-renderer-accessibility=complete','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:false,stdio:'ignore'});
+      try{
+        let launchError;child.once('error',error=>{launchError=error;});child.unref();
+        for(let i=0;i<100;i++){
+          if(launchError||child.exitCode!==null)throw fail('BROWSER_START_FAILED');
+          try{
+            const [port,browserPath]=(await fs.readFile(activePort,'utf8')).trim().split(/\r?\n/);
+            if(!/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535||!/^\/devtools\/browser\/[a-zA-Z0-9-]+$/.test(browserPath))throw Error();
+            record={pid:child.pid,endpoint:'ws://127.0.0.1:'+port+browserPath};break;
+          }catch{await delay(100);}
+        }
+        if(!record)throw fail('BROWSER_START_TIMEOUT');
+        // A concurrent Chromium singleton may take this profile after the
+        // empty-occupancy scan. Bind the endpoint to our live child before
+        // recording it; a port file by itself is not ownership proof.
+        const proof=await BrowserConnection.open(record.endpoint);
         try{
-          const [port,browserPath]=(await fs.readFile(activePort,'utf8')).trim().split(/\r?\n/);
-          if(!/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535||!/^\/devtools\/browser\/[a-zA-Z0-9-]+$/.test(browserPath))throw Error();
-          record={pid:child.pid,endpoint:'ws://127.0.0.1:'+port+browserPath};break;
-        }catch{await delay(100);}
-      }
-      if(!record)throw fail('BROWSER_START_TIMEOUT');
-      const target=path.join(directory,'connection.json'),temporary=target+'.'+randomUUID()+'.tmp';
-      try{await fs.writeFile(temporary,JSON.stringify(record),{mode:0o600,flag:'wx'});await fs.rename(temporary,target);}finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
+          const identity=await this.processIdentity?.(child.pid);
+          const command=await proof.send('Browser.getBrowserCommandLine');
+          const processes=await proof.send('SystemInfo.getProcessInfo');
+          if(identity?.pid!==child.pid||String(identity.executable).toLowerCase()!==executable.toLowerCase()||!ownsProfile(identity.commandLine,profile)||
+            !Array.isArray(command.arguments)||!command.arguments.some(argument=>ownsProfile(argument,profile))||
+            !Array.isArray(processes.processInfo)||!processes.processInfo.some(process=>process.type==='browser'&&process.id===child.pid))throw fail('BROWSER_PROCESS_REPLACED');
+        }finally{proof.close();}
+        const target=path.join(directory,'connection.json'),temporary=target+'.'+randomUUID()+'.tmp';
+        try{await fs.writeFile(temporary,JSON.stringify(record),{mode:0o600,flag:'wx'});await fs.rename(temporary,target);}finally{await fs.rm(temporary,{force:true}).catch(()=>{});}
+      }catch(error){if(child.exitCode===null)child.kill();throw error;}
     }
     const connection=await BrowserConnection.open(record.endpoint);
     let state=this.sessions.get(name);
