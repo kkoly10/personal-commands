@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "installed-mac-native-pins-transfer-v1",
+  "installedSourceCommit": "880a69a4b70f8b1389d331191210e752063ca418",
+  "archiveFile": "installed-880-native-pins.tar.gz",
+  "archiveBytes": 139455,
+  "archiveSha256": "aac367e02df225721506b48c0f67a68d3764081f2a7743ae2e1b5a69707dcebb",
+  "files": [
+    {
+      "path": "bin/komlan-ax",
+      "size": 223024,
+      "sha256": "1f330fa2b5b85b5501165368740c38bc98368945f8d102e2608a606595098e87"
+    },
+    {
+      "path": "bin/native-build.json",
+      "size": 165,
+      "sha256": "1f0bccd65a039d20eaf9160cd3d648df85d037dc4558cfd05c20d027ad378dda"
+    },
+    {
+      "path": "native/Accessibility.swift",
+      "size": 34813,
+      "sha256": "daff29649baade45913e7794a516a808172acbdcf920ece198904d19061bbd6f"
+    },
+    {
+      "path": "bin/komlan-dialogs",
+      "size": 144368,
+      "sha256": "7c052c6943cbb9d2fc32fc6252333850444f4466c626e27f6f0bda36e92db717"
+    },
+    {
+      "path": "bin/system-dialog-build.json",
+      "size": 166,
+      "sha256": "e889d1f9acd06c52fff093beea8c7342e0abc19e0bb91017132cddd452d2484c"
+    },
+    {
+      "path": "native/SystemDialogs.swift",
+      "size": 9421,
+      "sha256": "08330a226c4da9f45a2088615a2ddef5aa6df5088c132246ec35210e21955fd2"
+    },
+    {
+      "path": "bin/pc-document-ocr",
+      "size": 110912,
+      "sha256": "3c0ade63d27b07ccd9478001431c04844bea2daafb725725330cb297cc00ce78"
+    },
+    {
+      "path": "bin/document-ocr-build.json",
+      "size": 177,
+      "sha256": "e03c93284a9e8993dae85de2c14cba997c3b09d4760e507bedab4a45bfe9397c"
+    },
+    {
+      "path": "native/DocumentOCR.swift",
+      "size": 3554,
+      "sha256": "bdf05a07ec990bc3909adebea2aebd15e705d5cc9927033670439125e02415c1"
+    }
+  ]
+}
