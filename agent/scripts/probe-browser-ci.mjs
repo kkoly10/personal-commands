@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
+import {chromiumExecutable} from '../src/browser/chromium.mjs';
 
 const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-browser-ci-'));
 const profile=path.join(root,'profile');
@@ -22,7 +23,8 @@ const args=[
   '--headless=new',
   'about:blank'
 ];
-const child=spawn('/usr/bin/google-chrome',args,{detached:true,stdio:['ignore','ignore','pipe']});
+const executable=await chromiumExecutable();
+const child=spawn(executable,args,{detached:true,stdio:['ignore','ignore','pipe']});
 let stderr='',spawnError=null,portSeen=false;
 child.once('error',error=>{spawnError=error.code??error.message;});
 child.stderr.on('data',chunk=>{stderr=(stderr+chunk.toString()).slice(-8192);});
@@ -37,7 +39,7 @@ try{
   if(child.pid){try{process.kill(-child.pid,'SIGTERM');}catch{}}
   for(let i=0;i<20&&child.exitCode===null&&child.signalCode===null;i++)await delay(100);
   if(child.pid&&child.exitCode===null&&child.signalCode===null){try{process.kill(-child.pid,'SIGKILL');}catch{}}
-  const report={portSeen,spawnError,exitCode:child.exitCode,signalCode:child.signalCode,stderr:stderr.replaceAll(root,'<CI_PROFILE>').slice(-4096)};
+  const report={executable,portSeen,spawnError,exitCode:child.exitCode,signalCode:child.signalCode,stderr:stderr.replaceAll(root,'<CI_PROFILE>').slice(-4096)};
   await fs.mkdir(path.dirname(reportPath),{recursive:true});
   await fs.writeFile(reportPath,JSON.stringify(report,null,2)+'\n');
   await fs.rm(root,{recursive:true,force:true});
