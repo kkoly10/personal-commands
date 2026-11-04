@@ -13,8 +13,9 @@ test('actual legacy worker cannot restore the key-era client through the version
  const legacyWorker=await fs.readFile(new URL('./fixtures/workspace-sw-legacy-20261023.js',import.meta.url));
  const legacyHtml='<html><body><h1>Legacy fixture loading</h1><script type="module" src="/app/app.mjs"></script></body></html>';
  const legacyApp="const marker=crypto.randomUUID();document.body.innerHTML='<h1>Legacy offline shell fixture</h1>';navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).then(()=>navigator.serviceWorker.ready).then(()=>{document.body.innerHTML='<h1>Legacy cache ready</h1><p>Legacy load '+marker+'</p>';});";
- const parent=process.platform==='win32'?path.join(path.parse(os.tmpdir()).root,'PCWebQA'):os.tmpdir();await fs.mkdir(parent,{recursive:true});const runtime=await fs.mkdtemp(path.join(parent,'pc-upgrade-'));
- const manager=new BrowserSessions({stateDir:runtime,headless:true}),owner={ownerClientId:'owned-pwa-upgrade-'+randomUUID(),actorKind:'ai'};
+ const parent=process.platform==='win32'?path.join(path.parse(os.tmpdir()).root,'PCWebQA'):os.tmpdir();await fs.mkdir(parent,{recursive:true});
+ let runtime,manager;
+ const owner={ownerClientId:'owned-pwa-upgrade-'+randomUUID(),actorKind:'ai'};
  let modern=false,signedIn=false,origin;
  const device={id:randomUUID(),label:'Owned upgrade fixture Mac',platform:'darwin',status:'online',capabilities:[],lastSeen:new Date().toISOString()};
  const server=http.createServer(async(req,res)=>{try{
@@ -38,8 +39,23 @@ test('actual legacy worker cannot restore the key-era client through the version
   try{const bytes=await fs.readFile(target),type=target.endsWith('.mjs')||target.endsWith('.js')?'text/javascript':target.endsWith('.css')?'text/css':target.endsWith('.svg')?'image/svg+xml':target.endsWith('.png')?'image/png':target.endsWith('.webmanifest')?'application/manifest+json':'text/html';return send(200,bytes,type);}catch{return send(404,'');}
  }catch{res.writeHead(500);res.end();}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;
- t.after(async()=>{await manager.shutdown();server.closeAllConnections();await new Promise(r=>server.close(r));await fs.rm(runtime,{recursive:true,force:true});});
- const opened=await manager.open({profileId:'owned-legacy-upgrade',operationId:'upgrade-'+randomUUID(),url:origin+'/app/'},owner),binding={sessionId:opened.sessionId};
+ t.after(async()=>{await manager?.shutdown();server.closeAllConnections();await new Promise(r=>server.close(r));if(runtime)await fs.rm(runtime,{recursive:true,force:true});});
+ // Linux isolates both manager and profile authority with ports derived from
+ // disposable paths. A parallel fixture can occasionally hash to either port.
+ // Authority acquisition precedes browser launch and page effects, so only
+ // that refusal can select another fresh fixture state.
+ let opened;
+ for(let attempt=0;attempt<8;attempt++){
+  runtime=await fs.mkdtemp(path.join(parent,'pc-upgrade-'));
+  manager=new BrowserSessions({stateDir:runtime,headless:true});
+  try{opened=await manager.open({profileId:'owned-legacy-upgrade',operationId:'upgrade-'+randomUUID(),url:origin+'/app/'},owner);break;}
+  catch(error){
+   if(error.code!=='DEVICE_AUTHORITY_BUSY'||attempt===7)throw error;
+   await manager.shutdown();
+   await fs.rm(runtime,{recursive:true,force:true});runtime=undefined;manager=undefined;
+  }
+ }
+ const binding={sessionId:opened.sessionId};
  const observe=()=>manager.observe(binding,owner);
  async function until(text,predicate=o=>o.nodes.some(n=>n.name.includes(text))){for(let i=0;i<100;i++){const o=await observe();if(predicate(o))return o;await new Promise(r=>setTimeout(r,100));}throw Error('Not observed: '+text);}
  async function navigate(suffix){const o=await observe();await manager.act({...binding,observationId:o.observationId,operationId:'navigate-'+randomUUID(),action:{kind:'navigate',url:origin+suffix}},owner);}
