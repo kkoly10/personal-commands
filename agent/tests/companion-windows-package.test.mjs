@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';import {randomUUID} from 'node:crypto';
 import {buildCompanion,verifyCompanion,archiveCompanion} from '../src/companion/package.mjs';import {withStdioFixture} from './stdio-client-fixture.mjs';
 test('actual Windows companion relocates and runs MCP without recipient developer PATH',{skip:process.platform!=='win32'||!process.version.startsWith('v24.')||!process.env.PC_NODE_TEST_LICENSE?'Requires Windows Node 24 and its real license.':false,timeout:120000},async t=>{
- const owned=await fs.mkdtemp(path.join(os.tmpdir(),'pc-windows-recipient-')),output=path.join(owned,'Build companion'),repo=fileURLToPath(new URL('../../',import.meta.url));let report;
+ const owned=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'pc-windows-recipient-'))),output=path.join(owned,'Build companion'),repo=fileURLToPath(new URL('../../',import.meta.url));let report;
  t.after(async()=>{if(process.env.PC_PARITY_EVIDENCE){await fs.cp(owned,path.join(process.env.PC_PARITY_EVIDENCE,'windows-companion-'+randomUUID()),{recursive:true});}await fs.rm(owned,{recursive:true,force:true});});
  const commit=process.env.PC_PACKAGE_TEST_SOURCE_COMMIT??execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim();
  const built=await buildCompanion({output,node:process.execPath,nodeLicense:process.env.PC_NODE_TEST_LICENSE,sourceCommit:commit,sourceDirty:process.env.PC_PACKAGE_TEST_SOURCE_DIRTY==='true'});
