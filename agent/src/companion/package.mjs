@@ -22,7 +22,11 @@ export async function archiveCompanion({root,output}){
  if(await fs.lstat(target).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;}))fail('COMPANION_ARCHIVE_EXISTS');
  const temporary=await fs.mkdtemp(path.join(parent,'.pc-archive-'));
  try{
-  const snapshot=path.join(temporary,path.basename(input));
+  // Windows' bundled tar.exe cannot extract a PAX header whose entry name
+  // contains characters outside its console code page. Keep the verified
+  // payload intact and use a stable ASCII directory name in that archive.
+  const archiveRootName=process.platform==='win32'&&/[^\x20-\x7e]/.test(path.basename(input))?'personal-commands':path.basename(input);
+  const snapshot=path.join(temporary,archiveRootName);
   await fs.cp(input,snapshot,{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false});
   const copied=await verifyCompanion(snapshot);
   if(copied.sourceCommit!==verified.sourceCommit||copied.treeDigest!==verified.treeDigest)fail('COMPANION_ARCHIVE_COPY_CHANGED');
@@ -31,15 +35,13 @@ export async function archiveCompanion({root,output}){
   // prevents opaque provenance PAX attributes in macOS libarchive output.
   // These affect archive construction, never Gatekeeper or source attributes.
   if(process.platform==='win32'){
-   // Windows tar.exe can crash when a package name contains Unicode outside
-   // the active console code page. Pack the verified snapshot directly as UTF-8.
-   await createTar({file,cwd:temporary,gzip:true,portable:true,strict:true},[path.basename(input)]);
+   await createTar({file,cwd:temporary,gzip:true,portable:true,strict:true},[archiveRootName]);
   }else{
-   execFileSync('/usr/bin/tar',companionTarArguments({file,temporary,name:path.basename(input)}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
+   execFileSync('/usr/bin/tar',companionTarArguments({file,temporary,name:archiveRootName}),{env:{...process.env,COPYFILE_DISABLE:'1'},timeout:120000,stdio:'pipe'});
   }
   const data=await fs.readFile(file);
   await fs.link(file,target); // publish without replacing a concurrent file
-  return {archive:target,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};
+  return {archive:target,archiveRootName,bytes:data.length,sha256:sha256(data),sourceCommit:verified.sourceCommit,treeDigest:verified.treeDigest,publisherAuthenticated:false};
  }finally{await fs.rm(temporary,{recursive:true,force:true});}
 }
 export async function verifyCompanion(root){
