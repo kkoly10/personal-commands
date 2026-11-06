@@ -16,7 +16,7 @@ function Assert-MaintenanceColdWriterNative([string]$Storage,$Expected,[string]$
 }
 function Assert-MaintenanceColdInitiatorGrammar($Arguments,$Plan,[string]$PlanSha256,[string]$GoSha256) {
  if($Arguments.operationId -cne $Plan.initiator.operationId -or $Arguments.executable -ine $Plan.systemPowerShell.path -or $Arguments.expectedExecutableSha256 -cne $Plan.systemPowerShell.sha256 -or $Arguments.cwd -ine $Plan.userStagingRoot){throw 'MAINTENANCE_COLD_INITIATOR_INVALID'}
- $expected=@('-NoLogo','-NoProfile','-NonInteractive','-WindowStyle','Hidden','-File',($Plan.userStagingRoot+'\arm-native-upgrade.ps1'),'-PlanSha256',$PlanSha256,'-GoSha256',$GoSha256)
+ $expected=@('-NoLogo','-NoProfile','-NonInteractive','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',($Plan.userStagingRoot+'\arm-native-upgrade.ps1'),'-PlanSha256',$PlanSha256,'-GoSha256',$GoSha256)
  if((Get-MaintenanceColdValueHash @($Arguments.arguments)) -cne (Get-MaintenanceColdValueHash $expected)){throw 'MAINTENANCE_COLD_INITIATOR_INVALID'}
  $files=@{($Plan.userStagingRoot+'\native-source-package.zip')=[string]$Plan.package.sha256;($Plan.userStagingRoot+'\arm-native-upgrade.ps1')=[string]$Plan.operatorScripts.arm.sha256;($Plan.userStagingRoot+'\plan.json')=$PlanSha256;($Plan.userStagingRoot+'\native-go.json')=$GoSha256;($Plan.userStagingRoot+'\preservation.json')=[string]$Plan.preservationSnapshotSha256}
  if(@($Arguments.inputFiles).Count -ne 5){throw 'MAINTENANCE_COLD_INITIATOR_INVALID'}
