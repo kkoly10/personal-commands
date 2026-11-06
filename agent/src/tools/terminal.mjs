@@ -4,6 +4,9 @@ import { assertAllowedPath } from '../path-policy.mjs';
 import { AgentError } from '../errors.mjs';
 import {shellInvocation} from '../platform/contracts.mjs';
 import {executeHostShell} from '../platform/shell-exec.mjs';
+import {assertPtyBuild} from '../pty-build-state.mjs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
 
 function appleQuote(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -55,11 +58,23 @@ export function createTerminalTools(config, processManager, {
     async start(args, context={}) {
       const cwd = await normalizeCwd(args.cwd,context);
       const windows=(config.platform??process.platform)==='win32';
-      const invocation=windows?shellInvocation('-', 'win32'):{executable:'/bin/zsh',args:['-l']};
+      const transport=args.inputTransport??'pipes';
+      if(!['pipes','pty'].includes(transport))throw new AgentError('Unknown terminal input transport.','INVALID_ARGUMENT');
+      if(transport==='pty'&&(windows||process.platform!=='darwin'))throw new AgentError('A qualified PTY relay is not installed on this platform.','TERMINAL_PTY_UNAVAILABLE');
+      let invocation=windows?shellInvocation('-', 'win32'):{executable:'/bin/zsh',args:['-l']};
       if(windows)invocation.args=invocation.args.filter(a=>a!=='-NonInteractive');
-      const session=processManager.start({ ...invocation, cwd, interactive: true, ...context });
+      if(transport==='pty'){
+        const root=fileURLToPath(new URL('../../',import.meta.url));
+        await assertPtyBuild(root);
+        // Interactive zsh otherwise starts job-control groups that a local
+        // Stop would miss. Keep the shell and its foreground commands inside
+        // the detached PTY relay's managed process group.
+        invocation.args.push('-o','nomonitor');
+        invocation={executable:path.join(root,'bin/pc-pty-relay'),args:[invocation.executable,...invocation.args],env:{TERM:'xterm-256color'}};
+      }
+      const session=processManager.start({ ...invocation, cwd, interactive: true,inputTransport:transport, ...context });
       if(windows)processManager.input(session.sessionId,powershellReadHostBridge);
-      return {...session,inputTransport:'pipes',promptBridge:windows?'READ_HOST_PROMPT_MIRROR_NOT_FULL_CONSOLE':'none'};
+      return {...session,promptBridge:windows?'READ_HOST_PROMPT_MIRROR_NOT_FULL_CONSOLE':'none'};
     },
 
     async read(args) {
