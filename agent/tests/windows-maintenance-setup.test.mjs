@@ -26,7 +26,7 @@ test('maintenance setup ships as a separate local administrator handoff, not an 
  assert.match(helper,/Test-PcPendingProtectedMaintenanceUpdate/);
  assert.match(setup,/WINDOWS_ADMINISTRATOR_SETUP_REQUIRED/);
  assert.match(setup,/MAINTENANCE_OWNER_STATE_REQUIRED/);
- for(const name of ['setup-windows-maintenance.ps1','install-windows-maintenance.ps1','update-windows-maintenance.ps1','maintenance-setup.ps1'])assert(packageSource.includes(name),name);
+ for(const name of ['setup-windows-maintenance.ps1','install-windows-maintenance.ps1','update-windows-maintenance.ps1','read-windows-protected-upgrade.ps1','maintenance-setup.ps1'])assert(packageSource.includes(name),name);
  assert.doesNotMatch(catalog,/maintenance\.setup|setup-windows-maintenance/);
  assert.match(installer,/RequestExecutionLevel user/);
  assert.doesNotMatch(installer,/RequestExecutionLevel admin/);
@@ -52,6 +52,18 @@ test('local maintenance view and setup script do not mutate disposable state und
  const oldView=run(`. ${quote(path.join(agent,'native/windows/maintenance-setup.ps1'))};function Test-PcExistingMaintenanceSetup {return $false};Get-PcMaintenanceSetupView -StateDir ${quote(state)} -AgentRoot ${quote(agent)}|ConvertTo-Json -Compress`);
  assert.equal(oldView.status,0,oldView.stderr||oldView.stdout);
  assert.equal(JSON.parse(oldView.stdout.trim()).available,false,'an unverified enrollment cannot prompt for an update');
+});
+
+test('protected-upgrade readback refuses a standard Windows token before inspecting owner state',{skip:process.platform!=='win32'},async t=>{
+ const state=await fs.mkdtemp(path.join(os.tmpdir(),'pc-protected-upgrade-readback-'));
+ t.after(()=>fs.rm(state,{recursive:true,force:true,maxRetries:10,retryDelay:100}));
+ const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
+ const token=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from('$id=[Security.Principal.WindowsIdentity]::GetCurrent();([Security.Principal.WindowsPrincipal]$id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)','utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000,env:windowsPowerShellChildEnv(ps)});
+ assert.equal(token.status,0,token.stderr);
+ if(token.stdout.trim()==='True'){t.diagnostic('Elevated test token present; refusing an installed-broker query.');return;}
+ const result=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-File',path.join(agent,'scripts/read-windows-protected-upgrade.ps1'),'-StateDirectory',state],{encoding:'utf8',windowsHide:true,timeout:20000,env:windowsPowerShellChildEnv(ps)});
+ assert.notEqual(result.status,0);assert.match(result.stderr+result.stdout,/MAINTENANCE_READBACK_HIGH_REQUIRED/);
+ assert.deepEqual(await fs.readdir(state),[]);
 });
 
 test('an interrupted protected update remains eligible for local recovery only with owner-bound pending evidence',{skip:process.platform!=='win32'},async t=>{
