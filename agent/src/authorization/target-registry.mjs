@@ -1,5 +1,6 @@
 import {executableIdentity} from '../platform/contracts.mjs';
 import {verifyOwnedGithubDevelopmentPush} from './owned-github-verification.mjs';
+import {verifyLocalAppTarget} from './local-app-target.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {execFile} from 'node:child_process';
@@ -45,8 +46,9 @@ function vercelEnvironment(argv,defaultEnv) {
 }
 
 export class VerifiedTargetRegistry {
-  constructor(entries = [], {ownerGithubVerifier=verifyOwnedGithubDevelopmentPush} = {}) {
+  constructor(entries = [], {ownerGithubVerifier=verifyOwnedGithubDevelopmentPush,localAppVerifier=verifyLocalAppTarget} = {}) {
     this.ownerGithubVerifier=ownerGithubVerifier;
+    this.localAppVerifier=localAppVerifier;
     // A target is deliberately exact: provider, identity, optional workspace,
     // and registered environment must agree before side effects are allowed.
     this.entries = entries.map(e=>Object.freeze({
@@ -109,6 +111,7 @@ export class VerifiedTargetRegistry {
     return this.ownerGithubVerifier({cwd,remote,branch});
   }
   async resolve({tool,meta,args={}}) {
+    if(tool==='app.recover')return this.localAppVerifier(args);
     if(tool==='git.push')return this._git(args);
     if(tool!=='process.exec' && tool!=='process.start')return {};
     const executable=executableIdentity(args.executable);

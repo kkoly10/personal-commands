@@ -12,7 +12,7 @@ export class ProfilePolicyGate {
   }
 
   async decide({ tool, meta, args = {}, privateHuman = false, killSwitch = false }) {
-    const trustedContext = this.targetResolver?.resolve
+    const trustedContext = !privateHuman && !killSwitch && this.targetResolver?.resolve
       ? await this.targetResolver.resolve({ tool, meta, args }) : {};
     const context = trustedContext && typeof trustedContext === 'object' ? trustedContext : {};
     const manifest = createActionManifest({ tool, meta, args, context });

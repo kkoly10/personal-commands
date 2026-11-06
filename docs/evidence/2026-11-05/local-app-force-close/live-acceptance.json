@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "fixSourceCommit": "596203c488131aab4b128d8ba69458c3620d942f",
+  "backupsCreated": false,
+  "verification": {
+    "focused": {
+      "windows": {
+        "pass": 51,
+        "fail": 0,
+        "skip": 0
+      },
+      "mac": {
+        "pass": 50,
+        "fail": 0,
+        "skip": 1,
+        "skipReason": "Windows-only live identity probe"
+      }
+    },
+    "broad": {
+      "windows": {
+        "pass": 1706,
+        "fail": 42,
+        "skip": 162
+      },
+      "mac": {
+        "pass": 1669,
+        "fail": 6,
+        "skip": 250
+      },
+      "qualifiedAsAllGreen": false,
+      "limitation": "Fresh-tree native/control build and omitted sibling-source prerequisites plus unrelated native test failures are retained; the broad suites are not clean-release qualification."
+    }
+  },
+  "devices": [
+    {
+      "deviceId": "168acccf-016e-492c-8543-26b8b33c7049",
+      "platform": "win32",
+      "baseSourceCommit": "2d858d29e9f5806919707fea464c4c099c3affc4",
+      "previousWorkerPid": 23132,
+      "activeWorkerPid": 22596,
+      "mode": "full",
+      "ownerTrustActive": true,
+      "sourceInventoryVerified": true,
+      "nativeInventoryVerified": true,
+      "nativeBinariesPreserved": true,
+      "liveForceClose": {
+        "pid": 6952,
+        "action": "force_quit",
+        "requested": true,
+        "confirmedExit": true,
+        "requestId": "ed8c9c73-99cf-4a41-ad25-579ba7935fed",
+        "requestState": "completed"
+      },
+      "independentProcessCheck": {
+        "fixturePid": 6952,
+        "fixtureRunning": false,
+        "wrapperPid": 11612,
+        "wrapperRunning": false
+      },
+      "mismatchCheck": {
+        "error": {
+          "code": "TARGET_REPLACED",
+          "message": "Application PID or executable changed."
+        },
+        "requestId": "8c481770-240f-400c-aea5-5ad7d9a365ed",
+        "requestState": "completed"
+      }
+    },
+    {
+      "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+      "platform": "darwin",
+      "baseSourceCommit": "880a69a4b70f8b1389d331191210e752063ca418",
+      "previousWorkerPid": 74529,
+      "activeWorkerPid": 68404,
+      "mode": "full",
+      "ownerTrustActive": true,
+      "releaseTreeDigest": "5986568c62c22859f5b6bb2cf42a1c524c249540fca07d5f37af0ec1201eaf1c",
+      "releaseInventoryVerified": true,
+      "nativeBinariesPreserved": true,
+      "liveForceClose": {
+        "app": "PCForceCloseFixture",
+        "pid": 68465,
+        "action": "force_quit",
+        "running": false,
+        "verifiedStop": true,
+        "signalRequested": "SIGKILL",
+        "requestId": "2808ed0c-6b88-40bc-a8cb-89907794f063",
+        "requestState": "completed"
+      },
+      "managedSessionCheck": {
+        "sessionId": "3f1198a6-725e-4f95-9822-f82553704338",
+        "pid": 68465,
+        "status": "exited",
+        "signal": "SIGKILL"
+      },
+      "mismatchCheck": {
+        "error": {
+          "code": "APP_NOT_RUNNING",
+          "message": "Application is not running."
+        },
+        "requestId": "03b7077a-729e-48f1-afae-74b3b895a52d",
+        "requestState": "completed"
+      }
+    },
+    {
+      "deviceId": "cdd440c8-12f0-4ef0-9dfe-f021f012c8cf",
+      "platform": "win32",
+      "status": "pending_offline",
+      "lastSeen": "2026-11-06T01:15:40.895283+00:00",
+      "installed": false,
+      "liveVerified": false
+    },
+    {
+      "deviceId": "b4ff2339-14ae-46a1-a4c7-e4de031bba66",
+      "platform": "linux",
+      "status": "not_applicable_to_local_app_recovery",
+      "reason": "Enrolled browser-only worker does not advertise app.recover."
+    }
+  ],
+  "fleet": {
+    "published": false,
+    "converged": false,
+    "observedCurrentChannelSequence": 6,
+    "observedCurrentRelease": "targeted-v1-9f64cc6c5cc4-20261104",
+    "constraints": "Current fleet release targets the other Windows PC and is deferred_busy/RUNTIME_OUTCOME_UNKNOWN there. Shared publication, native bootstrap adoption and website downloads are not claimed complete. Preserve the existing pending outcome and newer terminal/browser integration when composing a later shared release."
+  },
+  "pullRequest": "https://github.com/kkoly10/personal-commands/pull/103"
+}
