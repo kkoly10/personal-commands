@@ -31,7 +31,7 @@ function Assert-MaintenanceColdTaskSecurity($Task,[string]$OwnerSid) {
   -not $ownerMasks.Contains(1179817)){throw 'MAINTENANCE_COLD_TASK_ACL_CHANGED'}
 }
 
-function Assert-MaintenanceColdTask([string]$TaskName,[string]$OwnerSid,[string]$SystemPowerShell,[string]$ContinuationPath,[string]$PlanSha256,[string]$GoSha256,[string]$TransactionRoot) {
+function Assert-MaintenanceColdTask([string]$TaskName,[string]$OwnerSid,[string]$SystemPowerShell,[string]$ContinuationPath,[string]$PlanSha256,[string]$GoSha256,[string]$TransactionRoot,[switch]$AllowDisabled) {
  if($TaskName -cnotmatch '^PersonalCommands-ColdUpgrade-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
   $PlanSha256 -cnotmatch '^[a-f0-9]{64}$' -or $GoSha256 -cnotmatch '^[a-f0-9]{64}$') {throw 'MAINTENANCE_COLD_TASK_BINDING_INVALID'}
  $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\');$task=$folder.GetTask($TaskName)
@@ -46,13 +46,28 @@ function Assert-MaintenanceColdTask([string]$TaskName,[string]$OwnerSid,[string]
   $definition.Triggers.Item(1).Type -ne 9 -or
   $definition.Triggers.Item(1).Enabled -ne $true -or
   (Resolve-MaintenanceAccountSid ([string]$definition.Triggers.Item(1).UserId)) -cne $OwnerSid -or
-  $definition.Settings.Enabled -ne $true -or $definition.Settings.ExecutionTimeLimit -cne 'PT30M' -or
+  $definition.Settings.ExecutionTimeLimit -cne 'PT30M' -or
   $definition.Settings.MultipleInstances -ne 2 -or $definition.Settings.RestartCount -ne 3 -or
   $definition.Settings.RestartInterval -cne 'PT1M' -or
   $definition.Settings.DisallowStartIfOnBatteries -ne $false -or
   $definition.Settings.StopIfGoingOnBatteries -ne $false){throw 'MAINTENANCE_COLD_TASK_CHANGED'}
+ if($definition.Settings.Enabled -ne [bool]$task.Enabled -or
+  (-not $AllowDisabled -and $task.Enabled -ne $true)){throw 'MAINTENANCE_COLD_TASK_CHANGED'}
  Assert-MaintenanceColdTaskSecurity $task $OwnerSid
  return $task
+}
+
+function Disable-MaintenanceColdTerminalTask([string]$TaskName,[string]$OwnerSid,[string]$SystemPowerShell,[string]$ContinuationPath,[string]$PlanSha256,[string]$GoSha256,[string]$TransactionRoot) {
+ # A committed/refused/expired protected receipt is written before this call.
+ # Keep the task and its ACL for audit, but prevent its logon trigger from
+ # launching after the bounded recovery window or a completed operation.
+ $task=Assert-MaintenanceColdTask -TaskName $TaskName -OwnerSid $OwnerSid -SystemPowerShell $SystemPowerShell `
+  -ContinuationPath $ContinuationPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $TransactionRoot -AllowDisabled
+ if($task.Enabled){$task.Enabled=$false}
+ $verified=Assert-MaintenanceColdTask -TaskName $TaskName -OwnerSid $OwnerSid -SystemPowerShell $SystemPowerShell `
+  -ContinuationPath $ContinuationPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $TransactionRoot -AllowDisabled
+ if($verified.Enabled -ne $false -or $verified.Definition.Settings.Enabled -ne $false){throw 'MAINTENANCE_COLD_TASK_DISABLE_UNCONFIRMED'}
+ return $verified
 }
 
 function Register-MaintenanceColdTask([string]$TaskName,[string]$OwnerSid,[string]$SystemPowerShell,[string]$ContinuationPath,[string]$ContinuationSha256,[string]$PlanSha256,[string]$GoSha256,[string]$TransactionRoot) {

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Arm','Cleanup')][string]$Mode,
+param([Parameter(Mandatory=$true)][ValidateSet('Arm','Disable','Cleanup')][string]$Mode,
  [Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$')][string]$Nonce)
 $ErrorActionPreference='Stop'
 $env:PSModulePath=[IO.Path]::Combine([Environment]::GetFolderPath([Environment+SpecialFolder]::System),'WindowsPowerShell\v1.0\Modules')
@@ -14,6 +14,22 @@ $system=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Sys
 if(-not (Test-Path -LiteralPath $qaRoot)){New-MaintenanceProtectedDirectory -Path $qaRoot -ReaderSid $ownerSid}
 if(-not (Test-AdministratorOwnedPath $qaRoot)){throw 'QA_ROOT_UNPROTECTED'}
 Assert-MaintenanceCanonicalPath $qaRoot
+if($Mode -ceq 'Disable'){
+ if(-not (Test-AdministratorOwnedPath $transaction)){throw 'QA_TRANSACTION_UNPROTECTED'}
+ $arm=(Read-MaintenanceJson (Join-Path $transaction 'arm.json') 8192)
+ $done=(Read-MaintenanceJson (Join-Path $transaction 'completed.json') 8192)
+ if($arm.ownerSid -cne $ownerSid -or $done.ownerSid -cne $ownerSid -or
+  $done.planSha256 -cne $arm.planSha256 -or $done.goSha256 -cne $arm.goSha256 -or
+  $done.high -ne $true -or $done.armGenerationExited -ne $true){throw 'QA_TERMINAL_RECEIPT_INVALID'}
+ $continuation=Join-Path $transaction 'continue.ps1'
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $ownerSid -SystemPowerShell $system `
+  -ContinuationPath $continuation -PlanSha256 $arm.planSha256 -GoSha256 $arm.goSha256 -TransactionRoot $transaction
+ $after=Assert-MaintenanceColdTask -TaskName $taskName -OwnerSid $ownerSid -SystemPowerShell $system `
+  -ContinuationPath $continuation -PlanSha256 $arm.planSha256 -GoSha256 $arm.goSha256 -TransactionRoot $transaction -AllowDisabled
+ [ordered]@{mode='Disable';taskName=$taskName;terminalReceiptVerified=$true;taskDisabled=($after.Enabled -eq $false);
+  definitionDisabled=($after.Definition.Settings.Enabled -eq $false);taskState=[int]$after.State}|ConvertTo-Json -Compress
+ exit 0
+}
 if($Mode -ceq 'Cleanup'){
  $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
  $task=$null;$tasks=$folder.GetTasks(0)

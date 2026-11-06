@@ -249,8 +249,7 @@ if($nonce -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{
  $plan.systemPowerShell.path -ine $system -or (Sha $system) -cne $plan.systemPowerShell.sha256 -or
  $plan.operatorScripts.continuation.sha256 -cne (Sha $PSCommandPath) -or $go.version -ne 1 -or
  $go.action -cne 'update-existing-native-broker-once' -or $go.planSha256 -cne $PlanSha256 -or $go.nonce -cne $nonce -or
- $go.maximumRecoveryAttempts -ne 3 -or $go.recoveryUntil -ne $plan.nativeRecovery.expiresAt -or
- [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge [long]$go.recoveryUntil){
+ $go.maximumRecoveryAttempts -ne 3 -or $go.recoveryUntil -ne $plan.nativeRecovery.expiresAt){
  Fail 'MAINTENANCE_COLD_PLAN_INVALID'
 }
 $platform=Join-Path $transaction 'payload\src\platform'
@@ -273,30 +272,48 @@ foreach($pair in @(@($reader,$plan.coldLifetime.readerSha256),@($writer,$plan.co
 . $reader;. $scanner;. $writer;. $taskModule;. $payloadTicket
 $taskName='PersonalCommands-ColdUpgrade-'+$nonce
 $task=Assert-MaintenanceColdTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system -ContinuationPath $PSCommandPath `
- -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
+ -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction -AllowDisabled
 $contextFile=Read-MaintenanceColdProtected (Join-Path $transaction 'arm-prepared.json') 32768;$context=$contextFile.value
 if($context.planSha256 -cne $PlanSha256 -or $context.goSha256 -cne $GoSha256 -or $context.nonce -cne $nonce -or
  $context.initiatorId -cne $plan.initiator.localId -or $context.claims.requestId -cne $plan.initiator.requestId -or
  $context.ticketSha256 -cnotmatch '^[a-f0-9]{64}$'){Fail 'MAINTENANCE_COLD_INITIATOR_INVALID'}
 $state=[string]$plan.stateDirectory
-CheckOwnerControl $context $state
 
 # A logon trigger may fire again after a crash. A protected terminal receipt
-# makes the operation one-shot; three create-only attempts bound recovery.
+# makes the operation one-shot; three create-only attempts and a deadline bound
+# recovery. Terminal cleanup is safe even if Stop/Private changed afterward.
 $outcomePath=Join-Path $transaction 'operator-result.json'
 if(Test-Path -LiteralPath $outcomePath){
  $saved=(Read-MaintenanceColdProtected $outcomePath 32768).value
- if($saved.planSha256 -cne $PlanSha256 -or $saved.goSha256 -cne $GoSha256 -or
-  $saved.state -cnotin @('committed','refused') -or
+ if($saved.version -ne 1 -or $saved.nonce -cne $nonce -or
+  $saved.planSha256 -cne $PlanSha256 -or $saved.goSha256 -cne $GoSha256 -or
+  $saved.state -cnotin @('committed','refused','expired') -or
   ($saved.state -ceq 'committed' -and (Sha $manifestPath) -cne $saved.newManifestSha256) -or
   ($saved.state -ceq 'refused' -and
    ($saved.reasonCode -cne 'MAINTENANCE_COLD_SESSION_CHANGED' -or
     $saved.oldManifestSha256 -cne $plan.oldManifestSha256 -or
-    (Sha $manifestPath) -cne $plan.oldManifestSha256))){
+    (Sha $manifestPath) -cne $plan.oldManifestSha256)) -or
+  ($saved.state -ceq 'expired' -and $saved.reasonCode -cne 'MAINTENANCE_COLD_RECOVERY_EXPIRED')){
   Fail 'MAINTENANCE_COLD_OUTCOME_CHANGED'
  }
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system `
+  -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
  $saved|ConvertTo-Json -Compress;exit 0
 }
+if($task.Enabled -ne $true){Fail 'MAINTENANCE_COLD_TASK_DISABLED_WITHOUT_OUTCOME'}
+if([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge [long]$go.recoveryUntil){
+ # Never replay a partial updater or assert success after the bounded window.
+ # Preserve its journal and protected evidence for explicit manual recovery,
+ # while disabling the recurring logon trigger after a terminal error receipt.
+ $observedManifest=if(Test-Path -LiteralPath $manifestPath){Sha $manifestPath}else{$null}
+ $expired=[ordered]@{version=1;state='expired';reasonCode='MAINTENANCE_COLD_RECOVERY_EXPIRED';nonce=$nonce;
+  planSha256=$PlanSha256;goSha256=$GoSha256;observedManifestSha256=$observedManifest}
+ Write-MaintenanceProtectedJson -Path $outcomePath -Value $expired -ReaderSid $sid
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system `
+  -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
+ $expired|ConvertTo-Json -Compress;exit 0
+}
+CheckOwnerControl $context $state
 $pending=Get-PendingUpdaterJournal $plan $root $sid $manifestPath
 if($null -ne $pending){
  # This path is exclusively for a power loss during the existing updater.
@@ -315,6 +332,8 @@ if($null -ne $pending){
  $readback=ConfirmTarget $plan $transaction $state $plan.oldManifestSha256 $manifestPath
  if($readback.manifest.sha256 -cne $upgrade.manifestSha256){Fail 'MAINTENANCE_COLD_READBACK_UNCONFIRMED'}
  $receipt=PublishOutcome $readback $outcomePath $sid $nonce $PlanSha256 $GoSha256 $plan.oldManifestSha256
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system `
+  -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
  $receipt|ConvertTo-Json -Compress;exit 0
 }
 if(-not (Test-Path -LiteralPath $manifestPath) -or (Sha $manifestPath) -cne $plan.oldManifestSha256){
@@ -324,6 +343,8 @@ if(-not (Test-Path -LiteralPath $manifestPath) -or (Sha $manifestPath) -cne $pla
  CheckOwnerControl $context $state
  $recovered=ConfirmTarget $plan $transaction $state $plan.oldManifestSha256 $manifestPath
  $receipt=PublishOutcome $recovered $outcomePath $sid $nonce $PlanSha256 $GoSha256 $plan.oldManifestSha256
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system `
+  -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
  $receipt|ConvertTo-Json -Compress;exit 0
 }
 $manifest=Read-MaintenanceJson $manifestPath 32768
@@ -340,9 +361,11 @@ if($plan.sessionId -ne ([Diagnostics.Process]::GetCurrentProcess().SessionId)){
  Assert-MaintenanceTaskDefinition -Definition $oldTask.Definition -ExpectedSid $sid -InstallRoot $root
  CheckOwnerControl $context $state
  ConfirmOldBrokerAvailable $plan $state $manifestPath $oldTask
- $refused=[ordered]@{version=1;state='refused';reasonCode='MAINTENANCE_COLD_SESSION_CHANGED';
+ $refused=[ordered]@{version=1;state='refused';reasonCode='MAINTENANCE_COLD_SESSION_CHANGED';nonce=$nonce;
   planSha256=$PlanSha256;goSha256=$GoSha256;oldManifestSha256=$plan.oldManifestSha256}
  Write-MaintenanceProtectedJson -Path $outcomePath -Value $refused -ReaderSid $sid
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system `
+  -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
  $refused|ConvertTo-Json -Compress;exit 0
 }
 $ticket=Join-Path $root 'src\platform\windows-admin-ticket.ps1'
@@ -408,6 +431,8 @@ try {
  if($readback.manifest.sha256 -cne $upgrade.manifestSha256){Fail 'MAINTENANCE_COLD_READBACK_UNCONFIRMED'}
  $receipt=PublishOutcome $readback $outcomePath $sid $nonce $PlanSha256 $GoSha256 $plan.oldManifestSha256
  $committed=$true
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system `
+  -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
  $receipt|ConvertTo-Json -Compress
 }catch{
  if($stopped -and -not $committed -and $null -ne $brokerTask){EnsureOldBrokerRunning $plan.oldManifestSha256 $manifestPath $brokerTask}
