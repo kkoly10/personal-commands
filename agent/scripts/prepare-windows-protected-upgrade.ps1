@@ -105,7 +105,7 @@ try {
   Assert-MaintenanceCanonicalPath $entry[0]
   if((Get-FileHash -LiteralPath $entry[0] -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry[1]){throw 'NATIVE_UPGRADE_STAGE_CHANGED'}
  }
- $signedCommand=[ordered]@{operationId=$OperationId;executable=$systemPowerShell;expectedExecutableSha256=$systemPowerShellHash;cwd=$staging;arguments=@('-NoLogo','-NoProfile','-NonInteractive','-WindowStyle','Hidden','-File',$armDestination,'-PlanSha256',$planHash,'-GoSha256',$goHash);inputFiles=@([ordered]@{path=$zip;sha256=$zipHash},[ordered]@{path=$armDestination;sha256=$sourceMap['payload/scripts/arm-native-upgrade.ps1']},[ordered]@{path=$planPath;sha256=$planHash},[ordered]@{path=$goPath;sha256=$goHash},[ordered]@{path=$preservationPath;sha256=$preservationHash})}
+ $signedCommand=[ordered]@{operationId=$OperationId;executable=$systemPowerShell;expectedExecutableSha256=$systemPowerShellHash;cwd=$staging;arguments=@('-NoLogo','-NoProfile','-NonInteractive','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',$armDestination,'-PlanSha256',$planHash,'-GoSha256',$goHash);inputFiles=@([ordered]@{path=$zip;sha256=$zipHash},[ordered]@{path=$armDestination;sha256=$sourceMap['payload/scripts/arm-native-upgrade.ps1']},[ordered]@{path=$planPath;sha256=$planHash},[ordered]@{path=$goPath;sha256=$goHash},[ordered]@{path=$preservationPath;sha256=$preservationHash})}
  Assert-MaintenanceColdInitiatorGrammar ([pscustomobject]$signedCommand) ([pscustomobject]$plan) $planHash $goHash
  $commandBytes=ConvertTo-MaintenanceColdJsonBytes $signedCommand
  $commandPath=Join-Path $staging 'signed-command.json'
