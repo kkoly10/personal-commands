@@ -179,7 +179,7 @@ export class ProcessManager {
     return {sessionId:session.sessionId,stream,byteOffset:offset,content,decodingLossy:!Buffer.from(content).equals(raw),nextByteOffset:end<bytes.length?end:null,totalCapturedBytes:bytes.length,totalObservedBytes:row.observedBytes,sourceSha256,captureTruncated:row.truncated,outputComplete:!row.truncated&&offset===0&&end===bytes.length&&session.status!=='running',processStatus:session.status,retention:'ONE_HOUR_SESSION_TTL_CHECKED_ON_ACCESS_OR_NEXT_START_NO_RESTART_RECOVERY',redactionMayApply:true};
   }
 
-  start({ executable, args = [], cwd, env = {}, interactive = false, initialInput, visible=false, ownerClientId, actorKind, taskId, signal }) {
+  start({ executable, args = [], cwd, env = {}, interactive = false, initialInput, visible=false, inputTransport='pipes', ownerClientId, actorKind, taskId, signal }) {
     const inherited=this.ownerContext.getStore()??{};ownerClientId??=inherited.ownerClientId;actorKind??=inherited.actorKind;taskId??=inherited.taskId;signal??=inherited.signal;
     if(signal?.aborted)throw new AgentError('Task was cancelled.','TASK_CANCELLED');
     this._pruneSessions();
@@ -219,7 +219,7 @@ export class ProcessManager {
       lines: [],
       baseLine: 0,
       nextLine: 0,
-      interactive,
+      interactive,inputTransport,
       resourcePolicy:launch.heapLimited?{nodeHeapLimitMb:launch.heapLimitMb}:null
     };
     session.done=new Promise(resolve=>{session.resolveDone=resolve;});
@@ -249,6 +249,7 @@ export class ProcessManager {
       exitCode: session.exitCode,
       signal: session.signal,
       interactive: session.interactive,
+      inputTransport:session.inputTransport,
       stdin:this.inputState(session),
       resourcePolicy: session.resourcePolicy,
       resourceLimitExceeded: session.resourceLimitExceeded??null,
@@ -305,7 +306,7 @@ export class ProcessManager {
 
   inputState(session){
     const stream=session.child?.stdin;
-    return {available:Boolean(session.interactive&&stream),eofRequested:Boolean(session.stdinEndRequested||stream?.writableEnded),writableEnded:stream?.writableEnded??false,writableFinished:stream?.writableFinished??false,closed:stream?.closed??false,errorCode:session.stdinErrorCode??null};
+    return {available:Boolean(session.interactive&&stream),transport:session.inputTransport,eofRequested:Boolean(session.stdinEndRequested||stream?.writableEnded),writableEnded:stream?.writableEnded??false,writableFinished:stream?.writableFinished??false,closed:stream?.closed??false,errorCode:session.stdinErrorCode??null};
   }
 
   input(sessionId, text, { appendNewline, endInput = false } = {}) {
@@ -325,7 +326,7 @@ export class ProcessManager {
     if(endInput){session.stdinEndRequested=true;session.child.stdin.end(payload,observed);}else session.child.stdin.write(payload,observed);
     session.lastInputAt=Date.now();
     session.inputSequence=session.eventSequence=(session.eventSequence??0)+1;
-    return { sessionId, accepted: true, chars: String(text).length, appendNewline,endInput,stdin:this.inputState(session),verification:'Input submitted to the owned pipe; read the same session for flushed EOF, actual output and process exit.' };
+    return { sessionId, accepted: true, chars: String(text).length, appendNewline,endInput,stdin:this.inputState(session),verification:session.inputTransport==='pty'?'Input submitted to the owned PTY relay; endInput sends terminal VEOF. Read the same session for output and actual exit.':'Input submitted to the owned pipe; read the same session for flushed EOF, actual output and process exit.' };
   }
 
   terminate(sessionId, signal = 'SIGTERM') {
