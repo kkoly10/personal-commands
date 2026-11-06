@@ -62,6 +62,18 @@ function ConfirmOldBrokerAvailable($Plan,[string]$State,[string]$ManifestPath,$T
  }
  Fail 'MAINTENANCE_COLD_OLD_BROKER_UNCONFIRMED'
 }
+function ConfirmTargetBrokerAvailable($Plan,[string]$State){
+ $ready=$null
+ for($i=0;$i -lt 30;$i++){
+  $ready=Get-MaintenanceBrokerReadiness -StateDirectory $State
+  if($ready.ready -eq $true -and
+   $ready.sourceSha256 -ceq $Plan.coldLifetime.targetNative.payloadHashes.'windows-maintenance.ps1' -and
+   $ready.processHostSha256 -ceq $Plan.coldLifetime.targetNative.processHostSha256 -and
+   $ready.adminTicketEnabled -eq $true -and $ready.adminDeviceId -ceq $Plan.deviceId){return}
+  Start-Sleep -Milliseconds 500
+ }
+ Fail 'MAINTENANCE_COLD_TARGET_BROKER_UNCONFIRMED'
+}
 function ConfirmTarget($Plan,[string]$Transaction,[string]$State,[string]$OldManifestSha,[string]$CurrentManifestPath){
  $script=Join-Path $Transaction 'payload\scripts\read-windows-protected-upgrade.ps1'
  $row=@($Plan.package.files|Where-Object {$_.path -ceq 'payload/scripts/read-windows-protected-upgrade.ps1'})
@@ -86,6 +98,7 @@ function ConfirmTarget($Plan,[string]$Transaction,[string]$State,[string]$OldMan
   [void]$expected.Remove([string]$entry.path)
  }
  if($expected.Count -ne 0){Fail 'MAINTENANCE_COLD_READBACK_UNCONFIRMED'}
+ ConfirmTargetBrokerAvailable $Plan $State
  return $readback
 }
 function HasProtectedHashCandidate([string[]]$Paths,[string]$Expected){
