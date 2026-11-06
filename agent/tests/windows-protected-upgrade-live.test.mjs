@@ -12,16 +12,18 @@ const complete=text=>({exitCode:0,timedOut:false,outputComplete:true,truncated:f
 
 test('live readback runs the pinned protected script on the exact device and stamps receipt time after the call',async()=>{
  let observed;
- const read=createLiveWindowsProtectedUpgradeReader({config,now:()=>123456789,call:async row=>{
+ const read=createLiveWindowsProtectedUpgradeReader({config,now:()=>123456789,receipt:async()=>{throw Error('unexpected receipt');},call:async row=>{
   observed=row;
   return complete(JSON.stringify({schemaVersion:1,kind:'windows-protected-installed-readback-v1',deviceId,files:[]}));
  }});
  const result=await read({deviceId});
  assert.equal(result.observedAt,123456789);
  assert.equal(observed.deviceId,deviceId);
+ assert.match(observed.requestId,/^[a-f0-9]{8}-[a-f0-9-]{27}$/);
  assert.equal(observed.tool,'process.exec');
  assert.equal(observed.args.executable,config.powerShellPath);
  assert.equal(observed.args.cwd,config.stateDirectory);
+ assert.deepEqual(observed.args.args.slice(0,-1),['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand']);
  assert.match(observed.args.operationId,/^protected-readback-[a-f0-9-]{36}$/);
  const command=Buffer.from(observed.args.args.at(-1),'base64').toString('utf16le');
  assert.match(command,/Get-FileHash -LiteralPath \$p -Algorithm SHA256/);
@@ -31,7 +33,7 @@ test('live readback runs the pinned protected script on the exact device and sta
 
 test('readback rejects another device and incomplete or forged process output',async()=>{
  let calls=0;
- const read=createLiveWindowsProtectedUpgradeReader({config,call:async()=>{calls++;return complete('{}');}});
+ const read=createLiveWindowsProtectedUpgradeReader({config,receipt:async()=>{throw Error('unexpected receipt');},call:async()=>{calls++;return complete('{}');}});
  await assert.rejects(read({deviceId:'cdd440c8-12f0-4ef0-9dfe-f021f012c8cf'}),{code:'WINDOWS_PROTECTED_READBACK_DEVICE_MISMATCH'});
  assert.equal(calls,0);
  for(const result of [
@@ -42,15 +44,31 @@ test('readback rejects another device and incomplete or forged process output',a
   complete('{'),
   complete(JSON.stringify({observedAt:1}))
  ]){
-  const probe=createLiveWindowsProtectedUpgradeReader({config,call:async()=>result});
+  const probe=createLiveWindowsProtectedUpgradeReader({config,receipt:async()=>{throw Error('unexpected receipt');},call:async()=>result});
   await assert.rejects(probe({deviceId}),/WINDOWS_PROTECTED_READBACK_(?:INCOMPLETE|INVALID)/);
  }
+});
+
+test('pending hub readback reconciles one exact request without replaying the process',async()=>{
+ let calls=0,receipts=0,expected;
+ const read=createLiveWindowsProtectedUpgradeReader({config,wait:async()=>{},receipt:async({deviceId:target,requestId})=>{
+  receipts++;assert.equal(target,deviceId);assert.equal(requestId,expected);
+  return receipts===1?{requestId,state:'dispatched'}:{requestId,state:'completed',result:complete(JSON.stringify({schemaVersion:1,deviceId}))};
+ },call:async row=>{calls++;expected=row.requestId;return {requestId:expected,requestState:'dispatched',pending:true};}});
+ assert.equal((await read({deviceId})).deviceId,deviceId);
+ assert.equal(calls,1);assert.equal(receipts,2);
+});
+
+test('lost acknowledgement with no exact receipt remains unconfirmed',async()=>{
+ const read=createLiveWindowsProtectedUpgradeReader({config,call:async()=>{throw Error('network lost');},receipt:async()=>{throw Error('receipt unavailable');}});
+ await assert.rejects(read({deviceId}),{code:'WINDOWS_PROTECTED_READBACK_UNCONFIRMED'});
 });
 
 test('readback configuration rejects ambiguous paths and unknown fields',()=>{
  assert.deepEqual(validateWindowsProtectedReadbackConfig(config),config);
  for(const bad of [{...config,protectedRoot:'C:\\Users\\Komlan\\Downloads'},
   {...config,protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-111-222-333-1001\\..'},
+  {...config,powerShellPath:'C:\\Users\\Komlan\\Tools\\WindowsPowerShell\\v1.0\\powershell.exe'},
   {...config,scriptSha256:'A'.repeat(64)},
   {...config,extra:true}])assert.throws(()=>validateWindowsProtectedReadbackConfig(bad),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});
 });

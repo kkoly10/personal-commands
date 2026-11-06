@@ -36,13 +36,16 @@ try{
    const config=validateWindowsProtectedReadbackConfig(await json(options['--readback-config']));
    const artifact=plan.artifacts?.find(a=>a.platform==='win32'&&a.arch==='x64');
    if(!artifact||!plan.deviceIds?.includes(config.deviceId)||artifact.componentBaseline?.deviceId!==config.deviceId)fail('WINDOWS_PROTECTED_READBACK_CONFIG_INVALID');
-   const script=await readPublisherInput(path.join(artifact.runtimeRoot,'scripts','read-windows-protected-upgrade.ps1'),524288);
+   const script=await readPublisherInput(path.join(artifact.runtimeRoot,'scripts','read-windows-protected-upgrade.ps1'),65536);
    if(createHash('sha256').update(script).digest('hex')!==config.scriptSha256)fail('WINDOWS_PROTECTED_READBACK_SCRIPT_MISMATCH');
    const owner=/\.dpapi$/i.test(options['--owner-file'])?await decryptJson(options['--owner-file']):await json(options['--owner-file'],{privateFile:true});
    const token=owner.token??owner.owner;
    const origin=new URL(owner.url??trust.hubOrigin);
    if(typeof token!=='string'||token.length<24||createHash('sha256').update(token).digest('hex')!==trust.accountId||origin.origin!==trust.hubOrigin||origin.pathname!=='/'||origin.search||origin.hash||origin.username||origin.password)fail('FLEET_PUBLICATION_HUB_MISMATCH');
-   const readInstalled=createLiveWindowsProtectedUpgradeReader({config,call:({deviceId,tool,args})=>cloudMcp('devices.call',{deviceId,tool,args},{url:origin.origin,token})});
+   const connection={url:origin.origin,token};
+   const readInstalled=createLiveWindowsProtectedUpgradeReader({config,
+    call:({deviceId,tool,args,requestId})=>cloudMcp('devices.call',{deviceId,tool,args,requestId},connection),
+    receipt:({deviceId,requestId})=>cloudMcp('devices.receipt',{deviceId,requestId},connection)});
    verifyProtectedUpgrade=createWindowsProtectedUpgradeVerifier({readInstalled});
   }
   const result=await buildFleetReleasePublication(plan,{trust,keyId:trust.keyId,privateKey,verifyProtectedUpgrade});

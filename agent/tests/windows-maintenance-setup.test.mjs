@@ -54,15 +54,16 @@ test('local maintenance view and setup script do not mutate disposable state und
  assert.equal(JSON.parse(oldView.stdout.trim()).available,false,'an unverified enrollment cannot prompt for an update');
 });
 
-test('protected-upgrade readback refuses a standard Windows token before inspecting owner state',{skip:process.platform!=='win32'},async t=>{
+test('protected-upgrade readback under a standard Windows token refuses missing or unverified protected state without mutation',{skip:process.platform!=='win32'},async t=>{
  const state=await fs.mkdtemp(path.join(os.tmpdir(),'pc-protected-upgrade-readback-'));
  t.after(()=>fs.rm(state,{recursive:true,force:true,maxRetries:10,retryDelay:100}));
  const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
  const token=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from('$id=[Security.Principal.WindowsIdentity]::GetCurrent();([Security.Principal.WindowsPrincipal]$id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)','utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:20000,env:windowsPowerShellChildEnv(ps)});
  assert.equal(token.status,0,token.stderr);
  if(token.stdout.trim()==='True'){t.diagnostic('Elevated test token present; refusing an installed-broker query.');return;}
- const result=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-File',path.join(agent,'scripts/read-windows-protected-upgrade.ps1'),'-StateDirectory',state],{encoding:'utf8',windowsHide:true,timeout:20000,env:windowsPowerShellChildEnv(ps)});
- assert.notEqual(result.status,0);assert.match(result.stderr+result.stdout,/MAINTENANCE_READBACK_HIGH_REQUIRED/);
+ const result=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(agent,'scripts/read-windows-protected-upgrade.ps1'),'-StateDirectory',state],{encoding:'utf8',windowsHide:true,timeout:20000,env:windowsPowerShellChildEnv(ps)});
+ assert.notEqual(result.status,0);assert.match(result.stderr+result.stdout,/MAINTENANCE_READBACK_(?:UNAVAILABLE|MANIFEST_INVALID|UNPROTECTED)/);
+ assert.doesNotMatch(result.stderr+result.stdout,/MAINTENANCE_READBACK_HIGH_REQUIRED/);
  assert.deepEqual(await fs.readdir(state),[]);
 });
 
