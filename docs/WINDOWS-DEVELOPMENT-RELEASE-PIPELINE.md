@@ -4,6 +4,8 @@ This is a source-bound owner development workflow. It does not sign an installer
 
 Run the pipeline on the disposable Windows 11 x64 build computer from a **clean checkout at the exact merged commit**. Use Node 24 with its matching LICENSE, NSIS 3, and Windows PowerShell. The `build` step requires the SHA-256-pinned protected-component baseline for that same Windows device, checks all 11 installed administrator-owned protected components and the ten protected PowerShell files in the candidate source, and proves `ProcessHost.cs` is the identical Git blob at the baseline commit. It runs locked `npm ci`, compiles the native helpers, retains the rebuilt `ProcessHost.exe` as a diagnostic, then copies the exact trusted installed `ProcessHost.exe` into the disposable source tree. It verifies this copied binary and all protected files in the prepared inventory, runs native startup preflight, builds and inventories the per-user service payload, prepares and independently verifies its executable tree, then compiles and hashes the NSIS EXE. It never modifies the live protected root. It refuses a dirty or different checkout, a changed baseline, missing administrator ownership, or an existing build root.
 
+For the portable [NSIS 3.13 ZIP](https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download), verify SHA-256 `ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8` before extraction, then verify `nsis-3.13\makensis.exe /VERSION` reports 3.13. The checksum `56581f90db321581c5381193d796fffcf2d24b2f8fed2160a6c6a3baa67f2c4f` in the historical TLS repair evidence belongs to NSIS 3.12 and must not be used to qualify a 3.13 download.
+
 ```powershell
 $git='C:\Program Files\Git\cmd\git.exe'
 $source=(Resolve-Path .).Path
