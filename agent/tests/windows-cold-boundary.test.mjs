@@ -7,6 +7,34 @@ test('strict Windows snapshot verifies SID, executable, generation and exact rea
 test('wrong SID, session, old live generation, proof code, actor path or browser profile is never waived',()=>{for(const mutate of [f=>f.snapshot.ownerSid='S-1-5-21-9-8-7-1001',f=>f.snapshot.meshSocketBlockers=1,f=>f.snapshot.processes[0].sessionId=2,f=>f.snapshot.processes.push(row(999991,1,path.join(old,'runtime','node.exe'),'old owned actor')),f=>f.args.proof.retiredProcesses[0].executable='C:\\foreign\\node.exe',f=>f.snapshot.processes.push(row(200,1,path.join(old,'bin','windows','MeshKvmHost.exe'),'retained Mesh actor')),f=>f.snapshot.processes.push(row(200,1,'C:\\Chrome\\chrome.exe','chrome --user-data-dir="'+path.join(state,'managed-browser','profile')+'"'))]){const f=fixture();mutate(f);assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args));}});
 test('startup rejects Mac remote entry, changed launcher, mismatched state or foreign ancestor identity',()=>{for(const mutate of [f=>Object.assign(f.snapshot.processes.find(r=>r.pid===99),{commandKind:'other',entrypoint:path.join(target,'cli','personal-commands.mjs')}),f=>f.snapshot.processes.find(r=>r.pid===98).commandKind='other',f=>f.args.config.deviceConnectionStateDir='C:\\otherstate',f=>f.snapshot.processes.find(r=>r.pid===98).ownerSid='S-1-5-21-9-8-7-1001']){const f=fixture(true);mutate(f);assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args));}});
 test('proof requires exact captured generations, no force/custody assertion or duplicate PID',()=>{const f=fixture();assert.throws(()=>validateWindowsColdProof({...f.args.proof,clean:true}));const g=structuredClone(f.args.proof);g.retiredProcesses[1].pid=g.retiredProcesses[0].pid;assert.throws(()=>validateWindowsColdProof(g));});
+
+test('a separately installed retired trampoline expands cold observation without granting a live exemption',()=>{
+ const f=fixture(),trampoline='C:\\owned\\bootstrap';
+ Object.assign(f.args.proof.retiredProcesses[0],{role:'trampoline_monitor',executable:path.join(trampoline,'runtime','node.exe')});
+ f.snapshot.additionalCodeRoots=[trampoline];
+ assert.equal(verifyWindowsColdSnapshot(f.snapshot,f.args).kind,'observed-windows-cold-boundary');
+ const incomplete=structuredClone(f.snapshot);delete incomplete.additionalCodeRoots;
+ assert.throws(()=>verifyWindowsColdSnapshot(incomplete,f.args),{code:'WINDOWS_COLD_IDENTITY_MISMATCH'});
+ f.snapshot.processes.push(row(200,1,path.join(trampoline,'runtime','node.exe'),'retired-root replacement'));
+ assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args),{code:'WINDOWS_COLD_OWNED_PROCESS_ALIVE'});
+ const bad=structuredClone(f.args.proof);bad.retiredProcesses[0].executable='C:\\owned\\ignored\\..\\bootstrap\\runtime\\node.exe';
+ assert.throws(()=>validateWindowsColdProof(bad),{code:'WINDOWS_COLD_PROOF_REQUIRED'});
+});
+
+test('a retired trampoline runtime junction cannot redirect native code observation', {skip:process.platform!=='win32',timeout:20000},async t=>{
+ const parent=await fs.realpath(os.tmpdir()),root=await fs.mkdtemp(path.join(parent,'pc-trampoline-alias-'));
+ t.after(async()=>{assert.equal(path.dirname(await fs.realpath(root)),parent);assert(path.basename(root).startsWith('pc-trampoline-alias-'));await fs.rm(root,{recursive:true,force:true});});
+ const targetRoot=path.join(root,'target'),trampoline=path.join(root,'trampoline'),physical=path.join(root,'physical-runtime');
+ await fs.mkdir(path.join(targetRoot,'runtime'),{recursive:true});await fs.copyFile(process.execPath,path.join(targetRoot,'runtime','node.exe'));
+ await fs.mkdir(trampoline);await fs.mkdir(physical);await fs.writeFile(path.join(physical,'node.exe'),'owned non-executable fixture');
+ await fs.symlink(physical,path.join(trampoline,'runtime'),'junction');
+ const proof=fixture().args.proof;Object.assign(proof.retiredProcesses[0],{role:'trampoline_monitor',executable:path.join(trampoline,'runtime','node.exe')});
+ const input={config:{stateDir:path.join(root,'state','runtime')},oldRoot:old,targetRoot,proof};
+ const moduleUrl=new URL('../src/companion/windows-cold-boundary.mjs',import.meta.url).href;
+ const entry=path.join(root,'check.mjs');await fs.writeFile(entry,`import {verifyWindowsColdBoundary} from ${JSON.stringify(moduleUrl)};try{await verifyWindowsColdBoundary({...${JSON.stringify(input)},observe:async()=>{throw Object.assign(Error(),{code:'OBSERVATION_MUST_NOT_RUN'});}});}catch(error){console.log(JSON.stringify({code:error.code}));}`);
+ const result=await new Promise((resolve,reject)=>{const child=spawn(path.join(targetRoot,'runtime','node.exe'),[entry],{windowsHide:true,stdio:['ignore','pipe','pipe']});let output='',diagnostic='';child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>diagnostic+=b);child.once('error',reject);child.once('exit',code=>{try{assert.equal(code,0,diagnostic);resolve(JSON.parse(output));}catch(error){reject(error);}});});
+ assert.equal(result.code,'WINDOWS_COLD_PROOF_CODE_MISMATCH');
+});
 test('opaque owner captures are retired-only, never invented executable observations or live exemptions',()=>{const f=fixture(),opaque={pid:999993,creationTicks:'638900000000000002',ownerSid:sid,executable:null,role:'opaque_owner_actor'};f.args.proof.retiredProcesses.push(opaque);assert.equal(validateWindowsColdProof(f.args.proof),f.args.proof);assert.equal(verifyWindowsColdSnapshot(f.snapshot,f.args).kind,'observed-windows-cold-boundary');for(const change of [{pid:0},{pid:f.args.proof.retiredProcesses[0].pid},{ownerSid:'S-1-5-21-9-8-7-1001'},{creationTicks:'not-kernel-time'},{executable:ps},{unexpected:true}]){const proof=structuredClone(f.args.proof);Object.assign(proof.retiredProcesses[2],change);assert.throws(()=>validateWindowsColdProof(proof),{code:'WINDOWS_COLD_PROOF_REQUIRED'});}f.snapshot.processes.push(row(opaque.pid,1,'','opaque unavailable actor',{creationTicks:opaque.creationTicks}));assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args),{code:'WINDOWS_COLD_OLD_GENERATION_ALIVE'});});
 
 test('actual isolated Windows CIM/SID/creation negative proof retains global production Mesh port fence', {skip:process.platform!=='win32'||process.env.PC_TEST_WINDOWS_COLD_KERNEL!=='1',timeout:60000},async t=>{

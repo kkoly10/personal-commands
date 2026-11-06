@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-02",
+  "asOf": "2026-11-05",
   "changes": [
     {
       "id": "SCOPE-001",
@@ -1530,6 +1530,21 @@
       "acceptance": "Preserve exact PID/lifetime and native window/tab IDs; distinguish native permission, stale identity, process and timeout failures; partial AX observations never authorize native mutations or verified zero totals. Preserve genuine live verification, profiles and existing user tabs. Prove owned no-page retirement, full local tests, real existing Chrome behavior and installed release identity.",
       "report": "docs/MAC-BROWSER-DISCOVERY-P0-2026-11-02.md",
       "historicalBranchScope": "SCOPE-078 on PR85; mapped to080 because global078 already tracks the shared fleet."
+    },
+    {
+      "id": "SCOPE-081",
+      "title": "Recover a signed Windows runtime after unclean custody loss",
+      "origin": "November 5 owner request to repair the offline Windows device while coordinating with the Mac updater agent.",
+      "reason": "The later selected signed runtime lacks a clean-retirement receipt; the bounded D14 migration and same-root monitor assumption cannot recover its actual retained launcher chain.",
+      "workstreams": [
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "SOURCE_IMPLEMENTED_FOCUSED_REGRESSIONS_PASSED_NATIVE_AND_INSTALLED_ACCEPTANCE_PENDING",
+      "acceptance": "Preserve owner controls, enrollment, signed release identity, anti-downgrade watermarks, original unknown outcomes and replay fences. Verify exact cold process generations including a separate retained trampoline, atomically record explicit recovery without a clean-retirement claim, consume the record before admission, and independently verify the installed worker and subsequent restart.",
+      "report": "docs/WINDOWS-UNCLEAN-CUSTODY-RECOVERY-2026-11-05.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }
