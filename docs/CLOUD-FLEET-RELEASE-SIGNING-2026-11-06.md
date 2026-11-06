@@ -21,7 +21,13 @@ target hashes. Caller-provided installed baselines never waive that readback.
 The database receipt binds one request ID and fingerprint to one signed
 envelope and channel sequence under the existing account row lock. A release
 insert with a different digest cannot consume its still-valid reserved
-sequence. A lost HTTP response is reconciled by the exact receipt; the local
+sequence. A new candidate expires within one hour and the previous signed
+head must outlive that candidate by at least one hour. If the head is too
+close to expiry, use the existing owner status route to renew it, then create
+a new plan at the new next sequence. An abandoned candidate's reservation
+therefore expires while the old head is still valid; the next status or offer
+can renew the old release. Publish a prepared candidate promptly. A lost HTTP
+response is reconciled by the exact receipt; the local
 preparation command persists its request ID before dispatch and verifies the
 returned signature against the pinned public key. Automatic renewal defers
 only while a conflicting signed intent is valid. The rollback SQL refuses to
