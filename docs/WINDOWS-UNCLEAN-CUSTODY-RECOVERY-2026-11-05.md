@@ -73,6 +73,23 @@ runtime paths reaching observation; recovery now rejects the executable's
 canonical-path mismatch before observation. The real Windows junction fixture
 passes and removes its disposable files.
 
+The shipping review also found that the companion's bounded script list omitted
+the new recovery entry. An actual relocated Windows package reproduced the
+missing entry with its own Node and a system-only PATH. The Windows package list
+now includes that entry; the native package regression requires it to resolve
+its dependencies and reject missing operator arguments before opening any state.
+The Mac package's bounded script set is unchanged.
+
+That complete native Windows package case passed under Node 24.22.2: the new
+entry resolved, the relocated MCP runtime retained one file effect across two
+starts, Stop stayed effective, the archive reopened with the same tree digest,
+and tampering was rejected. It took 159 seconds, including 43 seconds to build
+and 50 seconds through relocated entry verification. The previous two-minute
+fixture budget expired during the later whole-archive checks; its overall
+budget is now four minutes, with all individual command deadlines and behavioral
+assertions retained. This development fixture explicitly marked its uncommitted
+source dirty and did not install or publish a release.
+
 The first complete Windows run used Node 24.15.0: 1,753 passed, two failed and
 166 skipped. Both failures were independently investigated. The supervisor
 fixture used a temporary named-pipe authority that Windows Node cannot transfer
