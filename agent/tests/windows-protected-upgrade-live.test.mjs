@@ -81,3 +81,18 @@ test('readback configuration rejects ambiguous paths and unknown fields',()=>{
   {...config,scriptSha256:'A'.repeat(64)},
   {...config,extra:true}])assert.throws(()=>validateWindowsProtectedReadbackConfig(bad),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});
 });
+
+test('local release publisher cannot use an alternate-drive executable to forge readback',()=>{
+ let calls=0;
+ const call=async()=>{calls++;return complete('{}');};
+ for(const bad of [
+  {...config,powerShellPath:'D:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'},
+  {...config,protectedRoot:'D:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-111-222-333-1001'},
+  {...config,stateDirectory:'D:\\Users\\Komlan\\.personal-commands-device'},
+  {...config,powerShellPath:'C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe'}
+ ]){
+  assert.throws(()=>createLiveWindowsProtectedUpgradeReader({config:bad,call,receipt:async()=>{}}),
+   {code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});
+ }
+ assert.equal(calls,0);
+});
