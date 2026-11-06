@@ -102,6 +102,18 @@ test('targeted renewal advances sequence without widening its signed audience',a
  assert.deepEqual(rest,oldRest);assert.equal(sequence,oldSequence+1);assert.equal(expiresAt-issuedAt,604800000);
  assert.equal((await service.offer(otherDevice,'synthetic-device-token',offerQuery)).reason,'RELEASE_AUDIENCE_PENDING');
 });
+test('a prepared next sequence defers only its conflicting automatic renewal',async()=>{
+ const approved=template(manifest({issuedAt:now-604000000,expiresAt:now+800000}));let renewals=0;
+ const store={releaseRpc:async action=>{
+  if(action==='status')return {template:approved,devices:[]};
+  if(action==='renew'){renewals++;throw Object.assign(Error('reserved'),{code:'RELEASE_SIGN_SEQUENCE_RESERVED'});}
+  assert.fail(action);
+ }};
+ const service=new FleetReleases({store,...context,signer:{keyId:'release-test',privateKey},now:()=>now});
+ const status=await service.status('stable');assert.equal(status.template.digest,approved.digest);assert.equal(status.renewalDeferred,true);assert.equal(renewals,1);
+ const broken=new FleetReleases({store:{releaseRpc:async action=>{if(action==='status')return {template:approved,devices:[]};throw Object.assign(Error('database unavailable'),{code:'CONNECTION_DATABASE_UNAVAILABLE'});}},...context,signer:{keyId:'release-test',privateKey},now:()=>now});
+ await assert.rejects(broken.status('stable'),{code:'CONNECTION_DATABASE_UNAVAILABLE'});
+});
 test('expired offers never activate without a signer renewal and reports cannot fabricate an offline phase',async()=>{
  const approved=template(manifest({issuedAt:now-604800000,expiresAt:now-1}));const calls=[];
  const service=new FleetReleases({store:{releaseRpc:async(action,body)=>{calls.push(action);return {platform:'win32',template:approved};}},...context,now:()=>now});

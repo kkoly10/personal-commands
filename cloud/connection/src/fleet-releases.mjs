@@ -59,7 +59,7 @@ export class FleetReleases {
  }
  async current(channel,device){
   if(!id(channel))fail('RELEASE_CHANNEL_MISMATCH');
-  let current=await this.rpc(device?'current':'status',{channel,...device});
+  let current=await this.rpc(device?'current':'status',{channel,...device}),renewalDeferred=false;
   const template=current.template;if(!template)return current;
   const accepted=this.verify(template.envelope,channel,true);
   if(accepted.digest!==template.digest)fail('RELEASE_STORAGE_CORRUPT');
@@ -70,10 +70,11 @@ export class FleetReleases {
    if(accepted.manifest.sequence>=Number.MAX_SAFE_INTEGER)fail('RELEASE_SEQUENCE_EXHAUSTED');
    const issuedAt=this.now(),manifest={...accepted.manifest,sequence:accepted.manifest.sequence+1,issuedAt,expiresAt:issuedAt+604800000};
    const renewed=this.verify(this.sign(manifest),channel);
-   await this.rpc('renew',{channel,expectedDigest:accepted.digest,...renewed});
+   try{await this.rpc('renew',{channel,expectedDigest:accepted.digest,...renewed});}
+   catch(error){if(error?.code!=='RELEASE_SIGN_SEQUENCE_RESERVED')throw error;renewalDeferred=true;}
    current=await this.rpc(device?'current':'status',{channel,...device});
   }
-  return current;
+  return renewalDeferred?{...current,renewalDeferred:true}:current;
  }
  async offer(deviceId,token,query){
   if(!uuid(deviceId)||typeof token!=='string'||token.length<16||!exact(query,['session','channel','arch','protocolVersion','stateVersion'])||typeof query.session!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(query.session)||!['x64','arm64'].includes(query.arch))fail('RELEASE_DEVICE_INPUT_INVALID');
