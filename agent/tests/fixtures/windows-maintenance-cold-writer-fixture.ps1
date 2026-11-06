@@ -49,7 +49,7 @@ function Get-MaintenanceColdNativeIdentity {return @{ownerSid=$script:fixtureSid
 function Assert-MaintenanceColdWriterNative {return $script:fixtureManifest}
 function Assert-MaintenanceColdContext {}
 function Assert-AdminControlActive {if($script:fixtureScenario -ceq 'owner-control'){throw 'OWNER_CONTROL_STOPPED'}}
-function Read-CompletedMaintenanceLifetime($State,$Storage,$Owner,$Binding,[switch]$OriginalOutcomeOnly){if(-not $OriginalOutcomeOnly -and $Binding.id -ceq ('a'*64) -and (Test-Path -LiteralPath (Join-Path $Storage ('runs\'+$Binding.id+'\lifetime.json')))){throw 'TEST_INCOMPLETE_GRAPH_RECURSION'};return @{state=$(if($Binding.id -ceq ('c'*64)){'completed'}else{'unknown'});completed=($Binding.id -ceq ('c'*64));executionEnded=($Binding.id -ceq ('c'*64))}}
+function Read-CompletedMaintenanceLifetime($State,$Storage,$Owner,$Binding,[switch]$OriginalOutcomeOnly){if(-not $OriginalOutcomeOnly -and $Binding.id -ceq ('a'*64) -and (Test-Path -LiteralPath (Join-Path $Storage ('runs\'+$Binding.id+'\lifetime.json')))){throw 'TEST_INCOMPLETE_GRAPH_RECURSION'};$completed=$Binding.id -ceq ('c'*64);$state=if($completed){'completed'}elseif($Binding.id -ceq ('b'*64)){'absent'}else{'unknown'};return @{state=$state;completed=$completed;executionEnded=$completed}}
 function Read-MaintenanceColdWriterInitiator {return $script:fixtureInitiator}
 $script:fixtureSid=$sid;$script:fixtureStorage=$storage;$script:fixtureState=$state
 $script:fixtureSources=@{writer=(Get-FileHash -LiteralPath $writer -Algorithm SHA256).Hash.ToLowerInvariant();scanner=(Get-FileHash -LiteralPath $scanner -Algorithm SHA256).Hash.ToLowerInvariant()}
