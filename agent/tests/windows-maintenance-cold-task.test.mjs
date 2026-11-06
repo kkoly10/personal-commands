@@ -42,5 +42,6 @@ test('PowerShell 5.1 accepts only the matching partial-upgrade journal for recov
   ambiguousJournalRejected:true,recoveredJournalIgnored:true,matchingBatchAccepted:true,
   tamperedBatchRejected:true,oldBrokerRestartVerified:true,changedOldBrokerRejected:true,
   rollbackCatchAccepted:true,recoveryGuidAccepted:true,failedTargetTamperRejected:true,
+  targetBrokerReadyAccepted:true,stoppedTargetBrokerRejected:true,
  });
 });

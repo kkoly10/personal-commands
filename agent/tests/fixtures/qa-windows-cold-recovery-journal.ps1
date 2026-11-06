@@ -4,7 +4,7 @@ $tokens=$null;$errors=$null
 $tree=[Management.Automation.Language.Parser]::ParseFile($Source,[ref]$tokens,[ref]$errors)
 if($errors.Count -ne 0){throw 'SOURCE_PARSE_FAILED'}
 foreach($name in @('Fail','Sha','HasProtectedHashCandidate','Get-FailedUpdaterCandidates','Get-PendingUpdaterJournal',
- 'AssertColdBatchCommitted','ConfirmOldBrokerAvailable')){
+ 'AssertColdBatchCommitted','ConfirmOldBrokerAvailable','ConfirmTargetBrokerAvailable')){
  $node=@($tree.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true))
  if($node.Count -ne 1){throw ('MISSING_FUNCTION_'+$name)}
  . ([scriptblock]::Create($node[0].Extent.Text))
@@ -152,9 +152,9 @@ try{
  Expect {AssertColdBatchCommitted $plan $transaction $Scratch $owner $planHash $goHash $contextHash} 'MAINTENANCE_COLD_RECOVERY_BATCH_INVALID'
  Put $installedManifestPath '{"old":true}'
  $script:readySource=$oldHashes['windows-maintenance.ps1']
- $script:readyHost=$oldHost;$script:readyDevice=$device
+ $script:readyHost=$oldHost;$script:readyDevice=$device;$script:reportedReady=$true
  function Get-MaintenanceBrokerReadiness([string]$StateDirectory){
-  return [pscustomobject]@{ready=$true;sourceSha256=$script:readySource;
+  return [pscustomobject]@{ready=$script:reportedReady;sourceSha256=$script:readySource;
    processHostSha256=$script:readyHost;adminTicketEnabled=$true;adminDeviceId=$script:readyDevice}
  }
  $task=[pscustomobject]@{State=3;runCount=0}
@@ -164,10 +164,16 @@ try{
  $badPlan=ConvertFrom-Json -InputObject ($plan|ConvertTo-Json -Depth 20 -Compress)
  $badPlan.oldManifestSha256='f'*64
  Expect {ConfirmOldBrokerAvailable $badPlan 'C:\Users\Owner\state' $installedManifestPath $task} 'MAINTENANCE_COLD_OLD_BROKER_CHANGED'
+ $script:readySource=$targetHashes['windows-maintenance.ps1'];$script:readyHost=$targetHost
+ ConfirmTargetBrokerAvailable $plan 'C:\Users\Owner\state'
+ function Start-Sleep([int]$Milliseconds){}
+ $script:reportedReady=$false
+ Expect {ConfirmTargetBrokerAvailable $plan 'C:\Users\Owner\state'} 'MAINTENANCE_COLD_TARGET_BROKER_UNCONFIRMED'
  [pscustomobject]@{mixedJournalAccepted=$true;corruptTargetRejected=$true;foreignJournalRejected=$true;
   ambiguousJournalRejected=$true;recoveredJournalIgnored=$true;matchingBatchAccepted=$true;
   tamperedBatchRejected=$true;oldBrokerRestartVerified=$true;changedOldBrokerRejected=$true;
-  rollbackCatchAccepted=$true;recoveryGuidAccepted=$true;failedTargetTamperRejected=$true}|ConvertTo-Json -Compress
+  rollbackCatchAccepted=$true;recoveryGuidAccepted=$true;failedTargetTamperRejected=$true;
+  targetBrokerReadyAccepted=$true;stoppedTargetBrokerRejected=$true}|ConvertTo-Json -Compress
 }finally{
  if(Test-Path -LiteralPath $Scratch){Remove-Item -LiteralPath $Scratch -Recurse -Force}
 }
