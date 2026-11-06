@@ -109,4 +109,11 @@ $oldHost=Join-Path $backup 'ProcessHost.exe'
 Assert-MaintenanceCanonicalPath $oldHost
 if(-not (Test-AdministratorOwnedPath $oldHost) -or (Get-FileHash -LiteralPath $oldHost -Algorithm SHA256).Hash.ToLowerInvariant() -cne $oldManifest.processHostSha256){throw 'MAINTENANCE_READBACK_ROLLBACK_UNAVAILABLE'}
 Assert-AdminControlActive $state
+$broker=Get-MaintenanceBrokerReadiness $state
+if($broker.ready -ne $true -or $broker.storageVerified -ne $true -or
+ $broker.installRoot -ine $root -or $broker.pid -lt 2 -or
+ $broker.sourceSha256 -cne $manifest.hashes.'windows-maintenance.ps1' -or
+ $broker.processHostSha256 -cne $manifest.processHostSha256 -or
+ $broker.adminTicketEnabled -ne $true -or $broker.adminDeviceId -cne $manifest.adminDeviceId -or
+ $task.State -ne 4){throw 'MAINTENANCE_READBACK_BROKER_NOT_READY'}
 [ordered]@{schemaVersion=1;kind='windows-protected-installed-readback-v1';deviceId=$manifest.adminDeviceId;manifest=[ordered]@{sha256=$manifestSha;previousManifestSha256=$manifest.previousManifestSha256;ownerSid=$sid;adminDeviceId=$manifest.adminDeviceId;adminTicketVersion=$manifest.adminTicketVersion;processHostContractVersion=$manifest.processHostContractVersion};journal=[ordered]@{state=$journal.state;oldManifestSha256=$journal.oldManifestSha256;newManifestSha256=$journal.newManifestSha256;rollbackAvailable=$true};files=@($rows.ToArray())} | ConvertTo-Json -Depth 8 -Compress
