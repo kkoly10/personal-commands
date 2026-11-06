@@ -3848,7 +3848,7 @@
   },
   {
     "name": "terminal.input",
-    "description": "Send text to the same owned terminal session. endInput closes the owned input pipe; a PTY relay sends terminal VEOF after queued text. EOF-only defaults to no newline. Read the same session for output and actual exit. Audit logs redact text.",
+    "description": "Send text to the same owned terminal session. endInput closes the owned input pipe; a PTY relay sends terminal VEOF after queued text. EOF-only defaults to no newline. Read the same session for output and actual exit. Audit logs redact submitted text, but PTY programs can echo it into captured output; use credential tools for secrets.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,

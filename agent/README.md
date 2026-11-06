@@ -107,6 +107,8 @@ answer, and read the same session for the command's observed result and exit.
 The agent does not answer prompts automatically. Windows still offers
 pipe-backed PowerShell with mirrored `Read-Host` prompts; a PTY request returns
 `TERMINAL_PTY_UNAVAILABLE` until a native ConPTY relay is qualified.
+PTY programs can echo submitted input into captured output, so use the
+credential tools for secrets instead of `terminal.input`.
 
 ### Visible Terminal.app
 
