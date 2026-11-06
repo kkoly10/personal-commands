@@ -7,7 +7,7 @@ import {protectedWindowsComponentPaths,validateProtectedReadbackConfig} from '..
 
 const h=value=>createHash('sha256').update(value).digest('hex');
 const targetHash='a'.repeat(64),oldHash='b'.repeat(64),scriptHash='c'.repeat(64),oldManifest='d'.repeat(64),newManifest='e'.repeat(64),tree='f'.repeat(64);
-function fixture(){
+function fixture({priorRemainingMs=10800000}={}){
  const now=Date.now(),ownerToken='owner-'+randomUUID(),accountId=h(ownerToken),deviceId=randomUUID(),sourceCommit='1'.repeat(40),oldSourceCommit='2'.repeat(40);
  const {publicKey,privateKey}=generateKeyPairSync('ed25519');
  const fleet=new FleetReleases({store:{},accountId,keys:new Map([['test',publicKey]]),artifactOrigins:['https://example.test'],signer:{keyId:'test',privateKey},now:()=>now});
@@ -18,7 +18,7 @@ function fixture(){
  const artifact=(platform,arch,archiveSha256,componentBaseline)=>({platform,arch,format:'tar.gz',url:`https://example.test/releases/${platform}-${arch}.tar.gz`,bytes:1024,sha256:archiveSha256,treeDigest:tree,qualification:qualification(platform,arch,archiveSha256),componentBaseline});
  const baseline={schemaVersion:1,kind:'installed-protected-components-v1',deviceId,sourceCommit:'2'.repeat(40),files:files.map((row,i)=>({path:row.path,sha256:i===0?oldHash:row.sha256,size:row.size}))};
  const plan={releaseId:'targeted-v1-cloud-test',sourceCommit,sequence:2,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now,expiresAt:now+3600000,artifacts:[artifact('darwin','arm64','3'.repeat(64),null),artifact('win32','x64','4'.repeat(64),baseline)]};
- const previousManifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'prior-release',sourceCommit:oldSourceCommit,sequence:1,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now,expiresAt:now+3600000,protocolVersion:1,stateVersion:1,artifacts:plan.artifacts.map(a=>({platform:a.platform,arch:a.arch,format:a.format,url:a.url,bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}))};
+ const previousManifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'prior-release',sourceCommit:oldSourceCommit,sequence:1,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now-priorRemainingMs+3600000,expiresAt:now+priorRemainingMs,protocolVersion:1,stateVersion:1,artifacts:plan.artifacts.map(a=>({platform:a.platform,arch:a.arch,format:a.format,url:a.url,bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}))};
  const previousEnvelope=originalSign(previousManifest);fleet.rpc=async(action,request)=>{assert.equal(action,'status');assert.equal(request.channel,'owner-development');return {template:{manifest:previousManifest,envelope:previousEnvelope,digest:h(Buffer.from(previousEnvelope.payload,'base64'))}};};
  const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Owner\\.personal-commands-device',protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-1-2-3-4',nonce:randomUUID(),scriptSha256:scriptHash,powerShellPath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'};
  const body={schemaVersion:1,requestId:randomUUID(),plan,protectedReadbackConfig:config};
@@ -82,6 +82,15 @@ test('alternate-drive or redirected PowerShell cannot forge a protected readback
   await assert.rejects(prepareCloudFleetRelease({...f.body,protectedReadbackConfig:config},f),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});
  }
  assert.deepEqual(f.counts(),{calls:0,verifications:0,signCalls:0});
+});
+
+test('abandoned signed intent expires before the prior head and cannot starve renewal',async()=>{
+ const tooClose=fixture({priorRemainingMs:5400000});
+ await assert.rejects(prepareCloudFleetRelease(tooClose.body,tooClose),{code:'RELEASE_PRIOR_HEAD_TOO_CLOSE'});
+ assert.equal(tooClose.counts().calls,0);assert.equal(tooClose.counts().signCalls,0);
+ const tooLong=fixture();tooLong.body.plan.expiresAt=tooLong.now()+7200000;
+ await assert.rejects(prepareCloudFleetRelease(tooLong.body,tooLong),{code:'RELEASE_SIGN_PLAN_INVALID'});
+ assert.equal(tooLong.counts().signCalls,0);
 });
 
 test('a new or changed Mac native binary cannot be signed from owner metadata',async()=>{

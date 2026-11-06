@@ -15,7 +15,8 @@ function validatePlan(body,fleet,now){
  const p=body.plan;
  if(!exact(p,['releaseId','sourceCommit','sequence','channel','accountId','deviceIds','issuedAt','expiresAt','artifacts'])||
   !id(p.releaseId)||!source(p.sourceCommit)||!Number.isSafeInteger(p.sequence)||p.sequence<1||p.channel!=='owner-development'||p.accountId!==fleet.accountId||
-  !Number.isSafeInteger(p.issuedAt)||!Number.isSafeInteger(p.expiresAt)||p.issuedAt<0||p.issuedAt>now+60000||p.expiresAt<=now||p.expiresAt-p.issuedAt>604800000)fail('RELEASE_SIGN_PLAN_INVALID');
+  !Number.isSafeInteger(p.issuedAt)||!Number.isSafeInteger(p.expiresAt)||p.issuedAt<0||p.issuedAt>now+60000||
+  p.expiresAt-now<900000||p.expiresAt-p.issuedAt>3600000)fail('RELEASE_SIGN_PLAN_INVALID');
  if(!Array.isArray(p.deviceIds)||!p.deviceIds.length||p.deviceIds.length>128||p.deviceIds.some(value=>!uuid(value))||new Set(p.deviceIds).size!==p.deviceIds.length)fail('RELEASE_SIGN_AUDIENCE_INVALID');
  if(!Array.isArray(p.artifacts)||p.artifacts.length<2||p.artifacts.length>4||!p.artifacts.some(a=>a.platform==='darwin')||!p.artifacts.some(a=>a.platform==='win32'))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
  const targets=new Set();
@@ -76,6 +77,11 @@ async function loadMacNativeBaseline({fleet,plan,verifyHostedArtifact}){
  if(!template?.envelope||!hex(template.digest))fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
  const prior=fleet.verify(template.envelope,plan.channel,true);
  if(prior.digest!==template.digest||canonical(prior.manifest)!==canonical(template.manifest)||plan.sequence!==prior.manifest.sequence+1)fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
+ // If preparation is abandoned, its SQL reservation ends at candidate expiry.
+ // The old signed head must remain valid long enough for the next offer/status
+ // to renew it after that boundary. Near-expiry heads are renewed by the
+ // existing owner status route before a new plan is created.
+ if(prior.manifest.expiresAt-plan.expiresAt<3600000)fail('RELEASE_PRIOR_HEAD_TOO_CLOSE');
  const priorFiles=new Map();
  await Promise.all(plan.artifacts.filter(a=>a.platform==='darwin').map(async artifact=>{
   const old=prior.manifest.artifacts.find(a=>a.platform==='darwin'&&a.arch===artifact.arch);
@@ -128,7 +134,7 @@ export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,veri
  let installed;try{installed=await reader({deviceId:config.deviceId});}catch{fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');}
  if(!validateFreshProtectedReadback({installed,queryStartedAt,deviceId:config.deviceId,baseline:windows.componentBaseline,targetFiles,now:now()}))fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');
  const manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:plan.releaseId,sourceCommit:plan.sourceCommit,sequence:plan.sequence,channel:plan.channel,accountId:fleet.accountId,deviceIds:plan.deviceIds,issuedAt:plan.issuedAt,expiresAt:plan.expiresAt,protocolVersion:1,stateVersion:1,artifacts};
- if(manifest.expiresAt<=now())fail('RELEASE_EXPIRED');
+ if(manifest.expiresAt-now()<900000)fail('RELEASE_EXPIRED');
  const envelope=fleet.sign(manifest),approved=fleet.verify(envelope,plan.channel);
  const summary={sourceCommit:plan.sourceCommit,sequence:plan.sequence,channel:plan.channel,releaseId:plan.releaseId,previousReleaseDigest,verifiedArtifactSha256:artifacts.map(a=>a.sha256),macNativeContinuityVerified:true,protectedDeviceId:config.deviceId,protectedManifestSha256:installed.manifest.sha256,protectedJournalState:'committed',qualificationIsAttestation:false};
  const saved=await store.releaseSignRpc('prepare',{accountId:fleet.accountId,channel:plan.channel,requestId:body.requestId,fingerprint,manifest,envelope,digest:approved.digest,summary});

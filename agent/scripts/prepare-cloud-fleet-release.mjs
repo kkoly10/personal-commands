@@ -4,7 +4,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {readPublisherInput} from '../src/updates/release-publisher.mjs';
 import {createPublicationPlan,publicationTrust} from '../src/updates/fleet-release-publication.mjs';
 import {validateWindowsProtectedReadbackConfig} from '../src/updates/windows-protected-upgrade-live.mjs';
-import {verifyReleaseOffer} from '../src/updates/release-offer.mjs';
+import {verifyCloudSigningResponse} from '../src/updates/cloud-release-sign-response.mjs';
 import {verifyExecutablePackage} from '../src/updates/executable-release.mjs';
 import {atomicPrivateWrite} from '../src/installation/release-kit.mjs';
 import {ownerModeMatches,syncDirectory} from '../src/state-file-platform.mjs';
@@ -78,11 +78,7 @@ async function main(args){
  try{response=await fetch(new URL('/admin/releases/prepare-sign',origin),{method:'POST',redirect:'error',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(310000)});}catch{fail('FLEET_CLOUD_SIGN_OUTCOME_UNKNOWN');}
  let value;try{value=await response.json();}catch{fail('FLEET_CLOUD_SIGN_OUTCOME_UNKNOWN');}
  if(!response.ok){const code=value?.error?.code;if(typeof code==='string'&&/^[A-Z][A-Z0-9_]{0,95}$/.test(code))fail(code);fail('FLEET_CLOUD_SIGN_REJECTED');}
- if(value?.prepared!==true||typeof value.digest!=='string'||!value.envelope)fail('FLEET_CLOUD_SIGN_RESPONSE_INVALID');
- for(const artifact of plan.artifacts){
-  const accepted=verifyReleaseOffer(value.envelope,{...pinned,channel:plan.channel,deviceId:plan.deviceIds[0],platform:artifact.platform,arch:artifact.arch});
-  if(accepted.digest!==value.digest||accepted.manifest.sourceCommit!==plan.sourceCommit||accepted.manifest.releaseId!==plan.releaseId||accepted.manifest.sequence!==plan.sequence||accepted.artifact.url!==artifact.url||accepted.artifact.sha256!==artifact.sha256||accepted.artifact.treeDigest!==artifact.treeDigest)fail('FLEET_CLOUD_SIGN_RESPONSE_INVALID');
- }
+ verifyCloudSigningResponse(value,input.plan,pinned);
  await writeEnvelope(options['--out'],value.envelope);
  receipt={...receipt,phase:'prepared',digest:value.digest};await writeReceipt(options['--receipt'],receipt);
  console.log(JSON.stringify({prepared:true,digest:value.digest,releaseId:plan.releaseId,sourceCommit:plan.sourceCommit,sequence:plan.sequence,receipt:options['--receipt'],envelope:options['--out']}));
