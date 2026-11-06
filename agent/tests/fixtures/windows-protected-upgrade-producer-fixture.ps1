@@ -41,23 +41,39 @@ $missing=Join-Path $root 'scripts\arm-native-upgrade.ps1';Remove-Item -LiteralPa
 try{$null=Get-NativeUpgradePackageSources $root;throw 'MISSING_SOURCE_ACCEPTED'}catch{if($_.Exception.Message -ceq 'MISSING_SOURCE_ACCEPTED'){throw}}
 $outside=Join-Path $FixtureRoot 'outside.txt';[IO.File]::WriteAllText($outside,'outside')
 try{New-Item -ItemType SymbolicLink -Path $missing -Target $outside -ErrorAction Stop|Out-Null;try{$null=Get-NativeUpgradePackageSources $root;throw 'REPARSE_ACCEPTED'}catch{if($_.Exception.Message -ceq 'REPARSE_ACCEPTED'){throw}}}catch [System.UnauthorizedAccessException]{}catch [System.Management.Automation.PSNotSupportedException]{}
-$a='1'*64;$b='2'*64;$c='3'*64
+$a='1'*64;$b='2'*64;$c='3'*64;$d='4'*64
 $queue=@([pscustomobject]@{path='dispatch.json';sha256=('0'*64)},[pscustomobject]@{path='lease.json';sha256=('0'*64)},[pscustomobject]@{path='request.json';sha256=('0'*64)})
 $protected=@([pscustomobject]@{path='request.json';sha256=('0'*64)},[pscustomobject]@{path='result.json';sha256=('0'*64)})
-$script:inventory=[ordered]@{queueIds=@($a,$b,$c);protectedIds=@($a,$b,$c);members=@([ordered]@{id=$a;queueFiles=$queue;protectedFiles=$protected},[ordered]@{id=$b;queueFiles=$queue;protectedFiles=$protected},[ordered]@{id=$c;queueFiles=$queue;protectedFiles=@()})}
+$script:inventory=[ordered]@{queueIds=@($a,$b,$c,$d);protectedIds=@($a,$b,$c);members=@([ordered]@{id=$a;queueFiles=$queue;protectedFiles=$protected},[ordered]@{id=$b;queueFiles=$queue;protectedFiles=$protected},[ordered]@{id=$c;queueFiles=$queue;protectedFiles=@()},[ordered]@{id=$d;queueFiles=$queue;protectedFiles=@()})}
 function Get-MaintenanceColdHistoryInventory([string]$State,[string]$Storage,[string]$Owner){return $script:inventory}
 function Assert-MaintenanceColdFileRows($Rows){if($Rows -isnot [array]){throw 'BAD_ROWS'}}
-function Read-MaintenanceJson([string]$Path,[int]$Maximum){return [pscustomobject]@{id=([IO.Path]::GetFileName([IO.Path]::GetDirectoryName($Path)))}}
+function Read-MaintenanceJson([string]$Path,[int]$Maximum){
+ $id=[IO.Path]::GetFileName([IO.Path]::GetDirectoryName($Path))
+ if([IO.Path]::GetFileName($Path) -ceq 'lease.json'){
+  $expiry=if($id -ceq $d -and $script:unexpiredQueueLease){[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+60000}else{[long]1}
+  return [pscustomobject]@{id=$id;expiresAt=[long]$expiry}
+ }
+ $deadline=if($id -ceq $d -and $script:unexpiredQueueRequest){[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()+60000}else{[long]1}
+ return [pscustomobject]@{id=$id;deadline=[long]$deadline}
+}
 function Assert-MaintenanceColdLocalRequest($Request,[string]$Id,[string]$Device){if($Request.id -cne $Id){throw 'BAD_REQUEST'}}
 function Read-CompletedMaintenanceLifetime([string]$State,[string]$Storage,[string]$Owner,$Binding,[switch]$OriginalOutcomeOnly){
  if($Binding.id -ceq $a){return @{state='failed';completed=$false;executionEnded=$true}}
  if($Binding.id -ceq $b){return @{state='completed';completed=$true;executionEnded=$true}}
- if($Binding.id -ceq $c){return @{state='absent';completed=$false;executionEnded=$false}}
+ if($Binding.id -cin @($c,$d)){return @{state='absent';completed=$false;executionEnded=$false}}
  throw 'UNKNOWN_MEMBER'
 }
-$history=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('4'*64)
-if($history.members.Count -ne 2 -or $history.members[0].id -cne $a -or $history.members[0].mode -cne 'claimed_terminal' -or $history.members[1].id -cne $c -or $history.members[1].mode -cne 'fenced_unclaimed'){throw 'HISTORY_CLASSIFICATION_INVALID'}
+$history=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('5'*64)
+if($history.members.Count -ne 3 -or $history.members[0].id -cne $a -or $history.members[0].mode -cne 'claimed_terminal' -or
+ $history.members[1].id -cne $c -or $history.members[1].mode -cne 'fenced_unclaimed' -or
+ $history.members[2].id -cne $d -or $history.members[2].mode -cne 'fenced_unclaimed'){throw 'HISTORY_CLASSIFICATION_INVALID'}
+$script:unexpiredQueueLease=$true
+try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('5'*64);throw 'UNEXPIRED_QUEUE_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'){throw}}
+$script:unexpiredQueueLease=$false
+$script:unexpiredQueueRequest=$true
+try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('5'*64);throw 'UNEXPIRED_REQUEST_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'){throw}}
+$script:unexpiredQueueRequest=$false
 try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' $a;throw 'EXISTING_INITIATOR_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_INITIATOR_EXISTS'){throw}}
 $script:inventory.members[0].protectedFiles=@($protected|Select-Object -First 1)
-try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('4'*64);throw 'TORN_HISTORY_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'){throw}}
-@{packageRows=$sources.rows.Count;zipSha256=$digest;invalidLocalIds=$invalidIds;sourceMissingRejected=$true;createOnlyPreserved=$true;historyClassified=2;existingInitiatorRejected=$true;tornHistoryRejected=$true;targetContacted=$false}|ConvertTo-Json -Compress
+try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('5'*64);throw 'TORN_HISTORY_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'){throw}}
+@{packageRows=$sources.rows.Count;zipSha256=$digest;invalidLocalIds=$invalidIds;sourceMissingRejected=$true;createOnlyPreserved=$true;historyClassified=3;queueOnlyFenced=$true;unexpiredUnclaimedRejected=$true;existingInitiatorRejected=$true;tornHistoryRejected=$true;targetContacted=$false}|ConvertTo-Json -Compress

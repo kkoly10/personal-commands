@@ -108,7 +108,12 @@ function Get-NativeUpgradeHistory([string]$State,[string]$Storage,[string]$Owner
   $binding=[pscustomobject]@{id=$id;requestSha256=@($item.queueFiles|Where-Object {$_.path -ceq 'request.json'})[0].sha256}
   $lifetime=Read-CompletedMaintenanceLifetime $State $Storage $OwnerSid $binding -OriginalOutcomeOnly
   if($protectedRequest.Count -eq 0 -and $protectedResult.Count -eq 0){
-   if(@($inventory.protectedIds|Where-Object {$_ -ceq $id}).Count -ne 1 -or $item.protectedFiles.Count -ne 0 -or $lifetime.state -cne 'absent'){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
+   if(@($inventory.protectedIds|Where-Object {$_ -ceq $id}).Count -gt 1 -or $item.protectedFiles.Count -ne 0 -or $lifetime.state -cne 'absent'){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
+   $lease=Read-MaintenanceJson (Join-Path $State ('maintenance\'+$id+'\lease.json')) 8192
+   $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+   if($lease.id -cne $id -or ($lease.expiresAt -isnot [int] -and $lease.expiresAt -isnot [long]) -or
+    ($local.deadline -isnot [int] -and $local.deadline -isnot [long]) -or
+    [long]$lease.expiresAt -ge $now -or [long]$local.deadline -ge $now){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
    [void]$members.Add([ordered]@{id=$id;mode='fenced_unclaimed';originalState='absent';queueFiles=@($item.queueFiles);protectedFiles=@($item.protectedFiles)})
   }elseif($protectedRequest.Count -eq 1 -and $protectedResult.Count -eq 1){
    if($lifetime.state -cin @('failed','cancelled','unknown') -and $lifetime.completed -ne $true){
