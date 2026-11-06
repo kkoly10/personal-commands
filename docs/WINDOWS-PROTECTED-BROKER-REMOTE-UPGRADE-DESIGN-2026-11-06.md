@@ -35,6 +35,10 @@ On DESKTOP-MROET3A, a disposable task under `C:\ProgramData\PersonalCommandsCold
 
 A separate signed, read-only actor probe on the same computer confirmed the live arm process has the expected PowerShell → ProcessHost → signed helper → enrolled broker ancestry, all in session 1. The protected request SHA and broker PID/start generation matched the helper and parent. Native Windows command lines carry a trailing space and may differ in system-path letter case; the operator normalizes only those observed formatting differences. `ProcessHost.exe` deletes `process.request.json` before launching its child, so the arm script does not rely on that transient file.
 
+## Live publisher readback source path
+
+The fleet publisher's optional `--owner-file` plus `--readback-config` prepare path now binds that callback to a fresh `devices.call` on the baseline Windows device. It invokes the hash-pinned readback script from the administrator-owned cold transaction through the existing ordinary `process.exec` channel, then stamps the observation only after a complete, exit-zero response. The readback script itself checks the protected manifest, all 11 actual files, task definition, committed journal, retained backup, administrator ownership, canonical paths and current Full/Stop state. It no longer needs a High process for these read-only checks, so the still-old agent can independently verify the new broker before the shared agent release. This source path remains unqualified until a native owner-standard fixture and an actual installed-upgrade readback pass; it cannot be replaced by a saved receipt.
+
 ## Remaining native acceptance before rollout
 
 - Complete and integrate the frozen plan producer with the arm/continue scripts against the checked-in cold writer. The disposable Scheduler registration, readback and standard-user rewrite refusal are established, but the protected upgrade transaction has not been executed end to end.

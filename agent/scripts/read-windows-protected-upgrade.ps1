@@ -1,7 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$StateDirectory)
 $ErrorActionPreference='Stop'
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
-if(-not ([Security.Principal.WindowsPrincipal]$identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){throw 'MAINTENANCE_READBACK_HIGH_REQUIRED'}
 $sid=$identity.User.Value
 $state=[IO.Path]::GetFullPath($StateDirectory)
 $profile=[IO.Path]::GetFullPath([Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile)).TrimEnd('\')+'\'
@@ -25,6 +24,8 @@ $manifest=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($manifestPath,[T
 if($manifest.version -ne 2 -or $manifest.ownerSid -cne $sid -or $manifest.adminTicketVersion -ne 1 -or $manifest.processHostContractVersion -ne 2 -or [IO.Path]::GetFullPath($manifest.stateDirectory) -ine $state -or [string]$manifest.hashes.'windows-maintenance-readiness.ps1' -cnotmatch '^[a-f0-9]{64}$' -or (Get-FileHash -LiteralPath $readiness -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.hashes.'windows-maintenance-readiness.ps1'){throw 'MAINTENANCE_READBACK_MANIFEST_INVALID'}
 . $readiness
 Assert-MaintenanceCanonicalPath $root
+Assert-MaintenanceCanonicalPath $PSCommandPath
+if(-not (Test-AdministratorOwnedPath $PSCommandPath)){throw 'MAINTENANCE_READBACK_UNPROTECTED'}
 foreach($file in @($readiness,$manifestPath)){Assert-MaintenanceCanonicalPath $file;if(-not (Test-AdministratorOwnedPath $file)){throw 'MAINTENANCE_READBACK_UNPROTECTED'}}
 $adminTicket=Join-Path $root 'src\platform\windows-admin-ticket.ps1'
 Assert-MaintenanceCanonicalPath $adminTicket
