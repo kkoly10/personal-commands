@@ -37,7 +37,7 @@ function Assert-MaintenanceColdTask([string]$TaskName,[string]$OwnerSid,[string]
  $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\');$task=$folder.GetTask($TaskName)
  $definition=$task.Definition
  $sid=Resolve-MaintenanceAccountSid ([string]$definition.Principal.UserId)
- $expectedArguments='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File "'+$ContinuationPath+'" -PlanSha256 '+$PlanSha256+' -GoSha256 '+$GoSha256
+ $expectedArguments='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$ContinuationPath+'" -PlanSha256 '+$PlanSha256+' -GoSha256 '+$GoSha256
  if($sid -cne $OwnerSid -or $definition.Principal.LogonType -ne 3 -or $definition.Principal.RunLevel -ne 1 -or
   $definition.Actions.Count -ne 1 -or $definition.Triggers.Count -ne 1 -or
   $definition.Actions.Item(1).Type -ne 0 -or $definition.Actions.Item(1).Path -ine $SystemPowerShell -or
@@ -76,7 +76,7 @@ function Register-MaintenanceColdTask([string]$TaskName,[string]$OwnerSid,[strin
  $definition.Settings.DisallowStartIfOnBatteries=$false;$definition.Settings.StopIfGoingOnBatteries=$false
  $trigger=$definition.Triggers.Create(9);$trigger.UserId=$OwnerSid;$trigger.Enabled=$true
  $action=$definition.Actions.Create(0);$action.Path=$SystemPowerShell
- $action.Arguments='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File "'+$ContinuationPath+'" -PlanSha256 '+$PlanSha256+' -GoSha256 '+$GoSha256
+ $action.Arguments='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$ContinuationPath+'" -PlanSha256 '+$PlanSha256+' -GoSha256 '+$GoSha256
  $action.WorkingDirectory=$TransactionRoot
  $task=$folder.RegisterTaskDefinition($TaskName,$definition,2,$OwnerSid,$null,3,(Get-MaintenanceColdTaskDescriptor $OwnerSid))
  return Assert-MaintenanceColdTask $TaskName $OwnerSid $SystemPowerShell $ContinuationPath $PlanSha256 $GoSha256 $TransactionRoot
