@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Arm','Disable','Cleanup')][string]$Mode,
+param([Parameter(Mandatory=$true)][ValidateSet('Arm','ArmSelfDisable','Disable','Cleanup')][string]$Mode,
  [Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$')][string]$Nonce)
 $ErrorActionPreference='Stop'
 $env:PSModulePath=[IO.Path]::Combine([Environment]::GetFolderPath([Environment+SpecialFolder]::System),'WindowsPowerShell\v1.0\Modules')
@@ -80,12 +80,26 @@ $receipt=[ordered]@{version=1;ownerSid=$identity.User.Value;high=$true;armPid=[i
 $file=Join-Path $PSScriptRoot 'completed.json'
 $handle=[IO.File]::Open($file,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
 try{$bytes=[Text.Encoding]::UTF8.GetBytes(($receipt|ConvertTo-Json -Compress));$handle.Write($bytes,0,$bytes.Length);$handle.Flush($true)}finally{$handle.Dispose()}
+if($arm.selfDisable -eq $true){
+ . (Join-Path $PSScriptRoot 'windows-maintenance-readiness.ps1')
+ . (Join-Path $PSScriptRoot 'windows-maintenance-cold-task.ps1')
+ $system=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::System)) 'WindowsPowerShell\v1.0\powershell.exe'
+ $taskName='PersonalCommands-ColdUpgrade-'+[IO.Path]::GetFileName($PSScriptRoot)
+ $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $identity.User.Value -SystemPowerShell $system `
+  -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $PSScriptRoot
+}
 '@
 Write-MaintenanceProtectedBytes -Path $continuation -Bytes ([Text.Encoding]::UTF8.GetBytes($source)) -ReaderSid $ownerSid
+if($Mode -ceq 'ArmSelfDisable'){
+ foreach($module in @('windows-maintenance-readiness.ps1','windows-maintenance-cold-task.ps1')){
+  Write-MaintenanceProtectedBytes -Path (Join-Path $transaction $module) `
+   -Bytes ([IO.File]::ReadAllBytes((Join-Path $PSScriptRoot $module))) -ReaderSid $ownerSid
+ }
+}
 $planSha=Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes('qa-plan-'+$Nonce))
 $goSha=Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes('qa-go-'+$Nonce))
 $self=[Diagnostics.Process]::GetCurrentProcess()
-$arm=[ordered]@{version=1;ownerSid=$ownerSid;armPid=$PID;armStartTicks=$self.StartTime.ToUniversalTime().Ticks.ToString();armSessionId=$self.SessionId;planSha256=$planSha;goSha256=$goSha}
+$arm=[ordered]@{version=1;ownerSid=$ownerSid;armPid=$PID;armStartTicks=$self.StartTime.ToUniversalTime().Ticks.ToString();armSessionId=$self.SessionId;planSha256=$planSha;goSha256=$goSha;selfDisable=($Mode -ceq 'ArmSelfDisable')}
 Write-MaintenanceProtectedJson -Path (Join-Path $transaction 'arm.json') -Value $arm -ReaderSid $ownerSid
 $task=Register-MaintenanceColdTask -TaskName $taskName -OwnerSid $ownerSid -SystemPowerShell $system -ContinuationPath $continuation -ContinuationSha256 (Get-FileHash -LiteralPath $continuation -Algorithm SHA256).Hash.ToLowerInvariant() -PlanSha256 $planSha -GoSha256 $goSha -TransactionRoot $transaction
 $null=$task.Run($null)
