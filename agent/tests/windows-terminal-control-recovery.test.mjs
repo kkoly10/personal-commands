@@ -16,12 +16,20 @@ test('expired and cross-session refusal restore only the exact old broker under 
  const refusedStart=source.indexOf('if($plan.sessionId -ne ([Diagnostics.Process]::GetCurrentProcess().SessionId))');
  const refused=source.slice(refusedStart,source.indexOf('$refused|ConvertTo-Json -Compress;exit 0',refusedStart));
  const pending=source.slice(source.indexOf('if($null -ne $pending){'),source.indexOf('if(-not (Test-Path -LiteralPath $manifestPath)'));
+ const ticketStart=source.indexOf('$ticket=Join-Path $root');
+ const mainStart=source.lastIndexOf('CheckOwnerControl $context $state',ticketStart);
+ const main=source.slice(mainStart,source.indexOf('if($null -eq $resultFile)',mainStart));
  for(const branch of [expiry,refused]){
   assert.match(branch,/Assert-AdminControlActive \$state/);
   assert.match(branch,/ConfirmOldBrokerAvailable \$plan \$state \$manifestPath \$oldTask/);
   assert.doesNotMatch(branch,/CheckOwnerControl \$context \$state/);
  }
- assert.match(pending,/CheckOwnerControl \$context \$state/,'pending updater still requires original control snapshot');
+ assert.match(pending,/AssertColdBatchCommitted[^\n]*\n(?:[^\n]*\n)*?\s*CheckOwnerControl \$context \$state\s*\n\s*\$null=ReserveAttempt[^\n]*\n\s*CheckOwnerControl \$context \$state/,
+  'pending updater must check original Full before reserving an attempt and recheck after');
+ assert.match(main,/CheckOwnerControl \$context \$state\s*\n[\s\S]*?\$attempt=ReserveAttempt/,
+  'initial attempt must have a control check before reservation');
+ assert.match(main,/\$attempt=ReserveAttempt[^\n]*\n[\s\S]*?do \{\s*\n\s*CheckOwnerControl \$context \$state/,
+  'initial attempt rechecks controls before any target work');
  assert.match(source,/\$expired\|ConvertTo-Json -Compress;exit 0\s*}\s*\$pending=Get-PendingUpdaterJournal/,
   'an old-broker session refusal must not be preempted by a stale control hash');
  assert.match(source,/\$refused\|ConvertTo-Json -Compress;exit 0\s*}\s*CheckOwnerControl \$context \$state\s*\$ticket=/,
@@ -38,6 +46,6 @@ test('PS5.1 current Full can restore exact old broker after owner reselect; Stop
   '-ContinuationSource',continuation,'-ReadinessSource',platform('windows-maintenance-readiness.ps1'),
   '-TicketSource',platform('windows-admin-ticket.ps1'),'-FixtureRoot',owned],{encoding:'utf8',windowsHide:true,timeout:20000});
  const result=JSON.parse(out.replace(/^\uFEFF/,''));
- for(const name of ['changedFullRecovered','stopBlocked','privateBlocked','remotePrivateBlocked','restrictedBlocked','changedBrokerBlocked'])assert.equal(result[name],true,name);
+ for(const name of ['changedFullRecovered','stopBlocked','privateBlocked','remotePrivateBlocked','restrictedBlocked','changedBrokerBlocked','pendingAttemptsPreserved'])assert.equal(result[name],true,name);
  assert.equal(result.targetUpdaterContacted,false);
 });
