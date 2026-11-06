@@ -59,6 +59,42 @@ function Get-MaintenanceColdOriginalProjection($Inventory,[string[]]$OmittedProt
  $members=@($Inventory.members|Where-Object {$_.id -cne $OmittedInitiatorId})
  return [ordered]@{queueIds=@($Inventory.queueIds|Where-Object {$_ -cne $OmittedInitiatorId});protectedIds=@($Inventory.protectedIds|Where-Object {$_ -cnotin $skip -and $_ -cne $OmittedInitiatorId});members=$members}
 }
+function Assert-MaintenanceColdMemberCoverage($Inventory,$Expected,[string]$State,[string]$Storage,[string]$Owner,[string]$Device,[string]$InitiatorId) {
+ # A zero-member batch is valid only when every original request completed.
+ # The frozen history hash alone cannot prove that a plan included every
+ # terminal or unclaimed request needing a replay fence.
+ $expectedById=@{}
+ foreach($member in @($Expected)){
+  if([string]$member.id -cnotmatch '^[a-f0-9]{64}$' -or $member.id -ceq $InitiatorId -or $expectedById.ContainsKey([string]$member.id)){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+  $expectedById[[string]$member.id]=$member
+ }
+ $covered=0
+ foreach($item in @($Inventory.members)){
+  $id=[string]$item.id
+  if($id -ceq $InitiatorId){continue}
+  $local=Join-Path $State ('maintenance\'+$id+'\request.json')
+  $request=Read-MaintenanceJson $local 131072
+  Assert-MaintenanceColdLocalRequest $request $id $Device
+  $requestRow=@($item.queueFiles|Where-Object {$_.path -ceq 'request.json'})
+  if($requestRow.Count -ne 1){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+  $binding=[pscustomobject]@{id=$id;requestSha256=$requestRow[0].sha256}
+  $outcome=Read-CompletedMaintenanceLifetime $State $Storage $Owner $binding -OriginalOutcomeOnly
+  $claimed=@($item.protectedFiles|Where-Object {$_.path -ceq 'request.json'}).Count -eq 1 -and
+   @($item.protectedFiles|Where-Object {$_.path -ceq 'result.json'}).Count -eq 1
+  $unclaimed=@($item.protectedFiles).Count -eq 0
+  $wanted=$null
+  if($outcome.state -ceq 'completed' -and $outcome.completed -eq $true -and $outcome.executionEnded -eq $true -and $claimed){
+   if($expectedById.ContainsKey($id)){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+   continue
+  }
+  if($outcome.state -cin @('failed','cancelled','unknown') -and $outcome.completed -eq $false -and $claimed){$wanted='claimed_terminal'}
+  elseif($outcome.state -ceq 'absent' -and $outcome.completed -eq $false -and $unclaimed){$wanted='fenced_unclaimed'}
+  else{throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+  if(-not $expectedById.ContainsKey($id) -or $expectedById[$id].mode -cne $wanted -or $expectedById[$id].originalState -cne $outcome.state){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+  $covered++
+ }
+ if($covered -ne $expectedById.Count){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+}
 function Move-MaintenanceColdPublication([string]$Temporary,[string]$Destination){[IO.File]::Move($Temporary,$Destination)}
 function Publish-MaintenanceColdBytes([string]$Path,[byte[]]$Bytes,[string]$TemporaryRoot,[string]$OwnerSid) {
  $hash=Get-MaintenanceBytesHash $Bytes
@@ -106,7 +142,7 @@ function Initialize-MaintenanceColdReplayBarriers([string]$StateDirectory,[strin
  Assert-MaintenanceColdRecoveryWindow $plan (Read-MaintenanceColdProtected (Join-Path $transaction 'native-go.json') 16384).value
  $consume=(Read-MaintenanceColdProtected (Join-Path $transaction 'consume.json') 16384).value
  $fences=@($plan.coldLifetime.members|Where-Object {$_.mode -ceq 'fenced_unclaimed'})
- if($fences.Count -lt 1 -or $fences.Count -gt 256){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+ if($fences.Count -gt 256){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
  foreach($member in $fences){if([string]$member.id -cnotmatch '^[a-f0-9]{64}$' -or $member.originalState -cne 'absent' -or @($member.protectedFiles).Count -ne 0){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}}
  function AssertExpiredUnclaimed($Member){
   # This clock check only confirms the old broker can no longer claim the
@@ -128,6 +164,7 @@ function Initialize-MaintenanceColdReplayBarriers([string]$StateDirectory,[strin
  foreach($member in $fences){$job=Join-Path $Storage ('runs\'+$member.id);if(Test-Path -LiteralPath $job){if(-not $existing){throw 'MAINTENANCE_COLD_UNCLAIMED_CHANGED'};Assert-MaintenanceColdFenceDirectory $Storage $member.id}}
  $history=Get-MaintenanceColdOriginalProjection (Get-MaintenanceColdHistoryInventory $StateDirectory $Storage $OwnerSid) @($fences|ForEach-Object {$_.id}) $plan.initiator.localId
  if((Get-MaintenanceColdValueHash $history) -cne (Get-MaintenanceColdValueHash $plan.coldLifetime.originalHistory)){throw 'MAINTENANCE_COLD_HISTORY_CHANGED'}
+ Assert-MaintenanceColdMemberCoverage $history $plan.coldLifetime.members $StateDirectory $Storage $OwnerSid $plan.deviceId $plan.initiator.localId
  Assert-AdminControlActive $StateDirectory
  # Intent precedes the first negative directory. A crash between directories
  # is attributable only to this consumed immutable transaction.
@@ -163,7 +200,7 @@ function Write-MaintenanceColdLifetimeBatch([Parameter(Mandatory=$true)][string]
  $planFile=Read-MaintenanceColdProtected $PlanPath 1048576;$plan=$planFile.value
  if($planFile.sha256 -cne $PlanSha256 -or $plan.status -cne 'FROZEN_REVIEWED' -or $plan.ownerSid -cne $OwnerSid -or $plan.nonce -cne $BatchId -or $plan.hostname -cne $native.hostname -or $plan.sessionId -ne $native.sessionId -or $plan.protectedRoot -ine $Storage -or $plan.protectedTransactionRoot -ine $transaction){throw 'MAINTENANCE_COLD_PLAN_INVALID'}
  $spec=$plan.coldLifetime
- if(-not (Test-MaintenanceColdExact $spec @('batchId','writerSha256','scannerSha256','readerSha256','adminPublicKeySha256','oldNative','targetNative','originalHistory','members')) -or $spec.batchId -cne $BatchId -or [string]$spec.adminPublicKeySha256 -cnotmatch '^[a-f0-9]{64}$' -or $spec.members -isnot [array] -or $spec.members.Count -lt 1 -or $spec.members.Count -gt 256){throw 'MAINTENANCE_COLD_PLAN_INVALID'}
+ if(-not (Test-MaintenanceColdExact $spec @('batchId','writerSha256','scannerSha256','readerSha256','adminPublicKeySha256','oldNative','targetNative','originalHistory','members')) -or $spec.batchId -cne $BatchId -or [string]$spec.adminPublicKeySha256 -cnotmatch '^[a-f0-9]{64}$' -or $spec.members -isnot [array] -or $spec.members.Count -gt 256){throw 'MAINTENANCE_COLD_PLAN_INVALID'}
  $writer=(Get-Command Write-MaintenanceColdLifetimeBatch -CommandType Function).ScriptBlock.File
  $scanner=Join-Path (Split-Path $writer -Parent) 'windows-maintenance-cold-kernel.ps1'
  $reader=(Get-Command Get-MaintenanceColdHistoryInventory -CommandType Function).ScriptBlock.File
@@ -194,6 +231,7 @@ function Write-MaintenanceColdLifetimeBatch([Parameter(Mandatory=$true)][string]
   $before=Get-MaintenanceColdOriginalProjection (Get-MaintenanceColdHistoryInventory $StateDirectory $Storage $OwnerSid) $fenceIds
   $original=Get-MaintenanceColdOriginalProjection $before @() $plan.initiator.localId
   if((Get-MaintenanceColdValueHash $original) -cne (Get-MaintenanceColdValueHash $spec.originalHistory)){throw 'MAINTENANCE_COLD_HISTORY_CHANGED'}
+  Assert-MaintenanceColdMemberCoverage $original $spec.members $StateDirectory $Storage $OwnerSid $plan.deviceId $plan.initiator.localId
   $members=New-Object Collections.ArrayList;$unclaimed=New-Object 'Collections.Generic.List[string]';$prior=''
   foreach($expected in $spec.members){
    if(-not (Test-MaintenanceColdExact $expected @('id','mode','originalState','queueFiles','protectedFiles')) -or [string]$expected.id -cnotmatch '^[a-f0-9]{64}$' -or [StringComparer]::Ordinal.Compare($prior,[string]$expected.id) -ge 0 -or $expected.id -ceq $plan.initiator.localId -or $expected.mode -cnotin @('claimed_terminal','fenced_unclaimed')){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}

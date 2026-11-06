@@ -107,7 +107,7 @@ function Test-MaintenanceColdExact($Value,[string[]]$Keys){
 }
 function Get-MaintenanceColdSources {
  # Replaced only after the independently reviewed fixed writer/scanner freeze.
- return @{writer='f14c78b952f8984821e52309490e66ddf181b3e3ab2f6ed9e1ce9cc994714477';scanner='a4339dfef6c3345ffdb50fed1c092f7000bae109fe47e088e0192e1882dd92aa'}
+ return @{writer='ea22446337ec582154e61614d3efddd535b65c9bd5b332b2551593e48b2f060c';scanner='a4339dfef6c3345ffdb50fed1c092f7000bae109fe47e088e0192e1882dd92aa'}
 }
 function Test-MaintenanceColdSupportedSources([string]$Writer,[string]$Scanner) {
  $current=Get-MaintenanceColdSources
@@ -246,7 +246,7 @@ function Read-MaintenanceColdGraph([string]$State,[string]$Storage,[string]$Owne
   Assert-MaintenanceColdMemberIdentity $State $Storage $cachedMember[0] $cached.body.deviceId
   return @{body=$cached.body;member=$cachedMember[0];bodySha256=$cached.bodySha256;sealSha256=$cached.sealSha256;referenceSha256=$reference.sha256}
  }
- if($bodyFile.sha256 -cne $ref.batchBodySha256 -or -not (Test-MaintenanceColdExact $body @('version','kind','batchId','ownerSid','deviceId','adminPublicKeySha256','stateDirectory','protectedRoot','writerSha256','scannerSha256','oldNative','targetNative','initiator','preKernelSha256','historySha256','members')) -or $body.version -ne 1 -or $body.kind -cne 'maintenance-cold-lifetime-body-v1' -or $body.batchId -cne $ref.batchId -or $body.members -isnot [array] -or $body.members.Count -lt 1 -or $body.members.Count -gt 256 -or [string]$body.deviceId -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){throw 'MAINTENANCE_COLD_BODY_INVALID'}
+ if($bodyFile.sha256 -cne $ref.batchBodySha256 -or -not (Test-MaintenanceColdExact $body @('version','kind','batchId','ownerSid','deviceId','adminPublicKeySha256','stateDirectory','protectedRoot','writerSha256','scannerSha256','oldNative','targetNative','initiator','preKernelSha256','historySha256','members')) -or $body.version -ne 1 -or $body.kind -cne 'maintenance-cold-lifetime-body-v1' -or $body.batchId -cne $ref.batchId -or $body.members -isnot [array] -or $body.members.Count -gt 256 -or [string]$body.deviceId -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){throw 'MAINTENANCE_COLD_BODY_INVALID'}
  $sources=Get-MaintenanceColdSources
  if($sources.writer -ceq ('0'*64) -or $sources.scanner -ceq ('0'*64)){throw 'MAINTENANCE_COLD_PROTOCOL_UNSUPPORTED'}
  foreach($name in @('adminPublicKeySha256','writerSha256','scannerSha256','preKernelSha256','historySha256')){if([string]$body.$name -cnotmatch '^[a-f0-9]{64}$'){throw 'MAINTENANCE_COLD_BODY_INVALID'}}

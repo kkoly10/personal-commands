@@ -78,4 +78,7 @@ $script:unexpiredQueueRequest=$false
 try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' $a;throw 'EXISTING_INITIATOR_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_INITIATOR_EXISTS'){throw}}
 $script:inventory.members[0].protectedFiles=@($protected|Select-Object -First 1)
 try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('5'*64);throw 'TORN_HISTORY_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'){throw}}
-@{packageRows=$sources.rows.Count;zipSha256=$digest;invalidLocalIds=$invalidIds;sourceMissingRejected=$true;createOnlyPreserved=$true;historyClassified=3;queueOnlyFenced=$true;unexpiredUnclaimedRejected=$true;existingInitiatorRejected=$true;tornHistoryRejected=$true;targetContacted=$false}|ConvertTo-Json -Compress
+$script:inventory=[ordered]@{queueIds=@($b);protectedIds=@($b);members=@([ordered]@{id=$b;queueFiles=$queue;protectedFiles=$protected})}
+$completedOnly=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('5'*64)
+if($completedOnly.members -isnot [array] -or $completedOnly.members.Count -ne 0){throw 'COMPLETED_ONLY_HISTORY_REFUSED'}
+@{packageRows=$sources.rows.Count;zipSha256=$digest;invalidLocalIds=$invalidIds;sourceMissingRejected=$true;createOnlyPreserved=$true;historyClassified=3;zeroMembersClassified=$true;queueOnlyFenced=$true;unexpiredUnclaimedRejected=$true;existingInitiatorRejected=$true;tornHistoryRejected=$true;targetContacted=$false}|ConvertTo-Json -Compress

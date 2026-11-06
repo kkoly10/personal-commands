@@ -121,6 +121,6 @@ function Get-NativeUpgradeHistory([string]$State,[string]$Storage,[string]$Owner
    }elseif($lifetime.state -cne 'completed' -or $lifetime.completed -ne $true -or $lifetime.executionEnded -ne $true){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
   }else{throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
  }
- if($members.Count -lt 1 -or $members.Count -gt 256){throw 'NATIVE_UPGRADE_HISTORY_UNSUPPORTED'}
+ if($members.Count -gt 256){throw 'NATIVE_UPGRADE_HISTORY_UNSUPPORTED'}
  return @{inventory=$inventory;members=@($members.ToArray())}
 }

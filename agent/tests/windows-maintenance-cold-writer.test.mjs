@@ -10,6 +10,11 @@ test('cold writer and in-process kernel have no calendar eligibility or caller p
  assert.match(writer,/\$broker\.WaitOne\(0\)/);assert.match(writer,/\$effect\.WaitOne\(0\)/);assert.match(writer,/committed\.json/);
  assert(!/\[switch\].*(cold|skip|force|idle)|\[bool\].*(cold|skip|force|idle)/i.test(writer+kernel));
 });
+test('native cold writer accepts completed-only history and rejects omitted unresolved members',{skip:process.platform!=='win32'},()=>{
+ const fixture=fileURLToPath(new URL('./fixtures/windows-cold-member-coverage-fixture.ps1',import.meta.url));
+ const out=execFileSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',fixture,'-WriterSource',source('windows-maintenance-cold-writer.ps1')],{encoding:'utf8',windowsHide:true,timeout:15000,env:windowsPowerShellChildEnv(ps)});
+ const row=JSON.parse(out.replace(/^\uFEFF/,''));assert.equal(row.zeroMemberCompletedOnlyAccepted,true);assert.equal(row.allUnresolvedCovered,true);assert.equal(row.omissionAndExtraRefusals,4);assert.equal(row.targetContacted,false);
+});
 test('actual PS5.1 cold actor classifier rejects opaque, surviving, reused-PID and descendant actors',{skip:process.platform!=='win32'},async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-cold-kernel-owned-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
  const fixture=path.join(dir,'kernel.ps1');await fs.writeFile(fixture,String.raw`
