@@ -107,7 +107,7 @@ function Test-MaintenanceColdExact($Value,[string[]]$Keys){
 }
 function Get-MaintenanceColdSources {
  # Replaced only after the independently reviewed fixed writer/scanner freeze.
- return @{writer='28cb6ff7263252f6ede2b345474c290142b7683156a88117aa55fbb353a61f6a';scanner='8d3b362704e36376b3a9ef0b7f9c3512c4bae586bbd29af1ca0a0c8e34ef7b84'}
+ return @{writer='f14c78b952f8984821e52309490e66ddf181b3e3ab2f6ed9e1ce9cc994714477';scanner='a4339dfef6c3345ffdb50fed1c092f7000bae109fe47e088e0192e1882dd92aa'}
 }
 function Test-MaintenanceColdSupportedSources([string]$Writer,[string]$Scanner) {
  $current=Get-MaintenanceColdSources

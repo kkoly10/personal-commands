@@ -3,7 +3,8 @@ $ErrorActionPreference='Stop'
 $tokens=$null;$errors=$null
 $tree=[Management.Automation.Language.Parser]::ParseFile($Source,[ref]$tokens,[ref]$errors)
 if($errors.Count -ne 0){throw 'SOURCE_PARSE_FAILED'}
-foreach($name in @('Fail','Sha','HasProtectedHashCandidate','Get-PendingUpdaterJournal')){
+foreach($name in @('Fail','Sha','HasProtectedHashCandidate','Get-FailedUpdaterCandidates','Get-PendingUpdaterJournal',
+ 'AssertColdBatchCommitted','ConfirmOldBrokerAvailable')){
  $node=@($tree.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true))
  if($node.Count -ne 1){throw ('MISSING_FUNCTION_'+$name)}
  . ([scriptblock]::Create($node[0].Extent.Text))
@@ -89,6 +90,21 @@ try{
  $installedManifestPath=Join-Path $Scratch 'broker-manifest.json'
  $found=Get-PendingUpdaterJournal $plan $Scratch $owner $installedManifestPath
  if($found.directory -ine $tx){throw 'MIXED_JOURNAL_NOT_FOUND'}
+ $sourceTarget=Join-Path $staged $names[9]
+ $failedExact=Join-Path $tx ('failed-'+$names[9])
+ Move-Item -LiteralPath $sourceTarget -Destination $failedExact
+ if((Get-PendingUpdaterJournal $plan $Scratch $owner $installedManifestPath).directory -ine $tx){throw 'FAILED_SLOT_NOT_ACCEPTED'}
+ $failedGuid=Join-Path $tx ('failed-'+$names[9]+'-0123456789abcdef0123456789abcdef')
+ Move-Item -LiteralPath $failedExact -Destination $failedGuid
+ if((Get-PendingUpdaterJournal $plan $Scratch $owner $installedManifestPath).directory -ine $tx){throw 'FAILED_GUID_NOT_ACCEPTED'}
+ Put $failedGuid 'corrupted-target'
+ Expect {Get-PendingUpdaterJournal $plan $Scratch $owner $installedManifestPath} 'MAINTENANCE_COLD_RECOVERY_TARGET_CHANGED'
+ Remove-Item -LiteralPath $failedGuid -Force
+ Put $sourceTarget ('target-'+$names[9])
+ $failedManifest=Join-Path $tx 'failed-broker-manifest.json'
+ Move-Item -LiteralPath $newManifestPath -Destination $failedManifest
+ if((Get-PendingUpdaterJournal $plan $Scratch $owner $installedManifestPath).directory -ine $tx){throw 'FAILED_MANIFEST_NOT_ACCEPTED'}
+ Move-Item -LiteralPath $failedManifest -Destination $newManifestPath
  Put (Join-Path $staged $names[9]) 'corrupted-target'
  Expect {Get-PendingUpdaterJournal $plan $Scratch $owner $installedManifestPath} 'MAINTENANCE_COLD_RECOVERY_SOURCE_MISSING'
  Put (Join-Path $staged $names[9]) ('target-'+$names[9])
@@ -104,8 +120,54 @@ try{
  $journal.state='recovered'
  Put $journalPath ($journal|ConvertTo-Json -Depth 10 -Compress)
  if($null -ne (Get-PendingUpdaterJournal $plan $Scratch $owner $installedManifestPath)){throw 'RECOVERED_JOURNAL_RESELECTED'}
+ $nonce='38a8dfbd-2466-4d07-8cf8-c996f9420efa'
+ $planHash='a'*64;$goHash='b'*64;$contextHash='c'*64;$resultHash='d'*64;$writerHash='e'*64
+ $plan|Add-Member -NotePropertyName nonce -NotePropertyValue $nonce
+ $plan|Add-Member -NotePropertyName initiator -NotePropertyValue ([pscustomobject]@{localId='1'*64})
+ $plan.coldLifetime|Add-Member -NotePropertyName writerSha256 -NotePropertyValue $writerHash
+ $plan.coldLifetime|Add-Member -NotePropertyName members -NotePropertyValue @([pscustomobject]@{id='2'*64})
+ $transaction=Join-Path $Scratch 'operator-handoffs\test'
+ $consume=[ordered]@{version=1;planSha256=$planHash;goSha256=$goHash;nonce=$nonce;initiatorResultSha256=$resultHash}
+ Put (Join-Path $transaction 'consume.json') ($consume|ConvertTo-Json -Depth 10 -Compress)
+ $batchRoot=Join-Path $Scratch ('lifetimes\'+$nonce)
+ $body=[ordered]@{version=1;kind='maintenance-cold-lifetime-body-v1';batchId=$nonce;ownerSid=$owner;deviceId=$device;
+  initiator=[ordered]@{id=$plan.initiator.localId;resultSha256=$resultHash;contextSha256=$contextHash};
+  oldNative=$plan.coldLifetime.oldNative;targetNative=$plan.coldLifetime.targetNative}
+ $bodyPath=Join-Path $batchRoot 'body.json'
+ Put $bodyPath ($body|ConvertTo-Json -Depth 20 -Compress)
+ $seal=[ordered]@{version=1;kind='maintenance-cold-lifetime-seal-v1';state='COMMITTED';batchId=$nonce;
+  bodySha256=(Sha $bodyPath);writerSha256=$writerHash;memberReferences=@([ordered]@{id='2'*64})}
+ $sealPath=Join-Path $batchRoot 'committed.json'
+ Put $sealPath ($seal|ConvertTo-Json -Depth 10 -Compress)
+ AssertColdBatchCommitted $plan $transaction $Scratch $owner $planHash $goHash $contextHash
+ $seal.bodySha256='f'*64
+ Put $sealPath ($seal|ConvertTo-Json -Depth 10 -Compress)
+ Expect {AssertColdBatchCommitted $plan $transaction $Scratch $owner $planHash $goHash $contextHash} 'MAINTENANCE_COLD_RECOVERY_BATCH_INVALID'
+ $seal.bodySha256=Sha $bodyPath
+ Put $sealPath ($seal|ConvertTo-Json -Depth 10 -Compress)
+ $body.initiator.id='3'*64
+ Put $bodyPath ($body|ConvertTo-Json -Depth 20 -Compress)
+ $seal.bodySha256=Sha $bodyPath
+ Put $sealPath ($seal|ConvertTo-Json -Depth 10 -Compress)
+ Expect {AssertColdBatchCommitted $plan $transaction $Scratch $owner $planHash $goHash $contextHash} 'MAINTENANCE_COLD_RECOVERY_BATCH_INVALID'
+ Put $installedManifestPath '{"old":true}'
+ $script:readySource=$oldHashes['windows-maintenance.ps1']
+ $script:readyHost=$oldHost;$script:readyDevice=$device
+ function Get-MaintenanceBrokerReadiness([string]$StateDirectory){
+  return [pscustomobject]@{ready=$true;sourceSha256=$script:readySource;
+   processHostSha256=$script:readyHost;adminTicketEnabled=$true;adminDeviceId=$script:readyDevice}
+ }
+ $task=[pscustomobject]@{State=3;runCount=0}
+ $task|Add-Member -MemberType ScriptMethod -Name Run -Value {param($ignored) $this.runCount++;return $null}
+ ConfirmOldBrokerAvailable $plan 'C:\Users\Owner\state' $installedManifestPath $task
+ if($task.runCount -ne 1){throw 'OLD_BROKER_NOT_RESTARTED'}
+ $badPlan=ConvertFrom-Json -InputObject ($plan|ConvertTo-Json -Depth 20 -Compress)
+ $badPlan.oldManifestSha256='f'*64
+ Expect {ConfirmOldBrokerAvailable $badPlan 'C:\Users\Owner\state' $installedManifestPath $task} 'MAINTENANCE_COLD_OLD_BROKER_CHANGED'
  [pscustomobject]@{mixedJournalAccepted=$true;corruptTargetRejected=$true;foreignJournalRejected=$true;
-  ambiguousJournalRejected=$true;recoveredJournalIgnored=$true}|ConvertTo-Json -Compress
+  ambiguousJournalRejected=$true;recoveredJournalIgnored=$true;matchingBatchAccepted=$true;
+  tamperedBatchRejected=$true;oldBrokerRestartVerified=$true;changedOldBrokerRejected=$true;
+  rollbackCatchAccepted=$true;recoveryGuidAccepted=$true;failedTargetTamperRejected=$true}|ConvertTo-Json -Compress
 }finally{
  if(Test-Path -LiteralPath $Scratch){Remove-Item -LiteralPath $Scratch -Recurse -Force}
 }

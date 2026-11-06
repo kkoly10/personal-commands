@@ -48,6 +48,20 @@ function EnsureOldBrokerRunning($OldManifestSha,[string]$ManifestPath,$Task){
  if((Sha $ManifestPath) -cne $OldManifestSha){return}
  if($Task.State -ne 4){try{$null=$Task.Run($null)}catch{}}
 }
+function ConfirmOldBrokerAvailable($Plan,[string]$State,[string]$ManifestPath,$Task){
+ if((Sha $ManifestPath) -cne $Plan.oldManifestSha256){Fail 'MAINTENANCE_COLD_OLD_BROKER_CHANGED'}
+ if($Task.State -ne 4){$null=$Task.Run($null)}
+ $ready=$null
+ for($i=0;$i -lt 30;$i++){
+  $ready=Get-MaintenanceBrokerReadiness -StateDirectory $State
+  if($ready.ready -eq $true -and
+   $ready.sourceSha256 -ceq $Plan.coldLifetime.oldNative.payloadHashes.'windows-maintenance.ps1' -and
+   $ready.processHostSha256 -ceq $Plan.coldLifetime.oldNative.processHostSha256 -and
+   $ready.adminTicketEnabled -eq $true -and $ready.adminDeviceId -ceq $Plan.deviceId){return}
+  Start-Sleep -Milliseconds 500
+ }
+ Fail 'MAINTENANCE_COLD_OLD_BROKER_UNCONFIRMED'
+}
 function ConfirmTarget($Plan,[string]$Transaction,[string]$State,[string]$OldManifestSha,[string]$CurrentManifestPath){
  $script=Join-Path $Transaction 'payload\scripts\read-windows-protected-upgrade.ps1'
  $row=@($Plan.package.files|Where-Object {$_.path -ceq 'payload/scripts/read-windows-protected-upgrade.ps1'})
@@ -84,6 +98,18 @@ function HasProtectedHashCandidate([string[]]$Paths,[string]$Expected){
  }
  return $false
 }
+function Get-FailedUpdaterCandidates([string]$Directory,[string]$Name,[string]$Expected){
+ $pattern='^failed-'+[regex]::Escape($Name)+'(?:-[a-f0-9]{32})?$'
+ $matches=@(Get-ChildItem -LiteralPath $Directory -File -Force | Where-Object {$_.Name -cmatch $pattern})
+ if($matches.Count -gt 3){Fail 'MAINTENANCE_COLD_RECOVERY_AMBIGUOUS'}
+ foreach($item in $matches){
+  Assert-MaintenanceCanonicalPath $item.FullName
+  if(-not (Test-AdministratorOwnedPath $item.FullName) -or (Sha $item.FullName) -cne $Expected){
+   Fail 'MAINTENANCE_COLD_RECOVERY_TARGET_CHANGED'
+  }
+ }
+ return @($matches|ForEach-Object {$_.FullName})
+}
 function Get-PendingUpdaterJournal($Plan,[string]$Root,[string]$Owner,[string]$OldManifestPath){
  $updates=Join-Path $Root 'updates'
  if(-not (Test-Path -LiteralPath $updates)){return $null}
@@ -115,7 +141,11 @@ function Get-PendingUpdaterJournal($Plan,[string]$Root,[string]$Owner,[string]$O
  foreach($path in @($backup,$staged)){Assert-MaintenanceCanonicalPath $path;if(-not (Test-AdministratorOwnedPath $path)){Fail 'MAINTENANCE_COLD_RECOVERY_UNPROTECTED'}}
  if(-not (HasProtectedHashCandidate @($OldManifestPath,(Join-Path $backup 'broker-manifest.json')) $Plan.oldManifestSha256)){Fail 'MAINTENANCE_COLD_RECOVERY_OLD_MISSING'}
  $newManifestPath=$null
- foreach($candidate in @($OldManifestPath,(Join-Path $staged 'broker-manifest.json'))){
+ # The updater's rollback catch uses failed-<name>; a resumed journal recovery
+ # uses failed-<name>-<32 hex GUID>. Both are exact, bounded candidates.
+ $manifestCandidates=@($OldManifestPath,(Join-Path $staged 'broker-manifest.json'))+
+  @(Get-FailedUpdaterCandidates $item.directory 'broker-manifest.json' $journal.newManifestSha256)
+ foreach($candidate in $manifestCandidates){
   if(HasProtectedHashCandidate @($candidate) $journal.newManifestSha256){$newManifestPath=$candidate;break}
  }
  if($null -eq $newManifestPath){Fail 'MAINTENANCE_COLD_RECOVERY_TARGET_MISSING'}
@@ -129,14 +159,18 @@ function Get-PendingUpdaterJournal($Plan,[string]$Root,[string]$Owner,[string]$O
  }
  foreach($name in $oldNames){
   $installed=Join-Path $Root ('src\platform\'+$name)
+  $targetCandidates=@($installed,(Join-Path $staged $name))+
+   @(Get-FailedUpdaterCandidates $item.directory $name $target.payloadHashes.$name)
   if(-not (HasProtectedHashCandidate @($installed,(Join-Path $backup $name)) $old.payloadHashes.$name) -or
-   -not (HasProtectedHashCandidate @($installed,(Join-Path $staged $name)) $target.payloadHashes.$name)){
+   -not (HasProtectedHashCandidate $targetCandidates $target.payloadHashes.$name)){
    Fail 'MAINTENANCE_COLD_RECOVERY_SOURCE_MISSING'
   }
  }
  $installedHost=Join-Path $Root 'bin\windows\ProcessHost.exe'
+ $targetHostCandidates=@($installedHost,(Join-Path $staged 'ProcessHost.exe'))+
+  @(Get-FailedUpdaterCandidates $item.directory 'ProcessHost.exe' $target.processHostSha256)
  if(-not (HasProtectedHashCandidate @($installedHost,(Join-Path $backup 'ProcessHost.exe')) $old.processHostSha256) -or
-  -not (HasProtectedHashCandidate @($installedHost,(Join-Path $staged 'ProcessHost.exe')) $target.processHostSha256)){
+  -not (HasProtectedHashCandidate $targetHostCandidates $target.processHostSha256)){
   Fail 'MAINTENANCE_COLD_RECOVERY_SOURCE_MISSING'
  }
  return $item
@@ -153,6 +187,28 @@ function ReserveAttempt([string]$Transaction,[string]$PlanHash,[string]$GoHash,[
    $prior.attempt -ne $i){Fail 'MAINTENANCE_COLD_ATTEMPT_CHANGED'}
  }
  Fail 'MAINTENANCE_COLD_RECOVERY_EXHAUSTED'
+}
+function AssertColdBatchCommitted($Plan,[string]$Transaction,[string]$Root,[string]$Owner,
+ [string]$PlanHash,[string]$GoHash,[string]$ContextHash){
+ $nonce=[string]$Plan.nonce
+ $consume=(Read-MaintenanceColdProtected (Join-Path $Transaction 'consume.json') 16384).value
+ $seal=(Read-MaintenanceColdProtected (Join-Path $Root ('lifetimes\'+$nonce+'\committed.json')) 32768).value
+ $body=Read-MaintenanceColdProtected (Join-Path $Root ('lifetimes\'+$nonce+'\body.json')) 1048576
+ if($consume.version -ne 1 -or $consume.planSha256 -cne $PlanHash -or $consume.goSha256 -cne $GoHash -or
+  $consume.nonce -cne $nonce -or $seal.version -ne 1 -or $seal.kind -cne 'maintenance-cold-lifetime-seal-v1' -or
+  $seal.state -cne 'COMMITTED' -or $seal.batchId -cne $nonce -or $seal.bodySha256 -cne $body.sha256 -or
+  $seal.writerSha256 -cne $Plan.coldLifetime.writerSha256 -or
+  @($seal.memberReferences).Count -ne @($Plan.coldLifetime.members).Count -or
+  $body.value.version -ne 1 -or $body.value.kind -cne 'maintenance-cold-lifetime-body-v1' -or
+  $body.value.batchId -cne $nonce -or $body.value.ownerSid -cne $Owner -or
+  $body.value.deviceId -cne $Plan.deviceId -or
+  $body.value.initiator.id -cne $Plan.initiator.localId -or
+  $body.value.initiator.resultSha256 -cne $consume.initiatorResultSha256 -or
+  $body.value.initiator.contextSha256 -cne $ContextHash -or
+  (Get-MaintenanceColdValueHash $body.value.oldNative) -cne (Get-MaintenanceColdValueHash $Plan.coldLifetime.oldNative) -or
+  (Get-MaintenanceColdValueHash $body.value.targetNative) -cne (Get-MaintenanceColdValueHash $Plan.coldLifetime.targetNative)){
+  Fail 'MAINTENANCE_COLD_RECOVERY_BATCH_INVALID'
+ }
 }
 function PublishOutcome($Readback,[string]$Path,[string]$Owner,[string]$Nonce,[string]$PlanHash,[string]$GoHash,[string]$OldHash){
  $receipt=[ordered]@{version=1;state='committed';nonce=$Nonce;planSha256=$PlanHash;goSha256=$GoHash;
@@ -219,7 +275,11 @@ if(Test-Path -LiteralPath $outcomePath){
  $saved=(Read-MaintenanceColdProtected $outcomePath 32768).value
  if($saved.planSha256 -cne $PlanSha256 -or $saved.goSha256 -cne $GoSha256 -or
   $saved.state -cnotin @('committed','refused') -or
-  ($saved.state -ceq 'committed' -and (Sha $manifestPath) -cne $saved.newManifestSha256)){
+  ($saved.state -ceq 'committed' -and (Sha $manifestPath) -cne $saved.newManifestSha256) -or
+  ($saved.state -ceq 'refused' -and
+   ($saved.reasonCode -cne 'MAINTENANCE_COLD_SESSION_CHANGED' -or
+    $saved.oldManifestSha256 -cne $plan.oldManifestSha256 -or
+    (Sha $manifestPath) -cne $plan.oldManifestSha256))){
   Fail 'MAINTENANCE_COLD_OUTCOME_CHANGED'
  }
  $saved|ConvertTo-Json -Compress;exit 0
@@ -229,24 +289,7 @@ if($null -ne $pending){
  # This path is exclusively for a power loss during the existing updater.
  # It requires the same consumed transaction and a committed cold lifetime
  # batch before the updater may recover its own administrator-owned journal.
- $consume=(Read-MaintenanceColdProtected (Join-Path $transaction 'consume.json') 16384).value
- $seal=(Read-MaintenanceColdProtected (Join-Path $root ('lifetimes\'+$nonce+'\committed.json')) 32768).value
- $body=Read-MaintenanceColdProtected (Join-Path $root ('lifetimes\'+$nonce+'\body.json')) 1048576
- if($consume.version -ne 1 -or $consume.planSha256 -cne $PlanSha256 -or $consume.goSha256 -cne $GoSha256 -or
-  $consume.nonce -cne $nonce -or $seal.version -ne 1 -or $seal.kind -cne 'maintenance-cold-lifetime-seal-v1' -or
-  $seal.state -cne 'COMMITTED' -or $seal.batchId -cne $nonce -or $seal.bodySha256 -cne $body.sha256 -or
-  $seal.writerSha256 -cne $plan.coldLifetime.writerSha256 -or
-  @($seal.memberReferences).Count -ne @($plan.coldLifetime.members).Count -or
-  $body.value.version -ne 1 -or $body.value.kind -cne 'maintenance-cold-lifetime-body-v1' -or
-  $body.value.batchId -cne $nonce -or $body.value.ownerSid -cne $sid -or
-  $body.value.deviceId -cne $plan.deviceId -or
-  $body.value.initiator.id -cne $plan.initiator.localId -or
-  $body.value.initiator.resultSha256 -cne $consume.initiatorResultSha256 -or
-  $body.value.initiator.contextSha256 -cne $contextFile.sha256 -or
-  (Get-MaintenanceColdValueHash $body.value.oldNative) -cne (Get-MaintenanceColdValueHash $plan.coldLifetime.oldNative) -or
-  (Get-MaintenanceColdValueHash $body.value.targetNative) -cne (Get-MaintenanceColdValueHash $plan.coldLifetime.targetNative)){
-  Fail 'MAINTENANCE_COLD_RECOVERY_BATCH_INVALID'
- }
+ AssertColdBatchCommitted $plan $transaction $root $sid $PlanSha256 $GoSha256 $contextFile.sha256
  $null=ReserveAttempt $transaction $PlanSha256 $GoSha256 $sid
  CheckOwnerControl $context $state
  $updater=Join-Path $transaction 'payload\scripts\update-windows-maintenance.ps1'
@@ -264,16 +307,31 @@ if($null -ne $pending){
 if(-not (Test-Path -LiteralPath $manifestPath) -or (Sha $manifestPath) -cne $plan.oldManifestSha256){
  # The updater may have committed before a reboot or lost continuation ACK.
  # A second protected readback can finish the receipt without replaying it.
+ AssertColdBatchCommitted $plan $transaction $root $sid $PlanSha256 $GoSha256 $contextFile.sha256
  CheckOwnerControl $context $state
  $recovered=ConfirmTarget $plan $transaction $state $plan.oldManifestSha256 $manifestPath
  $receipt=PublishOutcome $recovered $outcomePath $sid $nonce $PlanSha256 $GoSha256 $plan.oldManifestSha256
  $receipt|ConvertTo-Json -Compress;exit 0
 }
 $manifest=Read-MaintenanceJson $manifestPath 32768
-if($plan.sessionId -ne ([Diagnostics.Process]::GetCurrentProcess().SessionId) -or
- $manifest.ownerSid -cne $sid -or $manifest.adminDeviceId -cne $plan.deviceId -or
+if($manifest.ownerSid -cne $sid -or $manifest.adminDeviceId -cne $plan.deviceId -or
  (Sha $installedReadiness) -cne $manifest.hashes.'windows-maintenance-readiness.ps1' -or
  -not (Test-AdministratorOwnedPath $installedReadiness)){Fail 'MAINTENANCE_COLD_NATIVE_CHANGED'}
+if($plan.sessionId -ne ([Diagnostics.Process]::GetCurrentProcess().SessionId)){
+ # The writer/kernel bind the original live process generation to its session.
+ # A reboot or different logon before the updater journal exists cannot replay
+ # that proof. Restore the verified old broker and end this one-shot operation.
+ $null=Assert-MaintenanceColdWriterNative $root $plan.coldLifetime.oldNative $plan.deviceId $sid
+ $service=New-Object -ComObject 'Schedule.Service';$service.Connect()
+ $oldTask=$service.GetFolder('\').GetTask('PersonalCommands-Maintenance-'+$sid)
+ Assert-MaintenanceTaskDefinition -Definition $oldTask.Definition -ExpectedSid $sid -InstallRoot $root
+ CheckOwnerControl $context $state
+ ConfirmOldBrokerAvailable $plan $state $manifestPath $oldTask
+ $refused=[ordered]@{version=1;state='refused';reasonCode='MAINTENANCE_COLD_SESSION_CHANGED';
+  planSha256=$PlanSha256;goSha256=$GoSha256;oldManifestSha256=$plan.oldManifestSha256}
+ Write-MaintenanceProtectedJson -Path $outcomePath -Value $refused -ReaderSid $sid
+ $refused|ConvertTo-Json -Compress;exit 0
+}
 $ticket=Join-Path $root 'src\platform\windows-admin-ticket.ps1'
 if((Sha $ticket) -cne $manifest.hashes.'windows-admin-ticket.ps1' -or -not (Test-AdministratorOwnedPath $ticket)){Fail 'MAINTENANCE_COLD_SOURCE_CHANGED'}
 . $ticket
