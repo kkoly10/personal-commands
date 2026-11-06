@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import {assertNativeBuild} from '../src/native-build-state.mjs';
+import {assertPtyBuild} from '../src/pty-build-state.mjs';
 import {verifyDialogBuild} from '../src/tools/system-dialogs.mjs';
 import {verifyOcrBuild} from '../src/documents/ocr-build.mjs';
 import path from 'node:path';
@@ -33,6 +34,7 @@ if (!/^ALLOWED_ROOTS=/m.test(envExample)) throw new Error('.env.example must doc
 if (!/^ALLOW_CATASTROPHIC=false$/m.test(envExample)) throw new Error('.env.example must keep catastrophic commands disabled by default.');
 
 if(process.platform==='darwin')await assertNativeBuild(root);
+if(process.platform==='darwin')await assertPtyBuild(root);
 if(process.platform==='darwin')await verifyDialogBuild(root);
 if(process.platform==='darwin')await verifyOcrBuild(root);
 console.log(`check ok: ${files.length} JavaScript modules; dependencies exactly pinned`);

@@ -7,6 +7,7 @@ import {randomUUID} from 'node:crypto';
 import {create as createTar} from 'tar';
 import {inventory,sha256,verifyRelease} from '../installation/release-kit.mjs';
 import {assertNativeBuild} from '../native-build-state.mjs';
+import {assertPtyBuild} from '../pty-build-state.mjs';
 import {verifyDialogBuild} from '../tools/system-dialogs.mjs';
 import {verifyOcrBuild} from '../documents/ocr-build.mjs';
 import {nativeBundleReady} from '../platform/windows-native-bundle.mjs';
@@ -54,7 +55,7 @@ export async function verifyCompanion(root){
   const s=await fs.lstat(path.join(root,name));if(!s.isFile()||s.isSymbolicLink()||process.platform!=='win32'&&!(s.mode&0o111))fail('COMPANION_EXECUTABLE_INVALID');
  }
  if(process.platform==='win32'){if(!nativeBundleReady(path.join(root,'bin/windows')))fail('COMPANION_NATIVE_BUILD_REQUIRED');}
- else{await assertNativeBuild(root);await verifyDialogBuild(root);await verifyOcrBuild(root);}
+ else{await assertNativeBuild(root);await assertPtyBuild(root);await verifyDialogBuild(root);await verifyOcrBuild(root);}
  return {...verified,distribution:'development',publisherAuthenticated:false,sourceDirty:meta.sourceDirty,platform:meta.platform,arch:meta.arch,nodeVersion:meta.nodeVersion};
 }
 
@@ -68,7 +69,7 @@ export async function buildCompanion({root=agentRoot,output,node=process.execPat
  const info=JSON.parse(execFileSync(node,['-p','JSON.stringify({version:process.version,platform:process.platform,arch:process.arch})'],{encoding:'utf8',timeout:10000}));
  if(!/^v24\./.test(info.version)||info.platform!==process.platform||info.arch!==process.arch)fail('COMPANION_NODE_INCOMPATIBLE');
  if(process.platform==='win32'){if(!nativeBundleReady(path.join(root,'bin/windows')))fail('COMPANION_NATIVE_BUILD_REQUIRED');}
- else{await assertNativeBuild(root);await verifyDialogBuild(root);await verifyOcrBuild(root);}
+ else{await assertNativeBuild(root);await assertPtyBuild(root);await verifyDialogBuild(root);await verifyOcrBuild(root);}
  const pkg=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8'));
  for(const [name,version]of Object.entries(pkg.dependencies)){
   if(!/^\d+\.\d+\.\d+$/.test(version)||JSON.parse(await fs.readFile(path.join(root,'node_modules',name,'package.json'),'utf8')).version!==version)fail('COMPANION_DEPENDENCY_DRIFT');
@@ -81,7 +82,7 @@ export async function buildCompanion({root=agentRoot,output,node=process.execPat
   // evidence or build tools are distributed. Native source is retained only
   // for the existing source/binary consistency checks, never recipient builds.
   const windowsFiles=[...['DesktopAgent.cs','ProcessHost.cs','UtilityAgent.cs','system.ps1','secret.ps1','capture.ps1','device-lifecycle.ps1','process-job.ps1','launch-device.ps1','launch-mesh-kvm-sidecar.ps1','local-control.ps1','maintenance-setup.ps1','installer-handoff.ps1','open-device-control.ps1'].map(n=>'native/windows/'+n),...['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe','NATIVE-FEATURES.json'].map(n=>'bin/windows/'+n)];
-  const names=['src','cli','protocol','apps/mcp-http/src','apps/mcp-stdio/src','scripts/adopt-existing-fleet.mjs','scripts/repair-offline-fleet.mjs','node_modules','package.json','package-lock.json',...(process.platform==='win32'?windowsFiles:['native/Accessibility.swift','native/SystemDialogs.swift','native/DocumentOCR.swift','bin/pc-document-ocr','bin/document-ocr-build.json','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'])];
+  const names=['src','cli','protocol','apps/mcp-http/src','apps/mcp-stdio/src','scripts/adopt-existing-fleet.mjs','scripts/repair-offline-fleet.mjs','node_modules','package.json','package-lock.json',...(process.platform==='win32'?windowsFiles:['native/Accessibility.swift','native/SystemDialogs.swift','native/DocumentOCR.swift','native/macos/PtyRelay.c','bin/pc-pty-relay','bin/pty-build.json','bin/pc-document-ocr','bin/document-ocr-build.json','bin/komlan-ax','bin/native-build.json','bin/komlan-dialogs','bin/system-dialog-build.json'])];
   const include=source=>isShippingSource(path.relative(root,source))&&!/(^|\/)(tests?|__tests__|coverage|\.github|\.DS_Store)(\/|$)/.test(path.relative(root,source).split(path.sep).join('/'));
   for(const name of names){await fs.mkdir(path.dirname(path.join(stage,name)),{recursive:true});await fs.cp(path.join(root,name),path.join(stage,name),{recursive:true,verbatimSymlinks:true,errorOnExist:true,force:false,filter:include});}
   if(windowsService){
