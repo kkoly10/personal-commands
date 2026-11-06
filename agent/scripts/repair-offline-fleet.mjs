@@ -16,7 +16,8 @@ export function parseOfflineRepairArgs(args){
  if(keys.some(k=>!options[k])||!['--account-id','--expected-channel-sha256'].every(k=>/^[a-f0-9]{64}$/.test(options[k]))||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(options['--repair-id'])||keys.filter(k=>!['--account-id','--expected-channel-sha256','--repair-id'].includes(k)).some(k=>!path.isAbsolute(options[k]))||path.dirname(options['--connection-file'])!==path.resolve(options['--connection-state-dir']))fail('OFFLINE_REPAIR_USAGE');
  return options;
 }
-export async function offlineRepairMain(args){
+export async function offlineRepairMain(args,{windowsRecovery=false}={}){
+ if(windowsRecovery&&process.platform!=='win32')fail('WINDOWS_REPAIR_DESKTOP_REQUIRED');
  if(!['linux','win32'].includes(process.platform)||process.arch!=='x64'||process.platform==='linux'&&process.getuid()===0)fail('OFFLINE_REPAIR_SERVICE_USER_REQUIRED');
  const options=parseOfflineRepairArgs(args);
  const ownRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -32,8 +33,9 @@ export async function offlineRepairMain(args){
   const config=await loadConfig({runtimeRole:process.platform==='win32'?'desktop':'browser-only-worker'});config.deviceConnectionStateDir=options['--connection-state-dir'];config.arch=process.arch;
   const trust=freshFleetTrust();
   if(process.platform==='win32'){
-   const {repairWindowsOfflineFleet}=await import('../src/companion/windows-offline-fleet-repair.mjs'),{readConnection}=await import('../src/companion/connection.mjs');
-   return await repairWindowsOfflineFleet({config,stateDir:options['--connection-state-dir'],installedRoot:options['--installed-root'],envelope,releaseTrust:{...trust,accountId:options['--account-id']},readConnection:async()=>{const connection=await readConnection(options['--connection-state-dir']);if(connection.url!==trust.serviceOrigin)fail('OFFLINE_REPAIR_IDENTITY_MISMATCH');return connection;},expectedChannelSha256:options['--expected-channel-sha256'],repairId:options['--repair-id'],proof});
+   const {repairWindowsOfflineFleet,recoverWindowsOfflineFleet}=await import('../src/companion/windows-offline-fleet-repair.mjs'),{readConnection}=await import('../src/companion/connection.mjs');
+   const repair=windowsRecovery?recoverWindowsOfflineFleet:repairWindowsOfflineFleet;
+   return await repair({config,stateDir:options['--connection-state-dir'],installedRoot:options['--installed-root'],envelope,releaseTrust:{...trust,accountId:options['--account-id']},readConnection:async()=>{const connection=await readConnection(options['--connection-state-dir']);if(connection.url!==trust.serviceOrigin)fail('OFFLINE_REPAIR_IDENTITY_MISMATCH');return connection;},expectedChannelSha256:options['--expected-channel-sha256'],repairId:options['--repair-id'],proof});
   }
   return await repairOfflineFleet({config,stateDir:options['--connection-state-dir'],installedRoot:options['--installed-root'],envelope,releaseTrust:{...trust,accountId:options['--account-id']},readConnection:async()=>{const connection=await readPrivateJson(options['--connection-file'],{maxBytes:16384});if(connection?.url!==trust.serviceOrigin)fail('OFFLINE_REPAIR_IDENTITY_MISMATCH');return connection;},expectedChannelSha256:options['--expected-channel-sha256'],repairId:options['--repair-id'],cgroup:proof.cgroup,retiredProcesses:proof.retiredProcesses});
  }finally{for(const [key,value]of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value;}}

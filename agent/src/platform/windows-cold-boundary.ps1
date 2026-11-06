@@ -19,7 +19,12 @@ try {
   $wanted += $caller.ParentProcessId
   $parent = $all | Where-Object { $_.ProcessId -eq $caller.ParentProcessId }
   if ($null -ne $parent) { $wanted += $parent.ParentProcessId }
-  $roots = @($request.oldRoot, $request.targetRoot, $request.managedRoot, $request.legacyBrowserRoot)
+  $additionalRoots = @()
+  if ($null -ne $request.additionalCodeRoots) {
+    if ($request.additionalCodeRoots -isnot [array] -or $request.additionalCodeRoots.Count -gt 1) { throw 'INPUT' }
+    $additionalRoots = @($request.additionalCodeRoots)
+  }
+  $roots = @($request.oldRoot, $request.targetRoot, $request.managedRoot, $request.legacyBrowserRoot) + $additionalRoots
   $rows = @()
   foreach ($item in $all) {
     $code = Normalize-PathText ([string]$item.ExecutablePath)
@@ -62,7 +67,11 @@ try {
     if ($item.ProcessId -eq $PID -and $code -ieq $powerShell) { $kind = 'cold_helper'; $entry = $PSCommandPath }
     elseif ($code -ieq $node -and (Same-Command $privateArgs ('"'+$node+'" "'+$worker+'"'))) { $kind = 'target_monitor'; $entry = $worker }
     elseif ($code -ieq $powerShell -and ((Same-Command $privateArgs ('"'+$powerShell+'" '+$tail)) -or (Same-Command $privateArgs ($powerShell+' '+$tail)))) { $kind = 'target_launcher'; $entry = $launch }
-    $oldReference = $code.IndexOf((Normalize-PathText $request.oldRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $privateArgs.IndexOf((Normalize-PathText $request.oldRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0
+    $oldReference = $false
+    foreach ($oldCodeRoot in (@($request.oldRoot) + $additionalRoots)) {
+      $normalizedOldRoot = Normalize-PathText ([string]$oldCodeRoot)
+      if ($code.IndexOf($normalizedOldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $privateArgs.IndexOf($normalizedOldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0) { $oldReference = $true }
+    }
     $targetReference = $code.IndexOf((Normalize-PathText $request.targetRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $privateArgs.IndexOf((Normalize-PathText $request.targetRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0
     $profileReference = $false
     foreach ($profileRoot in @($request.managedRoot,$request.legacyBrowserRoot)) { if ($privateArgs.IndexOf((Normalize-PathText $profileRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0) { $profileReference = $true } }
@@ -70,7 +79,7 @@ try {
   }
   $stage = 'socket_query'
   $meshConnections = @(Get-NetTCPConnection -ErrorAction Stop | Where-Object { $_.LocalPort -in @(48790,48791) -and [string]$_.State -notin @('TimeWait','DeleteTCB','Closed') })
-  [ordered]@{ schemaVersion = 1; kind = 'windows-kernel-process-snapshot-v1'; ownerSid = $identity.User.Value; helperPid = [int]$PID; oldRoot = [string]$request.oldRoot; targetRoot = [string]$request.targetRoot; connectionStateDir = [string]$request.connectionStateDir; meshSocketBlockers = $meshConnections.Count; processes = @($rows) } | ConvertTo-Json -Depth 5 -Compress
+  [ordered]@{ schemaVersion = 1; kind = 'windows-kernel-process-snapshot-v1'; ownerSid = $identity.User.Value; helperPid = [int]$PID; oldRoot = [string]$request.oldRoot; targetRoot = [string]$request.targetRoot; additionalCodeRoots = @($additionalRoots); connectionStateDir = [string]$request.connectionStateDir; meshSocketBlockers = $meshConnections.Count; processes = @($rows) } | ConvertTo-Json -Depth 5 -Compress
 } catch {
   $type = $_.Exception.GetType().FullName
   if ($type -notin @('System.Management.Automation.RuntimeException','System.Management.Automation.MethodInvocationException','System.Management.Automation.ParameterBindingException','System.UnauthorizedAccessException','System.ArgumentException','Microsoft.Management.Infrastructure.CimException')) { $type = 'UNCLASSIFIED' }
