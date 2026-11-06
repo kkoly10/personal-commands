@@ -45,6 +45,8 @@ $a='1'*64;$b='2'*64;$c='3'*64;$d='4'*64
 $queue=@([pscustomobject]@{path='dispatch.json';sha256=('0'*64)},[pscustomobject]@{path='lease.json';sha256=('0'*64)},[pscustomobject]@{path='request.json';sha256=('0'*64)})
 $protected=@([pscustomobject]@{path='request.json';sha256=('0'*64)},[pscustomobject]@{path='result.json';sha256=('0'*64)})
 $script:inventory=[ordered]@{queueIds=@($a,$b,$c,$d);protectedIds=@($a,$b,$c);members=@([ordered]@{id=$a;queueFiles=$queue;protectedFiles=$protected},[ordered]@{id=$b;queueFiles=$queue;protectedFiles=$protected},[ordered]@{id=$c;queueFiles=$queue;protectedFiles=@()},[ordered]@{id=$d;queueFiles=$queue;protectedFiles=@()})}
+$script:unexpiredQueueLease=$false
+$script:unexpiredQueueRequest=$false
 function Get-MaintenanceColdHistoryInventory([string]$State,[string]$Storage,[string]$Owner){return $script:inventory}
 function Assert-MaintenanceColdFileRows($Rows){if($Rows -isnot [array]){throw 'BAD_ROWS'}}
 function Read-MaintenanceJson([string]$Path,[int]$Maximum){
