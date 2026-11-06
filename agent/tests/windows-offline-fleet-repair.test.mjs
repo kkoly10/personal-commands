@@ -4,12 +4,12 @@ import {repairWindowsOfflineFleet as repair,validateWindowsOfflineRepairStartup 
 const origin='https://personal-commands-connection.vercel.app',accountId='a'.repeat(64),targetSource='e'.repeat(40),sid='S-1-5-21-1-2-3-1001';
 const wire=v=>JSON.stringify({...v,checksum:sha256(canonical(v))})+'\n';
 async function write(root,name,value){const file=path.join(root,name);await fs.mkdir(path.dirname(file),{recursive:true,mode:0o700});await fs.writeFile(file,value,{mode:0o600});return file;}
-async function fixture(t){
+async function fixture(t,oldSource=source){
  const parent=await fs.realpath(os.tmpdir()),root=await fs.mkdtemp(path.join(parent,'pc-win-cold-'));t.after(async()=>{assert.equal(path.dirname(await fs.realpath(root)),parent);assert(path.basename(root).startsWith('pc-win-cold-'));await fs.rm(root,{recursive:true,force:true});});
  const state=path.join(root,'connection'),runtime=path.join(root,'runtime');for(const dir of [state,runtime])await fs.mkdir(dir,{mode:0o700});const packages=[];
- for(const sourceCommit of [source,targetSource]){const input=path.join(root,'input-'+sourceCommit.slice(0,6)),build=path.join(root,'build-'+sourceCommit.slice(0,6));for(const d of [input,build])await fs.mkdir(d,{mode:0o700});await write(input,'src/devices/runtime-child.mjs','// inert test, never executed\n');await write(input,'runtime/node.exe','inert test node');const hashes={};for(const name of ['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe']){await write(input,'bin/windows/'+name,'inert '+name);hashes[name]=sha256('inert '+name);}await write(input,'bin/windows/NATIVE-FEATURES.json',JSON.stringify({schemaVersion:1,profile:'extended',sha256:hashes}));const files=await inventory(input);await write(input,'RELEASE.json',JSON.stringify({schemaVersion:1,sourceCommit,treeDigest:sha256(JSON.stringify(files)),files}));packages.push(await prepareExecutableReleasePackage(input,{directory:build,sourceCommit,platform:'win32',arch:'x64'}));}
+ for(const sourceCommit of [oldSource,targetSource]){const input=path.join(root,'input-'+sourceCommit.slice(0,6)),build=path.join(root,'build-'+sourceCommit.slice(0,6));for(const d of [input,build])await fs.mkdir(d,{mode:0o700});await write(input,'src/devices/runtime-child.mjs','// inert test, never executed\n');await write(input,'runtime/node.exe','inert test node');const hashes={};for(const name of ['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe']){await write(input,'bin/windows/'+name,'inert '+name);hashes[name]=sha256('inert '+name);}await write(input,'bin/windows/NATIVE-FEATURES.json',JSON.stringify({schemaVersion:1,profile:'extended',sha256:hashes}));const files=await inventory(input);await write(input,'RELEASE.json',JSON.stringify({schemaVersion:1,sourceCommit,treeDigest:sha256(JSON.stringify(files)),files}));packages.push(await prepareExecutableReleasePackage(input,{directory:build,sourceCommit,platform:'win32',arch:'x64'}));}
  const {publicKey,privateKey}=generateKeyPairSync('ed25519'),connection={url:origin,deviceId:randomUUID(),token:'unit-secret-not-exported-'.repeat(3)},trust={keys:new Map([['fixture',publicKey]]),accountId,channel:'owner-development',artifactOrigins:[origin],protocolVersion:1,stateVersion:1};
- const manifests=packages.map((p,i)=>({schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'owned-cold-'+i,sourceCommit:i?targetSource:source,sequence:i?4:2,channel:'owner-development',accountId,deviceIds:[connection.deviceId],issuedAt:Date.now()-1000,expiresAt:Date.now()+600000,protocolVersion:1,stateVersion:1,artifacts:[{platform:'win32',arch:'x64',format:'zip',url:origin+'/releases/unit-'+i+'.zip',bytes:1,sha256:'b'.repeat(64),treeDigest:p.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}]})),sign=m=>signReleaseOffer(m,{keyId:'fixture',privateKey}),offers=manifests.map(sign),digests=offers.map(e=>sha256(Buffer.from(e.payload,'base64'))),custodyId=randomUUID();
+ const manifests=packages.map((p,i)=>({schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'owned-cold-'+i,sourceCommit:i?targetSource:oldSource,sequence:i?4:2,channel:'owner-development',accountId,deviceIds:[connection.deviceId],issuedAt:Date.now()-1000,expiresAt:Date.now()+600000,protocolVersion:1,stateVersion:1,artifacts:[{platform:'win32',arch:'x64',format:'zip',url:origin+'/releases/unit-'+i+'.zip',bytes:1,sha256:'b'.repeat(64),treeDigest:p.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}]})),sign=m=>signReleaseOffer(m,{keyId:'fixture',privateKey}),offers=manifests.map(sign),digests=offers.map(e=>sha256(Buffer.from(e.payload,'base64'))),custodyId=randomUUID();
  const prior={schemaVersion:1,accountId,deviceId:connection.deviceId,channel:'owner-development',highestSequence:3,highestDigest:sha256(Buffer.from(sign({...manifests[0],sequence:3}).payload,'base64')),selected:{input:{root:packages[0].root,envelope:offers[0]},digest:digests[0],custodyId},transition:null},original=wire(prior);await write(state,'release-channel.json',original);for(const name of ['runtime-dispatch','runtime-custody'])await fs.mkdir(path.join(state,name),{mode:0o700});
  await write(state,'cloud-connection.dpapi','unit-ciphertext-only-not-a-real-secret');for(const name of ['cloud-service.dpapi','cloud-owner.dpapi','mesh-recovery.dpapi'])await write(state,name,'synthetic opaque cipher '+name);const bootstrap={schemaVersion:1,accountId,deviceId:connection.deviceId,channel:'owner-development',keys:{fixture:publicKey.export({type:'spki',format:'pem'})},artifactOrigins:[origin],initialRelease:prior.selected.input,nativePins:null,pollIntervalMs:30000,runtimeRole:'desktop'};await write(runtime,'fleet-updater/bootstrap.json',wire(bootstrap));await write(runtime,'full-control.json',JSON.stringify({version:1,mode:'full',noticeVersion:1,confirmedOnDevice:true,updatedAt:'2026-10-30T00:00:00.000Z'}));
  await write(runtime,'clients.json',JSON.stringify({version:1,clients:[{clientId:'legacy-mcp',kind:'ai',digest:sha256(connection.token),generation:1,revoked:false}]}));await write(runtime,'clients.json.initialized','1');
@@ -25,6 +25,48 @@ async function fixture(t){
  return {authorityConfig,root,state,runtime,packages,connection,trust,manifests,offers,digests,prior,original,config,options,sign,readState,startup,browser,browserFile,idempotencyFile,task,taskFile};
 }
 test('Windows cold migration preserves every replay tombstone, Full/DPAPI/bootstrap byte and HWM, then reconciles exact lost ACK',async t=>{const f=await fixture(t),before=await inspect(f.config,f.state),result=await repair(f.options);assert.equal(result.highestSequence,4);assert.equal(result.cleanRuntimeCustodyClaimed,false);assert.equal(result.serviceStarted,false);const s=await f.readState();assert.equal(s.selected.operatorRepairId,f.options.repairId);assert.equal(s.selected.custodyId,undefined);assert.deepEqual(await inspect(f.config,f.state),before);const raw=await fs.readFile(path.join(f.state,'operator-cold-repairs-windows',f.options.repairId+'.json'),'utf8'),r=JSON.parse(raw);assert.equal(raw.includes(f.connection.token),false);assert.equal(Buffer.from(r.previousChannel,'base64').toString(),f.original);assert.equal((await repair(f.options)).alreadyRepaired,true);assert.equal(await fs.readFile(path.join(f.state,'operator-cold-repairs-windows',f.options.repairId+'.json'),'utf8'),raw);});
+
+test('explicit custody recovery accepts a compatible later signed Windows source without fabricating clean shutdown',async t=>{
+ const f=await fixture(t,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');
+ await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_SOURCE_UNSUPPORTED'});
+ const receipt=path.join(f.state,'runtime-custody',f.prior.selected.custodyId+'.json');
+ await assert.rejects(fs.stat(receipt),{code:'ENOENT'});
+ const before=await inspect(f.config,f.state);
+ const {recoverWindowsOfflineFleet:recover}=await import('../src/companion/windows-offline-fleet-repair.mjs');
+ const result=await recover(f.options),state=await f.readState();
+ assert.equal(result.cleanRuntimeCustodyClaimed,false);
+ assert.equal(result.serviceStarted,false);
+ assert.equal(state.highestSequence,4);
+ assert.equal(state.selected.operatorRepairId,f.options.repairId);
+ assert.equal(state.selected.custodyId,undefined);
+ assert.deepEqual(await inspect(f.config,f.state),before);
+ await assert.rejects(fs.stat(receipt),{code:'ENOENT'});
+ const record=JSON.parse(await fs.readFile(path.join(f.state,'operator-cold-repairs-windows',f.options.repairId+'.json'),'utf8'));
+ assert.equal(record.kind,'windows-operator-cold-fleet-recovery-v1');
+ assert.equal(record.oldSourceCommit,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');
+ assert.equal(Buffer.from(record.previousChannel,'base64').toString(),f.original);
+ assert.equal(await validate(f.startup(state)),true);
+ assert.equal((await recover(f.options)).alreadyRepaired,true);
+ const consumed={...state,selected:{input:state.selected.input,digest:state.selected.digest,custodyId:randomUUID()},transition:null};
+ assert.equal(await validate(f.startup(consumed)),false);
+ const {checksum,...body}=consumed;await write(f.state,'release-channel.json',wire(body));
+ const host=new UpdatingCloudCompanion({config:f.config,connection:f.connection,stateDir:f.state,releaseTrust:f.trust,hosted:{},verifyTree:async()=>{throw Error('No candidate allowed');},request:async()=>{throw Error('No network allowed');}});
+ host.authority=new DeviceAuthority(f.authorityConfig);
+ await assert.rejects(host.init(),{code:'UPDATE_CHANNEL_RECOVERY_REQUIRED'});
+ await assert.rejects(recover(f.options),{code:'WINDOWS_REPAIR_CHANNEL_CHANGED'});
+});
+
+test('explicit custody recovery preserves unresolved-job and owner-control refusals for later sources',async t=>{
+ const {recoverWindowsOfflineFleet:recover}=await import('../src/companion/windows-offline-fleet-repair.mjs');
+ for(const mutate of [
+  f=>write(f.state,'runtime-dispatch/'+'f'.repeat(64)+'.json',JSON.stringify({version:1,jobSha256:'f'.repeat(64),dispatchSha256:'e'.repeat(64),generation:1,state:'unknown',resultSha256:'a'.repeat(64)})),
+  f=>write(f.runtime,'KILL_SWITCH','owner stop'),
+ ]){
+  const f=await fixture(t,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');await mutate(f);
+  await assert.rejects(recover(f.options));
+  assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);
+ }
+});
 test('the real unchanged DeviceAuthority excludes a live peer before any publication',async t=>{const f=await fixture(t),peer=await new DeviceAuthority(f.authorityConfig).acquire();try{await assert.rejects(repair(f.options),{code:'DEVICE_AUTHORITY_BUSY'});}finally{await peer.release();}assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);});
 test('wrong device/account/signature/sequence/source/role/tree and channel CAS all refuse',async t=>{for(const change of [f=>({expectedChannelSha256:'0'.repeat(64)}),f=>({envelope:f.sign({...f.manifests[1],deviceIds:[randomUUID()]})}),f=>({envelope:f.sign({...f.manifests[1],accountId:'0'.repeat(64)})}),f=>({envelope:f.offers[0]}),f=>({config:{...f.config,runtimeRole:'browser-only-worker'}}),f=>({envelope:{...f.offers[1],signature:'A'.repeat(88)}})]){const f=await fixture(t);await assert.rejects(repair({...f.options,...change(f)}));assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);}const f=await fixture(t);await fs.appendFile(path.join(f.packages[1].root,'src/devices/runtime-child.mjs'),'drift');await assert.rejects(repair(f.options));const g=await fixture(t),p={...g.prior,selected:{...g.prior.selected,input:{...g.prior.selected.input,envelope:g.sign({...g.manifests[0],sourceCommit:'b'.repeat(40)})}}};p.selected.digest=sha256(Buffer.from(p.selected.input.envelope.payload,'base64'));const text=wire(p);await write(g.state,'release-channel.json',text);await assert.rejects(repair({...g.options,expectedChannelSha256:sha256(text)}),{code:'WINDOWS_REPAIR_SOURCE_UNSUPPORTED'});});
 test('every global RPC uncertainty and nonclosed browser refuses while retaining bytes',async t=>{for(const state of ['intent','awaiting_delivery','unknown']){const f=await fixture(t);await write(f.state,'runtime-dispatch/'+ 'f'.repeat(64)+'.json',JSON.stringify({version:1,jobSha256:'f'.repeat(64),dispatchSha256:'e'.repeat(64),generation:1,state}));await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_RPC_UNCONFIRMED'});}for(const state of ['ready','opening','disconnected','recovery_required']){const f=await fixture(t),text=JSON.stringify({...f.browser,state});await fs.writeFile(f.browserFile,text);await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_BROWSER_NOT_CLOSED'});assert.equal(await fs.readFile(f.browserFile,'utf8'),text);}});

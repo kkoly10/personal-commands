@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-02",
+  "asOf": "2026-11-05",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -6885,5 +6885,13 @@
     "publicPublisherSigningQualified": false,
     "windowsReleaseInstalled": false,
     "historicalBranchScope": "SCOPE-078 on PR85; mapped to080 because global078 already tracks the shared fleet."
+  },
+  "windowsUncleanCustodyRecovery20261105": {
+    "scope": "SCOPE-081",
+    "status": "SOURCE_IMPLEMENTED_FOCUSED_REGRESSIONS_PASSED_NATIVE_AND_INSTALLED_ACCEPTANCE_PENDING",
+    "report": "docs/WINDOWS-UNCLEAN-CUSTODY-RECOVERY-2026-11-05.md",
+    "installed": false,
+    "sharedReleasePublished": false,
+    "fullControlAndHistoryPreservationRequired": true
   }
 }
