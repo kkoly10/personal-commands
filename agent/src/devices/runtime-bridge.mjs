@@ -22,7 +22,7 @@ export class RuntimeBridge {
   constructor({config,deviceToken,stateDir,verifyRelease,spawnChild=fork,controlTimeoutMs=10000,readinessTimeoutMs=30000,onRuntimeActivated=async()=>{},assertHostAuthority=()=>{},beforeRuntimeEnable=async()=>{},hosted=null,authorityCustody=null,custodyDirectory=null}){
     if(typeof verifyRelease!=='function'||typeof onRuntimeActivated!=='function'||typeof assertHostAuthority!=='function'||typeof beforeRuntimeEnable!=='function'||typeof stateDir!=='string'||!path.isAbsolute(stateDir)||typeof deviceToken!=='string'||deviceToken.length<24||!Number.isSafeInteger(controlTimeoutMs)||controlTimeoutMs<1||controlTimeoutMs>60000||!Number.isSafeInteger(readinessTimeoutMs)||readinessTimeoutMs<1||readinessTimeoutMs>60000)throw fail('RUNTIME_BRIDGE_CONFIGURATION_INVALID');
     this.config=config;this.deviceToken=deviceToken;this.stateDir=stateDir;this.verifyRelease=verifyRelease;this.spawnChild=spawnChild;this.controlTimeoutMs=controlTimeoutMs;this.readinessTimeoutMs=readinessTimeoutMs;this.onRuntimeActivated=onRuntimeActivated;this.assertHostAuthority=assertHostAuthority;this.beforeRuntimeEnable=beforeRuntimeEnable;this.hosted=hosted;this.authorityCustody=authorityCustody;this.custodyDirectory=custodyDirectory;
-    this.generation=0;this.active=null;this.ownedPeers=new Set();this.verifiedRuntimeRoots=new Set();this.pendingJobs=new Set();this.awaitingDelivery=new Map();this.unknownJobs=new Set();this.transition=null;this.unavailable=false;
+    this.generation=0;this.active=null;this.ownedPeers=new Set();this.verifiedRuntimeRoots=new Set();this.pendingJobs=new Set();this.awaitingDelivery=new Map();this.unknownJobs=new Set();this.deliveryUnknownJobs=new Set();this.transition=null;this.unavailable=false;
   }
   async init(){
     await fs.mkdir(this.stateDir,{recursive:true,mode:0o700});
@@ -32,7 +32,16 @@ export class RuntimeBridge {
       const name=entry.name;
       if(!/^[a-f0-9]{64}\.json$/.test(name))throw fail('RUNTIME_DISPATCH_STORE_INVALID');
       const row=await this.#readIntent(name,{checkStore:false});
-      if(row.state!=='completed'){if(this.unknownJobs.size<10000)this.unknownJobs.add(row.jobSha256);else{this.unknownOverflow=true;this.unavailable=true;}}
+      // A saved result proves the runtime call finished. A lost cloud delivery
+      // acknowledgement still needs its replay tombstone, but no longer needs
+      // to hold the runtime generation or strand the installed host on reboot.
+      if(row.state!=='completed'){
+        const terminalDeliveryUnknown=row.resultSha256!==undefined&&['awaiting_delivery','unknown'].includes(row.state);
+        const target=terminalDeliveryUnknown?this.deliveryUnknownJobs:this.unknownJobs;
+        if(target.size<10000)target.add(row.jobSha256);
+        else if(terminalDeliveryUnknown)this.deliveryUnknownOverflow=true;
+        else{this.unknownOverflow=true;this.unavailable=true;}
+      }
     }
     this.controlEpoch=0;this.controlFaulted=false;
     try{this.controlWatcher=watchState(this.config.stateDir,{persistent:false},(_event,name)=>{if(name==null||['PRIVATE_HUMAN','PRIVATE_REMOTE.json','CONNECTION_PAUSED','full-control.json',path.basename(this.config.killSwitchFile)].includes(String(name)))this.controlEpoch++;});this.controlWatcher.on('error',()=>{this.controlFaulted=true;this.controlEpoch++;});}catch{this.controlFaulted=true;}
@@ -253,8 +262,10 @@ export class RuntimeBridge {
   async #refreshMetadata(){if(!this.active||this.active.dead)throw fail('RUNTIME_BRIDGE_UNAVAILABLE');const peer=this.active,metadata=await this.#rpc(peer,'metadata');if(this.active!==peer||!Array.isArray(metadata?.tools)||metadata.tools.length>1000)throw fail('RUNTIME_METADATA_CHANGED');peer.metadata=metadata;return {metadataPublication:await this.#publishActiveMetadata(),metadata:this.activeRuntimeMetadata()};}
   async noteDeviceJobDelivery(requestId,{confirmed}={}){
     const key=sha(requestId),row=this.awaitingDelivery.get(key);if(!row)return;
-    if(confirmed!==true)this.unknownJobs.add(key);
-    try{await this.#writeIntent({...row,state:confirmed===true?'completed':'unknown'});}
+    try{
+      await this.#writeIntent({...row,state:confirmed===true?'completed':'unknown'});
+      if(confirmed!==true){if(this.deliveryUnknownJobs.size<10000)this.deliveryUnknownJobs.add(key);else this.deliveryUnknownOverflow=true;}
+    }
     catch(error){this.unknownJobs.add(key);throw error;}
     finally{this.awaitingDelivery.delete(key);}
   }

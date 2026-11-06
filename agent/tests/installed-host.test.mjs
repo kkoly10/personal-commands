@@ -82,6 +82,29 @@ test('clean child retirement receipts permit exact retained restart; missing rec
  await blocked.controller.authority.release();
 });
 
+test('hosted restart and signed update preserve a completed effect when only its cloud result ACK was lost',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const controlFiles=[path.join(f.config.stateDir,'full-control.json'),f.config.killSwitchFile],controlBytes=await Promise.all(controlFiles.map(file=>fs.readFile(file).catch(error=>{if(error.code==='ENOENT')return null;throw error;})));
+ const worker=h.controller.worker,request=worker.request,target=path.join(f.config.__root,'delivery-unknown-once.txt'),requestId=randomUUID();
+ worker.request=(connection,url,options)=>url.endsWith('/result')?Promise.reject(Object.assign(Error('lost ACK'),{code:'CONNECTION_DATABASE_TIMEOUT'})):request(connection,url,options);
+ await assert.rejects(worker.execute({id:requestId,principal:'e'.repeat(64),deadline:Date.now()+10000,tool:'filesystem.write',args:{path:target,content:'executed once',operationId:'delivery-unknown-effect'}}),{code:'CONNECTION_DATABASE_TIMEOUT'});
+ assert.equal(await fs.readFile(target,'utf8'),'executed once');
+ const receiptFile=path.join(h.controller.bridge.stateDir,sha256(requestId)+'.json'),receipt=await fs.readFile(receiptFile,'utf8');
+ assert.equal(JSON.parse(receipt).state,'unknown');assert.match(JSON.parse(receipt).resultSha256,/^[a-f0-9]{64}$/);
+ assert.equal(h.controller.bridge.unknownJobs.size,0);assert.equal(h.controller.bridge.deliveryUnknownJobs.size,1);
+ assert.equal((await h.close()).closed,true);
+ const restarted=f.make();await restarted.init();
+ try{
+  assert.equal(restarted.status().sourceCommit,'1'.repeat(40));assert.equal(restarted.status().recoveryRequired,false);
+  assert.equal(restarted.controller.bridge.unknownJobs.size,0);assert.equal(restarted.controller.bridge.deliveryUnknownJobs.size,1);
+  assert.equal((await restarted.controller.applyRelease(f.offer(2))).decision,'activated');
+  assert.equal(await fs.readFile(receiptFile,'utf8'),receipt);
+  assert.equal(await fs.readFile(target,'utf8'),'executed once');
+  assert.deepEqual(await Promise.all(controlFiles.map(file=>fs.readFile(file).catch(error=>{if(error.code==='ENOENT')return null;throw error;}))),controlBytes);
+  assert.equal((await restarted.close()).closed,true);
+ }finally{restarted.controller.bridge.controlWatcher?.close();await restarted.controller.authority.release();}
+});
+
 test('parent disconnection retains child OS custody until real process work drains; restart never overlaps the orphan',{timeout:30000},async t=>{
  const f=await fixture(t),h=f.host;await h.init();
  const client=await h.connectClient(f.config.localMcpToken),target=path.join(f.config.__root,'orphan-owned-effect.txt');
