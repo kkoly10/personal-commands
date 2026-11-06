@@ -1,0 +1,206 @@
+param([Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{64}$')][string]$PlanSha256,
+ [Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{64}$')][string]$GoSha256)
+$ErrorActionPreference='Stop'
+$env:PSModulePath=[IO.Path]::Combine([Environment]::GetFolderPath([Environment+SpecialFolder]::System),'WindowsPowerShell\v1.0\Modules')
+
+function Fail([string]$Code){throw $Code}
+function Sha([string]$Path){return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()}
+function GenerationExited([int]$ProcessId,[string]$StartTicks){
+ if($ProcessId -lt 2 -or $StartTicks -cnotmatch '^[0-9]{17,19}$'){Fail 'MAINTENANCE_COLD_ACTOR_INVALID'}
+ $actor=$null
+ try {
+  try{$actor=[Diagnostics.Process]::GetProcessById($ProcessId)}catch [ArgumentException]{return $true}
+  $null=$actor.Handle
+  return $actor.HasExited -or $actor.StartTime.ToUniversalTime().Ticks.ToString() -cne $StartTicks
+ }finally{if($null -ne $actor){$actor.Dispose()}}
+}
+function CheckOwnerControl($Context,[string]$State){
+ Assert-AdminControlActive $State
+ if((Sha (Join-Path $State 'full-control.json')) -cne $Context.controlSha256){Fail 'MAINTENANCE_COLD_CONTROL_CHANGED'}
+ $private=Join-Path $State 'PRIVATE_REMOTE.json'
+ $hash=if(Test-Path -LiteralPath $private){Sha $private}else{$null}
+ if($hash -cne $Context.privateSha256){Fail 'MAINTENANCE_COLD_CONTROL_CHANGED'}
+}
+function EnsureOldBrokerRunning($OldManifestSha,[string]$ManifestPath,$Task){
+ # The updater owns rollback after its journal exists. This recovery is only
+ # for a refusal before that updater changes the protected source tree.
+ if((Sha $ManifestPath) -cne $OldManifestSha){return}
+ if($Task.State -ne 4){try{$null=$Task.Run($null)}catch{}}
+}
+function ConfirmTarget($Plan,[string]$Transaction,[string]$State,[string]$OldManifestSha,[string]$CurrentManifestPath){
+ $script=Join-Path $Transaction 'payload\scripts\read-windows-protected-upgrade.ps1'
+ $row=@($Plan.package.files|Where-Object {$_.path -ceq 'payload/scripts/read-windows-protected-upgrade.ps1'})
+ if($row.Count -ne 1 -or (Sha $script) -cne $row[0].sha256 -or
+  -not (Test-AdministratorOwnedPath $script)){Fail 'MAINTENANCE_COLD_READBACK_CHANGED'}
+ $json=& $script -StateDirectory $State
+ $readback=ConvertFrom-Json -InputObject ($json -join '')
+ if($readback.kind -cne 'windows-protected-installed-readback-v1' -or $readback.deviceId -cne $Plan.deviceId -or
+  $readback.journal.state -cne 'committed' -or $readback.journal.rollbackAvailable -ne $true -or
+  $readback.journal.oldManifestSha256 -cne $OldManifestSha -or
+  $readback.journal.newManifestSha256 -cne $readback.manifest.sha256 -or
+  $readback.manifest.previousManifestSha256 -cne $OldManifestSha -or
+  (Sha $CurrentManifestPath) -cne $readback.manifest.sha256 -or @($readback.files).Count -ne 11){
+  Fail 'MAINTENANCE_COLD_READBACK_UNCONFIRMED'
+ }
+ $expected=@{}
+ foreach($name in $Plan.coldLifetime.targetNative.payloadHashes.PSObject.Properties.Name){$expected['src/platform/'+$name]=$Plan.coldLifetime.targetNative.payloadHashes.$name}
+ $expected['bin/windows/ProcessHost.exe']=$Plan.coldLifetime.targetNative.processHostSha256
+ foreach($entry in $readback.files){
+  if(-not $expected.ContainsKey([string]$entry.path) -or $entry.sha256 -cne $expected[[string]$entry.path] -or
+   $entry.administratorOwned -ne $true -or $entry.canonicalPath -ne $true){Fail 'MAINTENANCE_COLD_READBACK_UNCONFIRMED'}
+  [void]$expected.Remove([string]$entry.path)
+ }
+ if($expected.Count -ne 0){Fail 'MAINTENANCE_COLD_READBACK_UNCONFIRMED'}
+ return $readback
+}
+function PublishOutcome($Readback,[string]$Path,[string]$Owner,[string]$Nonce,[string]$PlanHash,[string]$GoHash,[string]$OldHash){
+ $receipt=[ordered]@{version=1;state='committed';nonce=$Nonce;planSha256=$PlanHash;goSha256=$GoHash;
+  oldManifestSha256=$OldHash;newManifestSha256=$Readback.manifest.sha256;readbackSha256=(Get-MaintenanceColdValueHash $Readback)}
+ Write-MaintenanceProtectedJson -Path $Path -Value $receipt -ReaderSid $Owner
+ return $receipt
+}
+
+$identity=[Security.Principal.WindowsIdentity]::GetCurrent()
+if(-not ([Security.Principal.WindowsPrincipal]$identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){Fail 'MAINTENANCE_COLD_HIGH_REQUIRED'}
+$sid=$identity.User.Value;$transaction=[IO.Path]::GetFullPath($PSScriptRoot)
+$root=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) ('PersonalCommandsMaintenance\'+$sid)
+$planPath=Join-Path $transaction 'plan.json';$goPath=Join-Path $transaction 'native-go.json'
+if((Sha $planPath) -cne $PlanSha256 -or (Sha $goPath) -cne $GoSha256){Fail 'MAINTENANCE_COLD_PLAN_CHANGED'}
+$plan=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($planPath,[Text.Encoding]::UTF8))
+$go=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($goPath,[Text.Encoding]::UTF8))
+$nonce=[string]$plan.nonce
+$system=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::System)) 'WindowsPowerShell\v1.0\powershell.exe'
+$manifestPath=Join-Path $root 'broker-manifest.json';$installedReadiness=Join-Path $root 'src\platform\windows-maintenance-readiness.ps1'
+$manifest=ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($manifestPath,[Text.Encoding]::UTF8))
+if($nonce -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or
+ $plan.status -cne 'FROZEN_REVIEWED' -or $plan.ownerSid -cne $sid -or $plan.hostname -cne [Environment]::MachineName -or
+ $plan.sessionId -ne ([Diagnostics.Process]::GetCurrentProcess().SessionId) -or $plan.protectedRoot -ine $root -or
+ $transaction -ine (Join-Path $root ('operator-handoffs\'+$nonce)) -or $plan.protectedTransactionRoot -ine $transaction -or
+ $plan.systemPowerShell.path -ine $system -or (Sha $system) -cne $plan.systemPowerShell.sha256 -or
+ $plan.operatorScripts.continuation.sha256 -cne (Sha $PSCommandPath) -or $go.version -ne 1 -or
+ $go.action -cne 'update-existing-native-broker-once' -or $go.planSha256 -cne $PlanSha256 -or $go.nonce -cne $nonce -or
+ $go.maximumRecoveryAttempts -ne 3 -or $go.recoveryUntil -ne $plan.nativeRecovery.expiresAt -or
+ [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge [long]$go.recoveryUntil -or
+ $manifest.ownerSid -cne $sid -or $manifest.adminDeviceId -cne $plan.deviceId -or
+ (Sha $installedReadiness) -cne $manifest.hashes.'windows-maintenance-readiness.ps1'){
+ Fail 'MAINTENANCE_COLD_PLAN_INVALID'
+}
+. $installedReadiness
+foreach($path in @($root,$transaction,$planPath,$goPath,$PSCommandPath,$manifestPath)){Assert-MaintenanceCanonicalPath $path}
+foreach($path in @($root,$transaction,$planPath,$goPath,$PSCommandPath,$manifestPath)){if(-not (Test-AdministratorOwnedPath $path)){Fail 'MAINTENANCE_COLD_PATH_UNPROTECTED'}}
+$platform=Join-Path $transaction 'payload\src\platform'
+$reader=Join-Path $platform 'windows-maintenance-lifetime.ps1';$writer=Join-Path $platform 'windows-maintenance-cold-writer.ps1'
+$scanner=Join-Path $platform 'windows-maintenance-cold-kernel.ps1';$taskModule=Join-Path $platform 'windows-maintenance-cold-task.ps1'
+foreach($pair in @(@($reader,$plan.coldLifetime.readerSha256),@($writer,$plan.coldLifetime.writerSha256),
+ @($scanner,$plan.coldLifetime.scannerSha256),@($taskModule,$plan.operatorScripts.task.sha256))){
+ if(-not (Test-AdministratorOwnedPath ([string]$pair[0])) -or (Sha ([string]$pair[0])) -cne [string]$pair[1]){Fail 'MAINTENANCE_COLD_SOURCE_CHANGED'}
+}
+. $reader;. $scanner;. $writer;. $taskModule
+$taskName='PersonalCommands-ColdUpgrade-'+$nonce
+$task=Assert-MaintenanceColdTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system -ContinuationPath $PSCommandPath `
+ -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
+$contextFile=Read-MaintenanceColdProtected (Join-Path $transaction 'arm-prepared.json') 32768;$context=$contextFile.value
+if($context.planSha256 -cne $PlanSha256 -or $context.goSha256 -cne $GoSha256 -or $context.nonce -cne $nonce -or
+ $context.initiatorId -cne $plan.initiator.localId -or $context.claims.requestId -cne $plan.initiator.requestId -or
+ $context.ticketSha256 -cnotmatch '^[a-f0-9]{64}$'){Fail 'MAINTENANCE_COLD_INITIATOR_INVALID'}
+$state=[string]$plan.stateDirectory
+$ticket=Join-Path $root 'src\platform\windows-admin-ticket.ps1'
+if((Sha $ticket) -cne $manifest.hashes.'windows-admin-ticket.ps1' -or -not (Test-AdministratorOwnedPath $ticket)){Fail 'MAINTENANCE_COLD_SOURCE_CHANGED'}
+. $ticket
+CheckOwnerControl $context $state
+
+# A logon trigger may fire again after a crash. A protected terminal receipt
+# makes the operation one-shot; three create-only attempts bound recovery.
+$outcomePath=Join-Path $transaction 'operator-result.json'
+if(Test-Path -LiteralPath $outcomePath){
+ $saved=(Read-MaintenanceColdProtected $outcomePath 32768).value
+ if($saved.planSha256 -cne $PlanSha256 -or $saved.goSha256 -cne $GoSha256 -or
+  $saved.state -cnotin @('committed','refused') -or
+  ($saved.state -ceq 'committed' -and (Sha $manifestPath) -cne $saved.newManifestSha256)){
+  Fail 'MAINTENANCE_COLD_OUTCOME_CHANGED'
+ }
+ $saved|ConvertTo-Json -Compress;exit 0
+}
+if((Sha $manifestPath) -cne $plan.oldManifestSha256){
+ # The updater may have committed before a reboot or lost continuation ACK.
+ # A second protected readback can finish the receipt without replaying it.
+ CheckOwnerControl $context $state
+ $recovered=ConfirmTarget $plan $transaction $state $plan.oldManifestSha256 $manifestPath
+ $receipt=PublishOutcome $recovered $outcomePath $sid $nonce $PlanSha256 $GoSha256 $plan.oldManifestSha256
+ $receipt|ConvertTo-Json -Compress;exit 0
+}
+$attempt=0
+for($i=1;$i -le 3;$i++){
+ $path=Join-Path $transaction ('operator-attempt-'+$i+'.json')
+ if(-not (Test-Path -LiteralPath $path)){
+  Write-MaintenanceProtectedJson -Path $path -Value ([ordered]@{version=1;planSha256=$PlanSha256;goSha256=$GoSha256;attempt=$i}) -ReaderSid $sid
+  $attempt=$i;break
+ }
+ $prior=(Read-MaintenanceColdProtected $path 8192).value
+ if($prior.planSha256 -cne $PlanSha256 -or $prior.goSha256 -cne $GoSha256 -or $prior.attempt -ne $i){Fail 'MAINTENANCE_COLD_ATTEMPT_CHANGED'}
+}
+if($attempt -eq 0){Fail 'MAINTENANCE_COLD_RECOVERY_EXHAUSTED'}
+
+$brokerTask=$null;$brokerActor=$null;$stopped=$false;$committed=$false
+try {
+ $localPath=Join-Path $state ('maintenance\'+$plan.initiator.localId+'\request.json')
+ $resultPath=Join-Path $root ('runs\'+$plan.initiator.localId+'\result.json')
+ $resultFile=$null
+ do {
+  CheckOwnerControl $context $state
+  if(Test-Path -LiteralPath $resultPath){
+   $candidate=Read-MaintenanceColdProtected $resultPath 32768
+   if($candidate.value.state -cnotin @('submitted','running','completed')){Fail 'MAINTENANCE_COLD_INITIATOR_NOT_COMPLETED'}
+   if($candidate.value.state -ceq 'completed'){
+    $localBytes=Read-MaintenanceBytes $localPath 131072
+    $row=Read-CompletedMaintenanceLifetime $state $root $sid ([pscustomobject]@{id=$plan.initiator.localId;requestSha256=(Get-MaintenanceBytesHash $localBytes)})
+    if($row.completed -eq $true -and $row.executionEnded -eq $true -and
+     (GenerationExited ([int]$context.innerPid) ([string]$context.innerStartTicks)) -and
+     (GenerationExited ([int]$context.hostPid) ([string]$context.hostStartTicks)) -and
+     (GenerationExited ([int]$context.helperPid) ([string]$context.helperStartTicks))){$resultFile=$candidate;break}
+   }
+  }
+  Start-Sleep -Milliseconds 250
+ }while([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -lt [long]$go.recoveryUntil)
+ if($null -eq $resultFile){Fail 'MAINTENANCE_COLD_INITIATOR_NOT_COMPLETED'}
+ $consume=[ordered]@{version=1;planSha256=$PlanSha256;goSha256=$GoSha256;nonce=$nonce;initiatorResultSha256=$resultFile.sha256}
+ $consumePath=Join-Path $transaction 'consume.json'
+ if(Test-Path -LiteralPath $consumePath){
+  $existing=(Read-MaintenanceColdProtected $consumePath 16384).value
+  if($existing.planSha256 -cne $PlanSha256 -or $existing.goSha256 -cne $GoSha256 -or
+   $existing.nonce -cne $nonce -or $existing.initiatorResultSha256 -cne $resultFile.sha256){Fail 'MAINTENANCE_COLD_CONSUME_CHANGED'}
+ }else{Write-MaintenanceProtectedJson -Path $consumePath -Value $consume -ReaderSid $sid}
+ $null=Assert-MaintenanceColdWriterNative $root $plan.coldLifetime.oldNative $plan.deviceId $sid
+ CheckOwnerControl $context $state
+ Initialize-MaintenanceColdReplayBarriers -StateDirectory $state -Storage $root -OwnerSid $sid -BatchId $nonce -PlanPath $planPath -PlanSha256 $PlanSha256
+ $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$brokerTask=$service.GetFolder('\').GetTask('PersonalCommands-Maintenance-'+$sid)
+ Assert-MaintenanceTaskDefinition -Definition $brokerTask.Definition -ExpectedSid $sid -InstallRoot $root
+ if(GenerationExited ([int]$context.retiredBrokerPid) ([string]$context.retiredBrokerStartTicks)){
+  # A restarted continuation can recover only a stop already attributed to
+  # this exact consumed transaction. Mere absence after a reboot is not proof.
+  $null=Read-MaintenanceColdStopIntent $transaction $PlanSha256 $GoSha256 $sid ([int]$context.retiredBrokerPid) ([string]$context.retiredBrokerStartTicks)
+  $stopped=$true
+ }else{
+  $brokerActor=[Diagnostics.Process]::GetProcessById([int]$context.retiredBrokerPid);$null=$brokerActor.Handle
+  if($brokerActor.StartTime.ToUniversalTime().Ticks.ToString() -cne [string]$context.retiredBrokerStartTicks -or $brokerActor.HasExited){Fail 'MAINTENANCE_COLD_BROKER_CHANGED'}
+  CheckOwnerControl $context $state
+  $brokerTask.Stop(0);$stopped=$true
+  if(-not $brokerActor.WaitForExit(15000)){Fail 'MAINTENANCE_COLD_BROKER_DID_NOT_STOP'}
+ }
+ $null=Write-MaintenanceColdLifetimeBatch -StateDirectory $state -Storage $root -OwnerSid $sid -BatchId $nonce -PlanPath $planPath -PlanSha256 $PlanSha256 -RetiredBrokerProcess $brokerActor
+ CheckOwnerControl $context $state
+ $updater=Join-Path $transaction 'payload\scripts\update-windows-maintenance.ps1'
+ $updaterRow=@($plan.package.files|Where-Object {$_.path -ceq 'payload/scripts/update-windows-maintenance.ps1'})
+ if($updaterRow.Count -ne 1 -or (Sha $updater) -cne $updaterRow[0].sha256 -or -not (Test-AdministratorOwnedPath $updater)){Fail 'MAINTENANCE_COLD_UPDATER_CHANGED'}
+ $upgradeJson=& $updater -StateDirectory $state
+ $upgrade=ConvertFrom-Json -InputObject ($upgradeJson -join '')
+ if($upgrade.updated -ne $true -or $upgrade.ready -ne $true){Fail 'MAINTENANCE_COLD_UPDATER_UNCONFIRMED'}
+ $readback=ConfirmTarget $plan $transaction $state $plan.oldManifestSha256 $manifestPath
+ if($readback.manifest.sha256 -cne $upgrade.manifestSha256){Fail 'MAINTENANCE_COLD_READBACK_UNCONFIRMED'}
+ $receipt=PublishOutcome $readback $outcomePath $sid $nonce $PlanSha256 $GoSha256 $plan.oldManifestSha256
+ $committed=$true
+ $receipt|ConvertTo-Json -Compress
+}catch{
+ if($stopped -and -not $committed -and $null -ne $brokerTask){EnsureOldBrokerRunning $plan.oldManifestSha256 $manifestPath $brokerTask}
+ throw
+}finally{if($null -ne $brokerActor){$brokerActor.Dispose()}}

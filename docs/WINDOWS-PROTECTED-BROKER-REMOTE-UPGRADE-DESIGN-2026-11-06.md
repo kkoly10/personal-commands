@@ -1,6 +1,6 @@
 # Windows protected broker upgrade: source-only handoff design
 
-Status: **design, protected updater readback and publication gate only**. No remote upgrade operator, Task Scheduler action, installed agent, or fleet offer was changed by this branch. The Mac tests exercise the verifier with synthetic readbacks; they are not Windows native acceptance.
+Status: **source implementation in progress; no live protected upgrade has been attempted**. This branch adds the frozen-plan arm/continue scripts and isolated Task Scheduler handoff primitive. The installed broker, connected agent and fleet offer remain unchanged. The publication verifier still uses synthetic readbacks; it has not passed a live installed-upgrade acceptance.
 
 ## Current boundary
 
@@ -27,9 +27,17 @@ The source tree at `03aac132dc4e2745cdd09890b2faddc5ba24ebff` has broker `9b8e60
 
 `buildFleetReleasePublication` now sends the callback a complete `targetFiles` inventory from the verified Windows release tree and rejects missing protected components. `createWindowsProtectedUpgradeVerifier` refuses a change unless an injected **live device query** returns all target hashes and sizes, canonical/administrator-owned file flags, a matching enrolled device, a committed old-to-new manifest journal and a retained rollback backup. The query adapter stamps `observedAt` using its own local clock after the native read; the verifier rejects a timestamp before the query began. Its tests cover missing connectivity, stale reads, torn journal, changed bytes, absent files, changed owner/path and wrong device. The caller supplying `readInstalled` is still responsible for proving that those values came from a fresh native device readback; this module does not make a saved JSON file an attestation.
 
+## Isolated Scheduler handoff evidence
+
+`windows-maintenance-cold-task.ps1` registers an exact, hash-bound highest-runlevel task under the enrolled owner SID. Its readback checks the actual principal, single action, logon trigger, retry settings, working directory and DACL. Windows Task Scheduler normalized the requested owner read/execute ACE into `0x1200a9` and added a read-only `FR` ACE. The readback accepts only that observed bounded normalization; SYSTEM and Administrators retain full access. A standard user attempt to replace the action through `RegisterTaskDefinition` was refused and the original action remained intact.
+
+On DESKTOP-MROET3A, a disposable task under `C:\ProgramData\PersonalCommandsColdTaskQA` executed its fixed continuation with the owner High token after the initiating administrator process generation ended. Task Scheduler reported result 0; the protected completion receipt matched the exact plan/go hashes. The test task and transaction were removed by an exact-scoped signed cleanup and read back as absent. This proved a Scheduler handoff primitive only. It did not update, stop or replace the installed Personal Commands broker.
+
+A separate signed, read-only actor probe on the same computer confirmed the live arm process has the expected PowerShell → ProcessHost → signed helper → enrolled broker ancestry, all in session 1. The protected request SHA and broker PID/start generation matched the helper and parent. Native Windows command lines carry a trailing space and may differ in system-path letter case; the operator normalizes only those observed formatting differences. `ProcessHost.exe` deletes `process.request.json` before launching its child, so the arm script does not rely on that transient file.
+
 ## Remaining native acceptance before rollout
 
-- Recover the exact operator source or implement it against the checked-in cold writer, then run PowerShell 5.1 tests with a disposable enrolled administrator task and actual Scheduler COM registration. Confirm the registered XML, principal, DACL, action, trigger/restart behavior and that a standard user cannot rewrite the action.
+- Complete and integrate the frozen plan producer with the arm/continue scripts against the checked-in cold writer. The disposable Scheduler registration, readback and standard-user rewrite refusal are established, but the protected upgrade transaction has not been executed end to end.
 - Prove the initiator exits, ProcessHost containment ends, and the independent continuation runs with High integrity **after** the signed job. Exercise Stop/Private during wait, a switched Full selection, busy work, opaque processes, reboot, task restart, partial publication, power-loss recovery and old-source rollback.
 - Verify the source/frozen package's exact hash inventory, installed manifest and all 11 protected files from a second live readback channel, then run the callback with that actual query. G2 Windows can only be published once these checks pass. Mac/Linux qualification and the shared fleet release remain separate delivery steps.
 
