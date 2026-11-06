@@ -303,11 +303,27 @@ if(Test-Path -LiteralPath $outcomePath){
 if($task.Enabled -ne $true){Fail 'MAINTENANCE_COLD_TASK_DISABLED_WITHOUT_OUTCOME'}
 if([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge [long]$go.recoveryUntil){
  # Never replay a partial updater or assert success after the bounded window.
- # Preserve its journal and protected evidence for explicit manual recovery,
- # while disabling the recurring logon trigger after a terminal error receipt.
+ # If the updater never started, first restore the exact old broker. A stopped
+ # old broker is not a safe terminal state merely because its manifest remains.
+ # Any pending updater is left for explicit manual recovery with its journal.
+ $pendingAtExpiry=Get-PendingUpdaterJournal $plan $root $sid $manifestPath
+ $oldBrokerReady=$false
+ if($null -eq $pendingAtExpiry -and (Test-Path -LiteralPath $manifestPath) -and
+  (Sha $manifestPath) -ceq $plan.oldManifestSha256){
+  CheckOwnerControl $context $state
+  $null=Assert-MaintenanceColdWriterNative $root $plan.coldLifetime.oldNative $plan.deviceId $sid
+  $service=New-Object -ComObject 'Schedule.Service';$service.Connect()
+  $oldTask=$service.GetFolder('\').GetTask('PersonalCommands-Maintenance-'+$sid)
+  Assert-MaintenanceTaskDefinition -Definition $oldTask.Definition -ExpectedSid $sid -InstallRoot $root
+  ConfirmOldBrokerAvailable $plan $state $manifestPath $oldTask
+  $oldBrokerReady=$true
+ }
+ # Preserve the journal and protected evidence; the expired receipt is an
+ # explicit failure, never a claim that the new broker is installed or ready.
  $observedManifest=if(Test-Path -LiteralPath $manifestPath){Sha $manifestPath}else{$null}
  $expired=[ordered]@{version=1;state='expired';reasonCode='MAINTENANCE_COLD_RECOVERY_EXPIRED';nonce=$nonce;
-  planSha256=$PlanSha256;goSha256=$GoSha256;observedManifestSha256=$observedManifest}
+  planSha256=$PlanSha256;goSha256=$GoSha256;observedManifestSha256=$observedManifest;
+  pendingUpdater=($null -ne $pendingAtExpiry);oldBrokerReady=$oldBrokerReady}
  Write-MaintenanceProtectedJson -Path $outcomePath -Value $expired -ReaderSid $sid
  $null=Disable-MaintenanceColdTerminalTask -TaskName $taskName -OwnerSid $sid -SystemPowerShell $system `
   -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
