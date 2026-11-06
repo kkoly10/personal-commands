@@ -18,7 +18,7 @@ test('producer pins exact 11 native files and cold operator package members',asy
  for(const file of ['payload/bin/windows/ProcessHost.exe','payload/src/platform/windows-maintenance-cold-task.ps1','payload/scripts/arm-native-upgrade.ps1','payload/scripts/continue-native-upgrade.ps1','payload/scripts/update-windows-maintenance.ps1'])assert.ok(unique.has(file),file);
  assert.match(text,/if\(\$names\.Count -ne 19/);
  const run=await fs.readFile(runner,'utf8');
- for(const field of ['oldManifestSha256','originalHistorySha256','ownerSid','deviceId','localId','requestId','operationId','preservationSnapshotSha256','nativeRecovery'])assert.ok(run.includes(field),field);
+ for(const field of ['oldManifestSha256','originalHistorySha256','ownerSid','deviceId','localId','requestId','operationId','preservationSnapshotSha256','nativeRecovery','readback-config.json','scriptSha256'])assert.ok(run.includes(field),field);
  assert.match(run,/Assert-MaintenanceColdInitiatorGrammar/);
  const companion=await fs.readFile(path.join(root,'src','companion','package.mjs'),'utf8');
  for(const script of ['prepare-windows-protected-upgrade.ps1','arm-native-upgrade.ps1','continue-native-upgrade.ps1'])assert.ok(companion.includes(`'${script}'`),script);

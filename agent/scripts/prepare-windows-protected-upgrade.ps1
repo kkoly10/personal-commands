@@ -111,13 +111,19 @@ try {
  $commandPath=Join-Path $staging 'signed-command.json'
  Write-NativeUpgradeNewBytes $commandPath $commandBytes
  if((Get-FileHash -LiteralPath $commandPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne (Get-MaintenanceBytesHash $commandBytes)){throw 'NATIVE_UPGRADE_STAGE_CHANGED'}
+ $readbackConfig=[ordered]@{schemaVersion=1;deviceId=$DeviceId;stateDirectory=$state;protectedRoot=$storage;nonce=$nonce;scriptSha256=$sourceMap['payload/scripts/read-windows-protected-upgrade.ps1'];powerShellPath=$systemPowerShell}
+ $readbackPath=Join-Path $staging 'readback-config.json'
+ $readbackBytes=ConvertTo-MaintenanceColdJsonBytes $readbackConfig
+ Write-NativeUpgradeNewBytes $readbackPath $readbackBytes
+ Assert-MaintenanceCanonicalPath $readbackPath
+ if((Get-FileHash -LiteralPath $readbackPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne (Get-MaintenanceBytesHash $readbackBytes)){throw 'NATIVE_UPGRADE_STAGE_CHANGED'}
  Assert-AdminControlActive $state
  if((Read-MaintenanceColdProtected (Join-Path $storage 'broker-manifest.json') 32768).sha256 -cne $manifestFile.sha256 -or (Get-MaintenanceColdValueHash (Get-MaintenanceColdOriginalProjection (Get-MaintenanceColdHistoryInventory $state $storage $ownerSid))) -cne (Get-MaintenanceColdValueHash $originalHistory)){throw 'NATIVE_UPGRADE_SOURCE_CHANGED'}
  foreach($name in @($sources.rows|ForEach-Object {$_.path})){
   $path=Join-Path $candidate ($name.Substring('payload/'.Length).Replace('/',[IO.Path]::DirectorySeparatorChar))
   if((Get-MaintenanceBytesHash (Read-NativeUpgradeStableFile $path 8388608)) -cne $sourceMap[$name]){throw 'NATIVE_UPGRADE_SOURCE_CHANGED'}
  }
- [ordered]@{prepared=$true;armed=$false;targetContacted=$false;stagingRoot=$staging;planSha256=$planHash;goSha256=$goHash;packageSha256=$zipHash;oldManifestSha256=$manifestFile.sha256;targetBrokerSha256=$targetNative.brokerSha256;requestId=$RequestId;operationId=$OperationId;localId=$localId;goExpiresAt=$goExpires;recoveryUntil=$recoveryUntil;commandPath=$commandPath}|ConvertTo-Json -Compress
+ [ordered]@{prepared=$true;armed=$false;targetContacted=$false;stagingRoot=$staging;planSha256=$planHash;goSha256=$goHash;packageSha256=$zipHash;oldManifestSha256=$manifestFile.sha256;targetBrokerSha256=$targetNative.brokerSha256;requestId=$RequestId;operationId=$OperationId;localId=$localId;goExpiresAt=$goExpires;recoveryUntil=$recoveryUntil;commandPath=$commandPath;readbackConfigPath=$readbackPath}|ConvertTo-Json -Compress
 }catch{
  throw
 }
