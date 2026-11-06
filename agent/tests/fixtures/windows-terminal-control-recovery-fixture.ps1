@@ -11,7 +11,7 @@ Set-StrictMode -Version 2
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile($ContinuationSource,[ref]$tokens,[ref]$errors)
 if(@($errors).Count -ne 0){throw 'CONTINUATION_PARSE_FAILED'}
-foreach($name in @('CheckOwnerControl','ConfirmOldBrokerAvailable')){
+foreach($name in @('CheckOwnerControl','ConfirmOldBrokerAvailable','ReserveAttempt')){
  $found=@($ast.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq $name},$true))
  if($found.Count -ne 1){throw 'CONTINUATION_FUNCTION_MISSING'}
  Invoke-Expression $found[0].Extent.Text
@@ -63,4 +63,45 @@ WriteFull 'full'
 [IO.File]::AppendAllText($manifest,' ')
 Refuse 'MAINTENANCE_COLD_OLD_BROKER_CHANGED' {ConfirmOldBrokerAvailable $plan $state $manifest $task}
 if($script:runs -ne 0){throw 'CHANGED_BROKER_ALLOWED_RESTART'}
-@{changedFullRecovered=$true;stopBlocked=$true;privateBlocked=$true;remotePrivateBlocked=$true;restrictedBlocked=$true;changedBrokerBlocked=$true;targetUpdaterContacted=$false}|ConvertTo-Json -Compress
+
+# The real pending-journal branch checks controls before ReserveAttempt. Use
+# the actual extracted functions with a create-only fixture writer to prove
+# three blocked restarts cannot exhaust its bounded attempt slots.
+function Write-MaintenanceProtectedJson([string]$Path,$Value,[string]$ReaderSid){
+ if(Test-Path -LiteralPath $Path){throw 'ATTEMPT_ALREADY_EXISTS'}
+ [IO.File]::WriteAllText($Path,($Value|ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
+}
+$attemptRoot=Join-Path $FixtureRoot 'attempts'
+[void][IO.Directory]::CreateDirectory($attemptRoot)
+$planHash='a'*64;$goHash='b'*64;$ownerSid='S-1-5-21-1-2-3-4'
+WriteFull 'full'
+$frozen=[pscustomobject]@{controlSha256=(Sha $selection);privateSha256=$null}
+$changed=Get-Content -LiteralPath $selection -Raw|ConvertFrom-Json
+$changed.updatedAt='2026-11-06T08:01:00Z'
+[IO.File]::WriteAllText($selection,($changed|ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
+for($i=0;$i -lt 3;$i++){
+ Refuse 'MAINTENANCE_COLD_CONTROL_CHANGED' {CheckOwnerControl $frozen $state;$null=ReserveAttempt $attemptRoot $planHash $goHash $ownerSid}
+}
+WriteFull 'full'
+foreach($marker in @('KILL_SWITCH','PRIVATE_HUMAN')){
+ [IO.File]::WriteAllText((Join-Path $state $marker),'active')
+ for($i=0;$i -lt 3;$i++){
+  Refuse 'OWNER_CONTROL_STOPPED' {CheckOwnerControl $frozen $state;$null=ReserveAttempt $attemptRoot $planHash $goHash $ownerSid}
+ }
+ [IO.File]::Delete((Join-Path $state $marker))
+}
+[IO.File]::WriteAllText((Join-Path $state 'PRIVATE_REMOTE.json'),'{"version":1,"active":true,"epoch":1}')
+for($i=0;$i -lt 3;$i++){
+ Refuse 'OWNER_CONTROL_STOPPED' {CheckOwnerControl $frozen $state;$null=ReserveAttempt $attemptRoot $planHash $goHash $ownerSid}
+}
+[IO.File]::Delete((Join-Path $state 'PRIVATE_REMOTE.json'))
+WriteFull 'restricted'
+for($i=0;$i -lt 3;$i++){
+ Refuse 'OWNER_FULL_CONTROL_REQUIRED' {CheckOwnerControl $frozen $state;$null=ReserveAttempt $attemptRoot $planHash $goHash $ownerSid}
+}
+if(@(Get-ChildItem -LiteralPath $attemptRoot -Force).Count -ne 0){throw 'BLOCKED_CONTROL_CONSUMED_ATTEMPT'}
+WriteFull 'full'
+CheckOwnerControl $frozen $state
+if((ReserveAttempt $attemptRoot $planHash $goHash $ownerSid) -ne 1 -or
+ @(Get-ChildItem -LiteralPath $attemptRoot -Force).Count -ne 1){throw 'FIRST_ATTEMPT_NOT_AVAILABLE'}
+@{changedFullRecovered=$true;stopBlocked=$true;privateBlocked=$true;remotePrivateBlocked=$true;restrictedBlocked=$true;changedBrokerBlocked=$true;pendingAttemptsPreserved=$true;targetUpdaterContacted=$false}|ConvertTo-Json -Compress

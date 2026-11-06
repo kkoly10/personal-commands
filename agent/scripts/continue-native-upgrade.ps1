@@ -339,6 +339,9 @@ if($null -ne $pending){
  # It requires the same consumed transaction and a committed cold lifetime
  # batch before the updater may recover its own administrator-owned journal.
  AssertColdBatchCommitted $plan $transaction $root $sid $PlanSha256 $GoSha256 $contextFile.sha256
+ # A pending journal may be observed while Stop, Private or a new Full
+ # selection is active. Refuse before consuming a bounded recovery attempt.
+ CheckOwnerControl $context $state
  $null=ReserveAttempt $transaction $PlanSha256 $GoSha256 $sid
  CheckOwnerControl $context $state
  $updater=Join-Path $transaction 'payload\scripts\update-windows-maintenance.ps1'

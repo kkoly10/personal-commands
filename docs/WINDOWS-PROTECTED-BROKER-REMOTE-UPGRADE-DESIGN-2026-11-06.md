@@ -2,6 +2,8 @@
 
 Status: **source implementation in progress; no live protected upgrade has been attempted**. This branch adds the frozen-plan arm/continue scripts and isolated Task Scheduler handoff primitive. The installed broker, connected agent and fleet offer remain unchanged. The publication verifier still uses synthetic readbacks; it has not passed a live installed-upgrade acceptance.
 
+At the November 6 review, DESKTOP-MROET3A reported Windows 11; references below to its Windows 10 state describe earlier observations. A read-only frozen plan was prepared, but no signed arm or live protected source swap was dispatched. Review found a pending-journal path that reserved a recovery attempt before checking current owner controls; the source order was corrected before any live arm. The earlier frozen plan must be regenerated because it hashes the continuation script. Publication still requires a committed live device readback.
+
 ## Current boundary
 
 The installed administrator task executes `system.admin.exec` through the protected broker and `ProcessHost.exe`. `windows-admin-exec.ps1` holds `Global\PersonalCommands.WindowsMaintenance` and owns the child process until it exits. `update-windows-maintenance.ps1` requires that effect mutex and an idle protected task history before it can stop the broker, swap source and restart. Calling the updater from within that signed command therefore conflicts with its own safety preconditions. An arbitrary child process cannot escape the ProcessHost job; using that as an implicit detach route would also bypass the signed job's lifetime evidence.
