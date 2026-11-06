@@ -4,7 +4,7 @@ import {createHash,createPrivateKey} from 'node:crypto';
 import {readPublisherInput} from '../src/updates/release-publisher.mjs';
 import {buildFleetReleasePublication,publishApprovedRelease} from '../src/updates/fleet-release-publication.mjs';
 import {createWindowsProtectedUpgradeVerifier} from '../src/updates/windows-protected-upgrade-readback.mjs';
-import {createLiveWindowsProtectedUpgradeReader,validateWindowsProtectedReadbackConfig} from '../src/updates/windows-protected-upgrade-live.mjs';
+import {createLiveWindowsProtectedUpgradeReader,validateWindowsProtectedReadbackConfig,windowsProtectedReadbackScriptMaxBytes} from '../src/updates/windows-protected-upgrade-live.mjs';
 import {cloudMcp} from './cloud-owner-client.mjs';
 import {syncDirectory} from '../src/state-file-platform.mjs';
 
@@ -36,7 +36,7 @@ try{
    const config=validateWindowsProtectedReadbackConfig(await json(options['--readback-config']));
    const artifact=plan.artifacts?.find(a=>a.platform==='win32'&&a.arch==='x64');
    if(!artifact||!plan.deviceIds?.includes(config.deviceId)||artifact.componentBaseline?.deviceId!==config.deviceId)fail('WINDOWS_PROTECTED_READBACK_CONFIG_INVALID');
-   const script=await readPublisherInput(path.join(artifact.runtimeRoot,'scripts','read-windows-protected-upgrade.ps1'),65536);
+   const script=await readPublisherInput(path.join(artifact.runtimeRoot,'scripts','read-windows-protected-upgrade.ps1'),windowsProtectedReadbackScriptMaxBytes);
    if(createHash('sha256').update(script).digest('hex')!==config.scriptSha256)fail('WINDOWS_PROTECTED_READBACK_SCRIPT_MISMATCH');
    const owner=/\.dpapi$/i.test(options['--owner-file'])?await decryptJson(options['--owner-file']):await json(options['--owner-file'],{privateFile:true});
    const token=owner.token??owner.owner;
