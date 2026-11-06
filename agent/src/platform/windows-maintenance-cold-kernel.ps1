@@ -177,7 +177,7 @@ function Get-MaintenanceColdKernelSnapshot([string]$OwnerSid,[string]$Storage,[s
  if($process.Id -eq $RetiredBrokerPid -or $process.SessionId -ne $ExpectedSessionId -or $process.MainModule.FileName -ine $system){throw 'MAINTENANCE_COLD_CONTINUATION_CHANGED'}
  foreach($entry in @(@($system,$SystemPowerShellSha256),@($ContinuationPath,$ContinuationSha256))){Assert-MaintenanceCanonicalPath $entry[0];if((Get-FileHash -LiteralPath $entry[0] -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry[1]){throw 'MAINTENANCE_COLD_CONTINUATION_CHANGED'}}
  if(-not (Test-AdministratorOwnedPath $ContinuationPath)){throw 'MAINTENANCE_COLD_SOURCE_UNPROTECTED'}
- $tail='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File "'+$ContinuationPath+'" -PlanSha256 '+$PlanSha256+' -GoSha256 '+$GoSha256
+ $tail='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$ContinuationPath+'" -PlanSha256 '+$PlanSha256+' -GoSha256 '+$GoSha256
  $pattern='^(?:'+[regex]::Escape('"'+$system+'"')+'|'+[regex]::Escape($system)+') '+[regex]::Escape($tail)+'$'
  $self=[ordered]@{pid=$process.Id;creationTicks=$process.StartTime.ToUniversalTime().Ticks.ToString();executable=$system;executableSha256=$SystemPowerShellSha256;scriptSha256=$ContinuationSha256;sessionId=$process.SessionId;argumentPattern=$pattern}
  $bindings=Get-MaintenanceColdActorBindings $StateDirectory $Storage $ContinuationPath $PlanSha256

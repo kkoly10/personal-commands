@@ -5,7 +5,7 @@ const ps=path.join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowe
 test('cold writer and in-process kernel have no calendar eligibility or caller proof switches',async()=>{
  const writer=await fs.readFile(source('windows-maintenance-cold-writer.ps1'),'utf8'),kernel=await fs.readFile(source('windows-maintenance-cold-kernel.ps1'),'utf8');
  for(const text of [writer,kernel])assert(!/Get-MaintenanceKernelBoot|LastBootUpTime|PriorBoot|Start-Process|Stop-Process|\.Kill\(|Set-ExecutionPolicy/.test(text));
- assert(!/ExecutionPolicy Bypass/.test(writer)); // Historical broker argv is matched, never executed or altered by the scanner.
+ assert.match(writer,/'-ExecutionPolicy','Bypass'/);
  assert.match(writer,/\[Diagnostics\.Process\]\$RetiredBrokerProcess/);assert.match(kernel,/\$RetiredBrokerProcess\.HasExited/);assert.match(kernel,/Assert-MaintenanceColdKernelRows \$rows/);
  assert.match(writer,/\$broker\.WaitOne\(0\)/);assert.match(writer,/\$effect\.WaitOne\(0\)/);assert.match(writer,/committed\.json/);
  assert(!/\[switch\].*(cold|skip|force|idle)|\[bool\].*(cold|skip|force|idle)/i.test(writer+kernel));
@@ -169,7 +169,7 @@ $ErrorActionPreference='Stop';Set-StrictMode -Version 2
 . $Readiness;. $Lifetime;. $Writer
 $plan=[pscustomobject]@{initiator=[pscustomobject]@{operationId='fixed_native_arm'};systemPowerShell=[pscustomobject]@{path='C:\Windows\powershell.exe';sha256=('a'*64)};userStagingRoot='C:\Users\Owner\stage';package=[pscustomobject]@{sha256=('b'*64)};operatorScripts=[pscustomobject]@{arm=[pscustomobject]@{sha256=('c'*64)}};preservationSnapshotSha256=('d'*64)}
 $p='e'*64;$g='f'*64
-$arguments=[pscustomobject]@{operationId='fixed_native_arm';executable=$plan.systemPowerShell.path;expectedExecutableSha256=('a'*64);cwd=$plan.userStagingRoot;arguments=@('-NoLogo','-NoProfile','-NonInteractive','-WindowStyle','Hidden','-File',($plan.userStagingRoot+'\arm-native-upgrade.ps1'),'-PlanSha256',$p,'-GoSha256',$g);inputFiles=@([pscustomobject]@{path=($plan.userStagingRoot+'\native-source-package.zip');sha256=('b'*64)},[pscustomobject]@{path=($plan.userStagingRoot+'\arm-native-upgrade.ps1');sha256=('c'*64)},[pscustomobject]@{path=($plan.userStagingRoot+'\plan.json');sha256=$p},[pscustomobject]@{path=($plan.userStagingRoot+'\native-go.json');sha256=$g},[pscustomobject]@{path=($plan.userStagingRoot+'\preservation.json');sha256=('d'*64)})}
+$arguments=[pscustomobject]@{operationId='fixed_native_arm';executable=$plan.systemPowerShell.path;expectedExecutableSha256=('a'*64);cwd=$plan.userStagingRoot;arguments=@('-NoLogo','-NoProfile','-NonInteractive','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',($plan.userStagingRoot+'\arm-native-upgrade.ps1'),'-PlanSha256',$p,'-GoSha256',$g);inputFiles=@([pscustomobject]@{path=($plan.userStagingRoot+'\native-source-package.zip');sha256=('b'*64)},[pscustomobject]@{path=($plan.userStagingRoot+'\arm-native-upgrade.ps1');sha256=('c'*64)},[pscustomobject]@{path=($plan.userStagingRoot+'\plan.json');sha256=$p},[pscustomobject]@{path=($plan.userStagingRoot+'\native-go.json');sha256=$g},[pscustomobject]@{path=($plan.userStagingRoot+'\preservation.json');sha256=('d'*64)})}
 Assert-MaintenanceColdInitiatorGrammar $arguments $plan $p $g
 $script:count=0
 function Refuse($Changed){try{Assert-MaintenanceColdInitiatorGrammar $Changed $plan $p $g;throw 'UNEXPECTED_GRAMMAR_ACCEPT'}catch{if($_.Exception.Message -cne 'MAINTENANCE_COLD_INITIATOR_INVALID'){throw};$script:count++}}
@@ -178,12 +178,13 @@ $x=Clone;$x.executable='C:\Other\powershell.exe';Refuse $x
 $x=Clone;$x.expectedExecutableSha256='0'*64;Refuse $x
 $x=Clone;$x.cwd='C:\Other';Refuse $x
 $x=Clone;$x.arguments+=@('-ExecutionPolicy','Bypass');Refuse $x
+$x=Clone;$x.arguments=@($x.arguments|Where-Object {$_ -cnotin @('-ExecutionPolicy','Bypass')});Refuse $x
 $x=Clone;$x.inputFiles=@($x.inputFiles|Select-Object -Skip 1);Refuse $x
 $x=Clone;$x.inputFiles[1]=$x.inputFiles[0];Refuse $x
 $x=Clone;$x.operationId='different_operation';Refuse $x
 $x=Clone;$x.inputFiles[0].sha256='0'*64;Refuse $x
 @{negativeCases=$script:count;originalValid=$true;targetContacted=$false}|ConvertTo-Json -Compress
-`);const out=execFileSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-File',fixture,'-Writer',source('windows-maintenance-cold-writer.ps1'),'-Readiness',source('windows-maintenance-readiness.ps1'),'-Lifetime',source('windows-maintenance-lifetime.ps1')],{encoding:'utf8',windowsHide:true,timeout:15000,env:windowsPowerShellChildEnv(ps)});assert.equal(JSON.parse(out.replace(/^\uFEFF/,'')).negativeCases,8);
+`);const out=execFileSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-File',fixture,'-Writer',source('windows-maintenance-cold-writer.ps1'),'-Readiness',source('windows-maintenance-readiness.ps1'),'-Lifetime',source('windows-maintenance-lifetime.ps1')],{encoding:'utf8',windowsHide:true,timeout:15000,env:windowsPowerShellChildEnv(ps)});assert.equal(JSON.parse(out.replace(/^\uFEFF/,'')).negativeCases,9);
 });
 for(const scenario of ['success','kernel-refusal','post-kernel-refusal','lost-ref-ack','mutate-original-after-ref','owner-control'])test('cold writer real-file publication '+scenario+' (explicit injected OS/authority backend)',{skip:process.platform!=='win32'},async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-cold-writer-owned-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));

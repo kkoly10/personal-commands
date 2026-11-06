@@ -108,6 +108,18 @@ function Initialize-MaintenanceColdReplayBarriers([string]$StateDirectory,[strin
  $fences=@($plan.coldLifetime.members|Where-Object {$_.mode -ceq 'fenced_unclaimed'})
  if($fences.Count -lt 1 -or $fences.Count -gt 256){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
  foreach($member in $fences){if([string]$member.id -cnotmatch '^[a-f0-9]{64}$' -or $member.originalState -cne 'absent' -or @($member.protectedFiles).Count -ne 0){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}}
+ function AssertExpiredUnclaimed($Member){
+  # This clock check only confirms the old broker can no longer claim the
+  # queued request. It is never evidence that a process generation exited.
+  $queue=Join-Path $StateDirectory ('maintenance\'+$Member.id)
+  $request=Read-MaintenanceJson (Join-Path $queue 'request.json') 131072
+  $lease=Read-MaintenanceJson (Join-Path $queue 'lease.json') 8192
+  Assert-MaintenanceColdLocalRequest $request $Member.id $plan.deviceId
+  $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+  if($lease.id -cne $Member.id -or [long]$request.deadline -ge $now -or
+   [long]$lease.expiresAt -ge $now){throw 'MAINTENANCE_COLD_UNCLAIMED_ACTIVE'}
+ }
+ foreach($member in $fences){AssertExpiredUnclaimed $member}
  $context=$initiator.context
  $intent=[ordered]@{version=1;kind='maintenance-cold-stop-intent-v1';batchId=$BatchId;ownerSid=$OwnerSid;deviceId=$plan.deviceId;planSha256=$PlanSha256;goSha256=$initiator.goSha256;writerSha256=$plan.coldLifetime.writerSha256;scannerSha256=$plan.coldLifetime.scannerSha256;initiatorResultSha256=$consume.initiatorResultSha256;retiredBrokerPid=[int]$context.retiredBrokerPid;retiredBrokerStartTicks=[string]$context.retiredBrokerStartTicks;fencedIds=@($fences|ForEach-Object {$_.id});originalHistorySha256=(Get-MaintenanceColdValueHash $plan.coldLifetime.originalHistory)}
  $intentPath=Join-Path $transaction 'broker-stop-intent.json'
@@ -121,7 +133,12 @@ function Initialize-MaintenanceColdReplayBarriers([string]$StateDirectory,[strin
  # is attributable only to this consumed immutable transaction.
  Publish-MaintenanceColdBytes $intentPath (ConvertTo-MaintenanceColdJsonBytes $intent) $transaction $OwnerSid
  $null=Read-MaintenanceColdStopIntent $transaction $PlanSha256 $initiator.goSha256 $OwnerSid $context.retiredBrokerPid $context.retiredBrokerStartTicks
- foreach($member in $fences){$job=Join-Path $Storage ('runs\'+$member.id);if(-not (Test-Path -LiteralPath $job)){New-MaintenanceProtectedDirectory -Path $job -ReaderSid $OwnerSid};Assert-MaintenanceColdFenceDirectory $Storage $member.id}
+ foreach($member in $fences){
+  AssertExpiredUnclaimed $member
+  $job=Join-Path $Storage ('runs\'+$member.id)
+  if(-not (Test-Path -LiteralPath $job)){New-MaintenanceProtectedDirectory -Path $job -ReaderSid $OwnerSid}
+  Assert-MaintenanceColdFenceDirectory $Storage $member.id
+ }
 }
 function Write-MaintenanceColdBrokerExitWitness([string]$StateDirectory,[string]$Storage,[string]$OwnerSid,[string]$Transaction,$Plan,[string]$PlanSha256,$Initiator,[Diagnostics.Process]$RetiredBrokerProcess) {
  $context=$Initiator.context

@@ -39,6 +39,8 @@ test('PowerShell 5.1 accepts only the matching partial-upgrade journal for recov
  {encoding:'utf8',windowsHide:true,timeout:30000,env:windowsPowerShellChildEnv(ps)});
  assert.deepEqual(JSON.parse(out.replace(/^\uFEFF/,'')),{
   mixedJournalAccepted:true,corruptTargetRejected:true,foreignJournalRejected:true,
-  ambiguousJournalRejected:true,recoveredJournalIgnored:true,
+  ambiguousJournalRejected:true,recoveredJournalIgnored:true,matchingBatchAccepted:true,
+  tamperedBatchRejected:true,oldBrokerRestartVerified:true,changedOldBrokerRejected:true,
+  rollbackCatchAccepted:true,recoveryGuidAccepted:true,failedTargetTamperRejected:true,
  });
 });
