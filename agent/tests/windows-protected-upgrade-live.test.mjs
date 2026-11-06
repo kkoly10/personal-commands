@@ -31,7 +31,7 @@ test('live readback runs the pinned protected script on the exact device and sta
  assert.match(observed.requestId,/^[a-f0-9]{8}-[a-f0-9-]{27}$/);
  assert.equal(observed.tool,'process.exec');
  assert.equal(observed.args.executable,config.powerShellPath);
- assert.equal(observed.args.cwd,config.stateDirectory);
+ assert.equal(observed.args.cwd,'C:\\Users\\Komlan');
  assert.deepEqual(observed.args.args.slice(0,-1),['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand']);
  assert.match(observed.args.operationId,/^protected-readback-[a-f0-9-]{36}$/);
  const command=Buffer.from(observed.args.args.at(-1),'base64').toString('utf16le');

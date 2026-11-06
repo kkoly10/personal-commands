@@ -39,7 +39,7 @@ export function createLiveWindowsProtectedUpgradeReader({config,call,receipt,now
   let result;
   try{result=await call({deviceId,requestId,tool:'process.exec',args:{
    executable:pinned.powerShellPath,args:['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand',encoded],
-   cwd:pinned.stateDirectory,timeoutMs:120000,operationId:'protected-readback-'+randomUUID()
+   cwd:path.win32.dirname(pinned.stateDirectory),timeoutMs:120000,operationId:'protected-readback-'+randomUUID()
   }});}catch{/* A lost acknowledgement is reconciled by requestId, never replayed. */}
   if(result?.requestId!==undefined&&result.requestId!==requestId){
    throw Object.assign(Error('WINDOWS_PROTECTED_READBACK_RECEIPT_MISMATCH'),{code:'WINDOWS_PROTECTED_READBACK_RECEIPT_MISMATCH'});
