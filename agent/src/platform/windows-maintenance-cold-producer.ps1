@@ -87,6 +87,11 @@ function Write-NativeUpgradeZip([string]$Destination,$Sources) {
  }finally{$read.Dispose()}
  return (Get-FileHash -LiteralPath $Destination -Algorithm SHA256).Hash.ToLowerInvariant()
 }
+function Write-NativeUpgradeNewBytes([string]$Path,[byte[]]$Bytes) {
+ $stream=New-Object IO.FileStream($Path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+ try{$stream.Write($Bytes,0,$Bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()}
+ if((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() -cne (Get-MaintenanceBytesHash $Bytes)){throw 'NATIVE_UPGRADE_STAGE_CHANGED'}
+}
 function Get-NativeUpgradeHistory([string]$State,[string]$Storage,[string]$OwnerSid,[string]$DeviceId,[string]$InitiatorId) {
  $inventory=Get-MaintenanceColdHistoryInventory $State $Storage $OwnerSid
  if(@($inventory.queueIds|Where-Object {$_ -ceq $InitiatorId}).Count -ne 0 -or @($inventory.protectedIds|Where-Object {$_ -ceq $InitiatorId}).Count -ne 0){throw 'NATIVE_UPGRADE_INITIATOR_EXISTS'}
@@ -95,7 +100,7 @@ function Get-NativeUpgradeHistory([string]$State,[string]$Storage,[string]$Owner
   Assert-MaintenanceColdFileRows $item.queueFiles
   Assert-MaintenanceColdFileRows $item.protectedFiles
   $id=[string]$item.id
-  if(@($item.queueFiles|Where-Object {$_.path -ceq 'request.json'}).Count -ne 1){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
+  if(@($item.queueFiles|Where-Object {$_.path -ceq 'request.json'}).Count -ne 1 -or @($item.queueFiles|Where-Object {$_.path -cin @('dispatch.json','lease.json')}).Count -ne 2){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
   $local=Read-MaintenanceJson (Join-Path $State ('maintenance\'+$id+'\request.json')) 131072
   Assert-MaintenanceColdLocalRequest $local $id $DeviceId
   $protectedRequest=@($item.protectedFiles|Where-Object {$_.path -ceq 'request.json'})
@@ -103,7 +108,7 @@ function Get-NativeUpgradeHistory([string]$State,[string]$Storage,[string]$Owner
   $binding=[pscustomobject]@{id=$id;requestSha256=@($item.queueFiles|Where-Object {$_.path -ceq 'request.json'})[0].sha256}
   $lifetime=Read-CompletedMaintenanceLifetime $State $Storage $OwnerSid $binding -OriginalOutcomeOnly
   if($protectedRequest.Count -eq 0 -and $protectedResult.Count -eq 0){
-   if(@($inventory.protectedIds|Where-Object {$_ -ceq $id}).Count -ne 1 -or $lifetime.state -cne 'absent' -or @($item.queueFiles|Where-Object {$_.path -cin @('dispatch.json','lease.json')}).Count -ne 2){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
+   if(@($inventory.protectedIds|Where-Object {$_ -ceq $id}).Count -ne 1 -or $item.protectedFiles.Count -ne 0 -or $lifetime.state -cne 'absent'){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
    [void]$members.Add([ordered]@{id=$id;mode='fenced_unclaimed';originalState='absent';queueFiles=@($item.queueFiles);protectedFiles=@($item.protectedFiles)})
   }elseif($protectedRequest.Count -eq 1 -and $protectedResult.Count -eq 1){
    if($lifetime.state -cin @('failed','cancelled','unknown') -and $lifetime.completed -ne $true){

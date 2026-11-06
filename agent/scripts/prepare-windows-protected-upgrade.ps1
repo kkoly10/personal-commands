@@ -76,33 +76,31 @@ $transaction=Join-Path $storage ('operator-handoffs\'+$nonce)
 $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
 $goExpires=[long]($now+600000)
 $recoveryUntil=[long]($now+1800000)
-$stagingCreated=$false
 try {
  New-Item -ItemType Directory -Path $staging -ErrorAction Stop | Out-Null
- $stagingCreated=$true
  Assert-MaintenanceCanonicalPath $staging
  $zip=Join-Path $staging 'native-source-package.zip'
  $zipHash=Write-NativeUpgradeZip $zip $sources
  $zipBytes=(Get-Item -LiteralPath $zip).Length
  $armDestination=Join-Path $staging 'arm-native-upgrade.ps1'
- [IO.File]::WriteAllBytes($armDestination,[byte[]]$sources.bytes['payload/scripts/arm-native-upgrade.ps1'])
+ Write-NativeUpgradeNewBytes $armDestination ([byte[]]$sources.bytes['payload/scripts/arm-native-upgrade.ps1'])
  if((Get-FileHash -LiteralPath $armDestination -Algorithm SHA256).Hash.ToLowerInvariant() -cne $sourceMap['payload/scripts/arm-native-upgrade.ps1']){throw 'NATIVE_UPGRADE_STAGE_CHANGED'}
  $preservation=[ordered]@{version=1;ownerSid=$ownerSid;deviceId=$DeviceId;oldManifestSha256=$manifestFile.sha256;oldNative=$oldNative;originalHistorySha256=(Get-MaintenanceColdValueHash $originalHistory);enrollmentSha256=$enrollmentHash;fullControlSha256=$fullControlHash;privateRemoteSha256=$remoteControlHash;taskDefinitionSha256=(Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes($taskXml)));packageSha256=$zipHash}
  $preservationBytes=ConvertTo-MaintenanceColdJsonBytes $preservation
  $preservationPath=Join-Path $staging 'preservation.json'
- [IO.File]::WriteAllBytes($preservationPath,$preservationBytes)
+ Write-NativeUpgradeNewBytes $preservationPath $preservationBytes
  $preservationHash=Get-MaintenanceBytesHash $preservationBytes
  $cold=[ordered]@{batchId=$nonce;writerSha256=$sourceMap['payload/src/platform/windows-maintenance-cold-writer.ps1'];scannerSha256=$sourceMap['payload/src/platform/windows-maintenance-cold-kernel.ps1'];readerSha256=$sourceMap['payload/src/platform/windows-maintenance-lifetime.ps1'];adminPublicKeySha256=(Get-MaintenanceColdValueHash $manifest.adminPublicKey);oldNative=$oldNative;targetNative=$targetNative;originalHistory=$originalHistory;members=@($history.members)}
  $plan=[ordered]@{version=1;status='FROZEN_REVIEWED';nonce=$nonce;ownerSid=$ownerSid;deviceId=$DeviceId;hostname=[Environment]::MachineName;sessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;stateDirectory=$state;protectedRoot=$storage;protectedTransactionRoot=$transaction;userStagingRoot=$staging;oldManifestSha256=$manifestFile.sha256;systemPowerShell=[ordered]@{path=$systemPowerShell;sha256=$systemPowerShellHash};operatorScripts=[ordered]@{arm=[ordered]@{sha256=$sourceMap['payload/scripts/arm-native-upgrade.ps1']};continuation=[ordered]@{sha256=$sourceMap['payload/scripts/continue-native-upgrade.ps1']};task=[ordered]@{sha256=$sourceMap['payload/src/platform/windows-maintenance-cold-task.ps1']}};package=[ordered]@{sha256=$zipHash;bytes=[long]$zipBytes;files=@($sources.rows)};preservationSnapshotSha256=$preservationHash;initiator=[ordered]@{localId=$localId;requestId=$RequestId;operationId=$OperationId};nativeRecovery=[ordered]@{version=1;mode='same-consumed-pre-updater-transaction';maximumAttempts=3;expiresAt=$recoveryUntil};coldLifetime=$cold}
  $planBytes=ConvertTo-MaintenanceColdJsonBytes $plan
  $planHash=Get-MaintenanceBytesHash $planBytes
  $planPath=Join-Path $staging 'plan.json'
- [IO.File]::WriteAllBytes($planPath,$planBytes)
+ Write-NativeUpgradeNewBytes $planPath $planBytes
  $go=[ordered]@{version=1;action='update-existing-native-broker-once';nonce=$nonce;planSha256=$planHash;expiresAt=$goExpires;recoveryUntil=$recoveryUntil;maximumRecoveryAttempts=3}
  $goBytes=ConvertTo-MaintenanceColdJsonBytes $go
  $goHash=Get-MaintenanceBytesHash $goBytes
  $goPath=Join-Path $staging 'native-go.json'
- [IO.File]::WriteAllBytes($goPath,$goBytes)
+ Write-NativeUpgradeNewBytes $goPath $goBytes
  foreach($entry in @(@($zip,$zipHash),@($armDestination,$sourceMap['payload/scripts/arm-native-upgrade.ps1']),@($preservationPath,$preservationHash),@($planPath,$planHash),@($goPath,$goHash))){
   Assert-MaintenanceCanonicalPath $entry[0]
   if((Get-FileHash -LiteralPath $entry[0] -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry[1]){throw 'NATIVE_UPGRADE_STAGE_CHANGED'}
@@ -111,7 +109,7 @@ try {
  Assert-MaintenanceColdInitiatorGrammar ([pscustomobject]$signedCommand) ([pscustomobject]$plan) $planHash $goHash
  $commandBytes=ConvertTo-MaintenanceColdJsonBytes $signedCommand
  $commandPath=Join-Path $staging 'signed-command.json'
- [IO.File]::WriteAllBytes($commandPath,$commandBytes)
+ Write-NativeUpgradeNewBytes $commandPath $commandBytes
  if((Get-FileHash -LiteralPath $commandPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne (Get-MaintenanceBytesHash $commandBytes)){throw 'NATIVE_UPGRADE_STAGE_CHANGED'}
  Assert-AdminControlActive $state
  if((Read-MaintenanceColdProtected (Join-Path $storage 'broker-manifest.json') 32768).sha256 -cne $manifestFile.sha256 -or (Get-MaintenanceColdValueHash (Get-MaintenanceColdOriginalProjection (Get-MaintenanceColdHistoryInventory $state $storage $ownerSid))) -cne (Get-MaintenanceColdValueHash $originalHistory)){throw 'NATIVE_UPGRADE_SOURCE_CHANGED'}
@@ -121,6 +119,5 @@ try {
  }
  [ordered]@{prepared=$true;armed=$false;targetContacted=$false;stagingRoot=$staging;planSha256=$planHash;goSha256=$goHash;packageSha256=$zipHash;oldManifestSha256=$manifestFile.sha256;targetBrokerSha256=$targetNative.brokerSha256;requestId=$RequestId;operationId=$OperationId;localId=$localId;goExpiresAt=$goExpires;recoveryUntil=$recoveryUntil;commandPath=$commandPath}|ConvertTo-Json -Compress
 }catch{
- if($stagingCreated){Remove-Item -LiteralPath $staging -Recurse -Force -ErrorAction SilentlyContinue}
  throw
 }

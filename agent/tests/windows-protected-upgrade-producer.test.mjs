@@ -30,5 +30,5 @@ test('PowerShell 5.1 native package readback and identity fixture',{skip:process
  const powershell=path.join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
  const out=execFileSync(powershell,['-NoLogo','-NoProfile','-NonInteractive','-File',fixture,'-ProducerSource',source,'-FixtureRoot',temp],{encoding:'utf8',windowsHide:true,timeout:30000});
  const row=JSON.parse(out.replace(/^\uFEFF/,''));
- assert.equal(row.packageRows,19);assert.equal(row.invalidLocalIds,3);assert.equal(row.sourceMissingRejected,true);assert.equal(row.historyClassified,2);assert.equal(row.existingInitiatorRejected,true);assert.equal(row.tornHistoryRejected,true);assert.equal(row.targetContacted,false);assert.match(row.zipSha256,/^[a-f0-9]{64}$/);
+ assert.equal(row.packageRows,19);assert.equal(row.invalidLocalIds,3);assert.equal(row.sourceMissingRejected,true);assert.equal(row.createOnlyPreserved,true);assert.equal(row.historyClassified,2);assert.equal(row.existingInitiatorRejected,true);assert.equal(row.tornHistoryRejected,true);assert.equal(row.targetContacted,false);assert.match(row.zipSha256,/^[a-f0-9]{64}$/);
 });

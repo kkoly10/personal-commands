@@ -33,6 +33,10 @@ $zip=Join-Path $FixtureRoot 'native-source-package.zip'
 if(Test-Path -LiteralPath $zip){Remove-Item -LiteralPath $zip -Force}
 $digest=Write-NativeUpgradeZip $zip $sources
 if($digest -cne (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()){throw 'PACKAGE_ZIP_HASH_INVALID'}
+$createOnly=Join-Path $FixtureRoot 'create-only.json';if(Test-Path -LiteralPath $createOnly){Remove-Item -LiteralPath $createOnly -Force}
+$first=[Text.Encoding]::UTF8.GetBytes('first');Write-NativeUpgradeNewBytes $createOnly $first
+try{Write-NativeUpgradeNewBytes $createOnly ([Text.Encoding]::UTF8.GetBytes('second'));throw 'CREATE_ONLY_OVERWROTE'}catch{if($_.Exception.Message -ceq 'CREATE_ONLY_OVERWROTE'){throw}}
+if((Get-MaintenanceBytesHash ([IO.File]::ReadAllBytes($createOnly))) -cne (Get-MaintenanceBytesHash $first)){throw 'CREATE_ONLY_CHANGED'}
 $missing=Join-Path $root 'scripts\arm-native-upgrade.ps1';Remove-Item -LiteralPath $missing
 try{$null=Get-NativeUpgradePackageSources $root;throw 'MISSING_SOURCE_ACCEPTED'}catch{if($_.Exception.Message -ceq 'MISSING_SOURCE_ACCEPTED'){throw}}
 $outside=Join-Path $FixtureRoot 'outside.txt';[IO.File]::WriteAllText($outside,'outside')
@@ -56,4 +60,4 @@ if($history.members.Count -ne 2 -or $history.members[0].id -cne $a -or $history.
 try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' $a;throw 'EXISTING_INITIATOR_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_INITIATOR_EXISTS'){throw}}
 $script:inventory.members[0].protectedFiles=@($protected|Select-Object -First 1)
 try{$null=Get-NativeUpgradeHistory 'C:\fixture\state' 'C:\fixture\protected' 'S-1-5-21-1-2-3-1000' '00000000-0000-0000-0000-000000000001' ('4'*64);throw 'TORN_HISTORY_ACCEPTED'}catch{if($_.Exception.Message -cne 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'){throw}}
-@{packageRows=$sources.rows.Count;zipSha256=$digest;invalidLocalIds=$invalidIds;sourceMissingRejected=$true;historyClassified=2;existingInitiatorRejected=$true;tornHistoryRejected=$true;targetContacted=$false}|ConvertTo-Json -Compress
+@{packageRows=$sources.rows.Count;zipSha256=$digest;invalidLocalIds=$invalidIds;sourceMissingRejected=$true;createOnlyPreserved=$true;historyClassified=2;existingInitiatorRejected=$true;tornHistoryRejected=$true;targetContacted=$false}|ConvertTo-Json -Compress
