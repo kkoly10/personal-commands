@@ -49,6 +49,10 @@ function EnsureOldBrokerRunning($OldManifestSha,[string]$ManifestPath,$Task){
  if($Task.State -ne 4){try{$null=$Task.Run($null)}catch{}}
 }
 function ConfirmOldBrokerAvailable($Plan,[string]$State,[string]$ManifestPath,$Task){
+ # Restoring the verified old broker is governed by the owner's current
+ # Full/Stop/Private choice. A fresh Full selection can have different bytes
+ # from the pre-arm snapshot after a reboot or a pause/resume.
+ Assert-AdminControlActive $State
  if((Sha $ManifestPath) -cne $Plan.oldManifestSha256){Fail 'MAINTENANCE_COLD_OLD_BROKER_CHANGED'}
  if($Task.State -ne 4){$null=$Task.Run($null)}
  $ready=$null
@@ -310,7 +314,7 @@ if([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge [long]$go.recoveryUntil
  $oldBrokerReady=$false
  if($null -eq $pendingAtExpiry -and (Test-Path -LiteralPath $manifestPath) -and
   (Sha $manifestPath) -ceq $plan.oldManifestSha256){
-  CheckOwnerControl $context $state
+  Assert-AdminControlActive $state
   $null=Assert-MaintenanceColdWriterNative $root $plan.coldLifetime.oldNative $plan.deviceId $sid
   $service=New-Object -ComObject 'Schedule.Service';$service.Connect()
   $oldTask=$service.GetFolder('\').GetTask('PersonalCommands-Maintenance-'+$sid)
@@ -329,7 +333,6 @@ if([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge [long]$go.recoveryUntil
   -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
  $expired|ConvertTo-Json -Compress;exit 0
 }
-CheckOwnerControl $context $state
 $pending=Get-PendingUpdaterJournal $plan $root $sid $manifestPath
 if($null -ne $pending){
  # This path is exclusively for a power loss during the existing updater.
@@ -375,7 +378,7 @@ if($plan.sessionId -ne ([Diagnostics.Process]::GetCurrentProcess().SessionId)){
  $service=New-Object -ComObject 'Schedule.Service';$service.Connect()
  $oldTask=$service.GetFolder('\').GetTask('PersonalCommands-Maintenance-'+$sid)
  Assert-MaintenanceTaskDefinition -Definition $oldTask.Definition -ExpectedSid $sid -InstallRoot $root
- CheckOwnerControl $context $state
+ Assert-AdminControlActive $state
  ConfirmOldBrokerAvailable $plan $state $manifestPath $oldTask
  $refused=[ordered]@{version=1;state='refused';reasonCode='MAINTENANCE_COLD_SESSION_CHANGED';nonce=$nonce;
   planSha256=$PlanSha256;goSha256=$GoSha256;oldManifestSha256=$plan.oldManifestSha256}
@@ -384,6 +387,7 @@ if($plan.sessionId -ne ([Diagnostics.Process]::GetCurrentProcess().SessionId)){
   -ContinuationPath $PSCommandPath -PlanSha256 $PlanSha256 -GoSha256 $GoSha256 -TransactionRoot $transaction
  $refused|ConvertTo-Json -Compress;exit 0
 }
+CheckOwnerControl $context $state
 $ticket=Join-Path $root 'src\platform\windows-admin-ticket.ps1'
 if((Sha $ticket) -cne $manifest.hashes.'windows-admin-ticket.ps1' -or -not (Test-AdministratorOwnedPath $ticket)){Fail 'MAINTENANCE_COLD_SOURCE_CHANGED'}
 . $ticket
