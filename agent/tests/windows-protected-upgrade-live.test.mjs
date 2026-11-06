@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createLiveWindowsProtectedUpgradeReader,validateWindowsProtectedReadbackConfig} from '../src/updates/windows-protected-upgrade-live.mjs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {readPublisherInput} from '../src/updates/release-publisher.mjs';
+import {createLiveWindowsProtectedUpgradeReader,validateWindowsProtectedReadbackConfig,windowsProtectedReadbackScriptMaxBytes} from '../src/updates/windows-protected-upgrade-live.mjs';
 
 const deviceId='168acccf-016e-492c-8543-26b8b33c7049';
 const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Komlan\\.personal-commands-device',
@@ -9,6 +12,12 @@ const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Komlan\\.perso
  powerShellPath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'};
 const complete=text=>({exitCode:0,timedOut:false,outputComplete:true,truncated:false,sourceTruncated:false,moreAvailable:false,
  lines:[{kind:'stdout',text,lineTruncated:false}]});
+
+test('publisher bound accepts the shipped protected readback script',async()=>{
+ const file=fileURLToPath(new URL('../scripts/read-windows-protected-upgrade.ps1',import.meta.url));
+ const bytes=await readPublisherInput(path.resolve(file),windowsProtectedReadbackScriptMaxBytes);
+ assert.ok(bytes.length>1000&&bytes.length<windowsProtectedReadbackScriptMaxBytes);
+});
 
 test('live readback runs the pinned protected script on the exact device and stamps receipt time after the call',async()=>{
  let observed;
