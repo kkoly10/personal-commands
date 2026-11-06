@@ -17,6 +17,9 @@ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 async function fixture(t,overrides={}){
  const config=await tempConfig(overrides);config.localMcpToken='local-host-fixture-credential-123456789';
+ // Production Windows uses an explicit authority key, which selects a TCP
+ // server that Node can transfer to a hosted child over IPC.
+ if(process.platform==='win32')config.deviceAuthorityKey='personal-commands:win32:'+config.__root;
  const connection={url:'https://fixture.example.test',deviceId:randomUUID(),token:'owned-device-fixture-credential-123456789'},stateDir=path.join(config.__root,'host-state'),children=[];
  const {publicKey,privateKey}=generateKeyPairSync('ed25519');
  const releaseTrust={keys:new Map([['fixture-publisher',publicKey]]),accountId:'host-fixture',channel:'owner-development',artifactOrigins:['https://releases.example.test']};
