@@ -2,6 +2,27 @@ param([Parameter(Mandatory=$true)][string]$StateDirectory)
 $ErrorActionPreference='Stop'
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
 $sid=$identity.User.Value
+function Assert-ReadbackTaskSecurity($Task,[string]$OwnerSid) {
+ $descriptor=New-Object Security.AccessControl.RawSecurityDescriptor($Task.GetSecurityDescriptor(7))
+ if($descriptor.Owner.Value -cne 'S-1-5-32-544' -or $descriptor.Group.Value -cne 'S-1-5-32-544' -or
+  -not $descriptor.ControlFlags.HasFlag([Security.AccessControl.ControlFlags]::DiscretionaryAclPresent) -or
+  $descriptor.DiscretionaryAcl.Count -lt 3 -or $descriptor.DiscretionaryAcl.Count -gt 4){throw 'MAINTENANCE_READBACK_TASK_ACL_CHANGED'}
+ $required=@{'S-1-5-18'=2032127;'S-1-5-32-544'=2032127}
+ $ownerMasks=New-Object 'Collections.Generic.List[int]'
+ foreach($ace in $descriptor.DiscretionaryAcl){
+  if($ace.AceType -ne [Security.AccessControl.AceType]::AccessAllowed -or
+   $ace.AceFlags -ne [Security.AccessControl.AceFlags]::None){throw 'MAINTENANCE_READBACK_TASK_ACL_CHANGED'}
+  if($ace.SecurityIdentifier.Value -ceq $OwnerSid){
+   if($ace.AccessMask -notin @(1179817,1179785)){throw 'MAINTENANCE_READBACK_TASK_ACL_CHANGED'}
+   $ownerMasks.Add([int]$ace.AccessMask)
+  }elseif($required.ContainsKey($ace.SecurityIdentifier.Value)){
+   if($required[$ace.SecurityIdentifier.Value] -ne $ace.AccessMask){throw 'MAINTENANCE_READBACK_TASK_ACL_CHANGED'}
+   [void]$required.Remove($ace.SecurityIdentifier.Value)
+  }else{throw 'MAINTENANCE_READBACK_TASK_ACL_CHANGED'}
+ }
+ if($required.Count -ne 0 -or $ownerMasks.Count -lt 1 -or $ownerMasks.Count -gt 2 -or
+  -not $ownerMasks.Contains(1179817)){throw 'MAINTENANCE_READBACK_TASK_ACL_CHANGED'}
+}
 $state=[IO.Path]::GetFullPath($StateDirectory)
 $profile=[IO.Path]::GetFullPath([Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile)).TrimEnd('\')+'\'
 if(-not $state.StartsWith($profile,[StringComparison]::OrdinalIgnoreCase)){throw 'MAINTENANCE_OWNER_STATE_REQUIRED'}
@@ -35,6 +56,7 @@ Assert-AdminControlActive $state
 $taskName='PersonalCommands-Maintenance-'+$sid
 $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$task=$service.GetFolder('\').GetTask($taskName)
 Assert-MaintenanceTaskDefinition -Definition $task.Definition -ExpectedSid $sid -InstallRoot $root
+Assert-ReadbackTaskSecurity $task $sid
 $names=@('windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1','windows-admin-operations.ps1','windows-admin-ticket.ps1','windows-admin-exec.ps1')
 if(@($manifest.hashes.PSObject.Properties.Name).Count -ne $names.Count -or @($names|Where-Object {$null -eq $manifest.hashes.$_}).Count -ne 0){throw 'MAINTENANCE_READBACK_MANIFEST_INVALID'}
 $rows=New-Object Collections.ArrayList
