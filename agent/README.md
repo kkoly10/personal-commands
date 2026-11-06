@@ -98,6 +98,18 @@ Additional system helpers include storage, battery, audio volume, notifications,
 - `terminal.read`
 - `terminal.terminate`
 
+`terminal.start` defaults to owned pipes. On macOS, pass
+`inputTransport:"pty"` when a CLI requires a real TTY. The verified native
+relay keeps the shell and its foreground commands in the managed process
+group so Stop, Private Human and owned-session termination still reach them.
+Use `terminal.read` to see a prompt, `terminal.input` to supply an authorized
+answer, and read the same session for the command's observed result and exit.
+The agent does not answer prompts automatically. Windows still offers
+pipe-backed PowerShell with mirrored `Read-Host` prompts; a PTY request returns
+`TERMINAL_PTY_UNAVAILABLE` until a native ConPTY relay is qualified.
+PTY programs can echo submitted input into captured output, so use the
+credential tools for secrets instead of `terminal.input`.
+
 ### Visible Terminal.app
 
 - `terminal.app_run`

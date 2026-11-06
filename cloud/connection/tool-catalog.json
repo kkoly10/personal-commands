@@ -3415,7 +3415,7 @@
   },
   {
     "name": "process.exec",
-    "description": "Run one allowlisted executable directly (no shell) inside an allowed working directory and wait for completion.",
+    "description": "Run one executable directly (no shell) inside an allowed working directory and wait for completion. Verified local Full Control permits ordinary installed executables; Restricted mode uses the configured allowlist.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -3468,7 +3468,7 @@
   },
   {
     "name": "process.start",
-    "description": "Start an allowlisted long-running process in an allowed working directory.",
+    "description": "Start a long-running process permitted by the current mode in an allowed working directory. Verified local Full Control permits ordinary installed executables; Restricted mode uses the configured allowlist.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -3752,7 +3752,7 @@
   },
   {
     "name": "terminal.start",
-    "description": "Start an owned pipe-backed host shell (PowerShell on Windows, login zsh on macOS). Use terminal.input/read for questions; activity reports fallible prompt candidates. PowerShell Read-Host prompts are mirrored to stdout; other native console UI/full-screen TUI needs a separately qualified PTY.",
+    "description": "Start an owned host shell. Default pipes support ordinary questions; inputTransport=pty on macOS supplies a real TTY for CLIs that require it. Windows remains pipe-backed until ConPTY is qualified. Use terminal.input/read on the same owned session. Full, Stop, Private and session ownership still apply.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -3765,6 +3765,14 @@
       "properties": {
         "cwd": {
           "type": "string"
+        },
+        "inputTransport": {
+          "type": "string",
+          "enum": [
+            "pipes",
+            "pty"
+          ],
+          "description": "Default pipes. PTY requires the verified native helper on macOS; Windows currently rejects PTY before launch."
         },
         "workspaceAccess": {
           "type": "string",
@@ -3840,7 +3848,7 @@
   },
   {
     "name": "terminal.input",
-    "description": "Send text to the same owned terminal session. To close stdin explicitly use text empty and endInput=true; EOF-only defaults to no newline. Read the same session for stdin.writableFinished and actual exit. Audit logs redact text.",
+    "description": "Send text to the same owned terminal session. endInput closes the owned input pipe; a PTY relay sends terminal VEOF after queued text. EOF-only defaults to no newline. Read the same session for output and actual exit. Audit logs redact submitted text, but PTY programs can echo it into captured output; use credential tools for secrets.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -3863,7 +3871,7 @@
         },
         "endInput": {
           "type": "boolean",
-          "description": "Explicitly end this owned pipe after optional text. Default false. With endInput=true the newline default is false. Inspect the existing session after a pending reply; never rerun its command."
+          "description": "End the owned input stream after optional text. On PTY this sends terminal VEOF, which does not guarantee every CLI exits. Inspect the existing session instead of rerunning it."
         },
         "operationId": {
           "type": "string",
@@ -4839,7 +4847,7 @@
   },
   {
     "name": "browser.list_tabs",
-    "description": "List browser tab titles and URLs using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Missing processStart permits observation only. Safari has window/index/URL identity, without stable tab IDs. When snapshotContinuityVerified=false, expectedSnapshot pagination cannot verify continuity; offset-only listing remains observational. An unavailable instance is not signed out. For visible inspection, focus a known PID/lifetime with ui.focus_app, reconcile an uncertain focus using ui.frontmost, then use a frontmost ui.snapshot without an application-name selector and verify the same PID. This does not complete tab discovery. Returns each matching process even when empty/unavailable. complete=false and per-instance errors mean totalTabs covers observed instances only. Pagination and snapshot include process lifetimes.",
+    "description": "List browser tab titles and URLs using Apple Events. Multiple instances are discovered separately. Mutations with explicit expectedPid also require expectedProcessStart. No name-based fallback to another browser profile. Missing processStart permits observation only. Safari has window/index/URL identity, without stable tab IDs. When snapshotContinuityVerified=false, expectedSnapshot pagination cannot verify continuity; offset-only listing remains observational. An unavailable instance is not signed out. For visible inspection, focus a known PID/lifetime with ui.focus_app, reconcile an uncertain focus using ui.frontmost, then use a frontmost ui.snapshot without an application-name selector and verify the same PID. This does not complete tab discovery. Returns each matching process even when empty/unavailable. An incomplete or failed enumeration returns totalTabs:null, never verified zero. observedTabs counts returned observations only. On native failure an exact-process Accessibility fallback may return partial read-only labels and the active document; inactive URLs and native tab IDs remain unavailable. Accessibility windowNumber is never a native windowId and cannot authorize browser mutations. Pagination and snapshot include process lifetimes.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
