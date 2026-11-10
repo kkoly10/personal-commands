@@ -37,6 +37,9 @@ export async function effectiveAuthorizationConfig(config, ownerAuthority) {
     allowAppUpdates: true,
     allowAppInstalls: true,
     allowMailSend: true,
+    // Verified local owner Full delegates ordinary UI control without a
+    // second Terminal/.env flag; owner revocation still removes this grant.
+    allowCoordinateClicks: true,
     allowedExecutables: executables,
     allowUnlistedExecutables: config.controlBasis === 'local_user_consent',
     // Not raised by trusted-owner profile: human auth, catastrophic actions,
