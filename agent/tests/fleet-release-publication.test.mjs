@@ -71,7 +71,7 @@ test('untrusted hub and mismatched owner refuse before a network call or intent 
 test('a protected broker or maintenance patch cannot silently leave an enrolled administrator component behind',async t=>{
  const f=await fixture(t),changed=structuredClone(f.plan);changed.artifacts[0].componentBaseline.files[0].sha256='f'.repeat(64);
  await assert.rejects(buildFleetReleasePublication(changed,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey}),{code:'FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED'});
- let checked=false;const built=await buildFleetReleasePublication(changed,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey,verifyProtectedUpgrade:async receipt=>{checked=true;assert.deepEqual(receipt.changedPaths,['bin/windows/ProcessHost.exe']);return true;}});
+ let checked=false;const built=await buildFleetReleasePublication(changed,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey,verifyProtectedUpgrade:async receipt=>{checked=true;assert.deepEqual(receipt.changedPaths,['bin/windows/ProcessHost.exe']);assert.deepEqual(receipt.targetFiles.map(row=>row.path),protectedWindowsComponentPaths);assert.equal(receipt.targetFiles[0].sha256,f.plan.artifacts[0].componentBaseline.files[0].sha256);return true;}});
  assert.equal(checked,true);assert.equal(built.summary.protectedNativeUpgradeVerified,true);assert.equal(built.summary.protectedComponentsUnchanged,false);
 });
 test('a lost publication acknowledgement reconciles the exact envelope/digest and never signs a new sequence',async t=>{

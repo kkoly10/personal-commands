@@ -45,7 +45,7 @@ if(Test-Path -LiteralPath $updates){
   $journal=Read-MaintenanceJson $journalPath 16384
   if($journal.state -ne 'pending'){continue}
   $oldFiles=@($journal.oldNames)
-  if($journal.version -ne 1 -or $journal.ownerSid -cne $sid -or $journal.installRoot -ine $root -or $journal.taskName -cne $taskName -or $journal.oldManifestSha256 -notmatch '^[a-f0-9]{64}$' -or @($oldFiles | Where-Object {$_ -notin $allowed}).Count -ne 0){throw 'MAINTENANCE_UPDATE_JOURNAL_INVALID'}
+  if($journal.version -ne 1 -or $journal.ownerSid -cne $sid -or $journal.installRoot -ine $root -or $journal.taskName -cne $taskName -or $journal.oldManifestSha256 -notmatch '^[a-f0-9]{64}$' -or ($null -ne $journal.newManifestSha256 -and $journal.newManifestSha256 -cnotmatch '^[a-f0-9]{64}$') -or @($oldFiles | Where-Object {$_ -notin $allowed}).Count -ne 0){throw 'MAINTENANCE_UPDATE_JOURNAL_INVALID'}
   $backupRoot=Join-Path $prior.FullName 'backup'
   if(-not (Test-AdministratorOwnedPath $backupRoot)){throw 'MAINTENANCE_UPDATE_JOURNAL_INVALID'}
   $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\');$task=$folder.GetTask($taskName)
@@ -141,8 +141,9 @@ if($LASTEXITCODE -ne 0){throw 'WINDOWS_PROCESS_HOST_OUTDATED'}
 $contract=ConvertFrom-Json -InputObject ($contractText -join '')
 if($contract.version -ne 2 -or $contract.ownerLifetimeBinding -ne $true -or $contract.atomicJobAssignment -ne $true -or $contract.workingDirectory -ne $true){throw 'WINDOWS_PROCESS_HOST_OUTDATED'}
 Write-MaintenanceProtectedJson -Path (Join-Path $staged 'broker-manifest.json') -Value $newManifest -ReaderSid $sid
+$newManifestSha256=(Get-FileHash -LiteralPath (Join-Path $staged 'broker-manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant()
 $journalPath=Join-Path $transaction 'journal.json'
-$journal=[ordered]@{version=1;state='pending';ownerSid=$sid;taskName=$taskName;installRoot=$root;oldNames=$oldNames;oldManifestSha256=$newManifest.previousManifestSha256;createdAt=[DateTime]::UtcNow.ToString('o')}
+$journal=[ordered]@{version=1;state='pending';ownerSid=$sid;taskName=$taskName;installRoot=$root;oldNames=$oldNames;oldManifestSha256=$newManifest.previousManifestSha256;newManifestSha256=$newManifestSha256;createdAt=[DateTime]::UtcNow.ToString('o')}
 Write-MaintenanceProtectedJson -Path $journalPath -Value $journal -ReaderSid $sid
 $mutex=New-Object Threading.Mutex($false,('Global\PCMaintenanceBroker-'+$sid))
 $held=$false;$changed=New-Object 'Collections.Generic.List[string]';$committed=$false;$stopped=$false
@@ -164,9 +165,13 @@ try {
  $ready=$null
  for($attempt=0;$attempt -lt 30;$attempt++){$ready=Get-MaintenanceBrokerReadiness -StateDirectory $state;if($ready.ready -and $ready.sourceSha256 -ceq $hashes['windows-maintenance.ps1']){break};Start-Sleep -Milliseconds 500}
  if(-not $ready.ready -or $ready.sourceSha256 -cne $hashes['windows-maintenance.ps1'] -or $ready.processHostSha256 -cne $newManifest.processHostSha256 -or ($adminEnabled -and $ready.adminTicketEnabled -ne $true)){throw 'MAINTENANCE_UPDATED_BROKER_NOT_READY'}
+ if(-not (Test-AdministratorOwnedPath (Join-Path $root 'broker-manifest.json')) -or (Get-FileHash -LiteralPath (Join-Path $root 'broker-manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $newManifestSha256){throw 'MAINTENANCE_UPDATED_SOURCE_MISMATCH'}
+ foreach($name in $allowed){$installed=Update-Destination $name;Assert-MaintenanceCanonicalPath $installed;if(-not (Test-AdministratorOwnedPath $installed) -or (Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash.ToLowerInvariant() -cne $hashes[$name]){throw 'MAINTENANCE_UPDATED_SOURCE_MISMATCH'}}
+ Assert-MaintenanceCanonicalPath $hostFile
+ if(-not (Test-AdministratorOwnedPath $hostFile) -or (Get-FileHash -LiteralPath $hostFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $newManifest.processHostSha256){throw 'MAINTENANCE_UPDATED_SOURCE_MISMATCH'}
  $journal.state='committed';Write-MaintenanceProtectedJson -Path $journalPath -Value $journal -ReaderSid $sid -Replace
  $committed=$true
- [ordered]@{updated=$true;ready=$true;taskName=$taskName;sourceSha256=$ready.sourceSha256;protectedBackup=$backup;perTaskPrompt=$false;administratorSetupRequired=$true} | ConvertTo-Json -Compress
+ [ordered]@{updated=$true;ready=$true;taskName=$taskName;sourceSha256=$ready.sourceSha256;manifestSha256=$newManifestSha256;protectedBackup=$backup;perTaskPrompt=$false;administratorSetupRequired=$true} | ConvertTo-Json -Compress
 } catch {
  $errorCode=$_.Exception.Message
  if($changed.Count -gt 0){
