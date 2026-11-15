@@ -255,6 +255,18 @@ try{
  }
  if(-not (OwnedTask)){throw 'INSTALLER_TASK_MISSING'}
  if((Held) -or ($SilentUpdate -and -not (SilentModeAllowed))){Save 'blocked' 'CONTROL_STATE_HOLD_ACTIVE';return}
+ if($SilentUpdate){
+  $current=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
+  $principal=[string]$current.Principal.UserId
+  try{$taskSid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}}catch{$taskSid=''}
+  $currentSnapshot=Get-PcDeviceTaskSnapshot -TaskName 'Personal Commands Device'
+  $currentView=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath ([string]$request.previousWorkerPath)
+  if($taskSid -cne $request.ownerSid -or [string]$current.Principal.RunLevel -cne $request.previousRunLevel -or
+     -not $currentSnapshot.enabled -or (Hash-Text $currentSnapshot.definition) -cne $request.previousTaskDefinitionSha256 -or
+     (Owner-Control-Digest) -cne $request.ownerControlDigest -or $currentView.status -ne 'connected' -or
+     $currentView.processId -ne $request.previousProcessId -or $currentView.deviceId -cne $request.previousDeviceId -or
+     $currentView.control.effectiveMode -cne $request.previousMode){Save 'failed' 'INSTALLER_PREVIOUS_TASK_CHANGED';return}
+ }
  . $jobScript
  $jobHandle=[PcWorkerJob]::CreateJobObject([IntPtr]::Zero,$null)
  if($jobHandle -eq [IntPtr]::Zero){throw 'INSTALLER_HANDOFF_FAILED'}
@@ -276,7 +288,7 @@ try{
 }catch{
  $nativeFailure=$_.Exception.GetBaseException()
  $nativeLaunchCode=if($nativeFailure -is [ComponentModel.Win32Exception]){$nativeFailure.NativeErrorCode}else{0}
- $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY','DEVICE_STATE_MISSING','INSTALLER_PREVIOUS_TASK_INVALID','INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED','INSTALLER_WATCHDOG_UNVERIFIED','INSTALLER_EXPECTATION_INVALID')
+ $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY','DEVICE_STATE_MISSING','INSTALLER_PREVIOUS_TASK_INVALID','INSTALLER_PREVIOUS_TASK_CHANGED','INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED','INSTALLER_WATCHDOG_UNVERIFIED','INSTALLER_EXPECTATION_INVALID')
  $code=if($Action -eq 'launch' -and ($launchDispatched -or [string]$_.Exception.Message -eq 'INSTALLER_STATUS_READ_BUSY')){'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}elseif($nativeLaunchCode -in @(4551,1260,577)){'WINDOWS_NATIVE_POLICY_BLOCK'}elseif($nativeLaunchCode -eq 5){'WINDOWS_NATIVE_LAUNCH_DENIED'}elseif([string]$_.Exception.Message -in $known){[string]$_.Exception.Message}else{'INSTALLER_HANDOFF_FAILED'}
  if($code -ne 'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN' -and ($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){
   try{if($child){Save 'unverified' $code $child.Id $null}else{Save 'failed' $code}}catch{}
