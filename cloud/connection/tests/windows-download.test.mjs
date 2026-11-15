@@ -16,7 +16,7 @@ test('installed versioned 7c Windows installer retains the frozen native bytes',
 test('previous recovery download stays immutable and is no longer selected',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-x64.exe',import.meta.url));
  assert.equal(data.length,80351);assert.equal(meta.bytes,data.length);assert.equal(createHash('sha256').update(data).digest('hex'),'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.sha256,'629b0c23a2d6abaefb7b5859fba6d8c9bf947afd7d6cebd4a50c26b477d531e1');assert.equal(meta.publisherAuthenticated,false);assert.match(meta.qualification,/live Windows 10 recovery pending/);
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/older installed agents must not launch their replacement remotely/);assert.match(page,new RegExp('Source '+manifest.sourceCommit.slice(0,12)));
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(!page.includes('href="/setup/'+meta.file+'"'));assert.match(page,/a verified Personal Commands installer through its independent update handoff/i);assert.match(page,new RegExp('Source '+manifest.sourceCommit.slice(0,12)));
 });
 test('v2 recovery download binds actual missing and partial payload qualification to exact executable bytes',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-recovery-20261025-v2.json',import.meta.url),'utf8')),data=await fs.readFile(new URL('../public/setup/PersonalCommands-Recover-20261025-v2-x64.exe',import.meta.url));
@@ -27,7 +27,7 @@ test('selected executable matches its manifest and public page',async()=>{
  const release=installerDownload(manifest),bytes=await fs.readFile(new URL('../public'+release.url,import.meta.url));
  assert.equal(bytes.length,manifest.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.sha256);
  assert.equal(bytes.subarray(0,2).toString(),'MZ');assert.equal(bytes.subarray(bytes.readUInt32LE(0x3c),bytes.readUInt32LE(0x3c)+4).toString(),'PE\0\0');
- const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(manifest.sha256));assert.match(page,/unsigned development installer/);assert.match(page,/stage-only (?:installation|check) on Windows 11/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/);
+ const page=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');assert(page.includes('href="'+release.url+'"'));assert(page.includes(manifest.sha256));assert.match(page,/stage-only check and a live silent update on Windows 11/i);assert.match(page,/does not qualify a graphical installation, a Windows 10 installation, or publisher signing/i);assert.match(page,/connection\.pcdevice/);assert.match(page,/Enable Full Control/);assert.match(page,/leave the connection-file field blank/i);
 });
 test('the former a53 installer remains independently frozen for rollback',async()=>{
  const meta=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release-a53ae0e.json',import.meta.url),'utf8'));
