@@ -114,6 +114,11 @@ function Verify-SilentResult($Request,$ExitCode,$ProcessId){
   if($ExitCode -ne 0 -or $record.phase -ne 'verified' -or $worker -ine (Join-Path $expectedRoot 'scripts\start-device.mjs')){throw 'INSTALLER_RESULT_UNVERIFIED'}
   $view=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath $worker
   if($view.status -ne 'connected' -or -not $view.processId){throw 'INSTALLER_CONNECTION_UNVERIFIED'}
+  # The new task can reconnect while the signed channel still selects the
+  # previous supervisor/runtime. A connected task alone cannot verify that
+  # the expected release is active.
+  if(([string]$view.supervisor.sourceCommit) -cne $expectedRelease -or
+     ([string]$view.control.sourceCommit) -cne $expectedRelease){throw 'INSTALLER_ACTIVE_RELEASE_UNVERIFIED'}
   Save 'verified' '' $ProcessId $ExitCode $true ([string]$record.sourceCommit) $expectedRoot $view.status
  }catch{
   $reason=if([string]$_.Exception.Message -match '^INSTALLER_[A-Z_]+$'){$_.Exception.Message}else{'INSTALLER_RESULT_UNVERIFIED'}
