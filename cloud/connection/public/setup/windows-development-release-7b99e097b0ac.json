@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "channel": "development",
+  "file": "PersonalCommands-Setup-7b99e097b0ac-x64.exe",
+  "sourceCommit": "7b99e097b0ac38a708f5983a15864714794d6a6a",
+  "payloadTreeDigest": "4f0aefaa6bca235e99674664df99363605be762556dca003470036b3c34f2c74",
+  "bytes": 25710270,
+  "sha256": "3229fb5075f519b891906e4037017a9cb7e82eefc1270c845a4174bd5885a5c3",
+  "architecture": "x64",
+  "minimumOS": "Windows 10",
+  "nodeVersion": "24.22.2",
+  "publisherAuthenticated": false,
+  "windows10Qualified": false,
+  "graphicalInstallationQualified": false
+}
