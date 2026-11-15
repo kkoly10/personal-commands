@@ -114,6 +114,24 @@ test('hash-bound confirmed documents, closed browsers and terminal downloads do 
  await fs.writeFile(path.join(job,'command.json'),'changed-private-input',{mode:0o600});r=await snapshot(runtime);assert.equal(r.resourceState,'unknown');assert.ok(r.unavailable.includes('documentJournal'));
 });
 
+test('abandoned read-only document scratch is preserved but does not block a future swap; a live read still does',async t=>{
+ const {config,runtime}=await fixture(t),documents=path.join(config.stateDir,'documents');
+ await fs.mkdir(documents,{recursive:true,mode:0o700});
+ const job=await fs.mkdtemp(path.join(documents,'read-'));
+ const captured=path.join(job,'source.pdf'),bytes=Buffer.from('private captured source');
+ await fs.writeFile(captured,bytes,{mode:0o600});
+ let r=await snapshot(runtime);assert.equal(r.counts.documentJournal,0);assert.equal(r.resourceState,'observed_idle');
+ assert.equal((await runtime.tryQuiesceForUpdate()).decision,'quiesced');runtime.resumeAfterUpdateDeferral();
+ const tool=runtime.registry.get('documents.read'),original=tool.handler,entered=deferred(),release=deferred();
+ tool.handler=async()=>{entered.resolve();await release.promise;return {read:true};};
+ const live=runtime.call('documents.read',{path:path.join(config.__root,'fixture.pdf')});
+ try{await entered.promise;r=await snapshot(runtime);assert.equal(r.resourceState,'busy');assert.equal(r.counts.documents,1);assert.ok(r.unsampled.includes('documentJournal'));assert.equal((await runtime.tryQuiesceForUpdate()).decision,'defer');}
+ finally{release.resolve();await live;tool.handler=original;}
+ assert.equal((await snapshot(runtime)).resourceState,'observed_idle');assert.deepEqual(await fs.readFile(captured),bytes);
+ const unrecognized=path.join(documents,'read-unrecognized');await fs.mkdir(unrecognized,{mode:0o700});
+ r=await snapshot(runtime);assert.equal(r.resourceState,'unknown');assert.ok(r.unavailable.includes('documentJournal'));assert.deepEqual(await fs.readFile(captured),bytes);
+});
+
 test('closed browser unknown history is idle cold and after actual manager loading without changing any receipt bytes',async t=>{
  const {config,runtime}=await fixture(t),record=closedBrowserHistory(randomUUID()),saved=await browserReceipt(config,record);
  const assertIdle=async()=>{const r=await snapshot(runtime);assert.equal(r.resourceState,'observed_idle');assert.deepEqual(r.unavailable,[]);for(const key of ['browsers','humanBrowsers','browserEffects','browserDownloads','browserJournal'])assert.equal(r.counts[key],0,key);assert.equal(await fs.readFile(saved.file,'utf8'),saved.bytes);const permit=await runtime.tryQuiesceForUpdate();assert.equal(permit.decision,'quiesced');runtime.resumeAfterUpdateDeferral();};

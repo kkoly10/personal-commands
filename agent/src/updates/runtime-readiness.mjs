@@ -179,7 +179,13 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
   const d=await directory(runtime.config.stateDir,['documents']);let n=0;
   if(d)for await(const name of d.names){
    const job=path.join(d.dir,name),s=await fs.lstat(job);if(!s.isDirectory()||s.isSymbolicLink())throw Error();
-   if(/^read-[\w-]+$/.test(name)){n++;continue;}if(!hashPattern.test(name))throw Error();
+   // documents.read creates this exact six-character mkdtemp scratch name and
+   // writes only its private captured source/result there. Its handler removes
+   // the directory in finally, but a killed worker can leave it behind. An
+   // inactive read has no publishable effect or future automatic resume; keep
+   // the bytes untouched while live reads are separately fenced above.
+   if(/^read-[A-Za-z0-9]{6}$/.test(name))continue;
+   if(!hashPattern.test(name))throw Error();
    let confirmed;try{confirmed=await json(path.join(job,'confirmed.json'));}catch(e){if(e.code==='ENOENT'){n++;continue;}throw e;}
    const a=confirmed.artifact;
    if(!hashPattern.test(confirmed.commandSha256??'')||a?.version!==1||a.reconciled!==true||!hashPattern.test(a.sha256??'')||!hashPattern.test(a.inputSha256??'')||typeof a.path!=='string'||!Array.isArray(a.files)||a.files.length<1||a.files.length>32||a.files.some(f=>typeof f?.name!=='string'||!hashPattern.test(f.sha256??'')||!Number.isSafeInteger(f.size)||f.size<0))throw Error();
