@@ -15,5 +15,5 @@ export function terminalActivity(session,now=Date.now(),maximumPartialBytes=4096
   else if(/(?:^|\n)[^\n]{0,160}[#$%>]\s*$/.test(tail))promptKind='shell';
   else if(/(?:^|\n)[^\n]{1,160}[:?]\s*$/.test(tail))promptKind='question';
  }
- return {state:promptKind?'prompt_observed':lastInputAt!==null&&!fresh?'input_submitted':'running',waitingForInput:promptKind?'possible':'not_observed',confidence:promptKind?'output_heuristic_not_os_wait_proof':'unknown',promptKind,lastOutputAt,lastInputAt,quietForMs:lastOutputAt===null?null:Math.max(0,now-lastOutputAt),partialOutput,transport:'pipes_not_a_pty',automaticInput:false};
+ return {state:promptKind?'prompt_observed':lastInputAt!==null&&!fresh?'input_submitted':'running',waitingForInput:promptKind?'possible':'not_observed',confidence:promptKind?'output_heuristic_not_os_wait_proof':'unknown',promptKind,lastOutputAt,lastInputAt,quietForMs:lastOutputAt===null?null:Math.max(0,now-lastOutputAt),partialOutput,transport:session.inputTransport==='pty'?'pty':'pipes_not_a_pty',automaticInput:false};
 }
