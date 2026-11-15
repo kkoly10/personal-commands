@@ -108,7 +108,16 @@ function Get-NativeUpgradeHistory([string]$State,[string]$Storage,[string]$Owner
   $binding=[pscustomobject]@{id=$id;requestSha256=@($item.queueFiles|Where-Object {$_.path -ceq 'request.json'})[0].sha256}
   $lifetime=Read-CompletedMaintenanceLifetime $State $Storage $OwnerSid $binding -OriginalOutcomeOnly
   if($protectedRequest.Count -eq 0 -and $protectedResult.Count -eq 0){
-   if(@($inventory.protectedIds|Where-Object {$_ -ceq $id}).Count -gt 1 -or $item.protectedFiles.Count -ne 0 -or $lifetime.state -cne 'absent'){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
+   $orphan=@($item.protectedFiles|Where-Object {$_.path -ceq 'orphan-claim.json'})
+   if(@($inventory.protectedIds|Where-Object {$_ -ceq $id}).Count -gt 1 -or
+    ($item.protectedFiles.Count -ne 0 -and ($item.protectedFiles.Count -ne 1 -or $orphan.Count -ne 1)) -or
+    $lifetime.state -cne 'absent' -or $lifetime.executionEnded -ne $false){throw 'NATIVE_UPGRADE_HISTORY_UNVERIFIED'}
+   if($orphan.Count -eq 1){
+    # The old broker may have created this protected uncertainty receipt after
+    # an earlier cold attempt. Bind its exact bytes into the new frozen plan.
+    # Neither the receipt nor an expired lease proves the attempted effect.
+    Assert-MaintenanceColdMemberIdentity $State $Storage ([pscustomobject]@{id=$id;mode='fenced_unclaimed';queueFiles=$item.queueFiles;protectedFiles=$item.protectedFiles}) $DeviceId
+   }
    $lease=Read-MaintenanceJson (Join-Path $State ('maintenance\'+$id+'\lease.json')) 8192
    $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
    if($lease.id -cne $id -or ($lease.expiresAt -isnot [int] -and $lease.expiresAt -isnot [long]) -or

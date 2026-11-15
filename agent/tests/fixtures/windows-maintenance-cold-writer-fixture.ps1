@@ -63,6 +63,11 @@ foreach($id in @($a,$b)){
 }
 $job=Join-Path $storage ('runs\'+$a);[void][IO.Directory]::CreateDirectory($job)
 WriteJson (Join-Path $job 'request.json') @{id=$a;originalRequest=$true};WriteJson (Join-Path $job 'result.json') @{id=$a;state='unknown';originalOutcome=$true}
+if($Scenario -ceq 'orphan-preserved'){
+ $orphanJob=Join-Path $storage ('runs\'+$b);[void][IO.Directory]::CreateDirectory($orphanJob)
+ WriteJson (Join-Path $orphanJob 'orphan-claim.json') @{version=1;id=$b;state='reconciliation_required';reasonCode='MAINTENANCE_BROKER_CLAIM_INCOMPLETE';effectOutcome='unconfirmed';observedAt='2026-11-15T04:59:13.007Z'}
+ $script:orphanBefore=(Get-FileHash -LiteralPath (Join-Path $orphanJob 'orphan-claim.json') -Algorithm SHA256).Hash
+}
 $history=Get-MaintenanceColdHistoryInventory $state $storage $sid
 $memberA=@($history.members|Where-Object {$_.id -ceq $a})[0];$memberB=@($history.members|Where-Object {$_.id -ceq $b})[0]
 $members=@([pscustomobject][ordered]@{id=$a;mode='claimed_terminal';originalState='unknown';queueFiles=$memberA.queueFiles;protectedFiles=$memberA.protectedFiles},[pscustomobject][ordered]@{id=$b;mode='fenced_unclaimed';originalState='absent';queueFiles=$memberB.queueFiles;protectedFiles=$memberB.protectedFiles})
@@ -112,17 +117,27 @@ if($Scenario -ceq 'canonical-conflict'){
  try{$null=Write-MaintenanceColdLifetimeBatch -StateDirectory $state -Storage $storage -OwnerSid $sid -BatchId $batch -PlanPath $planPath -PlanSha256 $planSha;throw 'CONFLICT_ACCEPTED'}catch{if($_.Exception.Message -cne 'MAINTENANCE_COLD_CANONICAL_CONFLICT'){throw};$failure=$_.Exception.Message}
  if([Convert]::ToBase64String([IO.File]::ReadAllBytes($bodyPath)) -cne [Convert]::ToBase64String($conflictBefore)){throw 'CONFLICT_BYTES_CHANGED'}
 }
-if($Scenario -cin @('success','recover-first-ref','recover-body-ack','recover-seal-ack','recover-partial-body')){
+if($Scenario -cin @('success','orphan-preserved','recover-first-ref','recover-body-ack','recover-seal-ack','recover-partial-body')){
  if($null -ne $failure){throw ($failure+' '+$failureStack)}
  if(-not (Test-Path -LiteralPath $seal) -or $outcome.memberCount -ne 2 -or $outcome.unclaimedFenceCount -ne 1){throw 'FIXTURE_PUBLICATION_FAILED'}
  $last=[string]$script:writes[$script:writes.Count-1];if($last -cne $seal -and $Scenario -cne 'recover-seal-ack'){throw 'SEAL_NOT_LAST'}
  if($Scenario -ceq 'recover-partial-body' -and @(Get-ChildItem -LiteralPath (Split-Path $seal -Parent) -Filter 'archived-*.bin').Count -ne 1){throw 'TORN_BYTES_NOT_ARCHIVED'}
  Reset-MaintenanceColdReadCache;$graph=Read-MaintenanceColdGraph $state $storage $sid $a;if($graph.member.originalState -cne 'unknown'){throw 'OUTCOME_RECLASSIFIED'}
  $fence=Read-MaintenanceColdGraph $state $storage $sid $b;if($fence.member.originalState -cne 'absent' -or (Test-Path -LiteralPath (Join-Path $storage ('runs\'+$b+'\request.json'))) -or (Test-Path -LiteralPath (Join-Path $storage ('runs\'+$b+'\result.json')))){throw 'FAKE_CLAIM_OR_RESULT'}
+ if($Scenario -ceq 'orphan-preserved'){
+  $orphanPath=Join-Path $storage ('runs\'+$b+'\orphan-claim.json')
+  if((Get-FileHash -LiteralPath $orphanPath -Algorithm SHA256).Hash -cne $script:orphanBefore -or $fence.member.protectedFiles.Count -ne 1 -or $fence.member.protectedFiles[0].path -cne 'orphan-claim.json'){throw 'ORPHAN_NOT_FROZEN_AND_PRESERVED'}
+ }
  $originalBody=(Get-FileHash -LiteralPath (Join-Path (Split-Path $seal -Parent) 'body.json') -Algorithm SHA256).Hash
  $null=Write-MaintenanceColdLifetimeBatch -StateDirectory $state -Storage $storage -OwnerSid $sid -BatchId $batch -PlanPath $planPath -PlanSha256 $planSha
  if((Get-FileHash -LiteralPath (Join-Path (Split-Path $seal -Parent) 'body.json') -Algorithm SHA256).Hash -cne $originalBody){throw 'IMMUTABLE_BODY_CHANGED'}
  if([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $job 'result.json'))) -cne [Convert]::ToBase64String($beforeResult) -or [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $job 'request.json'))) -cne [Convert]::ToBase64String($beforeRequest)){throw 'ORIGINAL_BYTES_CHANGED'}
+ if($Scenario -ceq 'orphan-preserved'){
+  $orphanPath=Join-Path $storage ('runs\'+$b+'\orphan-claim.json')
+  $changed=Get-Content -LiteralPath $orphanPath -Raw|ConvertFrom-Json;$changed.observedAt='2026-11-15T04:59:13.018Z';WriteJson $orphanPath $changed
+  Reset-MaintenanceColdReadCache
+  try{$null=Read-MaintenanceColdGraph $state $storage $sid $b;throw 'MUTATED_ORPHAN_ACCEPTED'}catch{if($_.Exception.Message -ceq 'MUTATED_ORPHAN_ACCEPTED'){throw}}
+ }
 }elseif($Scenario -cne 'canonical-conflict'){
  if($null -eq $failure -or (Test-Path -LiteralPath $seal)){throw 'REFUSAL_MISSING_OR_SEAL_PUBLISHED'}
  $wanted=@{'kernel-refusal'='MAINTENANCE_COLD_ACTOR_OPAQUE';'raw-kernel-error'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'post-kernel-refusal'='MAINTENANCE_COLD_ACTOR_PRESENT';'lost-ref-ack'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'mutate-original-after-ref'='MAINTENANCE_COLD_HISTORY_CHANGED';'owner-control'='OWNER_CONTROL_STOPPED';'claim-after-fence'='MAINTENANCE_COLD_HISTORY_CHANGED'}
