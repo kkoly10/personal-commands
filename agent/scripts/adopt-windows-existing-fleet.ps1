@@ -49,8 +49,15 @@ function Assert-ScheduledCaller {
     $task.Actions[0].WorkingDirectory -ine $receipt){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
  try{
   $service=New-Object -ComObject Schedule.Service;$service.Connect()
-  $matches=@($service.GetRunningTasks(0)|Where-Object {[string]$_.Path -ieq ('\'+$name)})
-  if($matches.Count -ne 1 -or [int]$matches[0].EnginePID -ne $PID){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+  # The COM collection is one-based. Enumerate it explicitly and avoid the
+  # automatic PowerShell $Matches regex variable, which the SID check above
+  # also updates.
+  $running=$service.GetRunningTasks(0);$runningTaskRows=@()
+  for($index=1;$index -le $running.Count;$index++){
+   $instance=$running.Item($index)
+   if([string]$instance.Path -ieq ('\'+$name)){$runningTaskRows+=@{enginePid=[int]$instance.EnginePID}}
+  }
+  if($runningTaskRows.Count -ne 1 -or $runningTaskRows[0].enginePid -ne $PID){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
  }catch{Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
 }
 function Assert-IndependentCaller([int]$WorkerPid){

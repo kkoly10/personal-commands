@@ -89,6 +89,7 @@ try{
  for($attempt=0;$attempt -lt 120 -and -not (Test-Path -LiteralPath $receipt);$attempt++){Start-Sleep -Milliseconds 250}
  if(-not (Test-Path -LiteralPath $receipt)){throw 'FIXTURE_CHILD_TIMEOUT'}
  $result=Get-Content -LiteralPath $receipt -Raw -Encoding UTF8|ConvertFrom-Json -ErrorAction Stop
+ for($attempt=0;$attempt -lt 40 -and (Get-ScheduledTask -TaskName $taskName -ErrorAction Stop).State -eq 'Running';$attempt++){Start-Sleep -Milliseconds 250}
  for($attempt=0;$attempt -lt 20 -and (Get-ScheduledTask -TaskName $taskName -ErrorAction Stop).Settings.Enabled;$attempt++){Start-Sleep -Milliseconds 250}
  $after=Get-ScheduledTask -TaskName $taskName -ErrorAction Stop
  if($result.phase -cne 'disarmed' -or $result.ownerSid -cne $ownerSid -or $result.elevated -ne $false -or
