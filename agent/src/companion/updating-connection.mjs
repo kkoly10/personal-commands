@@ -84,6 +84,15 @@ export class UpdatingCloudCompanion {
   this.authority.assertHeld();
   const validateColdRepair=this.config.platform==='win32'?validateWindowsOfflineRepairStartup:this.config.platform==='darwin'?validateMacOfflineRepairStartup:validateOfflineRepairStartup;
   const operatorColdRepair=this.state.selected?.operatorRepairId?await validateColdRepair({config:this.config,connection:this.connection,stateDir:this.stateDir,releaseTrust:this.releaseTrust,state:this.state}):false;
+  const transitionFrom=this.config.platform==='darwin'&&!operatorColdRepair?this.state.transition?.from:null;
+  let recoveredMacColdTransition=false;
+  if(transitionFrom?.operatorRepairId){
+   const expected=this.state.transition.phase==='prepared'?this.state.transition.to:transitionFrom;
+   if(!['prepared','rollback_prepared'].includes(this.state.transition.phase)||!this.state.selected?.custodyId||this.state.selected.digest!==expected?.digest||sha256(canonical(this.state.selected.input))!==sha256(canonical(expected.input))){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+   const markerState={...this.state,selected:transitionFrom,transition:null};
+   await validateMacOfflineRepairStartup({config:this.config,connection:this.connection,stateDir:this.stateDir,releaseTrust:this.releaseTrust,state:markerState,cleanTransitionCustody:{custodyId:this.state.selected.custodyId,digest:this.state.selected.digest}});
+   recoveredMacColdTransition=true;
+  }
   if(operatorColdRepair){
    // Only a verified cold operator selection can omit the old runtime's clean
    // custody. Normal beforeRuntimeEnable consumes it by committing new custody
@@ -94,7 +103,7 @@ export class UpdatingCloudCompanion {
    // Acquiring the same OS mutex excludes a still-live inherited custody holder.
    // Its exact clean receipt additionally proves that it drained all resources,
    // rather than being killed with an external operation still outstanding.
-   for(const selected of [this.state.selected,this.state.transition?.from].filter(Boolean)){
+   for(const selected of [this.state.selected,...(recoveredMacColdTransition?[]:[this.state.transition?.from])].filter(Boolean)){
     if(!/^[a-f0-9-]{36}$/.test(selected.custodyId??'')){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
     let receipt;try{const file=path.join(this.custodyDirectory,selected.custodyId+'.json'),st=await fs.lstat(file);if(!st.isFile()||st.isSymbolicLink()||st.size>2048||!ownerModeMatches(st))throw Error();receipt=JSON.parse(await fs.readFile(file,'utf8'));}catch{this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
     if(receipt.version!==1||receipt.clean!==true||receipt.custodyId!==selected.custodyId||receipt.releaseDigest!==selected.digest){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}

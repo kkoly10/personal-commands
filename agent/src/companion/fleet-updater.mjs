@@ -9,6 +9,7 @@ import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
 import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
 import {stageReleaseArtifact} from '../updates/release-offer.mjs';
 import {readPrivateJson} from './bootstrap-config.mjs';
+import {inspectMacRollbackHold} from './mac-offline-fleet-repair.mjs';
 
 const fail=code=>{throw updateError(code);};
 const reason=error=>/^[A-Z][A-Z0-9_]{0,95}$/.test(error?.code??'')?error.code:'FLEET_UPDATE_FAILED';
@@ -16,9 +17,9 @@ const hex=/^[a-f0-9]{64}$/;
 // A single host-owned poller. Cloud transport remains alive during staging and
 // activation; only the controller may admit/swap a runtime at its idle fence.
 export class FleetUpdater {
- constructor({controller,connection,releaseTrust,storageDir,pollIntervalMs=30000,nativePins=null,request=hubRequest,fetchImpl=fetch,stageArtifact=stageReleaseArtifact,stageExecutable,wait=delay,onConverged=null,getSupervisorStatus=null}){
+ constructor({controller,connection,releaseTrust,storageDir,pollIntervalMs=30000,nativePins=null,request=hubRequest,fetchImpl=fetch,stageArtifact=stageReleaseArtifact,stageExecutable,wait=delay,onConverged=null,getSupervisorStatus=null,rollbackHold=null}){
   if(!controller||typeof controller.acceptOffer!=='function'||!connection?.deviceId||!releaseTrust?.channel||typeof storageDir!=='string'||!path.isAbsolute(storageDir)||!Number.isSafeInteger(pollIntervalMs)||pollIntervalMs<15000||pollIntervalMs>3600000)fail('FLEET_CONFIGURATION_INVALID');
-  Object.assign(this,{controller,connection,releaseTrust,storageDir,pollIntervalMs,nativePins,request,fetchImpl,stageArtifact,stageExecutable,wait,onConverged,getSupervisorStatus});
+  Object.assign(this,{controller,connection,releaseTrust,storageDir,pollIntervalMs,nativePins,request,fetchImpl,stageArtifact,stageExecutable,wait,onConverged,getSupervisorStatus,rollbackHold});
   this.file=path.join(storageDir,'poller.json');this.serial=Promise.resolve();this.abort=new AbortController();this.closed=false;this.initialized=false;this.stage=null;this.lastError=null;
  }
  async init(){
@@ -99,6 +100,8 @@ export class FleetUpdater {
    const accepted=await this.controller.acceptOffer(feed.envelope);
    if(feed.digest!==accepted.digest||feed.sourceCommit!==accepted.manifest.sourceCommit||feed.sequence!==accepted.manifest.sequence)fail('FLEET_FEED_INCONSISTENT');
    this.state.desiredDigest=accepted.digest;await this.persist();
+   const hold=await this.rollbackHold?.(accepted,current);
+   if(hold?.targetDigest===accepted.digest){await this.report('blocked','RELEASE_ROLLBACK_HELD');return {decision:'held',reason:'RELEASE_ROLLBACK_HELD',releaseDigest:accepted.digest};}
    if(current.actualReleaseDigest===accepted.digest){const handoff=await this.converge(accepted);return handoff??{decision:'already_active',sourceCommit:current.sourceCommit};}
    if(this.stage?.digest!==accepted.digest){
     await this.report('staging');const file=await this.artifactFile(accepted);
@@ -118,7 +121,7 @@ export class FleetUpdater {
   }catch(error){
    if(this.closed||this.abort.signal.aborted)return {decision:'closed'};
    this.lastError=reason(error);
-   const blocked=/^(RELEASE_|UPDATE_CHANNEL_|FLEET_(BOOTSTRAP|TRUST|ARCHIVE|FEED|JOURNAL))/.test(this.lastError);
+   const blocked=/^(RELEASE_|UPDATE_CHANNEL_|MAC_REPAIR_|FLEET_(BOOTSTRAP|TRUST|ARCHIVE|FEED|JOURNAL))/.test(this.lastError);
    try{await this.report(blocked?'blocked':'failed',this.lastError);}catch{/* Retain the exact pending report for reconciliation. */}
    return {decision:blocked?'blocked':'failed',reason:this.lastError};
   }
@@ -131,7 +134,7 @@ export class FleetUpdater {
 export async function startFleetUpdater(host,bootstrap){
  if(host.fleetUpdater)return host.fleetUpdater;
  const {requestSupervisorHandoff}=await import('./supervisor-handoff.mjs');
- const updater=await new FleetUpdater({...bootstrap,controller:host.controller,getSupervisorStatus:()=>host.status(),onConverged:()=>requestSupervisorHandoff(host)}).init();host.fleetUpdater=updater;
+ const updater=await new FleetUpdater({...bootstrap,controller:host.controller,getSupervisorStatus:()=>host.status(),onConverged:()=>requestSupervisorHandoff(host),rollbackHold:()=>host.config.platform==='darwin'?inspectMacRollbackHold({config:host.config,connection:bootstrap.connection,stateDir:bootstrap.stateDir,releaseTrust:bootstrap.releaseTrust,state:host.controller.state}):null}).init();host.fleetUpdater=updater;
  // Parent startup owns teardown and observes the promise; never spawn a second
  // cloud worker or silently switch to legacy execution on update failure.
  updater.completion=updater.run();updater.completion.catch(()=>{});return updater;

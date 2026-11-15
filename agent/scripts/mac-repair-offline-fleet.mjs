@@ -7,7 +7,7 @@ import {loadDotEnv} from '../src/env.mjs';
 import {loadConfig} from '../src/config.mjs';
 import {readConnection} from '../src/companion/connection.mjs';
 import {loadInstalledHostConfig} from '../src/companion/bootstrap-config.mjs';
-import {repairMacOfflineFleet,rollbackMacOfflineFleet} from '../src/companion/mac-offline-fleet-repair.mjs';
+import {repairMacOfflineFleet,rollbackMacOfflineFleet,verifyMacRollbackCliPackage} from '../src/companion/mac-offline-fleet-repair.mjs';
 import {readPublisherInput} from '../src/updates/release-publisher.mjs';
 
 const fail=code=>{throw Object.assign(Error(code),{code});};
@@ -36,7 +36,7 @@ export async function macRepairOfflineFleetMain(args){
  const stateDir=o['--connection-state-dir'],connection=await readConnection(stateDir);
  const bootstrap=await loadInstalledHostConfig({...config,deviceConnectionStateDir:stateDir},{readConnection:async()=>connection});
  if(!bootstrap||bootstrap.stateDir!==stateDir||bootstrap.runtimeRole!=='desktop')fail('MAC_REPAIR_BOOTSTRAP_INVALID');
- if(o['--mode']==='rollback'&&(path.resolve(bootstrap.initialRelease.root)!==root||await fs.realpath(process.execPath)!==path.join(root,'runtime/node')))fail('MAC_REPAIR_VERIFIED_PACKAGE_REQUIRED');
+ if(o['--mode']==='rollback')await verifyMacRollbackCliPackage({stateDir,repairId:o['--repair-id'],root,execPath:await fs.realpath(process.execPath),connection,releaseTrust:bootstrap.releaseTrust,nativePins:bootstrap.nativePins});
  if(o['--mode']==='rollback')return rollbackMacOfflineFleet({config,stateDir,repairId:o['--repair-id'],expectedChannelSha256:o['--expected-channel-sha256'],releaseTrust:bootstrap.releaseTrust,readConnection:async()=>connection});
  const envelope=JSON.parse((await readPublisherInput(o['--offer'],65536)).toString('utf8'));
  return repairMacOfflineFleet({config,stateDir,installedRoot:o['--installed-root'],oldLauncherRoot:o['--old-launcher-root'],envelope,releaseTrust:bootstrap.releaseTrust,readConnection:async()=>connection,expectedChannelSha256:o['--expected-channel-sha256'],expectedPlistSha256:o['--expected-plist-sha256'],repairId:o['--repair-id'],oldPids:o['--old-pids'].split(',').map(Number)});

@@ -29,6 +29,7 @@ const wire=v=>JSON.stringify({...v,checksum:digest(v)})+'\n';
 const owned=(s,uid=process.getuid?.())=>s.isFile()&&!s.isSymbolicLink()&&s.uid===uid&&ownerModeMatches(s);
 const recordDir=stateDir=>path.join(stateDir,'operator-cold-repairs-mac');
 const recordFile=(stateDir,id)=>path.join(recordDir(stateDir),id+'.json');
+const activeHoldFile=stateDir=>path.join(recordDir(stateDir),'active-hold.json');
 const plistFile=home=>path.join(home,'Library','LaunchAgents','com.komlan.computer-agent.plist');
 async function ensureRecordDir(stateDir,{create=false}={}){const dir=recordDir(stateDir);if(create)await fs.mkdir(dir,{mode:0o700}).catch(e=>{if(e.code!=='EEXIST')throw e;});const st=await fs.lstat(dir);if(!st.isDirectory()||st.isSymbolicLink()||st.uid!==process.getuid?.()||!ownerModeMatches(st))fail('MAC_REPAIR_DIRECTORY_INVALID');}
 
@@ -208,7 +209,7 @@ export async function repairMacOfflineFleet({config,stateDir,installedRoot,oldLa
  }finally{await authority.release();}
 }
 
-export async function validateMacOfflineRepairStartup({config,connection,stateDir,releaseTrust,state,verifyTree=verifyExecutableReleaseTree,verifyBoundary=verifyMacColdBoundary,inspectHistory=inspectMacColdHistory}={}){
+export async function validateMacOfflineRepairStartup({config,connection,stateDir,releaseTrust,state,verifyTree=verifyExecutableReleaseTree,verifyBoundary=verifyMacColdBoundary,inspectHistory=inspectMacColdHistory,returnSupervisorInput=false,cleanTransitionCustody=null}={}){
  const selected=state?.selected;if(!selected?.operatorRepairId)return false;role(config);
  if(!uuid(selected.operatorRepairId)||!exact(selected,['input','digest','operatorRepairId']))fail('MAC_REPAIR_STARTUP_INVALID');
  await ensureRecordDir(stateDir);const record=await json(recordFile(stateDir,selected.operatorRepairId),{max:1024*1024}),{checksum,...body}=record??{};
@@ -228,7 +229,95 @@ export async function validateMacOfflineRepairStartup({config,connection,stateDi
   await verifyTree(selected.input.root,oldOffer,{nativePins:bootstrap.nativePins});
  }
  const boundary=await verifyBoundary({oldRoot:old.selected.input.root,oldLauncherRoot:record.oldLauncherRoot,targetRoot:record.target.input.root,managedStateDir:config.stateDir,oldPids:record.oldPids,startup:true});if(boundary.workingDirectory!==record.target.input.root||boundary.plistSha256!==record.targetPlistSha256)fail('MAC_REPAIR_SERVICE_CHANGED');
- if(digest(await inspectHistory(config,stateDir))!==digest(record.history))fail('MAC_REPAIR_HISTORY_CHANGED');return true;
+ const history=await inspectHistory(config,stateDir);
+ if(cleanTransitionCustody){
+  if(!uuid(cleanTransitionCustody.custodyId)||!hex(cleanTransitionCustody.digest)||!Array.isArray(history.custody)||!Array.isArray(record.history.custody))fail('MAC_REPAIR_HISTORY_CHANGED');
+  const {custody:currentCustody,...currentHistory}=history,{custody:oldCustody,...oldHistory}=record.history;
+  const expectedName=cleanTransitionCustody.custodyId+'.json',remaining=currentCustody.filter(row=>row.name!==expectedName);
+  if(digest(currentHistory)!==digest(oldHistory)||digest(remaining)!==digest(oldCustody)||currentCustody.length!==oldCustody.length+1)fail('MAC_REPAIR_HISTORY_CHANGED');
+  const added=currentCustody.find(row=>row.name===expectedName);
+  if(added?.name!==expectedName||!hex(added.sha256))fail('MAC_REPAIR_HISTORY_CHANGED');
+  const receipt=await bytes(path.join(stateDir,'runtime-custody',expectedName),{max:2048});
+  if(sha256(receipt)!==added.sha256)fail('MAC_REPAIR_HISTORY_CHANGED');
+  let parsed;try{parsed=JSON.parse(receipt);}catch{fail('MAC_REPAIR_HISTORY_CHANGED');}
+  if(parsed.version!==1||parsed.clean!==true||parsed.custodyId!==cleanTransitionCustody.custodyId||parsed.releaseDigest!==cleanTransitionCustody.digest)fail('MAC_REPAIR_HISTORY_CHANGED');
+ }else if(digest(history)!==digest(record.history))fail('MAC_REPAIR_HISTORY_CHANGED');
+ return returnSupervisorInput&&record.phase==='rolled_back'?{input:structuredClone(record.target.input),digest:record.target.digest}:true;
+}
+
+// Rollback is invoked by the retained signed target package even when the
+// channel has already selected the old runtime. This verifies the exact
+// target package rather than trusting selected's now-older root.
+export async function verifyMacRollbackCliPackage({stateDir,repairId,root,execPath,connection,releaseTrust,nativePins,verifyTree=verifyExecutableReleaseTree}={}){
+ if(!uuid(repairId)||!path.isAbsolute(stateDir??'')||!path.isAbsolute(root??'')||!path.isAbsolute(execPath??''))fail('MAC_REPAIR_VERIFIED_PACKAGE_REQUIRED');
+ await ensureRecordDir(stateDir);
+ const record=await json(recordFile(stateDir,repairId),{max:1024*1024}),{checksum,...body}=record??{};
+ const raw=await json(path.join(stateDir,'release-channel.json'),{max:262144}),state=channel(raw);
+ if(checksum!==digest(body)||record.kind!=='mac-operator-cold-fleet-repair-v1'||record.repairId!==repairId||!['target','rolled_back'].includes(record.phase)||record.accountId!==state.accountId||record.deviceId!==state.deviceId||record.channel!==state.channel||record.deviceId!==connection?.deviceId||record.target?.input?.root!==root||execPath!==path.join(root,'runtime','node'))fail('MAC_REPAIR_VERIFIED_PACKAGE_REQUIRED');
+ const accepted=verifyRetainedReleaseOffer(record.target.input.envelope,context(connection,releaseTrust,state),record.target.digest);
+ if(accepted.manifest.sequence!==state.highestSequence||accepted.digest!==state.highestDigest)fail('MAC_REPAIR_VERIFIED_PACKAGE_REQUIRED');
+ const verified=await verifyTree(root,accepted,{nativePins});
+ if(verified.runtimeRoot!==root)fail('MAC_REPAIR_VERIFIED_PACKAGE_REQUIRED');
+ return {sourceCommit:accepted.manifest.sourceCommit,digest:accepted.digest};
+}
+
+// After the operator marker is consumed, the record continues to pin an exact
+// failed release. Keep its new supervisor and prevent only that release from
+// being re-applied by an unchanged cloud assignment. A later signed sequence
+// can still advance normally. This never changes local owner controls.
+export async function inspectMacRollbackHold({config,connection,stateDir,releaseTrust,state,home=os.homedir(),run=execFile,pointerOverride=null,recoverMissingPointer=true}={}){
+ if(config?.platform!=='darwin'||connection?.deviceId!==macColdRepairDeviceId)return null;
+ role(config);
+ const current=state??await json(path.join(stateDir,'release-channel.json'),{max:262144});
+ const {checksum,...body}=current??{};
+ if(checksum!==undefined&&checksum!==digest(body))fail('MAC_REPAIR_HOLD_INVALID');
+ if(!exact(body,['schemaVersion','accountId','deviceId','channel','highestSequence','highestDigest','selected','transition'])||body.schemaVersion!==1||body.deviceId!==connection.deviceId||body.accountId!==releaseTrust.accountId||body.channel!==releaseTrust.channel||!Number.isSafeInteger(body.highestSequence)||!hex(body.highestDigest)||body.transition!==null||!exact(body.selected,['input','digest','custodyId'])||!uuid(body.selected.custodyId))return null;
+ const uncertainActiveHold=async()=>{
+  let old;try{old=verifyRetainedReleaseOffer(body.selected.input.envelope,context(connection,releaseTrust,body),body.selected.digest);}catch{return null;}
+  if(old.manifest.sourceCommit!==macColdRepairPreviousSource||body.highestSequence<=old.manifest.sequence)return null;
+  let launcher;try{launcher=JSON.parse((await run('/usr/bin/plutil',['-convert','json','-o','-',plistFile(home)],{timeout:5000,maxBuffer:65536})).stdout);}catch{return null;}
+  const root=launcher.WorkingDirectory,base=path.join(home,'Library','Application Support','PersonalCommandsReleases','releases');
+  if(typeof root==='string'&&root.startsWith(base+path.sep)&&root!==body.selected.input.root&&launcher.ProgramArguments?.[0]===path.join(root,'runtime','node')&&launcher.ProgramArguments?.[1]===path.join(root,'apps','mcp-http','src','index.mjs'))fail('MAC_REPAIR_HOLD_INVALID');
+  return null;
+ };
+ const recoverPointer=async()=>{
+  if(!recoverMissingPointer)return uncertainActiveHold();
+  const files=(await names(recordDir(stateDir))).filter(name=>name.endsWith('.json')&&uuid(name.slice(0,-5)));
+  if(files.length>64)return uncertainActiveHold();
+  let match=null;
+  for(const name of files){
+   let record;try{record=await json(path.join(recordDir(stateDir),name),{max:1024*1024});}catch{continue;}
+   if(record?.phase!=='rolled_back'||record.deviceId!==connection.deviceId||record.accountId!==body.accountId||record.channel!==body.channel)continue;
+   let targetSequence;try{targetSequence=JSON.parse(Buffer.from(record.target.input.envelope.payload,'base64')).sequence;}catch{continue;}
+   const candidate={schemaVersion:1,repairId:record.repairId,accountId:record.accountId,deviceId:record.deviceId,channel:record.channel,oldDigest:record.rollbackSelection?.digest,targetDigest:record.target?.digest,highestSequence:targetSequence};
+   try{const found=await inspectMacRollbackHold({config,connection,stateDir,releaseTrust,state:body,home,run,pointerOverride:JSON.parse(wire(candidate)),recoverMissingPointer:false});if(found){if(match)return uncertainActiveHold();match=found;}}catch{/* An unrelated or partial intent is not an active hold. */}
+  }
+  return match??uncertainActiveHold();
+ };
+ // An explicit pointer distinguishes the active rollback from unrelated or
+ // interrupted intent files. A damaged referenced record blocks this exact
+ // old-selection/HWM pair rather than silently reapplying the failed target.
+ let pointer=pointerOverride;try{pointer??=await json(activeHoldFile(stateDir),{optional:true,max:2048});}catch{return recoverPointer();}
+ if(!pointer)return recoverPointer();
+ const {checksum:pointerChecksum,...pointerBody}=pointer;
+ if(pointerChecksum!==digest(pointerBody)||!exact(pointerBody,['schemaVersion','repairId','accountId','deviceId','channel','oldDigest','targetDigest','highestSequence'])||pointer.schemaVersion!==1||!uuid(pointer.repairId)||!hex(pointer.oldDigest)||!hex(pointer.targetDigest)||!Number.isSafeInteger(pointer.highestSequence)||pointer.highestSequence<1)return recoverPointer();
+ if(pointer.accountId!==body.accountId||pointer.deviceId!==body.deviceId||pointer.channel!==body.channel||pointer.oldDigest!==body.selected.digest)return recoverPointer();
+ // A newer signed offer may advance the watermark before activation. Retain
+ // this supervisor/hold until a different runtime is actually selected, while
+ // allowing the poller to stage an offer whose digest differs from the hold.
+ if(body.highestSequence<pointer.highestSequence||body.highestSequence===pointer.highestSequence&&pointer.targetDigest!==body.highestDigest)return recoverPointer();
+ let record;try{record=await json(recordFile(stateDir,pointer.repairId),{max:1024*1024});}catch{fail('MAC_REPAIR_HOLD_INVALID');}
+ const {checksum:recordChecksum,...data}=record??{};
+ if(recordChecksum!==digest(data)||record.schemaVersion!==1||record.repairId!==pointer.repairId||record.kind!=='mac-operator-cold-fleet-repair-v1'||record.phase!=='rolled_back'||record.accountId!==body.accountId||record.deviceId!==body.deviceId||record.channel!==body.channel||record.connectionIdentity!==connectionIdentity(connection)||record.cleanRuntimeCustodyClaimed!==false)fail('MAC_REPAIR_HOLD_INVALID');
+ const previous=Buffer.from(record.previousChannel??'','base64');if(sha256(previous)!==record.previousChannelSha256)fail('MAC_REPAIR_HOLD_INVALID');
+ let old;try{old=channel(JSON.parse(previous));}catch{fail('MAC_REPAIR_HOLD_INVALID');}
+ if(digest(old.selected)!==digest(record.oldSelected)||record.oldSourceCommit!==macColdRepairPreviousSource||!exact(record.rollbackSelection,['input','digest','operatorRepairId'])||record.rollbackSelection.operatorRepairId!==record.repairId)fail('MAC_REPAIR_HOLD_INVALID');
+ const markerState={...body,highestSequence:pointer.highestSequence,highestDigest:pointer.targetDigest,selected:record.rollbackSelection,transition:null};
+ if(record.currentStateDigest!==digest(markerState)||body.selected.digest!==record.rollbackSelection.digest||digest(body.selected.input)!==digest(record.rollbackSelection.input))fail('MAC_REPAIR_HOLD_INVALID');
+ const oldOffer=verifyRetainedReleaseOffer(old.selected.input.envelope,context(connection,releaseTrust,body),old.selected.digest);
+ const target=verifyRetainedReleaseOffer(record.target.input.envelope,context(connection,releaseTrust,body),record.target.digest);
+ if(oldOffer.manifest.sourceCommit!==record.oldSourceCommit||target.manifest.sequence!==pointer.highestSequence||target.digest!==pointer.targetDigest||old.selected.digest!==body.selected.digest||digest(old.selected.input)!==digest(body.selected.input))fail('MAC_REPAIR_HOLD_INVALID');
+ return {repairId:record.repairId,targetDigest:target.digest,targetInput:structuredClone(record.target.input)};
 }
 
 // Roll back only before the target has produced new journal/custody history.
@@ -250,13 +339,16 @@ export async function rollbackMacOfflineFleet({config,stateDir,repairId,expected
   const selection={input:old.selected.input,digest:old.selected.digest,operatorRepairId:repairId};
   const next={...state,selected:selection,transition:null};
   const updated={...body,phase:'rolled_back',rollbackSelection:selection,currentStateDigest:digest(next)};
+  const hold={schemaVersion:1,repairId,accountId:state.accountId,deviceId:state.deviceId,channel:state.channel,oldDigest:old.selected.digest,targetDigest:record.target.digest,highestSequence:state.highestSequence};
+  const holdRaw=wire(hold),existingHold=await bytes(activeHoldFile(stateDir),{optional:true,max:2048});
   if(state.selected?.digest===old.selected.digest&&record.phase==='rolled_back'){
-   if(digest(state.selected)!==digest(record.rollbackSelection)||await validateMacOfflineRepairStartup({config,connection,stateDir,releaseTrust,state,verifyTree,verifyBoundary,inspectHistory})!==true)fail('MAC_REPAIR_ROLLBACK_INVALID');
+   if(digest(state.selected)!==digest(record.rollbackSelection)||!existingHold||!existingHold.equals(Buffer.from(holdRaw))||await validateMacOfflineRepairStartup({config,connection,stateDir,releaseTrust,state,verifyTree,verifyBoundary,inspectHistory})!==true)fail('MAC_REPAIR_ROLLBACK_INVALID');
    return {rolledBack:true,alreadyRolledBack:true,repairId,deviceId:connection.deviceId,selectedSourceCommit:retained.manifest.sourceCommit,highestSequence:state.highestSequence,highestDigest:state.highestDigest,serviceStarted:false};
   }
   if(digest(state.selected)!==digest(record.target)||record.phase==='rolled_back'&&(digest(record.rollbackSelection)!==digest(selection)||record.currentStateDigest!==digest(next)))fail('MAC_REPAIR_ROLLBACK_INVALID');
   if(sha256(await bytes(file,{max:262144}))!==expectedChannelSha256)fail('MAC_REPAIR_CHANNEL_CHANGED');
-  authority.assertHeld();if(record.phase==='target'){await atomicPrivateWrite(recordFile(stateDir,repairId),JSON.stringify({...updated,checksum:digest(updated)})+'\n');await syncDirectory(recordDir(stateDir));}
+  if(record.phase==='rolled_back'&&(!existingHold||!existingHold.equals(Buffer.from(holdRaw))))fail('MAC_REPAIR_HOLD_INVALID');
+  authority.assertHeld();if(record.phase==='target'){await atomicPrivateWrite(activeHoldFile(stateDir),holdRaw);await syncDirectory(recordDir(stateDir));await atomicPrivateWrite(recordFile(stateDir,repairId),JSON.stringify({...updated,checksum:digest(updated)})+'\n');await syncDirectory(recordDir(stateDir));}
   await atomicPrivateWrite(file,wire(next));await syncDirectory(stateDir);authority.assertHeld();
   return {rolledBack:true,repairId,deviceId:connection.deviceId,selectedSourceCommit:retained.manifest.sourceCommit,highestSequence:next.highestSequence,highestDigest:next.highestDigest,serviceStarted:false};
  }finally{await authority.release();}

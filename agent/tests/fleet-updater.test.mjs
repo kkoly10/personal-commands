@@ -15,21 +15,21 @@ async function fixture(t){
  const bytes=Buffer.from('authenticated synthetic archive');
  const manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'qa-release',sourceCommit:'b'.repeat(40),sequence:1,channel:'stable',accountId:releaseTrust.accountId,deviceIds:[deviceId],issuedAt:Date.now()-1000,expiresAt:Date.now()+60000,protocolVersion:1,stateVersion:1,artifacts:[{platform:process.platform,arch:process.arch,format:'tar.gz',url:'https://releases.example/qa.tar.gz',bytes:bytes.length,sha256:sha256(bytes),treeDigest:'c'.repeat(64),entrypoint:'src/devices/runtime-child.mjs'}]};
  const envelope=signReleaseOffer(manifest,{keyId:'qa',privateKey});
- let activeDigest=null,activeSource='d'.repeat(40),busy=false,network=false;const events=[],reports=[],handles=[];
+ let activeDigest=null,activeSource='d'.repeat(40),busy=false,network=false,feedEnvelope=envelope;const events=[],reports=[],handles=[];
  const controller={
   status:()=>({session:'qa-session',actualReleaseDigest:activeDigest,sourceCommit:activeSource}),
   acceptOffer:async value=>{events.push('watermark');return verifyReleaseOffer(value,{...releaseTrust,deviceId});},
   stageRelease:async input=>{events.push('child-stage');const handle={input};handles.push(handle);return handle;},
-  activateStaged:async handle=>{assert.equal(handle,handles.at(-1));events.push('activate');if(busy)return {decision:'defer',reason:'RUNTIME_BUSY'};activeDigest=sha256(Buffer.from(envelope.payload,'base64'));activeSource=manifest.sourceCommit;return {decision:'activated'};}
+  activateStaged:async handle=>{assert.equal(handle,handles.at(-1));events.push('activate');if(busy)return {decision:'defer',reason:'RUNTIME_BUSY'};activeDigest=sha256(Buffer.from(handle.input.envelope.payload,'base64'));activeSource=JSON.parse(Buffer.from(handle.input.envelope.payload,'base64')).sourceCommit;return {decision:'activated'};}
  };
  const request=async(_connection,route,{body}={})=>{
   if(route.includes('release-status')){reports.push(structuredClone(body));if(network)throw Object.assign(Error(),{code:'DEVICE_NETWORK_TIMEOUT'});return {accepted:true};}
-  events.push('feed');return {assigned:true,envelope,digest:sha256(Buffer.from(envelope.payload,'base64')),sourceCommit:manifest.sourceCommit,sequence:1};
+  events.push('feed');const offered=JSON.parse(Buffer.from(feedEnvelope.payload,'base64'));return {assigned:true,envelope:feedEnvelope,digest:sha256(Buffer.from(feedEnvelope.payload,'base64')),sourceCommit:offered.sourceCommit,sequence:offered.sequence};
  };
- const stageArtifact=async accepted=>{events.push('download');assert.equal(accepted.manifest.sourceCommit,manifest.sourceCommit);const file=path.join(storageDir,'download.tar.gz');await fs.writeFile(file,bytes);return {file};};
+ const stageArtifact=async accepted=>{events.push('download');assert.ok(accepted.manifest.sourceCommit);const file=path.join(storageDir,'download.tar.gz');await fs.writeFile(file,bytes);return {file};};
  const stageExecutable=async()=>{events.push('extract');return {root:path.join(storageDir,'verified-release')};};
  const options={controller,connection:{deviceId,token:'t'.repeat(40),url:'https://hub.example'},releaseTrust,storageDir,request,stageArtifact,stageExecutable};
- return {...options,options,events,reports,handles,manifest,envelope,setBusy:v=>{busy=v;},setNetwork:v=>{network=v;}};
+ return {...options,options,events,reports,handles,manifest,envelope,signNext:()=>signReleaseOffer({...manifest,releaseId:'qa-release-2',sourceCommit:'e'.repeat(40),sequence:2},{keyId:'qa',privateKey}),setFeedEnvelope:v=>{feedEnvelope=v;},setBusy:v=>{busy=v;},setNetwork:v=>{network=v;}};
 }
 test('persisted acceptance precedes download; idle activation and actual provenance are reported',async t=>{
  const f=await fixture(t),updater=await new FleetUpdater(f.options).init();
@@ -58,6 +58,19 @@ test('uncertain report is reconciled with the identical UUID/counter/body after 
 test('invalid signed offer never downloads or stages executable bytes',async t=>{
  const f=await fixture(t);f.options.controller.acceptOffer=async()=>{throw Object.assign(Error(),{code:'RELEASE_SIGNATURE_INVALID'});};
  const updater=await new FleetUpdater(f.options).init();assert.deepEqual(await updater.tick(),{decision:'blocked',reason:'RELEASE_SIGNATURE_INVALID'});assert.ok(!f.events.includes('download'));assert.ok(!f.events.includes('extract'));await updater.close();
+});
+test('an exact signed rollback hold blocks reapplication while a newer signed fix advances',async t=>{
+ const f=await fixture(t),heldDigest=sha256(Buffer.from(f.envelope.payload,'base64'));
+ f.options.rollbackHold=async()=>({targetDigest:heldDigest});
+ const updater=await new FleetUpdater(f.options).init();
+ assert.deepEqual(await updater.tick(),{decision:'held',reason:'RELEASE_ROLLBACK_HELD',releaseDigest:heldDigest});
+ assert.deepEqual(f.events,['feed','watermark']);
+ assert.equal(f.reports.at(-1).phase,'blocked');assert.equal(f.reports.at(-1).reasonCode,'RELEASE_ROLLBACK_HELD');
+ assert.equal(f.reports.at(-1).actualSourceCommit,'d'.repeat(40));
+ f.setFeedEnvelope(f.signNext());
+ assert.equal((await updater.tick()).decision,'activated');
+ assert.equal(f.events.includes('download'),true);assert.equal(f.events.includes('activate'),true);
+ await updater.close();
 });
 test('tampered local poller journal fails closed before a feed request',async t=>{
  const f=await fixture(t),updater=await new FleetUpdater(f.options).init();await updater.close();
