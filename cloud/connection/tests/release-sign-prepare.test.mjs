@@ -19,7 +19,7 @@ function fixture({priorRemainingMs=10800000}={}){
  const baseline={schemaVersion:1,kind:'installed-protected-components-v1',deviceId,sourceCommit:'2'.repeat(40),files:files.map((row,i)=>({path:row.path,sha256:i===0?oldHash:row.sha256,size:row.size}))};
  const plan={releaseId:'targeted-v1-cloud-test',sourceCommit,sequence:2,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now,expiresAt:now+3600000,artifacts:[artifact('darwin','arm64','3'.repeat(64),null),artifact('win32','x64','4'.repeat(64),baseline)]};
  const previousManifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'prior-release',sourceCommit:oldSourceCommit,sequence:1,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now-priorRemainingMs+3600000,expiresAt:now+priorRemainingMs,protocolVersion:1,stateVersion:1,artifacts:plan.artifacts.map(a=>({platform:a.platform,arch:a.arch,format:a.format,url:a.url,bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}))};
- const previousEnvelope=originalSign(previousManifest);fleet.rpc=async(action,request)=>{assert.equal(action,'status');assert.equal(request.channel,'owner-development');return {template:{manifest:previousManifest,envelope:previousEnvelope,digest:h(Buffer.from(previousEnvelope.payload,'base64'))}};};
+ const previousEnvelope=originalSign(previousManifest);fleet.rpc=async(action,request)=>{assert.equal(action,'status');assert.equal(request.channel,'owner-development');return {template:{manifest:previousManifest,envelope:previousEnvelope,digest:h(Buffer.from(previousEnvelope.payload,'base64'))},devices:[{deviceId,platform:'darwin'}]};};
  const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Owner\\.personal-commands-device\\runtime',protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-1-2-3-4',nonce:randomUUID(),scriptSha256:scriptHash,powerShellPath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'};
  const body={schemaVersion:1,requestId:randomUUID(),plan,protectedReadbackConfig:config};
  const saved=new Map();let calls=0,verifications=0;
@@ -50,6 +50,41 @@ test('cloud prepare signs only after hosted bytes and fresh protected readback; 
  const f=fixture();const first=await prepareCloudFleetRelease(f.body,f);
  assert.equal(first.prepared,true);assert.equal(first.idempotent,false);assert.equal(first.summary.protectedJournalState,'committed');assert.equal(first.summary.macNativeContinuityVerified,true);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
  const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
+});
+
+test('Mac-only targeted preparation verifies hosted bytes and signed Mac native continuity without Windows readback',async()=>{
+ const f=fixture();f.body.plan.artifacts=f.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');f.body.protectedReadbackConfig=null;
+ const first=await prepareCloudFleetRelease(f.body,f);
+ assert.equal(first.prepared,true);assert.equal(first.summary.protectedJournalState,'not_applicable');assert.equal(first.summary.protectedDeviceId,null);assert.equal(first.summary.macNativeContinuityVerified,true);
+ assert.deepEqual(f.counts(),{calls:0,verifications:2,signCalls:1});
+ const manifest=JSON.parse(Buffer.from(first.envelope.payload,'base64'));
+ assert.deepEqual(manifest.artifacts.map(artifact=>artifact.platform),['darwin']);assert.deepEqual(manifest.deviceIds,f.body.plan.deviceIds);
+ const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);
+ assert.deepEqual(f.counts(),{calls:0,verifications:2,signCalls:1});
+});
+
+test('Mac-only exception is restricted to targeted releases and known Mac audience',async()=>{
+ const nonTargeted=fixture();nonTargeted.body.plan.releaseId='shared-release';nonTargeted.body.plan.artifacts=nonTargeted.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');nonTargeted.body.protectedReadbackConfig=null;
+ await assert.rejects(prepareCloudFleetRelease(nonTargeted.body,nonTargeted),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});assert.deepEqual(nonTargeted.counts(),{calls:0,verifications:0,signCalls:0});
+ const windowsAudience=fixture();windowsAudience.body.plan.artifacts=windowsAudience.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');windowsAudience.body.protectedReadbackConfig=null;
+ const prior=windowsAudience.fleet.rpc.bind(windowsAudience.fleet);
+ windowsAudience.fleet.rpc=async(action,request)=>{const status=await prior(action,request);return {...status,devices:status.devices.map(device=>({...device,platform:'win32'}))};};
+ await assert.rejects(prepareCloudFleetRelease(windowsAudience.body,windowsAudience),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});assert.equal(windowsAudience.counts().signCalls,0);assert.equal(windowsAudience.counts().calls,0);
+ const unknownAudience=fixture();unknownAudience.body.plan.artifacts=unknownAudience.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');unknownAudience.body.protectedReadbackConfig=null;
+ const original=unknownAudience.fleet.rpc.bind(unknownAudience.fleet);unknownAudience.fleet.rpc=async(action,request)=>({...await original(action,request),devices:[]});
+ await assert.rejects(prepareCloudFleetRelease(unknownAudience.body,unknownAudience),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});assert.equal(unknownAudience.counts().signCalls,0);
+ const missingInventory=fixture();missingInventory.body.plan.artifacts=missingInventory.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');missingInventory.body.protectedReadbackConfig=null;
+ const originalStatus=missingInventory.fleet.rpc.bind(missingInventory.fleet);missingInventory.fleet.rpc=async(action,request)=>{const {devices,...status}=await originalStatus(action,request);return status;};
+ await assert.rejects(prepareCloudFleetRelease(missingInventory.body,missingInventory),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});assert.equal(missingInventory.counts().signCalls,0);
+});
+
+test('Mac-only request rejects irrelevant Windows readback config and still refuses hosted or native drift',async()=>{
+ const config=fixture();config.body.plan.artifacts=config.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');
+ await assert.rejects(prepareCloudFleetRelease(config.body,config),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});assert.deepEqual(config.counts(),{calls:0,verifications:0,signCalls:0});
+ const hosted=fixture();hosted.body.plan.artifacts=hosted.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');hosted.body.protectedReadbackConfig=null;
+ await assert.rejects(prepareCloudFleetRelease(hosted.body,{...hosted,verifyHostedArtifact:async(a,context)=>{const result=await hosted.verifyHostedArtifact(a,context);return context.sourceCommit===hosted.body.plan.sourceCommit?{...result,sha256:oldHash}:result;}}),{code:'RELEASE_HOSTED_ARTIFACT_MISMATCH'});assert.equal(hosted.counts().signCalls,0);
+ const native=fixture();native.body.plan.artifacts=native.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');native.body.protectedReadbackConfig=null;
+ await assert.rejects(prepareCloudFleetRelease(native.body,{...native,verifyHostedArtifact:async(a,context)=>{const result=await native.verifyHostedArtifact(a,context);return context.sourceCommit===native.body.plan.sourceCommit?{...result,files:result.files.map(row=>row.path==='bin/komlan-ax'?{...row,sha256:oldHash}:row)}:result;}}),{code:'RELEASE_MAC_NATIVE_CONTINUITY_REQUIRED'});assert.equal(native.counts().signCalls,0);
 });
 
 test('protected readback runs from the owner profile outside protected agent state',async()=>{

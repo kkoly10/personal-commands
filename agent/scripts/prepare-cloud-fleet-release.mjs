@@ -12,7 +12,7 @@ import {ownerModeMatches,syncDirectory} from '../src/state-file-platform.mjs';
 const fail=code=>{throw Object.assign(Error(code),{code});};
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+']':value&&typeof value==='object'?'{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}':JSON.stringify(value);
-const usage='--plan ABS --trust ABS --owner-file ABS --readback-config ABS --receipt ABS --out ABS --hub-url HTTPS_ORIGIN';
+const usage='--plan ABS --trust ABS --owner-file ABS [--readback-config ABS (Windows artifact)] --receipt ABS --out ABS --hub-url HTTPS_ORIGIN';
 const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value);
 
 async function json(file,{privateFile=false}={}){return JSON.parse((await readPublisherInput(file,65536,{privateFile})).toString('utf8'));}
@@ -63,9 +63,12 @@ async function cloudPlan(plan){
 }
 async function main(args){
  const options={};while(args.length){const key=args.shift();if(!['--plan','--trust','--owner-file','--readback-config','--receipt','--out','--hub-url'].includes(key)||!args.length||Object.hasOwn(options,key))fail('FLEET_CLOUD_SIGN_USAGE');options[key]=args.shift();}
- if(Object.keys(options).length!==7||['--plan','--trust','--owner-file','--readback-config','--receipt','--out'].some(key=>!path.isAbsolute(options[key]??'')))fail('FLEET_CLOUD_SIGN_USAGE');
+ const required=['--plan','--trust','--owner-file','--receipt','--out','--hub-url'];
+ if(required.some(key=>!options[key])||Object.keys(options).length!==required.length+Number(Boolean(options['--readback-config']))||['--plan','--trust','--owner-file','--receipt','--out',...(options['--readback-config']?['--readback-config']:[])].some(key=>!path.isAbsolute(options[key]??'')))fail('FLEET_CLOUD_SIGN_USAGE');
  const trust=await json(options['--trust']),pinned=publicationTrust(trust),plan=createPublicationPlan(await json(options['--plan']),{trust});
- const config=validateWindowsProtectedReadbackConfig(await json(options['--readback-config']));
+ const hasWindows=plan.artifacts.some(artifact=>artifact.platform==='win32');
+ if(hasWindows!==Boolean(options['--readback-config']))fail('FLEET_CLOUD_SIGN_USAGE');
+ const config=hasWindows?validateWindowsProtectedReadbackConfig(await json(options['--readback-config'])):null;
  const owner=await json(options['--owner-file'],{privateFile:true}),token=owner.token??owner.owner;
  let origin;try{origin=new URL(options['--hub-url']);}catch{fail('FLEET_PUBLICATION_HUB_MISMATCH');}
  if(typeof token!=='string'||token.length<24||hash(token)!==pinned.accountId||origin.origin!==pinned.hubOrigin||origin.pathname!=='/'||origin.username||origin.password||origin.search||origin.hash)fail('FLEET_PUBLICATION_HUB_MISMATCH');

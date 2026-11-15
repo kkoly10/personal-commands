@@ -49,6 +49,17 @@ test('targeted-v1 publication summary identifies the exact signed rollout audien
  assert.deepEqual(built.summary.approvedDeviceIds,plan.deviceIds);
  assert.deepEqual(JSON.parse(Buffer.from(built.envelope.payload,'base64')).deviceIds,plan.deviceIds);
 });
+test('a targeted Mac-only release retains local profile, archive and exact audience checks',async t=>{
+ const f=await fixture(t),plan={...f.plan,releaseId:'targeted-v1-mac-repair',artifacts:f.plan.artifacts.filter(artifact=>artifact.platform==='darwin')};
+ const built=await buildFleetReleasePublication(plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
+ const manifest=JSON.parse(Buffer.from(built.envelope.payload,'base64'));
+ assert.deepEqual(manifest.artifacts.map(artifact=>artifact.platform),['darwin']);assert.deepEqual(manifest.deviceIds,plan.deviceIds);
+ assert.equal(built.summary.audienceScope,'signed_device_ids');assert.deepEqual(built.summary.protectedComponentBaselineDeviceIds,[]);
+ const unqualified=structuredClone(plan);unqualified.artifacts[0].qualification.archiveSha256='e'.repeat(64);
+ await assert.rejects(buildFleetReleasePublication(unqualified,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey}),{code:'FLEET_PUBLICATION_QUALIFICATION_DRIFT'});
+ assert.throws(()=>createPublicationPlan({...plan,releaseId:'shared-mac-release'},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
+ assert.throws(()=>createPublicationPlan({...plan,artifacts:[f.plan.artifacts.find(artifact=>artifact.platform==='win32')]},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
+});
 test('one source can include the restricted Linux browser component alongside both desktop platforms',async t=>{
  const f=await fixture(t,{linux:true}),built=await buildFleetReleasePublication(f.plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
  const manifest=JSON.parse(Buffer.from(built.envelope.payload,'base64'));assert.deepEqual(manifest.artifacts.map(a=>a.platform).sort(),['darwin','linux','win32']);assert.equal(manifest.artifacts.find(a=>a.platform==='linux').arch,'x64');
