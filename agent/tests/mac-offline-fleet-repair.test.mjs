@@ -24,7 +24,7 @@ async function fixture(t){
  await fs.writeFile(file,xml,{mode:0o600});const raw=await fs.readFile(file);
  const run=async(bin,args,options)=>{
   if(bin==='/bin/launchctl')throw Object.assign(Error('absent'),{code:113,stderr:`Could not find service "com.komlan.computer-agent" in domain for user gui: ${process.getuid()}`});
-  if(bin==='/bin/ps')return {stdout:`1 0 /sbin/launchd\n${process.pid} ${process.ppid} node test\n`};
+  if(bin==='/bin/ps')return {stdout:`0 1 0 /sbin/launchd\n${process.getuid()} ${process.pid} ${process.ppid} node test\n`};
   return execFile(bin,args,options);
  };
  return {root,old,target,selected,file,raw,run};
@@ -63,6 +63,9 @@ test('Mac cold service proof and atomic plist candidate preserve all unrelated s
  assert.equal(switched.plistSha256,prepared.sha256);
  await assert.rejects(verifyMacColdBoundary({oldRoot:f.selected,oldLauncherRoot:f.old,targetRoot:f.target,oldPids:[process.pid],home:f.root,run:f.run,plistRoot:'target'}),{code:'MAC_REPAIR_OLD_PROCESS_ALIVE'});
  await assert.rejects(verifyMacColdBoundary({oldRoot:f.selected,oldLauncherRoot:f.old,targetRoot:f.target,oldPids,home:f.root,plistRoot:'target',run:async(bin,args,options)=>bin==='/bin/launchctl'?{stdout:'active'}:f.run(bin,args,options)}),{code:'MAC_REPAIR_SERVICE_ACTIVE'});
+ const managedStateDir=path.join(f.root,'.komlan-agent'),other=path.join(managedStateDir,'fleet-updater','staging','releases','a'.repeat(64)+'-'+randomUUID());
+ const alternateRun=async(bin,args,options)=>bin==='/bin/ps'?{stdout:`0 1 0 /sbin/launchd\n${process.getuid()} ${process.pid} ${process.ppid} node test\n${process.getuid()} 99999991 1 ${other}/runtime/node ${other}/src/devices/runtime-child.mjs\n`}:f.run(bin,args,options);
+ await assert.rejects(verifyMacColdBoundary({oldRoot:f.selected,oldLauncherRoot:f.old,targetRoot:f.target,managedStateDir,oldPids,home:f.root,run:alternateRun,plistRoot:'target'}),{code:'MAC_REPAIR_OWNED_PROCESS_ALIVE'});
 });
 test('signed Mac cold repair preserves history, reconciles lost ACK, and rolls back without lowering watermark',mac,async t=>{
  const f=await fixture(t),runtime=path.join(f.root,'runtime'),state=path.join(f.root,'connection');
@@ -71,7 +74,7 @@ test('signed Mac cold repair preserves history, reconciles lost ACK, and rolls b
  const trust={keys:new Map([['fixture',publicKey]]),accountId,channel:'owner-development',artifactOrigins:[connection.url],protocolVersion:1,stateVersion:1};
  const manifest=(sourceCommit,sequence)=>({schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'mac-test-'+sequence,sourceCommit,sequence,channel:'owner-development',accountId,deviceIds:[connection.deviceId],issuedAt:Date.now()-1000,expiresAt:Date.now()+600000,protocolVersion:1,stateVersion:1,artifacts:[{platform:'darwin',arch:process.arch,format:'tar.gz',url:connection.url+'/mac-test-'+sequence+'.tar.gz',bytes:1,sha256:'b'.repeat(64),treeDigest:'c'.repeat(64),entrypoint:'src/devices/runtime-child.mjs'}]});
  const sign=m=>signReleaseOffer(m,{keyId:'fixture',privateKey});
- const old=sign(manifest(macColdRepairPreviousSource,2)),target=sign(manifest('e'.repeat(40),4)),oldDigest=sha256(Buffer.from(old.payload,'base64')),targetDigest=sha256(Buffer.from(target.payload,'base64'));
+ const old=sign(manifest(macColdRepairPreviousSource,2)),target=sign({...manifest('e'.repeat(40),4),deviceIds:[connection.deviceId,randomUUID()]}),oldDigest=sha256(Buffer.from(old.payload,'base64')),targetDigest=sha256(Buffer.from(target.payload,'base64'));
  const prior={schemaVersion:1,accountId,deviceId:connection.deviceId,channel:'owner-development',highestSequence:3,highestDigest:sha256(Buffer.from(sign(manifest('d'.repeat(40),3)).payload,'base64')),selected:{input:{root:f.selected,envelope:old},digest:oldDigest,custodyId:randomUUID()},transition:null};
  const wire=v=>JSON.stringify({...v,checksum:sha256(canonical(v))})+'\n';
  await fs.writeFile(path.join(state,'release-channel.json'),wire(prior),{mode:0o600});
