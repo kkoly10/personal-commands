@@ -233,8 +233,10 @@ try{
    $watchTrigger=New-ScheduledTaskTrigger -Once -At ([DateTime]::Now.AddMinutes(2)) -RepetitionInterval ([TimeSpan]::FromMinutes(1)) -RepetitionDuration ([TimeSpan]::FromDays(1))
    Register-ScheduledTask -TaskName $watchName -Action (New-ScheduledTaskAction -Execute $exe -Argument $watchArgs -WorkingDirectory $directory) -Principal $principal -Trigger $watchTrigger -Settings $watchSettings -ErrorAction Stop|Out-Null
    $watchTask=Get-ScheduledTask -TaskName $watchName -ErrorAction Stop
+   $watchPrincipal=[string]$watchTask.Principal.UserId
+   try{$watchSid=if($watchPrincipal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($watchPrincipal)).Value}else{(New-Object Security.Principal.NTAccount($watchPrincipal)).Translate([Security.Principal.SecurityIdentifier]).Value}}catch{$watchSid=''}
    if(-not $watchTask.Settings.Enabled -or -not $watchTask.Settings.StartWhenAvailable -or $watchTask.State -ne 'Ready' -or
-      [string]$watchTask.Principal.UserId -ine $ownerSid -or [string]$watchTask.Principal.RunLevel -cne $runLevel -or
+      $watchSid -cne $ownerSid -or [string]$watchTask.Principal.RunLevel -cne $runLevel -or
       @($watchTask.Actions).Count -ne 1 -or $watchTask.Actions[0].Execute -ine $exe -or
       $watchTask.Actions[0].Arguments -cne $watchArgs -or $watchTask.Actions[0].WorkingDirectory -ine $directory -or
       @($watchTask.Triggers).Count -ne 1 -or -not $watchTask.Triggers[0].Enabled -or

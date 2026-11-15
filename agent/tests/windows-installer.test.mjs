@@ -11,6 +11,7 @@ test('packaged installer verifies before switching; StageOnly cannot pair or cha
  assert.match(s,/\$view\.processId -ne \$previousView\.processId/);
  assert.match(s,/\(ConvertTo-PcUtcTimestamp \$view\.updatedAt\) -gt \$restartedAt/);
  assert.match(s,/Assert-PcTaskSnapshot \$previousSnapshot\.definition \$previousSnapshot\.enabled \$previousWorker/);
+ assert.match(s,/\$principal\.InnerText -cne \$ownerSid/);
  assert.match(s,/Pc-OwnerControlsDigest/);
 });
 test('single executable is per-user, Unicode and has nonactivating owned staging',async()=>{const s=await fs.readFile(path.join(repo,'cloud/connection/installer/windows/PersonalCommands.nsi'),'utf8');for(const r of [/RequestExecutionLevel user/,/Unicode true/,/connection.pcdevice/,/STAGEONLY/,/ExpectedSourceCommit/,/IfErrors 0 \+3/])assert.match(s,r);assert.doesNotMatch(s,/WriteReg\w+ HKLM|RequestExecutionLevel admin/);});

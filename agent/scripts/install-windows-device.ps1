@@ -178,10 +178,12 @@ try {
  $planned=[xml]$taskXml
  $exec=$planned.SelectSingleNode("//*[local-name()='Actions']/*[local-name()='Exec']")
  $principal=$planned.SelectSingleNode("//*[local-name()='Principals']/*[local-name()='Principal']/*[local-name()='UserId']")
+ $plannedCommand=if($exec){$exec.SelectSingleNode("*[local-name()='Command']")}else{$null}
+ $plannedArguments=if($exec){$exec.SelectSingleNode("*[local-name()='Arguments']")}else{$null}
  $selected=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
- if(-not $exec -or -not $principal -or $selected.Actions[0].Execute -ine $exec.Command -or
-    $selected.Actions[0].Arguments -cne $exec.Arguments -or [string]$selected.Actions[0].WorkingDirectory -ne '' -or
-    [string]$selected.Principal.UserId -ine $principal.InnerText -or -not $selected.Settings.StartWhenAvailable -or
+ if(-not $plannedCommand -or -not $plannedArguments -or -not $principal -or $selected.Actions[0].Execute -ine $plannedCommand.InnerText -or
+    $selected.Actions[0].Arguments -cne $plannedArguments.InnerText -or [string]$selected.Actions[0].WorkingDirectory -ne '' -or
+    $principal.InnerText -cne $ownerSid -or -not $selected.Settings.StartWhenAvailable -or
     [string]$selected.Settings.MultipleInstances -ne 'IgnoreNew'){throw 'The registered Personal Commands task differs from the verified release plan.'}
  $replacementDefinitionSha=Pc-HashText $replacementSnapshot.definition
  if(-not $keepDisconnected){$newStartAttempted=$true;Write-InstallRecord 'start_attempted';Start-ScheduledTask -TaskName $TaskName}
