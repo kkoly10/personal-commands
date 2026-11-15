@@ -314,8 +314,24 @@ function Write-MaintenanceColdLifetimeBatch([Parameter(Mandatory=$true)][string]
   $null=Get-MaintenanceColdKernelSnapshot @kernelArgs
   return [ordered]@{version=1;kind='maintenance-cold-lifetime-publication-v1';batchId=$BatchId;bodySha256=$bodyHash;sealSha256=(Read-MaintenanceColdProtected $sealPath).sha256;memberCount=$members.Count;unclaimedFenceCount=$unclaimed.Count;originalOutcomesRewritten=$false;originalHistoryPreserved=$true}
  }catch{
-  $code=$_.Exception.Message
+  $failureRecord=$_;$code=$failureRecord.Exception.Message
   if($code -cmatch '^(MAINTENANCE|OWNER_CONTROL|ADMIN)_[A-Z0-9_]{1,95}$'){throw $code}
+  # Preserve a bounded, owner-readable clue for an unexpected PowerShell/.NET
+  # failure. Never publish its message or turn this diagnostic into a recovery
+  # receipt; the caller still gets the same fail-closed outcome.
+  try{
+   if(Test-Path -LiteralPath $transaction){
+    $diagnosticPath=Join-Path $transaction 'writer-failure.json'
+    if(-not (Test-Path -LiteralPath $diagnosticPath) -and (Test-AdministratorOwnedPath $transaction)){
+     $type=[string]$failureRecord.Exception.GetType().FullName
+     if($type.Length -gt 128){$type=$type.Substring(0,128)}
+     $diagnostic=[ordered]@{version=1;kind='maintenance-cold-writer-failure-v1';batchId=$BatchId;
+      planSha256=$PlanSha256;exceptionType=$type;scriptLine=[int]$failureRecord.InvocationInfo.ScriptLineNumber;
+      messageSha256=(Get-MaintenanceBytesHash ([Text.Encoding]::UTF8.GetBytes([string]$code)))}
+     Write-MaintenanceProtectedJson -Path $diagnosticPath -Value $diagnostic -ReaderSid $OwnerSid
+    }
+   }
+  }catch{}
   throw 'MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED'
  }finally{if($brokerHeld){$broker.ReleaseMutex()};$broker.Dispose();if($effectHeld){$effect.ReleaseMutex()};$effect.Dispose()}
 }

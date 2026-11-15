@@ -13,6 +13,7 @@ $writer=Join-Path $platform 'windows-maintenance-cold-writer.ps1';$reader=Join-P
 function Get-MaintenanceColdKernelSnapshot {
  $script:kernelCalls++
  if($script:fixtureScenario -ceq 'kernel-refusal'){throw 'MAINTENANCE_COLD_ACTOR_OPAQUE'}
+ if($script:fixtureScenario -ceq 'raw-kernel-error'){throw [InvalidOperationException]::new('SENSITIVE_TEST_TOKEN')}
  if($script:fixtureScenario -ceq 'post-kernel-refusal' -and $script:kernelCalls -ge 3){throw 'MAINTENANCE_COLD_ACTOR_PRESENT'}
  return [ordered]@{version=1;kind='TEST_INJECTED_KERNEL_NOT_NATIVE_PROOF';call=$script:kernelCalls;retiredBroker=@{observationBasis='retained_handle_exit'}}
 }
@@ -124,8 +125,17 @@ if($Scenario -cin @('success','recover-first-ref','recover-body-ack','recover-se
  if([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $job 'result.json'))) -cne [Convert]::ToBase64String($beforeResult) -or [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $job 'request.json'))) -cne [Convert]::ToBase64String($beforeRequest)){throw 'ORIGINAL_BYTES_CHANGED'}
 }elseif($Scenario -cne 'canonical-conflict'){
  if($null -eq $failure -or (Test-Path -LiteralPath $seal)){throw 'REFUSAL_MISSING_OR_SEAL_PUBLISHED'}
- $wanted=@{'kernel-refusal'='MAINTENANCE_COLD_ACTOR_OPAQUE';'post-kernel-refusal'='MAINTENANCE_COLD_ACTOR_PRESENT';'lost-ref-ack'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'mutate-original-after-ref'='MAINTENANCE_COLD_HISTORY_CHANGED';'owner-control'='OWNER_CONTROL_STOPPED';'claim-after-fence'='MAINTENANCE_COLD_HISTORY_CHANGED'}
+ $wanted=@{'kernel-refusal'='MAINTENANCE_COLD_ACTOR_OPAQUE';'raw-kernel-error'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'post-kernel-refusal'='MAINTENANCE_COLD_ACTOR_PRESENT';'lost-ref-ack'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'mutate-original-after-ref'='MAINTENANCE_COLD_HISTORY_CHANGED';'owner-control'='OWNER_CONTROL_STOPPED';'claim-after-fence'='MAINTENANCE_COLD_HISTORY_CHANGED'}
  if($failure -cne $wanted[$Scenario]){throw ('WRONG_REFUSAL '+$failure+' '+$failureStack)}
+ if($Scenario -ceq 'raw-kernel-error'){
+  $diagnosticPath=Join-Path $transaction 'writer-failure.json'
+  if(-not (Test-Path -LiteralPath $diagnosticPath)){throw 'MISSING_PRIVATE_DIAGNOSTIC'}
+  $diagnostic=Get-Content -LiteralPath $diagnosticPath -Raw|ConvertFrom-Json
+  if($diagnostic.kind -cne 'maintenance-cold-writer-failure-v1' -or $diagnostic.batchId -cne $batch -or
+   $diagnostic.planSha256 -cne $planSha -or $diagnostic.exceptionType -notmatch 'InvalidOperationException' -or
+   [string]$diagnostic.messageSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+   (Get-Content -LiteralPath $diagnosticPath -Raw).Contains('SENSITIVE_TEST_TOKEN')){throw 'PRIVATE_DIAGNOSTIC_INVALID'}
+ }
  if($Scenario -cin @('kernel-refusal','owner-control') -and $script:writes.Count -ne 0){throw 'PREFLIGHT_REFUSAL_WROTE_PROTOCOL'}
  if($Scenario -ceq 'lost-ref-ack' -and -not (Test-Path -LiteralPath (Join-Path $job 'lifetime.json'))){throw 'LOST_ACK_NOT_PRESERVED'}
  if(Test-Path -LiteralPath (Join-Path $job 'lifetime.json')){Reset-MaintenanceColdReadCache;try{$null=Read-MaintenanceColdGraph $state $storage $sid $a;throw 'PARTIAL_GRAPH_ACCEPTED'}catch{if($_.Exception.Message -ceq 'PARTIAL_GRAPH_ACCEPTED'){throw}}}
