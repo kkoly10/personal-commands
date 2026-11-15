@@ -49,13 +49,13 @@ test('native persistent Windows lease sharing fails without deleting the previou
 });
 
 test('a transient denial retries the same complete lease without changing its original expiry',async t=>{
- const {root,id,file,original}=await fixture(t);let attempts=0,waits=0;const time=Date.now();
+ const {root,id,file,original}=await fixture(t);let attempts=0;const waits=[];const time=Date.now();
  const io={...fs,rename:async(...args)=>{
   if(++attempts<3){assert.equal(await fs.readFile(file,'utf8'),original);throw Object.assign(Error('sharing'),{code:'EPERM'});}
   assert.equal(JSON.parse(await fs.readFile(args[0],'utf8')).expiresAt,time+5000);return fs.rename(...args);
  }};
- await writeMaintenanceLease(root,id,{io,now:()=>time,wait:async ms=>{assert.equal(ms,50);waits++;}});
- assert.equal(attempts,3);assert.equal(waits,2);assert.equal(JSON.parse(await fs.readFile(file,'utf8')).expiresAt,time+5000);
+ await writeMaintenanceLease(root,id,{io,now:()=>time,wait:async ms=>{waits.push(ms);}});
+ assert.equal(attempts,3);assert.deepEqual(waits,[50,100]);assert.equal(JSON.parse(await fs.readFile(file,'utf8')).expiresAt,time+5000);
  assert.deepEqual(await fs.readdir(root),['lease.json']);
 });
 

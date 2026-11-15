@@ -13,6 +13,7 @@ import {supervisorChildContext} from './supervisor-handoff.mjs';
 import {createSupervisorStatusPublisher} from './supervisor-status.mjs';
 import {validateOfflineRepairStartup} from './offline-fleet-repair.mjs';
 import {validateWindowsOfflineRepairStartup} from './windows-offline-fleet-repair.mjs';
+import {validateMacOfflineRepairStartup} from './mac-offline-fleet-repair.mjs';
 
 const fail=code=>{throw updateError(code);};
 // Explicit opt-in composition. Enrollment, installed startup and publisher trust
@@ -81,8 +82,17 @@ export class UpdatingCloudCompanion {
   if(this.state.schemaVersion!==1||this.state.accountId!==this.releaseTrust.accountId||this.state.deviceId!==this.connection.deviceId||this.state.channel!==this.releaseTrust.channel||!Number.isSafeInteger(this.state.highestSequence)||this.state.highestSequence<0||this.state.highestSequence>0&&!/^[a-f0-9]{64}$/.test(this.state.highestDigest??''))fail('UPDATE_CHANNEL_STATE_INVALID');
   await fs.mkdir(this.custodyDirectory,{recursive:true,mode:0o700});const custody=await fs.lstat(this.custodyDirectory);if(!custody.isDirectory()||custody.isSymbolicLink()||!ownerModeMatches(custody))fail('UPDATE_CHANNEL_STATE_INVALID');
   this.authority.assertHeld();
-  const validateColdRepair=this.config.platform==='win32'?validateWindowsOfflineRepairStartup:validateOfflineRepairStartup;
+  const validateColdRepair=this.config.platform==='win32'?validateWindowsOfflineRepairStartup:this.config.platform==='darwin'?validateMacOfflineRepairStartup:validateOfflineRepairStartup;
   const operatorColdRepair=this.state.selected?.operatorRepairId?await validateColdRepair({config:this.config,connection:this.connection,stateDir:this.stateDir,releaseTrust:this.releaseTrust,state:this.state}):false;
+  const transitionFrom=this.config.platform==='darwin'&&!operatorColdRepair?this.state.transition?.from:null;
+  let recoveredMacColdTransition=false;
+  if(transitionFrom?.operatorRepairId){
+   const expected=this.state.transition.phase==='prepared'?this.state.transition.to:transitionFrom;
+   if(!['prepared','rollback_prepared'].includes(this.state.transition.phase)||!this.state.selected?.custodyId||this.state.selected.digest!==expected?.digest||sha256(canonical(this.state.selected.input))!==sha256(canonical(expected.input))){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+   const markerState={...this.state,selected:transitionFrom,transition:null};
+   await validateMacOfflineRepairStartup({config:this.config,connection:this.connection,stateDir:this.stateDir,releaseTrust:this.releaseTrust,state:markerState,cleanTransitionCustody:{custodyId:this.state.selected.custodyId,digest:this.state.selected.digest}});
+   recoveredMacColdTransition=true;
+  }
   if(operatorColdRepair){
    // Only a verified cold operator selection can omit the old runtime's clean
    // custody. Normal beforeRuntimeEnable consumes it by committing new custody
@@ -93,7 +103,7 @@ export class UpdatingCloudCompanion {
    // Acquiring the same OS mutex excludes a still-live inherited custody holder.
    // Its exact clean receipt additionally proves that it drained all resources,
    // rather than being killed with an external operation still outstanding.
-   for(const selected of [this.state.selected,this.state.transition?.from].filter(Boolean)){
+   for(const selected of [this.state.selected,...(recoveredMacColdTransition?[]:[this.state.transition?.from])].filter(Boolean)){
     if(!/^[a-f0-9-]{36}$/.test(selected.custodyId??'')){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
     let receipt;try{const file=path.join(this.custodyDirectory,selected.custodyId+'.json'),st=await fs.lstat(file);if(!st.isFile()||st.isSymbolicLink()||st.size>2048||!ownerModeMatches(st))throw Error();receipt=JSON.parse(await fs.readFile(file,'utf8'));}catch{this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
     if(receipt.version!==1||receipt.clean!==true||receipt.custodyId!==selected.custodyId||receipt.releaseDigest!==selected.digest){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}

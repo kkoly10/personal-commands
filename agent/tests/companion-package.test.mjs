@@ -43,8 +43,11 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   const inventory=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));assert.ok(!inventory.files.some(f=>/(^|\/)__pycache__(\/|$)|\.py[co]$/i.test(f.path)));
   const release=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));
   assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));
-  assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs','scripts/mac-cold-fleet-adoption.mjs','scripts/repair-offline-fleet.mjs']);
+  assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs','scripts/mac-cold-fleet-adoption.mjs','scripts/mac-repair-offline-fleet.mjs','scripts/repair-offline-fleet.mjs']);
   assert.deepEqual(await fs.readFile(path.join(root,'scripts/mac-cold-fleet-adoption.mjs')),await fs.readFile(new URL('../scripts/mac-cold-fleet-adoption.mjs',import.meta.url)));
+  assert.deepEqual(await fs.readFile(path.join(root,'scripts/mac-repair-offline-fleet.mjs')),await fs.readFile(new URL('../scripts/mac-repair-offline-fleet.mjs',import.meta.url)));
+  const repairModule=pathToFileURL(path.join(root,'scripts/mac-repair-offline-fleet.mjs')).href;
+  assert.equal(execFileSync(path.join(root,'runtime','node'),['--input-type=module','-e',`import {parseMacRepairArgs} from ${JSON.stringify(repairModule)};console.log(typeof parseMacRepairArgs)`],{cwd:owned,env,encoding:'utf8'}).trim(),'function');
   const source=await fs.readFile(fileURLToPath(new URL('../src/runtime.mjs',import.meta.url)));const copied=await fs.readFile(path.join(root,'src/runtime.mjs'));assert.deepEqual(copied,source);
   // Inspect the package under the fixture's own state. Importing loadConfig in
   // this test process can read the owner's real Full Control selection.
@@ -58,6 +61,7 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   const archive=path.join(owned,'deliverable.tar.gz'),result=await archiveCompanion({root,output:archive});
   const names=execFileSync('/usr/bin/tar',['-tzf',archive],{encoding:'utf8'}).split('\n');assert(names.every(name=>!name.split('/').some(part=>part.startsWith('._'))));
   const reopened=path.join(owned,'reopened');await fs.mkdir(reopened);execFileSync('/usr/bin/tar',['-xzf',archive,'-C',reopened]);assert.equal((await verifyCompanion(path.join(reopened,path.basename(root)))).treeDigest,built.treeDigest);
+  assert.deepEqual(await fs.readFile(path.join(reopened,path.basename(root),'scripts/mac-repair-offline-fleet.mjs')),await fs.readFile(new URL('../scripts/mac-repair-offline-fleet.mjs',import.meta.url)));
   await assert.rejects(archiveCompanion({root,output:archive}),{code:'COMPANION_ARCHIVE_EXISTS'});assert.equal(createHash('sha256').update(await fs.readFile(archive)).digest('hex'),result.sha256);
   await assert.rejects(archiveCompanion({root,output:path.join(root,'nested.tar.gz')}),{code:'COMPANION_ARCHIVE_INSIDE_PACKAGE'});assert(!(await fs.readdir(owned)).some(name=>name.startsWith('.pc-archive-')));
  });

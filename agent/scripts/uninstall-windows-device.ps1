@@ -14,7 +14,7 @@ try{
  $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
  $meshName='Personal Commands Mesh KVM'
  $meshTask=Get-ScheduledTask -TaskName $meshName -ErrorAction SilentlyContinue
- $primaryXml=$null;$meshXml=$null
+ $primaryXml=$null;$meshXml=$null;$foreignMesh=$false
  $meshSuspendedBefore=Get-PcMeshKvmSuspended $stateDir
  if($task){
   $expected='-File "'+(Join-Path $InstallRoot 'native\windows\launch-device.ps1')+'"'
@@ -31,20 +31,22 @@ try{
   if(-not $meshInfo -or
    -not (Test-PcTaskOwnedByCurrentUser $meshTask.Principal.UserId) -or $meshTask.Principal.RunLevel -ne 'Limited' -or
    $meshInfo.root -ine $InstallRoot -or $meshInfo.state -ine $stateDir){
-   throw 'MESH_KVM_FOREIGN_TASK: This version cannot remove the separate Mesh screen task. Both tasks were preserved.'
+   if($task){throw 'MESH_KVM_FOREIGN_TASK: This version cannot remove the separate Mesh screen task. Both tasks were preserved.'}
+   $foreignMesh=$true
+  }else{
+   $meshXml=Export-ScheduledTask -TaskName $meshName
   }
-  $meshXml=Export-ScheduledTask -TaskName $meshName
  }
  $primaryEnabled=$task -and $task.Settings.Enabled
  $meshEnabled=$meshTask -and $meshTask.Settings.Enabled
  try{
-  if($meshTask){Disable-ScheduledTask -TaskName $meshName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $meshName;Unregister-ScheduledTask -TaskName $meshName -Confirm:$false}
+  if($meshTask -and -not $foreignMesh){Disable-ScheduledTask -TaskName $meshName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $meshName;Unregister-ScheduledTask -TaskName $meshName -Confirm:$false}
   if($task){Disable-ScheduledTask -TaskName $TaskName|Out-Null;Stop-PcDeviceTaskAndWait -TaskName $TaskName;Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false}
-  Clear-PcMeshKvmSuspended $stateDir
+  if($meshTask -and -not $foreignMesh){Clear-PcMeshKvmSuspended $stateDir}
  }catch{
   $failure=$_.Exception.Message
   try{
-   if($meshSuspendedBefore){Set-PcMeshKvmSuspended $stateDir}
+   if($meshSuspendedBefore -and $meshTask -and -not $foreignMesh){Set-PcMeshKvmSuspended $stateDir}
    if($primaryXml){Register-ScheduledTask -TaskName $TaskName -Xml $primaryXml -Force|Out-Null;if($primaryEnabled){Start-ScheduledTask -TaskName $TaskName}}
    if($meshXml){Register-ScheduledTask -TaskName $meshName -Xml $meshXml -Force|Out-Null;if($meshEnabled -and -not $meshSuspendedBefore -and -not (Test-Path -LiteralPath (Join-Path $stateDir 'CONNECTION_PAUSED'))){Start-ScheduledTask -TaskName $meshName}}
   }catch{throw ('UNINSTALL_RECOVERY_REQUIRED: '+$failure+' Restoration also failed: '+$_.Exception.Message)}
@@ -63,5 +65,7 @@ try{
   }
  }
  }
- Write-Output 'Version device and Mesh screen tasks removed. Connection, privacy, Stop state and other versions were preserved.'
+ $primaryOutcome=if($task){'removed'}else{'absent'}
+ $meshOutcome=if($foreignMesh){'foreign preserved'}elseif($meshTask){'removed'}else{'absent'}
+ Write-Output "Version task $primaryOutcome; Mesh screen task $meshOutcome. Connection, privacy, Stop state and other versions were preserved."
 }finally{if($owned){$mutex.ReleaseMutex()};$mutex.Dispose()}

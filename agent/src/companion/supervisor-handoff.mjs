@@ -8,6 +8,7 @@ import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
 import {verifyReleaseOffer,verifyRetainedReleaseOffer} from '../updates/release-offer.mjs';
 import {verifyExecutableReleaseTree} from '../updates/executable-release.mjs';
 import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
+import {validateMacOfflineRepairStartup,inspectMacRollbackHold} from './mac-offline-fleet-repair.mjs';
 
 const fail=code=>{throw updateError(code);};
 const hex=/^[a-f0-9]{64}$/;
@@ -63,7 +64,7 @@ async function assertPristineInitialState(stateDir){
   if(stat&&(!stat.isDirectory()||stat.isSymbolicLink()||!ownerModeMatches(stat)||(await fs.readdir(directory)).length))fail('SUPERVISOR_INITIAL_STATE_NOT_PRISTINE');
  }
 }
-export async function selectSupervisorRelease({config,bootstrap,verifyTree=verifyExecutableReleaseTree}){
+export async function selectSupervisorRelease({config,bootstrap,verifyTree=verifyExecutableReleaseTree,validateMacRepair=validateMacOfflineRepairStartup,inspectRollbackHold=inspectMacRollbackHold}){
  if(!config||!bootstrap?.releaseTrust||!bootstrap.connection?.deviceId||typeof bootstrap.stateDir!=='string'||!path.isAbsolute(bootstrap.stateDir))fail('SUPERVISOR_CONFIGURATION_INVALID');
  const state=await readPrivateJson(path.join(bootstrap.stateDir,'release-channel.json'),{optional:true});
  const context={...bootstrap.releaseTrust,deviceId:bootstrap.connection.deviceId,platform:config.platform??process.platform,arch:config.arch??process.arch};
@@ -86,6 +87,28 @@ export async function selectSupervisorRelease({config,bootstrap,verifyTree=verif
    if(!hex.test(state.selected?.digest??'')||typeof state.selected.input?.root!=='string'||!path.isAbsolute(state.selected.input.root))fail('SUPERVISOR_SELECTED_STATE_INVALID');
    input=state.selected.input;accepted=verifyRetainedReleaseOffer(input.envelope,context,state.selected.digest);
    if(accepted.manifest.sequence>state.highestSequence||accepted.manifest.sequence===state.highestSequence&&accepted.digest!==state.highestDigest)fail('SUPERVISOR_SELECTED_STATE_INVALID');
+   // A rolled-back Mac selection keeps the older signed runtime child, but its
+   // old supervisor cannot understand the Darwin cold-repair marker. Keep the
+   // independently verified target supervisor until the marker is consumed.
+   // A crash after custody commit may leave the marker in transition.from;
+   // select the target supervisor there too, so it can verify clean custody.
+   const marker=(config.platform??process.platform)==='darwin'?(state.selected.operatorRepairId?state.selected:state.transition?.from?.operatorRepairId?state.transition.from:null):null;
+   if(marker){
+    const markerState=marker===state.selected?state:{...state,selected:marker,transition:null};
+    if(marker!==state.selected){
+     const expected=state.transition?.phase==='prepared'?state.transition.to:marker;
+     if(!state.transition||!['prepared','rollback_prepared'].includes(state.transition.phase)||state.transition.from!==marker||!exact(state.selected,['input','digest','custodyId'])||!exact(expected,['input','digest'])&&state.transition.phase==='prepared'||state.selected.digest!==expected?.digest||sha256(canonical(state.selected.input))!==sha256(canonical(expected.input)))fail('SUPERVISOR_SELECTED_STATE_INVALID');
+    }
+    const recovery=await validateMacRepair({config,connection:bootstrap.connection,stateDir:bootstrap.stateDir,releaseTrust:bootstrap.releaseTrust,state:markerState,returnSupervisorInput:true,...(marker!==state.selected?{cleanTransitionCustody:{custodyId:state.selected.custodyId,digest:state.selected.digest}}:{})});
+    if(!recovery)fail('SUPERVISOR_SELECTED_STATE_INVALID');
+    if(recovery!==true){
+     input=recovery.input;accepted=verifyRetainedReleaseOffer(input.envelope,context,recovery.digest);
+     if(accepted.manifest.sequence!==state.highestSequence||accepted.digest!==state.highestDigest)fail('SUPERVISOR_SELECTED_STATE_INVALID');
+    }
+   }else if((config.platform??process.platform)==='darwin'){
+    const hold=await inspectRollbackHold({config,connection:bootstrap.connection,stateDir:bootstrap.stateDir,releaseTrust:bootstrap.releaseTrust,state});
+    if(hold){input=hold.targetInput;accepted=verifyRetainedReleaseOffer(input.envelope,context,hold.targetDigest);if(accepted.manifest.sequence>state.highestSequence||accepted.manifest.sequence===state.highestSequence&&accepted.digest!==state.highestDigest)fail('SUPERVISOR_SELECTED_STATE_INVALID');}
+   }
   }
  }else{
   await assertPristineInitialState(bootstrap.stateDir);

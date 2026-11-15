@@ -60,3 +60,19 @@ test('actual uninstall removes only its own local shortcut and preserves a newer
  make(path.join(root,'newer version'));const before=await fs.readFile(shortcut);uninstall();assert.deepEqual(await fs.readFile(shortcut),before);
  make(root);uninstall();await assert.rejects(fs.access(shortcut));
 });
+
+test('actual uninstall preserves a foreign Mesh task and suspension marker while cleaning its own shortcut',{skip:!windows},async t=>{
+ const meshName='Personal Commands Mesh KVM';
+ const snapshot=()=>run(`$t=Get-ScheduledTask -TaskName '${meshName}' -ErrorAction SilentlyContinue;if(-not $t){'ABSENT'}else{$xml=Export-ScheduledTask -TaskName '${meshName}';$bytes=[Text.Encoding]::Unicode.GetBytes($xml);$hash=[Security.Cryptography.SHA256]::Create();try{$digest=([BitConverter]::ToString($hash.ComputeHash($bytes))).Replace('-','').ToLowerInvariant()}finally{$hash.Dispose()};@{state=[string]$t.State;enabled=[bool]$t.Settings.Enabled;xmlSha256=$digest}|ConvertTo-Json -Compress}`);
+ const before=snapshot();if(before==='ABSENT'){t.skip('No separately enrolled Mesh task on this Windows host');return}
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-foreign-mesh-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const state=path.join(root,'state'),shortcut=path.join(root,'Personal Commands.lnk'),commit='d'.repeat(40),taskName='PC Owned Absent '+randomUUID(),script=path.join(agent,'scripts/uninstall-windows-device.ps1');
+ await fs.mkdir(state);await fs.writeFile(path.join(root,'COMPANION.json'),JSON.stringify({sourceCommit:commit,windowsService:true}));
+ await fs.writeFile(path.join(state,'MESH_KVM_SUSPENDED'),'primary-task-disabled');
+ run(`$s=(New-Object -ComObject WScript.Shell).CreateShortcut(${quote(shortcut)});$s.TargetPath="$env:SystemRoot\\System32\\WindowsPowerShell\\v1.0\\powershell.exe";$s.Arguments='-NoProfile -File "'+${quote(path.join(root,'scripts/device-control.ps1'))}+'"';$s.Save();'CREATED'`);
+ const output=run(`$env:PC_DEVICE_STATE=${quote(state)};& ${quote(script)} -InstallRoot ${quote(root)} -ExpectedSourceCommit '${commit}' -TaskName ${quote(taskName)} -ShortcutPath ${quote(shortcut)}`);
+ assert.match(output,/Version task absent; Mesh screen task foreign preserved/);
+ await assert.rejects(fs.access(shortcut));
+ assert.equal(await fs.readFile(path.join(state,'MESH_KVM_SUSPENDED'),'utf8'),'primary-task-disabled');
+ assert.deepEqual(JSON.parse(snapshot()),JSON.parse(before));
+});

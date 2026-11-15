@@ -7,7 +7,7 @@ import {publicTransportOutput} from '../output-boundary.mjs';
 import {cloudResult} from './worker.mjs';
 import {MESH_RECOVERY_PORT} from './mesh-recovery-key.mjs';
 
-const REQUEST_LIMIT=64*1024, RESPONSE_LIMIT=2*1024*1024, RECEIVE_TIMEOUT_MS=5000, EXECUTION_REPLY_MS=65000;
+const REQUEST_LIMIT=64*1024, RESPONSE_LIMIT=2*1024*1024, RECEIVE_TIMEOUT_MS=5000, EXECUTION_REPLY_MS=65000, CLOSE_DRAIN_MS=5000;
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const requestIdPattern=/^[A-Za-z0-9_-]{8,128}$/;
 const principalPattern=/^[a-f0-9]{64}$/;
@@ -74,10 +74,10 @@ function frame(value){
  return encoded+'\n';
 }
 
-export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir,port=MESH_RECOVERY_PORT,host='127.0.0.1',replyMs=EXECUTION_REPLY_MS}={}){
- if(!runtime?.call||!runtime?.agent||!uuid.test(deviceId??'')||!keyPattern.test(credential??'')||typeof stateDir!=='string'||host!=='127.0.0.1'||!Number.isInteger(port)||port<0||port>65535)fail('MESH_RECOVERY_CONFIG_INVALID');
+export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir,port=MESH_RECOVERY_PORT,host='127.0.0.1',replyMs=EXECUTION_REPLY_MS,closeDrainMs=CLOSE_DRAIN_MS}={}){
+ if(!runtime?.call||!runtime?.agent||!uuid.test(deviceId??'')||!keyPattern.test(credential??'')||typeof stateDir!=='string'||host!=='127.0.0.1'||!Number.isInteger(port)||port<0||port>65535||!Number.isInteger(closeDrainMs)||closeDrainMs<1||closeDrainMs>EXECUTION_REPLY_MS)fail('MESH_RECOVERY_CONFIG_INVALID');
  let currentCredential=credential;
- const sockets=new Set();let started=false,closing=false,handoffPaused=false,operations=0;
+ const sockets=new Set(),inFlight=new Set();let started=false,closing=false,handoffPaused=false,operations=0,closePromise=null;
  const server=net.createServer(socket=>{
   // Gate before admitting a byte, request tombstone or effect. An update never
   // destroys an admitted socket to manufacture an idle result.
@@ -87,7 +87,7 @@ export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir
   const error=(code,requestId=null,effectOutcome='not_started')=>send({version:1,requestId,deviceId,error:{code},effectOutcome});
   socket.setTimeout(RECEIVE_TIMEOUT_MS,()=>{if(!claimed)error('MESH_RECOVERY_REQUEST_TIMEOUT');});
   socket.on('data',chunk=>{
-   if(claimed)return;
+   if(claimed||closing)return;
    bytes+=chunk.length;if(bytes>REQUEST_LIMIT){claimed=true;error('MESH_RECOVERY_REQUEST_TOO_LARGE');return;}
    chunks.push(chunk);const payload=Buffer.concat(chunks);const index=payload.indexOf(10);if(index<0)return;
    claimed=true;chunks=[];if(payload.subarray(index+1).toString('utf8').trim()){error('MESH_RECOVERY_MULTIPLE_REQUESTS');return;}
@@ -96,7 +96,7 @@ export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir
    let request;try{request=validateRequest(parsed,deviceId,currentCredential);}catch(e){error(e.code??'MESH_RECOVERY_REQUEST_INVALID');return;}
    socket.setTimeout(replyMs,()=>error('MESH_RECOVERY_REPLY_TIMEOUT',request.requestId,'unknown'));
    operations++;
-   void (async()=>{
+   const operation=(async()=>{
     let finish;
     try{
      if(runtime.agent.closed||closing)fail('MESH_RECOVERY_RUNTIME_CLOSED');
@@ -119,6 +119,10 @@ export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir
      error(e.code??'MESH_RECOVERY_EXECUTION_FAILED',request.requestId,finish?'unknown':'not_started');
     }finally{operations--;}
    })();
+   inFlight.add(operation);
+   // A lost socket acknowledgement is not the end of its journal write.
+   // Keep the exact admitted operation until its durable outcome settles.
+   void operation.then(()=>inFlight.delete(operation),()=>inFlight.delete(operation));
   });
   socket.on('error',()=>{});socket.on('close',()=>sockets.delete(socket));
  });
@@ -132,7 +136,22 @@ export function createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir
    let resumed=false;return {decision:'quiesced',resume(){if(resumed)return;resumed=true;if(!closing)handoffPaused=false;}};
   },
   rotateCredential(next){if(!keyPattern.test(next??''))fail('MESH_RECOVERY_CREDENTIAL_INVALID');currentCredential=next;},
-  async close(){closing=true;for(const socket of sockets)socket.destroy();if(!started)return;await new Promise(resolve=>server.close(resolve));started=false;},
+  close(){
+   return closePromise??=(async()=>{
+    closing=true;for(const socket of sockets)socket.destroy();
+    const serverClosed=started?new Promise(resolve=>server.close(resolve)):Promise.resolve();
+    let timer;
+    const drained=inFlight.size?await Promise.race([
+     Promise.allSettled([...inFlight]).then(()=>true),
+     new Promise(resolve=>{timer=setTimeout(()=>resolve(false),closeDrainMs);})
+    ]):true;
+    clearTimeout(timer);
+    await serverClosed;started=false;
+    // An expired drain leaves attempted tombstones in place. A replay remains
+    // unknown until the original operation writes its completed tombstone.
+    return {drained};
+   })();
+  },
   address:()=>server.address(),
   handoffStatus:()=>({paused:handoffPaused,sockets:sockets.size,operations})
  };

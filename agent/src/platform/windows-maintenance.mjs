@@ -102,6 +102,9 @@ export async function readMaintenanceReceipt(file,{io=fs,wait=ms=>new Promise(re
 async function writeNew(file,value,io=fs){const handle=await io.open(file,'wx',0o600);try{await handle.writeFile(JSON.stringify(value));await handle.sync();}finally{await handle.close();}}
 export async function writeMaintenanceLease(root,id,{io=fs,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),now=Date.now,check=async()=>{}}={}){
  const temp=path.join(root,'lease-'+randomUUID()+'.tmp'),expiresAt=now()+5000;
+ // Total scheduled wait is bounded to 3.15 seconds inside the original
+ // five-second lease; every attempt still rechecks authority and expiry.
+ const retryDelaysMs=[50,100,200,400,800,800,800];
  let leaseStage='authority_recheck',leaseAttempts=0;
  try{
   await check();leaseStage='prepare';await writeNew(temp,{version:1,id,expiresAt},io);
@@ -112,7 +115,7 @@ export async function writeMaintenanceLease(root,id,{io=fs,wait=ms=>new Promise(
    leaseStage='authority_recheck';await check();leaseStage='expiry';if(now()>=expiresAt)throw fail('MAINTENANCE_AUTHORITY_LEASE_EXPIRED');
    leaseStage='rename';leaseAttempts++;
    try{await io.rename(temp,path.join(root,'lease.json'));return;}
-   catch(error){if(attempt===7||!transientReadCodes.has(error.code))throw error;await wait(50);}
+   catch(error){if(attempt===7||!transientReadCodes.has(error.code))throw error;await wait(retryDelaysMs[attempt]);}
   }
  }catch(error){const code=/^[A-Z][A-Z0-9_]{1,79}$/.test(error.code??'')?error.code:'MAINTENANCE_LEASE_WRITE_FAILED';throw new AgentError(code,code,{leaseStage,leaseAttempts});
  }finally{await io.rm(temp,{force:true}).catch(()=>{});}

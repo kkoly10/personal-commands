@@ -11,14 +11,14 @@ import {createPublicationPlan,buildFleetReleasePublication,publishApprovedReleas
 
 const sourceCommit='b'.repeat(40),owner='synthetic-owner-credential-for-fixture-only';
 const write=async(root,name,value)=>{const file=path.join(root,name);await fs.mkdir(path.dirname(file),{recursive:true,mode:0o700});await fs.writeFile(file,value,{mode:0o600});};
-async function fixture(t,{linux=false}={}){
+async function fixture(t,{linux=false,omitMacCli=false}={}){
  const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'pc-fleet-publication-'));t.after(async()=>{assert.equal(path.dirname(root),await fs.realpath(os.tmpdir()));assert(path.basename(root).startsWith('pc-fleet-publication-'));await fs.rm(root,{recursive:true,force:true});});
  const {publicKey,privateKey}=generateKeyPairSync('ed25519'),origin='https://fleet.invalid',deviceId=randomUUID();
  const trust={schemaVersion:1,keyId:'owned-fixture',publicKey:publicKey.export({type:'spki',format:'pem'}),publicKeySha256:sha256(publicKey.export({type:'spki',format:'der'})),accountId:sha256(owner),artifactOrigins:[origin],hubOrigin:origin,channel:'owner-development'},artifacts=[];
  for(const platform of (linux?['win32','darwin','linux']:['win32','darwin'])){
   const input=path.join(root,platform),builds=path.join(root,platform+'-builds');await fs.mkdir(input,{mode:0o700});await fs.mkdir(builds,{mode:0o700});
   await write(input,'src/devices/runtime-child.mjs','// inert fixture; no native or runtime executable is run\n');await write(input,'COMPANION.json',JSON.stringify({schemaVersion:1,sourceCommit,platform,arch:'x64'}));await write(input,platform==='win32'?'runtime/node.exe':'runtime/node','inert synthetic runtime');
-  for(const name of ['src/companion/supervisor-entry.mjs','src/companion/supervisor-bootstrap.mjs','src/companion/supervisor-handoff.mjs','src/companion/installed-host.mjs','src/companion/bootstrap-config.mjs','src/companion/fleet-updater.mjs','apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs',...(platform==='linux'?['src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs']:[]),...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs',...protectedWindowsComponentPaths.filter(name=>name.endsWith('.ps1'))]:[])])await write(input,name,'// inert shipped fixture '+name+'\n');
+  for(const name of ['src/companion/supervisor-entry.mjs','src/companion/supervisor-bootstrap.mjs','src/companion/supervisor-handoff.mjs','src/companion/installed-host.mjs','src/companion/bootstrap-config.mjs','src/companion/fleet-updater.mjs','apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs',...(platform==='linux'?['src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs']:[]),...(platform==='darwin'&&!omitMacCli?['scripts/mac-repair-offline-fleet.mjs']:[]),...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs',...protectedWindowsComponentPaths.filter(name=>name.endsWith('.ps1'))]:[])])await write(input,name,'// inert shipped fixture '+name+'\n');
   if(platform==='win32'){
    const hashes={};for(const name of ['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe']){const content='inert synthetic '+name;await write(input,'bin/windows/'+name,content);hashes[name]=sha256(content);}
    await write(input,'bin/windows/NATIVE-FEATURES.json',JSON.stringify({schemaVersion:1,profile:'extended',sha256:hashes}));
@@ -42,12 +42,27 @@ test('one prepared publication binds both executable profiles, exact archives an
  assert.equal(built.summary.audienceScope,'compatible_fleet');assert.equal(built.summary.allCompatibleDevicesAssignedByService,true);
  assert.ok(!JSON.stringify(built).includes(f.root));assert.ok(!JSON.stringify(built).includes('PRIVATE KEY'));const manifest=JSON.parse(Buffer.from(built.envelope.payload,'base64'));assert.equal(manifest.artifacts.length,2);assert.equal(manifest.sourceCommit,sourceCommit);
 });
+test('a Mac fleet release without its cold repair CLI cannot be signed',async t=>{
+ const f=await fixture(t,{omitMacCli:true});
+ await assert.rejects(buildFleetReleasePublication(f.plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey}),{code:'FLEET_SUPERVISOR_PACKAGE_INCOMPLETE'});
+});
 test('targeted-v1 publication summary identifies the exact signed rollout audience',async t=>{
  const f=await fixture(t),plan={...f.plan,releaseId:'targeted-v1-owner-release-2'};
  const built=await buildFleetReleasePublication(plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
  assert.equal(built.summary.audienceScope,'signed_device_ids');assert.equal(built.summary.allCompatibleDevicesAssignedByService,false);
  assert.deepEqual(built.summary.approvedDeviceIds,plan.deviceIds);
  assert.deepEqual(JSON.parse(Buffer.from(built.envelope.payload,'base64')).deviceIds,plan.deviceIds);
+});
+test('a targeted Mac-only release retains local profile, archive and exact audience checks',async t=>{
+ const f=await fixture(t),plan={...f.plan,releaseId:'targeted-v1-mac-repair',artifacts:f.plan.artifacts.filter(artifact=>artifact.platform==='darwin')};
+ const built=await buildFleetReleasePublication(plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
+ const manifest=JSON.parse(Buffer.from(built.envelope.payload,'base64'));
+ assert.deepEqual(manifest.artifacts.map(artifact=>artifact.platform),['darwin']);assert.deepEqual(manifest.deviceIds,plan.deviceIds);
+ assert.equal(built.summary.audienceScope,'signed_device_ids');assert.deepEqual(built.summary.protectedComponentBaselineDeviceIds,[]);
+ const unqualified=structuredClone(plan);unqualified.artifacts[0].qualification.archiveSha256='e'.repeat(64);
+ await assert.rejects(buildFleetReleasePublication(unqualified,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey}),{code:'FLEET_PUBLICATION_QUALIFICATION_DRIFT'});
+ assert.throws(()=>createPublicationPlan({...plan,releaseId:'shared-mac-release'},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
+ assert.throws(()=>createPublicationPlan({...plan,artifacts:[f.plan.artifacts.find(artifact=>artifact.platform==='win32')]},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
 });
 test('one source can include the restricted Linux browser component alongside both desktop platforms',async t=>{
  const f=await fixture(t,{linux:true}),built=await buildFleetReleasePublication(f.plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});

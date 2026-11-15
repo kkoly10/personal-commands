@@ -13,7 +13,19 @@ export async function atomicPrivateWrite(file,data) {
   await fs.mkdir(path.dirname(file),{recursive:true,mode:0o700});
   const h=await fs.open(tmp,'wx',0o600);
   try {await h.writeFile(data);await h.sync();} finally {await h.close();}
-  try {await fs.rename(tmp,file);} finally {await fs.rm(tmp,{force:true}).catch(()=>{});}
+  try {
+    // Windows security scanners can briefly retain a handle after the synced
+    // temporary file closes. Retry only that platform's sharing failures; the
+    // final operation remains an atomic rename, never a delete/copy fallback.
+    const delays=process.platform==='win32'?[20,40,80,160,320,640]:[];
+    for(let attempt=0;;attempt++){
+      try{await fs.rename(tmp,file);break;}
+      catch(error){
+        if(attempt>=delays.length||!['EPERM','EACCES','EBUSY'].includes(error?.code))throw error;
+        await new Promise(resolve=>setTimeout(resolve,delays[attempt]));
+      }
+    }
+  } finally {await fs.rm(tmp,{force:true}).catch(()=>{});}
 }
 
 // Deployment metadata checks consistency, not independent publisher identity.

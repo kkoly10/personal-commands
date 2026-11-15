@@ -37,7 +37,8 @@ export function createPublicationPlan(input,{trust}={}){
  const pinned=publicationTrust(trust);
  if(!exact(input,['releaseId','sourceCommit','sequence','channel','accountId','deviceIds','issuedAt','expiresAt','artifacts'])||!id(input.releaseId)||!source(input.sourceCommit)||!Number.isSafeInteger(input.sequence)||input.sequence<1||!id(input.channel)||pinned.channel!==null&&input.channel!==pinned.channel||input.accountId!==pinned.accountId||!Number.isSafeInteger(input.issuedAt)||!Number.isSafeInteger(input.expiresAt)||input.issuedAt<0||input.expiresAt<=input.issuedAt||input.expiresAt-input.issuedAt>604800000)fail('FLEET_PUBLICATION_PLAN_INVALID');
  if(!Array.isArray(input.deviceIds)||!input.deviceIds.length||input.deviceIds.length>128||!input.deviceIds.every(uuid)||new Set(input.deviceIds).size!==input.deviceIds.length)fail('FLEET_PUBLICATION_AUDIENCE_INVALID');
- if(!Array.isArray(input.artifacts)||input.artifacts.length<2||input.artifacts.length>4||!input.artifacts.some(a=>a.platform==='darwin')||!input.artifacts.some(a=>a.platform==='win32'))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
+ const macOnlyTargeted=input.releaseId.startsWith('targeted-v1-')&&input.artifacts?.length===1&&input.artifacts[0]?.platform==='darwin';
+ if(!Array.isArray(input.artifacts)||input.artifacts.length>4||!macOnlyTargeted&&(!input.artifacts.some(a=>a.platform==='darwin')||!input.artifacts.some(a=>a.platform==='win32')||input.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
  const targets=new Set();
  for(const artifact of input.artifacts){
   if(!exact(artifact,['platform','arch','format','url','runtimeRoot','archivePath','nativePins','componentBaseline','qualification'])||!['darwin','win32','linux'].includes(artifact.platform)||!['x64','arm64'].includes(artifact.arch)||artifact.platform==='linux'&&artifact.arch!=='x64'||artifact.format!=='tar.gz'||typeof artifact.runtimeRoot!=='string'||!path.isAbsolute(artifact.runtimeRoot)||typeof artifact.archivePath!=='string'||!path.isAbsolute(artifact.archivePath)||!artifact.archivePath.endsWith('.tar.gz'))fail('FLEET_PUBLICATION_ARTIFACT_INVALID');
@@ -71,7 +72,7 @@ export async function buildFleetReleasePublication(input,{trust,keyId,privateKey
   const inventoryRecord=JSON.parse(await fs.readFile(path.join(artifact.runtimeRoot,'RELEASE.json'),'utf8'));
   if(inventoryRecord.sourceCommit!==plan.sourceCommit||sha256(JSON.stringify(inventoryRecord.files))!==verified.treeDigest)fail('FLEET_PUBLICATION_QUALIFICATION_DRIFT');
   const rows=new Map(inventoryRecord.files.map(row=>[row.path,row]));
-  for(const file of [...(artifact.platform==='linux'?browserSupervisorFiles:supervisorFiles),...(artifact.platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs']:[])])if(rows.get(file)?.kind!=='file'||!rows.get(file).size)fail('FLEET_SUPERVISOR_PACKAGE_INCOMPLETE');
+  for(const file of [...(artifact.platform==='linux'?browserSupervisorFiles:supervisorFiles),...(artifact.platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs']:[]),...(artifact.platform==='darwin'?['scripts/mac-repair-offline-fleet.mjs']:[])])if(rows.get(file)?.kind!=='file'||!rows.get(file).size)fail('FLEET_SUPERVISOR_PACKAGE_INCOMPLETE');
   if(artifact.platform==='win32'){
    const targetFiles=protectedWindowsComponentPaths.map(name=>{const row=rows.get(name);return row?.kind==='file'&&hex(row.sha256)&&Number.isSafeInteger(row.size)&&row.size>0?{path:name,sha256:row.sha256,size:row.size}:null;});
    if(targetFiles.includes(null))fail('FLEET_PROTECTED_COMPONENT_TARGET_INVALID');

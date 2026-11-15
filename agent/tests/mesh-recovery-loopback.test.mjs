@@ -85,6 +85,55 @@ test('lost acknowledgement and worker restart do not execute the same request tw
  }finally{await f.close();}
 });
 
+test('closing after a lost acknowledgement waits for the exact durable Mesh journal',async t=>{
+ const c=await tempConfig({mode:'full'}),credential=token(),file=path.join(c.__root,'close-effect.txt');
+ let enterJournal,releaseJournal,effects=0,closed=false;
+ const journalEntered=new Promise(resolve=>enterJournal=resolve),journalGate=new Promise(resolve=>releaseJournal=resolve);
+ const journalDir=path.join(c.stateDir,'mesh-recovery-requests'),rename=fs.rename.bind(fs);
+ t.mock.method(fs,'rename',async(from,to)=>{if(String(to).startsWith(journalDir)){enterJournal();await journalGate;}return rename(from,to);});
+ const runtime={agent:{closed:false,registry:new Map([['owned.write',{meta:{sideEffect:true},inputSchema:{properties:{}}}]])},call:async()=>{effects++;await fs.writeFile(file,'once');return {ok:true};}};
+ const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await listener.start();
+ let restarted,socket;
+ try{
+  const request=signed(credential,'owned.write');
+  socket=net.connect(listener.address().port,'127.0.0.1');socket.on('error',()=>{});
+  await new Promise(resolve=>socket.once('connect',resolve));socket.write(JSON.stringify(request)+'\n');
+  await journalEntered;socket.destroy();assert.equal(await fs.readFile(file,'utf8'),'once');
+  const pendingClose=listener.close().then(result=>{closed=true;return result;});
+  await new Promise(resolve=>setTimeout(resolve,25));
+  assert.equal(closed,false,'socket close must not outrun the durable tombstone');
+  releaseJournal();assert.deepEqual(await pendingClose,{drained:true});
+  const tombstone=JSON.parse(await fs.readFile(path.join(journalDir,createHash('sha256').update(request.requestId).digest('hex')+'.json'),'utf8'));
+  assert.equal(tombstone.state,'completed');
+  restarted=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await restarted.start();
+  assert.equal((await rpc(restarted.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');
+  assert.equal(effects,1);
+ }finally{socket?.destroy();releaseJournal();await listener.close();await restarted?.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});
+
+test('bounded close retains unknown replay when an admitted Mesh effect has not settled',async()=>{
+ const c=await tempConfig({mode:'full'}),credential=token(),file=path.join(c.__root,'pending-close-effect.txt');
+ let enterEffect,releaseEffect,effects=0;
+ const entered=new Promise(resolve=>enterEffect=resolve),gate=new Promise(resolve=>releaseEffect=resolve);
+ const runtime={agent:{closed:false,registry:new Map([['owned.write',{meta:{sideEffect:true},inputSchema:{properties:{}}}]])},call:async()=>{effects++;enterEffect();await gate;await fs.writeFile(file,'once');return {ok:true};}};
+ const listener=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0,closeDrainMs:25});await listener.start();
+ let observer,socket;
+ try{
+  const request=signed(credential,'owned.write');
+  socket=net.connect(listener.address().port,'127.0.0.1');socket.on('error',()=>{});
+  await new Promise(resolve=>socket.once('connect',resolve));socket.write(JSON.stringify(request)+'\n');await entered;socket.destroy();
+  assert.deepEqual(await listener.close(),{drained:false});
+  const journal=path.join(c.stateDir,'mesh-recovery-requests',createHash('sha256').update(request.requestId).digest('hex')+'.json');
+  assert.equal(JSON.parse(await fs.readFile(journal,'utf8')).state,'attempted');
+  observer=createMeshRecoveryLoopback({runtime,deviceId,credential,stateDir:c.stateDir,port:0});await observer.start();
+  assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_OUTCOME_UNKNOWN');
+  releaseEffect();for(let i=0;i<100&&listener.handoffStatus().operations;i++)await new Promise(resolve=>setTimeout(resolve,10));
+  assert.equal(listener.handoffStatus().operations,0);assert.equal(JSON.parse(await fs.readFile(journal,'utf8')).state,'completed');
+  assert.equal((await rpc(observer.address().port,request)).error.code,'MESH_RECOVERY_RESULT_ALREADY_RECORDED');
+  assert.equal(effects,1);
+ }finally{socket?.destroy();releaseEffect();await listener.close();await observer?.close();await fs.rm(c.__root,{recursive:true,force:true});}
+});
+
 test('case-distinct signed request IDs retain distinct journals on case-insensitive Windows filesystems',async()=>{
  const f=await fixture();try{
   const file=path.join(f.c.__root,'case-distinct.txt'),args={path:file,content:'same',overwrite:true};
