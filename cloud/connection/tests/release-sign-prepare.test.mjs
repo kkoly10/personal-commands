@@ -80,6 +80,33 @@ test('Mac-only targeted preparation verifies hosted bytes and signed Mac native 
  assert.deepEqual(f.counts(),{calls:0,verifications:2,signCalls:1});
 });
 
+test('Windows-only targeted preparation requires hosted bytes, known Windows audience and protected readback',async()=>{
+ const f=fixture();f.body.plan.artifacts=f.body.plan.artifacts.filter(artifact=>artifact.platform==='win32');
+ const secondWindows=randomUUID();f.body.plan.deviceIds.push(secondWindows);
+ const original=f.fleet.rpc.bind(f.fleet);
+ f.fleet.rpc=async(action,request)=>{const status=await original(action,request);return {...status,devices:[...status.devices.map(device=>({...device,platform:'win32'})),{deviceId:secondWindows,platform:'win32'}]};};
+ const first=await prepareCloudFleetRelease(f.body,f);
+ assert.equal(first.prepared,true);assert.equal(first.summary.protectedJournalState,'committed');assert.equal(first.summary.macNativeContinuityVerified,false);
+ assert.deepEqual(f.counts(),{calls:1,verifications:1,signCalls:1});
+ const manifest=JSON.parse(Buffer.from(first.envelope.payload,'base64'));
+ assert.deepEqual(manifest.artifacts.map(artifact=>[artifact.platform,artifact.arch]),[['win32','x64']]);
+ assert.deepEqual(manifest.deviceIds,f.body.plan.deviceIds);
+ const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);
+ assert.deepEqual(f.counts(),{calls:1,verifications:1,signCalls:1});
+});
+
+test('Windows-only exception rejects shared plans, Mac or unknown audience and missing protected readback',async()=>{
+ const nonTargeted=fixture();nonTargeted.body.plan.releaseId='shared-windows-release';nonTargeted.body.plan.artifacts=nonTargeted.body.plan.artifacts.filter(a=>a.platform==='win32');
+ await assert.rejects(prepareCloudFleetRelease(nonTargeted.body,nonTargeted),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});assert.deepEqual(nonTargeted.counts(),{calls:0,verifications:0,signCalls:0});
+ const macAudience=fixture();macAudience.body.plan.artifacts=macAudience.body.plan.artifacts.filter(a=>a.platform==='win32');
+ await assert.rejects(prepareCloudFleetRelease(macAudience.body,macAudience),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});assert.equal(macAudience.counts().signCalls,0);assert.equal(macAudience.counts().calls,0);
+ const unknownAudience=fixture();unknownAudience.body.plan.artifacts=unknownAudience.body.plan.artifacts.filter(a=>a.platform==='win32');
+ const original=unknownAudience.fleet.rpc.bind(unknownAudience.fleet);unknownAudience.fleet.rpc=async(action,request)=>({...await original(action,request),devices:[]});
+ await assert.rejects(prepareCloudFleetRelease(unknownAudience.body,unknownAudience),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});assert.equal(unknownAudience.counts().signCalls,0);
+ const missingReadback=fixture();missingReadback.body.plan.artifacts=missingReadback.body.plan.artifacts.filter(a=>a.platform==='win32');missingReadback.body.protectedReadbackConfig=null;
+ await assert.rejects(prepareCloudFleetRelease(missingReadback.body,missingReadback),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});assert.deepEqual(missingReadback.counts(),{calls:0,verifications:0,signCalls:0});
+});
+
 test('Mac-only exception is restricted to targeted releases and known Mac audience',async()=>{
  const nonTargeted=fixture();nonTargeted.body.plan.releaseId='shared-release';nonTargeted.body.plan.artifacts=nonTargeted.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');nonTargeted.body.protectedReadbackConfig=null;
  await assert.rejects(prepareCloudFleetRelease(nonTargeted.body,nonTargeted),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});assert.deepEqual(nonTargeted.counts(),{calls:0,verifications:0,signCalls:0});

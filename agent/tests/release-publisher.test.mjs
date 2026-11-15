@@ -28,6 +28,15 @@ test('publisher refuses a missing platform or drifted source without publishing'
  const f=await fixture(t);await assert.rejects(buildReleaseOffer({...f.plan,artifacts:[f.plan.artifacts[0]]},{keyId:'publisher',privateKey:f.privateKey}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
  await assert.rejects(buildReleaseOffer({...f.plan,sourceCommit:'d'.repeat(40)},{keyId:'publisher',privateKey:f.privateKey}),{code:'RELEASE_BUILD_SOURCE_MISMATCH'});
 });
+test('publisher signs one Windows x64 tree only for a targeted release',async t=>{
+ const f=await fixture(t),windows=f.plan.artifacts.find(artifact=>artifact.platform==='win32'),plan={...f.plan,releaseId:'targeted-v1-windows-only',artifacts:[windows]};
+ const built=await buildReleaseOffer(plan,{keyId:'publisher',privateKey:f.privateKey});
+ const accepted=verifyReleaseOffer(built.envelope,{keys:new Map([['publisher',f.publicKey]]),channel:plan.channel,accountId:plan.accountId,deviceId:'fixture-device',platform:'win32',arch:'x64',artifactOrigins:['https://release.example.test']});
+ assert.deepEqual(accepted.manifest.deviceIds,plan.deviceIds);assert.deepEqual(accepted.manifest.artifacts.map(a=>a.platform),['win32']);
+ assert.equal(built.summary.artifacts[0].archiveTreeVerified,true);
+ await assert.rejects(buildReleaseOffer({...plan,releaseId:'shared-windows-only'},{keyId:'publisher',privateKey:f.privateKey}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
+ await assert.rejects(buildReleaseOffer({...plan,artifacts:[{...windows,arch:'arm64'}]},{keyId:'publisher',privateKey:f.privateKey}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
+});
 test('publisher rejects local configuration and changed runtime bytes even when archive bytes exist',async t=>{
  const f=await fixture(t),options={keyId:'publisher',privateKey:f.privateKey};await fs.writeFile(path.join(f.plan.artifacts[0].runtimeRoot,'.env'),'fixture only');
  await assert.rejects(buildReleaseOffer(f.plan,options),{code:'RELEASE_UNEXPECTED_CONFIG'});

@@ -78,6 +78,31 @@ test('signed targeted-v1 release offers only listed devices while legacy release
   assert.equal(excluded.desiredReleaseId,null);assert.equal(excluded.desiredSourceCommit,null);assert.equal(excluded.desiredSequence,null);
  }
 });
+test('one-artifact targeted Windows envelope is compatible with cloud and endpoint and excludes Mac and unlisted devices',async()=>{
+ const secondWindows=randomUUID(),mac=randomUUID(),targeted=manifest({releaseId:'targeted-v1-windows-hotfix',sequence:14,deviceIds:[deviceId,secondWindows]}),approved=template(targeted);
+ const cloud=verifyFleetEnvelope(approved.envelope,context),endpoint=verifyReleaseOffer(approved.envelope,{...context,deviceId,platform:'win32',arch:'x64'});
+ assert.equal(cloud.digest,endpoint.digest);assert.deepEqual(cloud.manifest.artifacts.map(a=>a.platform),['win32']);
+ assert.throws(()=>verifyReleaseOffer(approved.envelope,{...context,deviceId:mac,platform:'win32',arch:'x64'}),{code:'RELEASE_DEVICE_MISMATCH'});
+ assert.throws(()=>verifyReleaseOffer(approved.envelope,{...context,deviceId,platform:'darwin',arch:'arm64'}),{code:'RELEASE_PLATFORM_UNSUPPORTED'});
+ const devices=new Map([[deviceId,'win32'],[secondWindows,'win32'],[mac,'darwin'],[otherDevice,'win32']]),calls=[];
+ const store={releaseRpc:async(action,body)=>{
+  calls.push(action);
+  if(action==='status')return {template:approved,devices:[...devices].map(([id,platform])=>({deviceId:id,platform,desiredDigest:null}))};
+  if(action==='current')return {platform:devices.get(body.deviceId),template:approved,offer:null};
+  if(action==='offer')return {envelope:body.envelope,digest:body.digest};
+  assert.fail(action);
+ }};
+ const service=new FleetReleases({store,...context,signer:{keyId:'release-test',privateKey},now:()=>now});
+ assert.equal((await service.offer(otherDevice,'synthetic-device-token',offerQuery)).reason,'RELEASE_AUDIENCE_PENDING');
+ assert.equal((await service.offer(mac,'synthetic-device-token',{...offerQuery,arch:'arm64'})).reason,'RELEASE_PLATFORM_UNSUPPORTED');
+ const offered=await service.offer(secondWindows,'synthetic-device-token',offerQuery);
+ assert.equal(offered.assigned,true);assert.deepEqual(verifyFleetEnvelope(offered.envelope,context).manifest.deviceIds,[secondWindows]);
+ const exact=await service.exactDeviceOffer({channel:'stable',deviceId,arch:'x64'});
+ assert.equal(exact.prepared,true);assert.deepEqual(verifyFleetEnvelope(exact.envelope,context).manifest.deviceIds,[deviceId]);
+ await assert.rejects(service.exactDeviceOffer({channel:'stable',deviceId:otherDevice,arch:'x64'}),{code:'RELEASE_AUDIENCE_DENIED'});
+ await assert.rejects(service.exactDeviceOffer({channel:'stable',deviceId:mac,arch:'arm64'}),{code:'RELEASE_AUDIENCE_DENIED'});
+ assert.equal(calls.includes('offer'),true);
+});
 test('owner exact-device envelope is the same signed derivative as the device feed without writing an offer',async()=>{
  const mac=randomUUID(),base=manifest(),targeted=manifest({releaseId:'targeted-v1-cold-adoption',deviceIds:[deviceId,mac],artifacts:[...base.artifacts,{...base.artifacts[0],platform:'darwin',arch:'arm64',url:'https://release.invalid/mac.tar.gz'}]}),approved=template(targeted),calls=[];
  const store={releaseRpc:async(action,body)=>{

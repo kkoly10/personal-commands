@@ -62,7 +62,30 @@ test('a targeted Mac-only release retains local profile, archive and exact audie
  const unqualified=structuredClone(plan);unqualified.artifacts[0].qualification.archiveSha256='e'.repeat(64);
  await assert.rejects(buildFleetReleasePublication(unqualified,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey}),{code:'FLEET_PUBLICATION_QUALIFICATION_DRIFT'});
  assert.throws(()=>createPublicationPlan({...plan,releaseId:'shared-mac-release'},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
- assert.throws(()=>createPublicationPlan({...plan,artifacts:[f.plan.artifacts.find(artifact=>artifact.platform==='win32')]},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
+});
+test('a targeted Windows-only release binds its executable, protected baseline and exact device audience',async t=>{
+ const f=await fixture(t),plan={...f.plan,releaseId:'targeted-v1-windows-repair',artifacts:f.plan.artifacts.filter(artifact=>artifact.platform==='win32')};
+ const built=await buildFleetReleasePublication(plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});
+ const manifest=JSON.parse(Buffer.from(built.envelope.payload,'base64'));
+ assert.deepEqual(manifest.artifacts.map(artifact=>[artifact.platform,artifact.arch]),[['win32','x64']]);
+ assert.deepEqual(manifest.deviceIds,plan.deviceIds);
+ assert.equal(built.summary.audienceScope,'signed_device_ids');assert.equal(built.summary.allCompatibleDevicesAssignedByService,false);
+ assert.deepEqual(built.summary.approvedDeviceIds,plan.deviceIds);
+ assert.deepEqual(built.summary.protectedComponentBaselineDeviceIds,plan.deviceIds);
+ assert.equal(built.summary.artifacts[0].archiveTreeVerified,true);
+ const missingBaseline=structuredClone(plan);missingBaseline.artifacts[0].componentBaseline.deviceId=randomUUID();
+ assert.throws(()=>createPublicationPlan(missingBaseline,{trust:f.trust}),{code:'FLEET_PROTECTED_COMPONENT_BASELINE_REQUIRED'});
+ const emptyAudience={...plan,deviceIds:[]};assert.throws(()=>createPublicationPlan(emptyAudience,{trust:f.trust}),{code:'FLEET_PUBLICATION_AUDIENCE_INVALID'});
+ const drifted=structuredClone(plan);drifted.artifacts[0].qualification.archiveSha256='e'.repeat(64);
+ await assert.rejects(buildFleetReleasePublication(drifted,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey}),{code:'FLEET_PUBLICATION_QUALIFICATION_DRIFT'});
+});
+test('the single-platform exception rejects shared, Linux and unsupported Windows architecture plans',async t=>{
+ const f=await fixture(t,{linux:true}),win=f.plan.artifacts.find(artifact=>artifact.platform==='win32'),linux=f.plan.artifacts.find(artifact=>artifact.platform==='linux');
+ for(const plan of [
+  {...f.plan,artifacts:[win]},
+  {...f.plan,releaseId:'targeted-v1-linux-only',artifacts:[linux]},
+  {...f.plan,releaseId:'targeted-v1-windows-arm64',artifacts:[{...win,arch:'arm64'}]}
+ ])assert.throws(()=>createPublicationPlan(plan,{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
 });
 test('one source can include the restricted Linux browser component alongside both desktop platforms',async t=>{
  const f=await fixture(t,{linux:true}),built=await buildFleetReleasePublication(f.plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});

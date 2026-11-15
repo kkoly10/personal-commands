@@ -41,8 +41,8 @@ async function archiveDigest(file){
 // reviewable signed offer; it never uploads files, provisions trust or changes
 // installed agents. Platform build/signature qualification remains separate.
 export async function buildReleaseOffer(plan,{keyId,privateKey}){
- const macOnlyTargeted=typeof plan?.releaseId==='string'&&plan.releaseId.startsWith('targeted-v1-')&&plan.artifacts?.length===1&&plan.artifacts[0]?.platform==='darwin';
- if(!plan||!Array.isArray(plan.artifacts)||plan.artifacts.length>4||!macOnlyTargeted&&(!plan.artifacts.some(a=>a.platform==='darwin')||!plan.artifacts.some(a=>a.platform==='win32')||plan.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
+ const singleDesktopTargeted=typeof plan?.releaseId==='string'&&plan.releaseId.startsWith('targeted-v1-')&&plan.artifacts?.length===1&&(plan.artifacts[0]?.platform==='darwin'||plan.artifacts[0]?.platform==='win32'&&plan.artifacts[0]?.arch==='x64');
+ if(!plan||!Array.isArray(plan.artifacts)||plan.artifacts.length>4||!singleDesktopTargeted&&(!plan.artifacts.some(a=>a.platform==='darwin')||!plan.artifacts.some(a=>a.platform==='win32')||plan.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
  const artifacts=[],roots=[],associations=[];
  for(const input of plan.artifacts){
   if(typeof input.runtimeRoot!=='string'||!path.isAbsolute(input.runtimeRoot)||typeof input.archivePath!=='string'||!input.archivePath.endsWith('.'+input.format))fail('RELEASE_BUILD_INPUT_INVALID');
