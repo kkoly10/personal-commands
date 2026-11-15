@@ -1,8 +1,8 @@
 param([ValidateSet('launch','run')][string]$Action='launch',[Parameter(Mandatory=$true)][string]$StateDir,[string]$KillSwitchFile,[string]$Target,[string]$DeviceStateDir,[switch]$SilentUpdate,[string]$ExpectedSha256,[string]$ExpectedSourceCommit,[Parameter(Mandatory=$true)][ValidatePattern('^[a-f0-9]{64}$')][string]$OperationKey)
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)
-$StateDir=[IO.Path]::GetFullPath($StateDir)
-if($DeviceStateDir){$DeviceStateDir=[IO.Path]::GetFullPath($DeviceStateDir)}
+$StateDir=[IO.Path]::GetFullPath($StateDir).TrimEnd('\')
+if($DeviceStateDir){$DeviceStateDir=[IO.Path]::GetFullPath($DeviceStateDir).TrimEnd('\')}
 if(-not $KillSwitchFile){$KillSwitchFile=Join-Path $StateDir 'KILL_SWITCH'}
 $KillSwitchFile=[IO.Path]::GetFullPath($KillSwitchFile)
 $directory=Join-Path (Join-Path $StateDir 'installer-handoffs') $OperationKey
@@ -10,6 +10,7 @@ $recordPath=Join-Path $directory 'request.json';$statusPath=Join-Path $directory
 $runner=Join-Path $directory 'runner.ps1';$staged=Join-Path $directory 'installer.exe'
 $jobScript=Join-Path $directory 'process-job.ps1';$lifecycle=Join-Path $directory 'device-lifecycle.ps1';$jobHandle=[IntPtr]::Zero
 $taskName='PersonalCommands.Installer.'+$OperationKey
+$watchName='PersonalCommands.InstallerWatch.'+$OperationKey
 $stageOwned=$false;$launchLock=$null;$lockOwned=$false;$script:remoteSeen=$false;$launchDispatched=$false
 function Held {
  try{
@@ -83,6 +84,24 @@ function WorkerPath($Task){
  if(-not $Task -or $Task.Actions.Count -ne 1){return $null}
  return [regex]::Match([string]$Task.Actions[0].Arguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"').Groups[1].Value
 }
+function Hash-Text([string]$Value){
+ $hash=[Security.Cryptography.SHA256]::Create()
+ try{return ([BitConverter]::ToString($hash.ComputeHash([Text.Encoding]::UTF8.GetBytes($Value)))).Replace('-','').ToLowerInvariant()}finally{$hash.Dispose()}
+}
+function Owner-Control-Digest {
+ $rows=@()
+ foreach($base in @($StateDir,$DeviceStateDir,(Join-Path $DeviceStateDir 'runtime'))){
+  foreach($name in @('STOP','KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED','PRIVATE_REMOTE.json','full-control.json')){
+   $file=Join-Path $base $name
+   if(Test-Path -LiteralPath $file){
+    $item=Get-Item -LiteralPath $file -Force
+    if($item.PSIsContainer -or $item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'CONTROL_STATE_CHANGED_AFTER_LAUNCH'}
+    $rows+=($file+'='+(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash)
+   }else{$rows+=($file+'=<absent>')}
+  }
+ }
+ return (Hash-Text ($rows -join [Environment]::NewLine))
+}
 function Verify-SilentResult($Request,$ExitCode,$ProcessId){
  if(-not $Request.silentUpdate){Save 'exited' '' $ProcessId $ExitCode;return}
  if((Held) -or -not (SilentModeAllowed)){Save 'unverified' 'CONTROL_STATE_CHANGED_AFTER_LAUNCH' $ProcessId $ExitCode;return}
@@ -113,12 +132,23 @@ function Verify-SilentResult($Request,$ExitCode,$ProcessId){
   }
   if($ExitCode -ne 0 -or $record.phase -ne 'verified' -or $worker -ine (Join-Path $expectedRoot 'scripts\start-device.mjs')){throw 'INSTALLER_RESULT_UNVERIFIED'}
   $view=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath $worker
-  if($view.status -ne 'connected' -or -not $view.processId){throw 'INSTALLER_CONNECTION_UNVERIFIED'}
+  if($view.status -ne 'connected' -or -not $view.processId -or
+     $view.processId -eq $Request.previousProcessId -or $view.deviceId -cne $Request.previousDeviceId -or
+     $view.control.effectiveMode -cne $Request.previousMode -or
+     (ConvertTo-PcUtcTimestamp $view.updatedAt) -le $started.UtcDateTime){throw 'INSTALLER_CONNECTION_UNVERIFIED'}
   # The new task can reconnect while the signed channel still selects the
   # previous supervisor/runtime. A connected task alone cannot verify that
   # the expected release is active.
-  if(([string]$view.supervisor.sourceCommit) -cne $expectedRelease -or
-     ([string]$view.control.sourceCommit) -cne $expectedRelease){throw 'INSTALLER_ACTIVE_RELEASE_UNVERIFIED'}
+  if(([string]$view.control.sourceCommit) -cne $expectedRelease){throw 'INSTALLER_ACTIVE_RELEASE_UNVERIFIED'}
+  if($view.supervisor){
+   if(([string]$view.supervisor.sourceCommit) -cne $expectedRelease){throw 'INSTALLER_ACTIVE_RELEASE_UNVERIFIED'}
+  }elseif((Test-Path -LiteralPath (Join-Path $DeviceStateDir 'runtime\fleet-updater\bootstrap.json')) -or
+          (Test-Path -LiteralPath (Join-Path $DeviceStateDir 'release-channel.json'))){
+   # A fleet-capable installation must not be reported as verified if its
+   # selected supervisor is absent. A legacy paired connection has no fleet
+   # bootstrap yet; the separate cold adoption transaction installs one.
+   throw 'INSTALLER_ACTIVE_RELEASE_UNVERIFIED'
+  }
   Save 'verified' '' $ProcessId $ExitCode $true ([string]$record.sourceCommit) $expectedRoot $view.status
  }catch{
   $reason=if([string]$_.Exception.Message -match '^INSTALLER_[A-Z_]+$'){$_.Exception.Message}else{'INSTALLER_RESULT_UNVERIFIED'}
@@ -148,6 +178,19 @@ try{
    $deviceTask=Get-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
    $previousWorkerPath=WorkerPath $deviceTask
    if(-not $previousWorkerPath){throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
+   . (Join-Path $PSScriptRoot 'device-lifecycle.ps1')
+   $previousView=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath $previousWorkerPath
+   if($previousView.status -ne 'connected' -or -not $previousView.processId -or -not $previousView.deviceId){throw 'INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED'}
+   if(-not $deviceTask.Settings.Enabled){throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
+   $previousSnapshot=Get-PcDeviceTaskSnapshot -TaskName 'Personal Commands Device'
+   $previousTaskXml=Export-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
+   $ownerSid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+   $taskPrincipal=[string]$deviceTask.Principal.UserId
+   try{$taskSid=if($taskPrincipal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($taskPrincipal)).Value}else{(New-Object Security.Principal.NTAccount($taskPrincipal)).Translate([Security.Principal.SecurityIdentifier]).Value}}catch{throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
+   if($taskSid -ne $ownerSid){throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
+   $runLevel=[string]$deviceTask.Principal.RunLevel
+   if($runLevel -notin @('Limited','Highest')){throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
+   $controlDigest=Owner-Control-Digest
   }
   if(Held){throw 'CONTROL_STATE_HOLD_ACTIVE'}
   if(Test-Path -LiteralPath $directory){throw 'INSTALLER_STAGING_COLLISION'}
@@ -156,17 +199,37 @@ try{
   Copy-Item -LiteralPath $PSCommandPath -Destination $runner
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'process-job.ps1') -Destination $jobScript
   if($SilentUpdate){Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'device-lifecycle.ps1') -Destination $lifecycle}
+  if($SilentUpdate){
+   $watchScript=Join-Path $directory 'installer-watchdog.ps1'
+   $oldXml=Join-Path $directory 'task-before.xml'
+   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'installer-watchdog.ps1') -Destination $watchScript
+   [IO.File]::WriteAllText($oldXml,$previousTaskXml,(New-Object Text.UTF8Encoding($false)))
+  }
   Copy-Item -LiteralPath $Target -Destination $staged
   if((Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash){throw 'INSTALLER_SOURCE_CHANGED'}
-  $request=@{schemaVersion=1;operationKey=$OperationKey;originalPath=$Target;sha256=$hash;bytes=$info.Length;killSwitchFile=$KillSwitchFile;runnerSha256=(Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant();jobSha256=(Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant();silentUpdate=[bool]$SilentUpdate;deviceStateDir=$DeviceStateDir;releasePrefix=$releasePrefix;expectedSourceCommit=$ExpectedSourceCommit;previousWorkerPath=$previousWorkerPath;at=[DateTime]::UtcNow.ToString('o');lifecycleSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $lifecycle -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null}}
+  $request=@{schemaVersion=1;operationKey=$OperationKey;originalPath=$Target;sha256=$hash;bytes=$info.Length;killSwitchFile=$KillSwitchFile;runnerSha256=(Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant();jobSha256=(Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant();silentUpdate=[bool]$SilentUpdate;deviceStateDir=$DeviceStateDir;releasePrefix=$releasePrefix;expectedSourceCommit=$ExpectedSourceCommit;previousWorkerPath=$previousWorkerPath;previousProcessId=if($SilentUpdate){$previousView.processId}else{$null};previousDeviceId=if($SilentUpdate){$previousView.deviceId}else{$null};previousMode=if($SilentUpdate){$previousView.control.effectiveMode}else{$null};ownerSid=if($SilentUpdate){$ownerSid}else{$null};previousRunLevel=if($SilentUpdate){$runLevel}else{$null};previousTaskDefinitionSha256=if($SilentUpdate){Hash-Text $previousSnapshot.definition}else{$null};previousTaskXmlSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $oldXml -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null};ownerControlDigest=if($SilentUpdate){$controlDigest}else{$null};watchdogSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $watchScript -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null};at=[DateTime]::UtcNow.ToString('o');lifecycleSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $lifecycle -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null}}
   [IO.File]::WriteAllText($recordPath,($request|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
   Save 'prepared'
   if(OwnedTask){throw 'INSTALLER_TASK_ALREADY_EXISTS'}
   $exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
   $arguments='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$runner+'" -Action run -StateDir "'+$StateDir+'" -KillSwitchFile "'+$KillSwitchFile+'" -OperationKey '+$OperationKey
   if($SilentUpdate){$arguments+=' -DeviceStateDir "'+$DeviceStateDir+'" -SilentUpdate -ExpectedSha256 '+$ExpectedSha256+' -ExpectedSourceCommit '+$ExpectedSourceCommit}
-  $principal=New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -LogonType Interactive -RunLevel Limited
+  $principal=New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -LogonType Interactive -RunLevel $(if($SilentUpdate){$runLevel}else{'Limited'})
   $settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+  if($SilentUpdate){
+   if(Get-ScheduledTask -TaskName $watchName -ErrorAction SilentlyContinue){throw 'INSTALLER_TASK_ALREADY_EXISTS'}
+   $watchArgs='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$watchScript+'" -StateDir "'+$StateDir+'" -DeviceStateDir "'+$DeviceStateDir+'" -OperationKey '+$OperationKey
+   $watchSettings=New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit ([TimeSpan]::FromMinutes(5)) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+   $watchTrigger=New-ScheduledTaskTrigger -Once -At ([DateTime]::Now.AddMinutes(2)) -RepetitionInterval ([TimeSpan]::FromMinutes(1)) -RepetitionDuration ([TimeSpan]::FromHours(1))
+   Register-ScheduledTask -TaskName $watchName -Action (New-ScheduledTaskAction -Execute $exe -Argument $watchArgs -WorkingDirectory $directory) -Principal $principal -Trigger $watchTrigger -Settings $watchSettings -ErrorAction Stop|Out-Null
+   $watchTask=Get-ScheduledTask -TaskName $watchName -ErrorAction Stop
+   if(-not $watchTask.Settings.Enabled -or -not $watchTask.Settings.StartWhenAvailable -or $watchTask.State -ne 'Ready' -or
+      [string]$watchTask.Principal.UserId -ine $ownerSid -or [string]$watchTask.Principal.RunLevel -cne $runLevel -or
+      @($watchTask.Actions).Count -ne 1 -or $watchTask.Actions[0].Execute -ine $exe -or
+      $watchTask.Actions[0].Arguments -cne $watchArgs -or $watchTask.Actions[0].WorkingDirectory -ine $directory -or
+      @($watchTask.Triggers).Count -ne 1 -or -not $watchTask.Triggers[0].Enabled -or
+      $watchTask.Triggers[0].Repetition.Interval -ne 'PT1M'){throw 'INSTALLER_WATCHDOG_UNVERIFIED'}
+  }
   Register-ScheduledTask -TaskName $taskName -Action (New-ScheduledTaskAction -Execute $exe -Argument $arguments -WorkingDirectory $directory) -Principal $principal -Settings $settings | Out-Null
   Save 'queued';$launchDispatched=$true;Start-ScheduledTask -TaskName $taskName
   for($i=0;$i -lt 30;$i++){$s=Read-Status;if($s.phase -notin @('prepared','queued')){break};Start-Sleep -Milliseconds 100}
@@ -201,7 +264,7 @@ try{
 }catch{
  $nativeFailure=$_.Exception.GetBaseException()
  $nativeLaunchCode=if($nativeFailure -is [ComponentModel.Win32Exception]){$nativeFailure.NativeErrorCode}else{0}
- $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY','DEVICE_STATE_MISSING','INSTALLER_PREVIOUS_TASK_INVALID','INSTALLER_EXPECTATION_INVALID')
+ $known=@('INSTALLER_TYPE_INVALID','INSTALLER_SOURCE_INVALID','INSTALLER_OPERATION_CHANGED','CONTROL_STATE_HOLD_ACTIVE','INSTALLER_STAGING_COLLISION','INSTALLER_SOURCE_CHANGED','INSTALLER_TASK_ALREADY_EXISTS','INSTALLER_TASK_CHANGED','INSTALLER_STAGED_BYTES_CHANGED','INSTALLER_TASK_MISSING','INSTALLER_OPERATION_BUSY','DEVICE_STATE_MISSING','INSTALLER_PREVIOUS_TASK_INVALID','INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED','INSTALLER_WATCHDOG_UNVERIFIED','INSTALLER_EXPECTATION_INVALID')
  $code=if($Action -eq 'launch' -and ($launchDispatched -or [string]$_.Exception.Message -eq 'INSTALLER_STATUS_READ_BUSY')){'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}elseif($nativeLaunchCode -in @(4551,1260,577)){'WINDOWS_NATIVE_POLICY_BLOCK'}elseif($nativeLaunchCode -eq 5){'WINDOWS_NATIVE_LAUNCH_DENIED'}elseif([string]$_.Exception.Message -in $known){[string]$_.Exception.Message}else{'INSTALLER_HANDOFF_FAILED'}
  if($code -ne 'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN' -and ($stageOwned -or $Action -eq 'run') -and (Test-Path -LiteralPath $directory)){
   try{if($child){Save 'unverified' $code $child.Id $null}else{Save 'failed' $code}}catch{}

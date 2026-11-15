@@ -115,7 +115,7 @@ Section "Personal Commands"
  ${EndIf}
  Pop $0
  ${If} $0 != "0"
-  DetailPrint "Setup failed. The prior task is retained or restored; inspect the detailed error above."
+  DetailPrint "Setup did not verify the new connection. The saved prior task definition remains available for guarded recovery; inspect the detailed error above."
   SetErrorLevel 1
   Abort
  ${EndIf}

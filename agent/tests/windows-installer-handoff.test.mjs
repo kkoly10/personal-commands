@@ -10,6 +10,23 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {tempConfig} from './helpers.mjs';
 import {companionInstaller,launchCompanionInstaller} from '../src/platform/windows-installer-handoff.mjs';
 
+test('silent legacy handoff stages an independent watchdog before dispatch and verifies the new connection',async()=>{
+ const script=await fs.readFile(new URL('../native/windows/installer-handoff.ps1',import.meta.url),'utf8');
+ const watchdog=await fs.readFile(new URL('../native/windows/installer-watchdog.ps1',import.meta.url),'utf8');
+ const installer=await fs.readFile(new URL('../scripts/install-windows-device.ps1',import.meta.url),'utf8');
+ assert(script.indexOf('Register-ScheduledTask -TaskName $watchName')<script.indexOf('Start-ScheduledTask -TaskName $taskName'));
+ assert.match(script,/StartWhenAvailable/);assert.match(script,/RepetitionInterval \(\[TimeSpan\]::FromMinutes\(1\)\)/);assert.match(script,/previousTaskXmlSha256/);
+ assert.match(script,/INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED/);
+ assert.match(script,/view\.control\.sourceCommit/);
+ assert.match(script,/release-channel\.json/);
+ assert.match(watchdog,/request\.watchdogSha256/);
+ assert.match(watchdog,/request\.previousTaskDefinitionSha256/);
+ assert.match(watchdog,/INSTALLER_UNCERTAIN_ADMISSION/);
+ assert.match(watchdog,/pending_setup/);assert.match(watchdog,/pending_installer/);
+ assert.match(watchdog,/record\.newTaskDefinitionSha256/);
+ assert.match(installer,/Write-InstallRecord 'start_attempted';Start-ScheduledTask/);
+});
+
 test('self-installer selection and receipt verification reject contradictory acknowledgements',async()=>{
  assert(companionInstaller('C:\\Downloads\\PersonalCommands-Setup-123456789abc-x64.exe'));assert(!companionInstaller('Other.exe'));assert(!companionInstaller('PersonalCommands-Setup-123456789abc-x64.exe.bat'));
  const previous=process.env.SystemRoot;process.env.SystemRoot??=os.tmpdir();
