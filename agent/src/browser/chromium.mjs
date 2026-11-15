@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {spawn} from 'node:child_process';
+import {spawn,execFileSync} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
+import {createConnection} from 'node:net';
 import {BrowserConnection} from '../platform/windows-browser.mjs';
 import {DeviceAuthority} from '../device-authority.mjs';
 import {AgentError} from '../errors.mjs';
@@ -39,6 +40,80 @@ function endpointFromRecord(record){
     endpoint.username||endpoint.password||endpoint.search||endpoint.hash||
     !/^\/devtools\/browser\/[\w-]+$/.test(endpoint.pathname))throw browserError('BROWSER_PROCESS_RECORD_INVALID');
   return endpoint.href;
+}
+
+// Chrome on macOS can exit the child launched by us and leave a new main
+// process for the same profile. The child's exit alone cannot certify that the
+// profile is no longer active. Inspect only this exact profile and executable;
+// an ambiguous process or debug endpoint keeps the session recoverable.
+function macProfilePids(profile){
+ let output;
+ try{output=execFileSync('/bin/ps',['-ww','-axo','pid=,command='],{encoding:'utf8',timeout:5000,maxBuffer:16*1024*1024});}
+ catch{throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+ const needle='--user-data-dir='+profile,pids=[];
+ for(const line of output.split('\n')){
+  const match=/^\s*(\d+)\s+(.+)$/.exec(line);if(!match)continue;
+  const command=match[2],at=command.indexOf(needle);
+  if(at<0||at>0&&!/[\s"]/.test(command[at-1])||!/[\s"]/.test(command[at+needle.length]??' '))continue;
+  const pid=Number(match[1]);if(!Number.isSafeInteger(pid)||pid<2)throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+  pids.push(pid);
+ }
+ return pids;
+}
+async function macCanonicalExecutable(pid,{allowExited=false}={}){
+ let value;
+ try{value=execFileSync('/bin/ps',['-p',String(pid),'-o','comm='],{encoding:'utf8',timeout:5000,maxBuffer:4096}).trim();}
+ catch{if(allowExited&&!isAlive(pid))return null;throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+ if(!value&&allowExited&&!isAlive(pid))return null;
+ if(!path.isAbsolute(value))throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+ try{return await fs.realpath(value);}catch{throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+}
+async function macProfileEndpoint(profile){
+ const file=path.join(profile,'DevToolsActivePort');let stat;
+ try{stat=await fs.lstat(file);}catch(error){if(error.code==='ENOENT')return null;throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+ if(!stat.isFile()||stat.isSymbolicLink()||stat.size>4096)throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+ let raw;try{raw=await fs.readFile(file,'utf8');}catch{throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+ const lines=raw.trim().split(/\r?\n/);if(lines.length!==2||!/^\d+$/.test(lines[0])||+lines[0]<1||+lines[0]>65535||!/^\/devtools\/browser\/[\w-]+$/.test(lines[1]))throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+ return {port:+lines[0],endpoint:'ws://127.0.0.1:'+lines[0]+lines[1]};
+}
+async function macPortOpen(port){
+ return new Promise((resolve,reject)=>{
+  const socket=createConnection({host:'127.0.0.1',port});
+  const timer=setTimeout(()=>{socket.destroy();reject(browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN'));},750);
+  socket.once('connect',()=>{clearTimeout(timer);socket.destroy();resolve(true);});
+  socket.once('error',error=>{clearTimeout(timer);socket.destroy();error.code==='ECONNREFUSED'?resolve(false):reject(browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN'));});
+ });
+}
+async function macProfileActive(profile,expectedExecutable){
+ const candidates=macProfilePids(profile);
+ const pids=[],mainPids=[],appRoot=path.dirname(path.dirname(path.dirname(expectedExecutable)));
+ for(const pid of candidates){
+  const executable=await macCanonicalExecutable(pid,{allowExited:true});if(executable===null)continue;
+  pids.push(pid);
+  if(executable===expectedExecutable)mainPids.push(pid);
+  else if(!executable.startsWith(appRoot+path.sep))throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+ }
+ const endpoint=await macProfileEndpoint(profile);
+ if(!endpoint)return pids.length>0;
+ const open=await macPortOpen(endpoint.port);
+ if(!open)return pids.length>0;
+ let connection;
+ try{
+  connection=await BrowserConnection.open(endpoint.endpoint);
+  const command=await connection.send('Browser.getBrowserCommandLine'),info=await connection.send('SystemInfo.getProcessInfo');
+  if(!command.arguments?.includes('--user-data-dir='+profile)||!Array.isArray(info.processInfo)||!info.processInfo.some(row=>row.type==='browser'&&mainPids.includes(row.id)))throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');
+  return true;
+ }catch{throw browserError('BROWSER_PROFILE_OCCUPANCY_UNKNOWN');}
+ finally{connection?.close();}
+}
+export async function assertMacProfileStopped(profile,expectedExecutable){
+ if(process.platform!=='darwin')return;
+ let idle=0;
+ for(let i=0;i<8;i++){
+  await delay(250);
+  idle=await macProfileActive(profile,expectedExecutable)?0:idle+1;
+ }
+ if(idle<4)throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
 }
 
 // A newly published DevToolsActivePort, or a browser kept alive after its
@@ -106,7 +181,7 @@ export async function launchChromium({directory,executable,headless=false,width=
   await fs.mkdir(directory,{recursive:true,mode:0o700});
   const authority=new DeviceAuthority({stateDir:directory});await authority.acquire();
   const recordPath=path.join(directory,'process.json'),profile=path.join(directory,'profile');
-  let child,connection,pid,endpoint,reconnected=false;
+  let child,connection,pid,endpoint,reconnected=false,macExecutable;
   try{
     const oldRaw=await fs.readFile(recordPath,'utf8').catch(error=>{if(error.code==='ENOENT')return 'null';throw error;});
     const old=JSON.parse(oldRaw);
@@ -118,12 +193,15 @@ export async function launchChromium({directory,executable,headless=false,width=
         if(await fs.readFile(recordPath,'utf8').catch(()=>null)!==oldRaw)throw browserError('BROWSER_PROCESS_REPLACED');
       },openConnection);
       await verifyConnection(connection,profile,pid);
+      if(process.platform==='darwin')macExecutable=await macCanonicalExecutable(pid);
       reconnected=true;
     }else{
       await fs.mkdir(profile,{recursive:true,mode:0o700});
       const portFile=path.join(profile,'DevToolsActivePort');await fs.rm(portFile,{force:true});
       const args=['--user-data-dir='+profile,'--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--enable-automation','--force-renderer-accessibility=complete','--no-first-run','--no-default-browser-check','--window-size='+width+','+height,...(headless?['--headless=new']:[]),'about:blank'];
-      child=spawn(await chromiumExecutable(executable),args,{detached:true,windowsHide:true,stdio:'ignore'});pid=child.pid;
+      const binary=await chromiumExecutable(executable);
+      if(process.platform==='darwin')macExecutable=await fs.realpath(binary);
+      child=spawn(binary,args,{detached:true,windowsHide:true,stdio:'ignore'});pid=child.pid;
       let launchError;child.once('error',error=>{launchError=error;});
       for(let attempt=0;attempt<150;attempt++){
         if(launchError||child.exitCode!==null)throw browserError('BROWSER_START_FAILED');
@@ -171,6 +249,7 @@ export async function launchChromium({directory,executable,headless=false,width=
       }
       if(!gone())throw browserError('BROWSER_CLEANUP_UNCONFIRMED');
       connection.close();
+      await assertMacProfileStopped(profile,macExecutable);
       await fs.rm(recordPath,{force:true});await authority.release();
     })().catch(error=>{closing=undefined;throw error;});
     return {connection,close,detach,pid,profile,authority,reconnected};

@@ -375,7 +375,18 @@ export class BrowserSessions{
     // guard. Closing a connected browser retains the ordinary challenge gate.
     const file=this.config.sourceConfig?.humanVerificationGuardFile;
     if(!c.cleanup&&file&&await verificationGuard(this.config.sourceConfig))throw browserError('HUMAN_VERIFICATION_REQUIRES_HUMAN');
-    await this.media?.disconnect(s.id);s.controller='transitioning';s.epoch++;await s.tail;await this.releaseInputs(s);await s.browser?.close();s.state='closed';this.profiles.delete(s.profileKey);await this.save(s);return this.summary(s);
+    await this.media?.disconnect(s.id);const previousController=s.controller;s.controller='transitioning';s.epoch++;await s.tail;await this.releaseInputs(s);
+    try{await s.browser?.close();}
+    catch(error){
+      // An exited launcher can leave a live exact-profile browser behind.
+      // Preserve the process record and unknown operations, and make this
+      // session explicitly recoverable instead of publishing a false close.
+      s.state='recovery_required';s.controller=previousController;s.epoch++;s.documentGeneration++;s.viewportGeneration++;s.observations.clear();
+      for(const operation of s.operations.values())if(operation.state==='dispatched')operation.state='unknown';
+      for(const download of s.downloads.values())if(download.state==='inProgress')download.state='unknown';
+      await s.browser?.detach();this.profiles.delete(s.profileKey);await this.save(s);throw error;
+    }
+    s.state='closed';this.profiles.delete(s.profileKey);await this.save(s);return this.summary(s);
   }
   async viewerDisconnected(sessionId){const s=this.sessions.get(sessionId);if(!s||s.state!=='ready'||s.controller!=='human'&&!(s.controller==='transitioning'&&s.transitionHumanOwner))return;s.controller='human';s.humanOwner=s.transitionHumanOwner??s.humanOwner;delete s.transitionHumanOwner;s.epoch++;s.inputSequence=0;s.observations.clear();await this.save(s);await s.tail;await this.releaseInputs(s);}
   suspend({includeHuman=false}={}){for(const s of this.sessions.values()){if(s.state!=='ready'||s.controller==='paused'||s.controller==='human'&&!includeHuman)continue;s.barrierController=s.controller;s.controller='paused';s.epoch++;s.observations.clear();this.save(s).catch(()=>{});this.releaseInputs(s).catch(()=>{});}}
