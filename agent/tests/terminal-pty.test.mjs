@@ -38,6 +38,7 @@ test('Mac PTY supplies a real raw-mode TTY and accepts an owned answer',{skip:pr
  const session=await terminal.start({cwd:config.__root,inputTransport:'pty'});
  assert.equal(session.inputTransport,'pty');
  assert.equal(session.stdin.transport,'pty');
+ assert.equal(session.activity.transport,'pty');
  terminal.input({sessionId:session.sessionId,text:"'"+process.execPath+"' '"+script+"'"});
  await until(manager,session.sessionId,'PTY_READY');
  terminal.input({sessionId:session.sessionId,text:'y',appendNewline:false});
