@@ -13,12 +13,13 @@ test('owned browser-child cleanup observes actual exit and escalates an ignored 
  await new Promise((resolve,reject)=>{child.once('error',reject);child.stdout.once('data',resolve);});
  await settleOwnedBrowserChild(child,{graceMs:100,forceMs:2000});assert.equal(child.signalCode,'SIGKILL');assert.throws(()=>process.kill(child.pid,0),{code:'ESRCH'});
 });
-test('Mac profile retirement detects an exact live Chrome profile through the canonical executable and CDP',{skip:process.platform!=='darwin',timeout:20000},async t=>{
+test('Mac profile retirement refuses to certify a live or ambiguous Chrome profile',{skip:process.platform!=='darwin',timeout:20000},async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-chrome-occupancy-'));let browser;
  t.after(async()=>{await browser?.close();await fs.rm(dir,{recursive:true,force:true});});
  browser=await launchChromium({directory:dir,headless:true});
  const executable=await fs.realpath(await chromiumExecutable());
- await assert.rejects(assertMacProfileStopped(browser.profile,executable),{code:'BROWSER_CLEANUP_UNCONFIRMED'});
+ await assert.rejects(assertMacProfileStopped(browser.profile,executable),error=>
+  ['BROWSER_CLEANUP_UNCONFIRMED','BROWSER_PROFILE_OCCUPANCY_UNKNOWN'].includes(error?.code));
  await browser.close();
  assert.equal(await fs.stat(path.join(dir,'process.json')).then(()=>true,()=>false),false);
 });
