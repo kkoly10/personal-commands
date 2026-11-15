@@ -143,7 +143,7 @@ function verifyProfile(rows,metadata,{sourceCommit,platform,arch}){
  for(const row of profile.native){if(!exact(row,['path','sha256','size'])||!hex(row.sha256)||!Number.isSafeInteger(row.size)||row.size<0||actual.get(row.path)?.sha256!==row.sha256||actual.get(row.path)?.size!==row.size)fail('HOSTED_RELEASE_NATIVE_INVALID');}
  if(platform==='linux'&&[...actual.keys()].some(name=>name.startsWith('bin/windows/')||nativeMac.filter(file=>file.startsWith('bin/')).includes(name)))fail('HOSTED_RELEASE_NATIVE_INVALID');
  const requiredSupervisor=platform==='linux'?[...supervisor,'src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs']:[...supervisor,'apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs'];
- for(const name of [...requiredSupervisor,...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs','scripts/read-windows-protected-upgrade.ps1',...protectedWindows]:[])])if(!actual.get(name)?.size)fail('HOSTED_RELEASE_REQUIRED_FILE');
+ for(const name of [...requiredSupervisor,...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs','scripts/read-windows-protected-upgrade.ps1','scripts/coordinate-windows-cold-recovery.ps1',...protectedWindows]:[])])if(!actual.get(name)?.size)fail('HOSTED_RELEASE_REQUIRED_FILE');
  if(platform==='win32'){
   const features=parseMetadata(metadata,'bin/windows/NATIVE-FEATURES.json',65536);
   if(features.schemaVersion!==1||features.profile!=='extended'||nativeWindows.some(name=>features.sha256?.[name.split('/').at(-1)]!==actual.get(name)?.sha256))fail('HOSTED_RELEASE_NATIVE_INVALID');

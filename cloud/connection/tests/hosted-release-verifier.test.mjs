@@ -35,6 +35,29 @@ async function withFixture(options,fn){const made=await fixture(options);try{ret
 const response=buffer=>new Response(buffer,{status:200,headers:{'content-length':String(buffer.length)}});
 const verify=(artifact,buffer,fetchImpl=async()=>response(buffer))=>verifyHostedReleaseArtifact(artifact,{sourceCommit:commit,fetchImpl});
 
+async function windowsFixture({omitCoordinator=false}={}){
+ const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'pc-hosted-windows-test-'));
+ const root=path.join(temporary,'payload');await fs.mkdir(root);
+ const native=['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe'].map(name=>'bin/windows/'+name);
+ const protectedFiles=['windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1','windows-admin-operations.ps1','windows-admin-ticket.ps1','windows-admin-exec.ps1'].map(name=>'src/platform/'+name);
+ const scripts=['scripts/cloud-device.mjs','scripts/start-device.mjs','scripts/read-windows-protected-upgrade.ps1',...(!omitCoordinator?['scripts/coordinate-windows-cold-recovery.ps1']:[])];
+ const names=[...needed.filter(name=>!['src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs','runtime/node','personal-commands'].includes(name)),
+  'apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs','runtime/node.exe',...native,...protectedFiles,...scripts];
+ for(const name of names)await file(root,name,'fixture '+name);
+ const features={schemaVersion:1,profile:'extended',sha256:Object.fromEntries(await Promise.all(native.map(async name=>[path.basename(name),sha(await fs.readFile(path.join(root,name)))])))};
+ await file(root,'bin/windows/NATIVE-FEATURES.json',JSON.stringify(features));names.push('bin/windows/NATIVE-FEATURES.json');
+ await file(root,'COMPANION.json',JSON.stringify({schemaVersion:1,sourceCommit:commit,sourceDirty:false,platform:'win32',arch:'x64',distribution:'development',nodeVersion:'v24.22.2',publisherAuthenticated:false,windowsService:true}));names.push('COMPANION.json');
+ const executable=new Set(['runtime/node.exe',...native]);
+ const profile={schemaVersion:1,profile:'personal-commands-executable-v1',sourceCommit:commit,platform:'win32',arch:'x64',files:[...names,'EXECUTABLE.json'].map(name=>({path:name,mode:executable.has(name)?0o700:0o600})),native:await Promise.all([...native,'bin/windows/NATIVE-FEATURES.json'].map(async name=>{const bytes=await fs.readFile(path.join(root,name));return {path:name,sha256:sha(bytes),size:bytes.length};}))};
+ await file(root,'EXECUTABLE.json',JSON.stringify(profile));names.push('EXECUTABLE.json');
+ const rows=[];for(const name of names){const bytes=await fs.readFile(path.join(root,name));rows.push({path:name,kind:'file',sha256:sha(bytes),size:bytes.length});}
+ const treeDigest=sha(JSON.stringify(rows));await file(root,'RELEASE.json',JSON.stringify({schemaVersion:1,sourceCommit:commit,treeDigest,files:rows}));
+ const archive=path.join(temporary,'package.tar.gz');await createTar({file:archive,cwd:temporary,gzip:true,portable:true,strict:true},['payload']);
+ const buffer=await fs.readFile(archive),artifact={...artifactFor(buffer),platform:'win32',treeDigest};
+ return {temporary,buffer,artifact};
+}
+async function withWindowsFixture(options,fn){const made=await windowsFixture(options);try{return await fn(made);}finally{await fs.rm(made.temporary,{recursive:true,force:true});}}
+
 // Keep the malicious archive's own SHA/length correct so the parser, rather
 // than the transport integrity guard, is responsible for its rejection.
 function renameFirstHeader(buffer,replace){
@@ -62,6 +85,16 @@ test('verifies a complete hosted executable package without running it',async()=
  assert.ok(result.files.some(row=>row.path==='src/devices/runtime-child.mjs'));
  assert.ok(!result.files.some(row=>row.path==='RELEASE.json'));
 }));
+
+test('Windows hosted package must include the cold recovery coordinator before signing',async()=>{
+ await withWindowsFixture({},async({buffer,artifact})=>{
+  const result=await verify(artifact,buffer);
+  assert.ok(result.files.some(row=>row.path==='scripts/coordinate-windows-cold-recovery.ps1'));
+ });
+ await withWindowsFixture({omitCoordinator:true},async({buffer,artifact})=>{
+  await assert.rejects(verify(artifact,buffer),{code:'HOSTED_RELEASE_REQUIRED_FILE'});
+ });
+});
 
 test('refuses a wrong hosted byte hash before archive interpretation',async()=>withFixture({},async({buffer,artifact})=>{
  await assert.rejects(verify({...artifact,sha256:'f'.repeat(64)},buffer),{code:'HOSTED_RELEASE_HASH_MISMATCH'});
