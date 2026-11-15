@@ -44,7 +44,7 @@ function Assert-ScheduledCaller {
  $exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
  $arguments='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Offer "'+$Offer+'" -AccountId '+$AccountId+' -InstallRoot "'+$InstallRoot+'" -OperationKey '+$OperationKey+' -ExpectedOfferSha256 '+$ExpectedOfferSha256+' -StateDir "'+$StateDir+'"'
  if($taskSid -cne $sid -or [string]$task.Principal.RunLevel -cne 'Limited' -or
-    -not $task.Settings.Enabled -or $task.State -ne 'Running' -or @($task.Actions).Count -ne 1 -or
+    -not $task.Settings.Enabled -or @($task.Actions).Count -ne 1 -or
     $task.Actions[0].Execute -ine $exe -or $task.Actions[0].Arguments -cne $arguments -or
     $task.Actions[0].WorkingDirectory -ine $receipt){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
  try{
@@ -52,12 +52,16 @@ function Assert-ScheduledCaller {
   # The COM collection is one-based. Enumerate it explicitly and avoid the
   # automatic PowerShell $Matches regex variable, which the SID check above
   # also updates.
-  $running=$service.GetRunningTasks(0);$runningTaskRows=@()
-  for($index=1;$index -le $running.Count;$index++){
-   $instance=$running.Item($index)
-   if([string]$instance.Path -ieq ('\'+$name)){$runningTaskRows+=@{enginePid=[int]$instance.EnginePID}}
+  for($observation=0;$observation -lt 10;$observation++){
+   $running=$service.GetRunningTasks(0);$runningTaskRows=@()
+   for($index=1;$index -le $running.Count;$index++){
+    $instance=$running.Item($index)
+    if([string]$instance.Path -ieq ('\'+$name)){$runningTaskRows+=@{enginePid=[int]$instance.EnginePID}}
+   }
+   if($runningTaskRows.Count -eq 1 -and $runningTaskRows[0].enginePid -eq $PID){return}
+   Start-Sleep -Milliseconds 100
   }
-  if($runningTaskRows.Count -ne 1 -or $runningTaskRows[0].enginePid -ne $PID){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+  Fail 'FLEET_COLD_CALLER_UNVERIFIED'
  }catch{Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
 }
 function Assert-IndependentCaller([int]$WorkerPid){

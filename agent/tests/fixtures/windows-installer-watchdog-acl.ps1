@@ -29,11 +29,9 @@ if($Action -eq 'Child'){
   if(Test-Path -LiteralPath (Join-Path (Split-Path $ReceiptPath -Parent) 'protected.marker')){
    $name='PersonalCommands.InstallerWatch.'+$OperationKey
    $task=Get-ScheduledTask -TaskName $name -ErrorAction Stop
-   $diagnostic=@{actionMatches=$task.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -ge 0;principal=[string]$task.Principal.UserId;enabled=[bool]$task.Settings.Enabled;directCmdlet='not_attempted';directCom='not_attempted'}
+   $diagnostic=@{actionMatches=$task.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -ge 0;principal=[string]$task.Principal.UserId;enabled=[bool]$task.Settings.Enabled;directCmdlet='not_attempted';directCom='not_attempted';comBefore=$null;comAfter=$null}
    try{Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null;$diagnostic.directCmdlet='succeeded'}catch{$diagnostic.directCmdlet=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}
-   if((Get-ScheduledTask -TaskName $name -ErrorAction Stop).Settings.Enabled){
-    try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$service.GetFolder('\').GetTask($name).Enabled=$false;$diagnostic.directCom='succeeded'}catch{$diagnostic.directCom=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}
-   }
+   try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$registered=$service.GetFolder('\').GetTask($name);$diagnostic.comBefore=[bool]$registered.Enabled;$registered.Enabled=$false;$diagnostic.comAfter=[bool]$service.GetFolder('\').GetTask($name).Enabled;$diagnostic.directCom='succeeded'}catch{$diagnostic.directCom=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}
   }
  }
  $owner=[Security.Principal.WindowsIdentity]::GetCurrent()
@@ -90,10 +88,17 @@ try{
  if(-not (Test-Path -LiteralPath $receipt)){throw 'FIXTURE_CHILD_TIMEOUT'}
  $result=Get-Content -LiteralPath $receipt -Raw -Encoding UTF8|ConvertFrom-Json -ErrorAction Stop
  for($attempt=0;$attempt -lt 40 -and (Get-ScheduledTask -TaskName $taskName -ErrorAction Stop).State -eq 'Running';$attempt++){Start-Sleep -Milliseconds 250}
- for($attempt=0;$attempt -lt 20 -and (Get-ScheduledTask -TaskName $taskName -ErrorAction Stop).Settings.Enabled;$attempt++){Start-Sleep -Milliseconds 250}
+ $timeline=@()
+ foreach($delay in @(0,1000,3000)){
+  if($delay){Start-Sleep -Milliseconds $delay}
+  $observed=Get-ScheduledTask -TaskName $taskName -ErrorAction Stop
+  $comEnabled=$service.GetFolder('\').GetTask($taskName).Enabled
+  $exported=[xml](Export-ScheduledTask -TaskName $taskName -ErrorAction Stop)
+  $timeline+=@{state=[string]$observed.State;settingsEnabled=[bool]$observed.Settings.Enabled;comEnabled=[bool]$comEnabled;xmlEnabled=[string]$exported.Task.Settings.Enabled}
+ }
  $after=Get-ScheduledTask -TaskName $taskName -ErrorAction Stop
  if($result.phase -cne 'disarmed' -or $result.ownerSid -cne $ownerSid -or $result.elevated -ne $false -or
-    $result.operationKey -cne $key -or $after.Settings.Enabled){throw ('FIXTURE_DISARM_FAILED '+($result|ConvertTo-Json -Compress)+' SDDL='+$sddl)}
+    $result.operationKey -cne $key -or $after.Settings.Enabled -or $service.GetFolder('\').GetTask($taskName).Enabled){throw ('FIXTURE_DISARM_FAILED '+($result|ConvertTo-Json -Compress -Depth 5)+' timeline='+($timeline|ConvertTo-Json -Compress -Depth 4)+' SDDL='+$sddl)}
  for($attempt=0;$attempt -lt 40 -and (Get-ScheduledTask -TaskName $taskName).State -eq 'Running';$attempt++){Start-Sleep -Milliseconds 250}
  Invoke-Expression (Import-Function $Handoff 'Remove-Unstarted-Owned-Task')
  Remove-Unstarted-Owned-Task $taskName $PSCommandPath
