@@ -110,7 +110,7 @@ export async function provisionExistingFleetBootstrap({config,connectionStateDir
   verifyReleaseOffer(accepted.envelope,{keys:trust.keys,accountId,channel:trust.channel,deviceId:connection.deviceId,platform,arch,artifactOrigins:trust.artifactOrigins,protocolVersion:1,stateVersion:1});
   const bootstrapSha256=sha256(bootstrapText(value));
   if(publish&&!alreadyConfigured){await privateDirectory(path.dirname(file),{create:true});authority.assertHeld();await publishBootstrap(file,value);}
-  return {configured:publish||alreadyConfigured,preflight:!publish,alreadyConfigured,bootstrapSha256,deviceId:connection.deviceId,sourceCommit:tree.sourceCommit,releaseDigest:accepted.digest,channel:trust.channel,runtimeRole,fullControlChanged:false,administratorEnrollmentChanged:false,codeRootReplaced:false,serviceStarted:false};
+  return {configured:publish||alreadyConfigured,preflight:!publish,alreadyConfigured,bootstrapSha256,deviceId:connection.deviceId,sourceCommit:tree.sourceCommit,releaseDigest:accepted.digest,treeDigest:tree.treeDigest,channel:trust.channel,runtimeRole,fullControlChanged:false,administratorEnrollmentChanged:false,codeRootReplaced:false,serviceStarted:false};
  }finally{await authority.release();}
 }
 
@@ -118,9 +118,11 @@ export async function provisionExistingFleetBootstrap({config,connectionStateDir
 // verified preflight. Any first-party selection, dispatch, custody or staging
 // history proves startup might have admitted work and forbids this rollback.
 // The original bootstrap remains in an owner-only backup for audit/retry.
+// A Windows caller must also stop its scheduled task and prove the same cold
+// boundary before invoking this helper; it never changes a task itself.
 export async function rollbackUnstartedExistingFleetBootstrap({config,connectionStateDir,installedRoot,envelope,accountId,nativePins=null,runtimeRole=config?.runtimeRole??'desktop',readConnection,publicTrust=bundledTrust,authorityFactory=value=>new DeviceAuthority(value),expectedBootstrapSha256}={}){
  const platform=config?.platform??process.platform,arch=config?.arch??process.arch;
- if(platform!=='darwin'||!config||typeof readConnection!=='function'||!/^[a-f0-9]{64}$/.test(expectedBootstrapSha256??'')||!/^[a-f0-9]{64}$/.test(accountId??'')||runtimeRole!=='desktop'||!nativePins||![config.stateDir,connectionStateDir,installedRoot,config.killSwitchFile].every(absolute))fail('FLEET_EXISTING_ROLLBACK_INVALID');
+ if(!['darwin','win32'].includes(platform)||!config||typeof readConnection!=='function'||!/^[a-f0-9]{64}$/.test(expectedBootstrapSha256??'')||!/^[a-f0-9]{64}$/.test(accountId??'')||runtimeRole!=='desktop'||(platform==='darwin'?!nativePins:nativePins!==null)||![config.stateDir,connectionStateDir,installedRoot,config.killSwitchFile].every(absolute))fail('FLEET_EXISTING_ROLLBACK_INVALID');
  await assertExistingFleetDirectories({stateDir:config.stateDir,connectionStateDir,installedRoot});
  const authority=authorityFactory(config);await authority.acquire();
  try{

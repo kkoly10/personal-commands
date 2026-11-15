@@ -1546,6 +1546,22 @@
       "acceptance": "Preserve owner controls, enrollment, signed release identity, anti-downgrade watermarks, original unknown outcomes and replay fences. Verify exact cold process generations including a separate retained trampoline, atomically record explicit recovery without a clean-retirement claim, consume the record before admission, and independently verify the installed worker and subsequent restart.",
       "report": "docs/WINDOWS-UNCLEAN-CUSTODY-RECOVERY-2026-11-05.md",
       "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-082",
+      "title": "Cold adoption of an existing Windows connection into a signed fleet supervisor",
+      "origin": "Owner request to complete the shared signed fleet release without losing the connected Windows desktop again.",
+      "reason": "The installed Windows companion can be connected in Full Control while lacking a supervised fleet bootstrap, so signed automatic updates remain unavailable there.",
+      "workstreams": [
+        "CONN-02",
+        "FS-3",
+        "QA-02"
+      ],
+      "displaces": [],
+      "status": "DRAFT_SOURCE_GATED_NATIVE_FULL_TRANSACTION_PENDING",
+      "acceptance": "Use the exact signed offer and installed tree with existing identity and owner controls. An independent current-user task and bounded watchdog preserve recovery if the connected worker is stopped or the handoff crashes. Qualify success, rollback, lost acknowledgement, changed task, owner controls and power-loss behavior in a disposable native Windows environment before enabling, publishing or adopting a live device.",
+      "report": "docs/WINDOWS-COLD-FLEET-ADOPTION-2026-11-15.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }

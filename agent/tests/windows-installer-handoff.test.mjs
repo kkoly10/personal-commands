@@ -10,6 +10,24 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {tempConfig} from './helpers.mjs';
 import {companionInstaller,launchCompanionInstaller} from '../src/platform/windows-installer-handoff.mjs';
 
+test('silent legacy handoff stages an independent watchdog before dispatch and verifies the new connection',async()=>{
+ const script=await fs.readFile(new URL('../native/windows/installer-handoff.ps1',import.meta.url),'utf8');
+ const watchdog=await fs.readFile(new URL('../native/windows/installer-watchdog.ps1',import.meta.url),'utf8');
+ const installer=await fs.readFile(new URL('../scripts/install-windows-device.ps1',import.meta.url),'utf8');
+ assert(script.indexOf('Register-ScheduledTask -TaskName $watchName')<script.indexOf('Start-ScheduledTask -TaskName $taskName'));
+ assert.match(script,/StartWhenAvailable/);assert.match(script,/RepetitionInterval \(\[TimeSpan\]::FromMinutes\(1\)\)/);assert.match(script,/RepetitionDuration \(\[TimeSpan\]::FromDays\(1\)\)/);assert.match(script,/previousTaskXmlSha256/);
+ assert.match(script,/INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED/);
+ assert.match(script,/view\.control\.sourceCommit/);
+ assert.match(script,/release-channel\.json/);
+ assert.match(watchdog,/request\.watchdogSha256/);
+ assert.match(watchdog,/request\.previousTaskDefinitionSha256/);
+ assert.match(watchdog,/INSTALLER_UNCERTAIN_ADMISSION/);
+ assert.match(watchdog,/pending_setup/);assert.match(watchdog,/pending_installer/);
+ assert.match(watchdog,/record\.newTaskDefinitionSha256/);
+ assert.match(watchdog,/previousSessionId/);assert.match(watchdog,/deferLimitMinutes=23\*60/);
+ assert.match(installer,/Write-InstallRecord 'start_attempted';Start-ScheduledTask/);
+});
+
 test('self-installer selection and receipt verification reject contradictory acknowledgements',async()=>{
  assert(companionInstaller('C:\\Downloads\\PersonalCommands-Setup-123456789abc-x64.exe'));assert(!companionInstaller('Other.exe'));assert(!companionInstaller('PersonalCommands-Setup-123456789abc-x64.exe.bat'));
  const previous=process.env.SystemRoot;process.env.SystemRoot??=os.tmpdir();
@@ -21,11 +39,13 @@ test('self-installer selection and receipt verification reject contradictory ack
   for(const change of [{schemaVersion:2},{operationKey:'f'.repeat(64)},{taskName:'unrelated'},{phase:'unknown'},{processId:'123'},{processId:0},{phase:'exited',exitCode:null}])await assert.rejects(invoke({...valid,...change}),{code:'INSTALLER_HANDOFF_INVALID'});
   await assert.rejects(invoke({...valid,phase:'blocked'}),{code:'CONTROL_STATE_HOLD_ACTIVE'});await assert.rejects(invoke(valid,{timedOut:true}),{code:'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'});
   await assert.rejects(invoke({error:{code:'INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'}}),e=>e.code==='INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'&&e.details.effectOutcome==='unknown'&&e.details.operationKey===key);
+  await assert.rejects(invoke({error:{code:'INSTALLER_WATCHDOG_UNVERIFIED'}},{exitCode:1}),{code:'INSTALLER_WATCHDOG_UNVERIFIED'});
   const diagnostic={nativeErrorCode:5,hresult:-2147024891,exceptionType:'Win32Exception',scriptLine:156,action:'launch'};
   await assert.rejects(invoke({error:{code:'WINDOWS_NATIVE_LAUNCH_DENIED',diagnostic}},{exitCode:1}),e=>e.code==='WINDOWS_NATIVE_LAUNCH_DENIED'&&JSON.stringify(e.details?.diagnostic)===JSON.stringify(diagnostic));
   await assert.rejects(invoke({error:{code:'INSTALLER_HANDOFF_FAILED',diagnostic:{...diagnostic,exceptionType:'token secret path'}}},{exitCode:1}),e=>e.code==='INSTALLER_HANDOFF_FAILED'&&!e.details);
   await assert.rejects(invoke({error:{code:'INSTALLER_HANDOFF_FAILED',diagnostic:{...diagnostic,scriptLine:100001}}},{exitCode:1}),e=>e.code==='INSTALLER_HANDOFF_FAILED'&&!e.details);
   const silent={...args,silent:true,expectedSha256:'a'.repeat(64),expectedSourceCommit:'123456789abc'+'d'.repeat(28)};config.deviceConnectionStateDir='C:\\Users\\Owned\\.personal-commands-device';
+  await assert.rejects(invoke({...valid,phase:'failed',reason:'INSTALLER_PREVIOUS_TASK_CHANGED'}, {},silent),{code:'INSTALLER_PREVIOUS_TASK_CHANGED'});
   const verified={...valid,phase:'verified',exitCode:0,sourceCommit:silent.expectedSourceCommit,installRoot:path.win32.join('C:\\Users\\Owned','PersonalCommands','releases',silent.expectedSourceCommit,'agent'),connection:'connected',installationVerified:true};
   assert.equal((await invoke(verified,{},silent)).installationVerified,true);
   for(const change of [{sourceCommit:'ffffffffffff'+'d'.repeat(28)},{installRoot:path.win32.join('C:\\Users\\Owned','PersonalCommands','releases','123456789abc','agent')},{installRoot:'C:\\Users\\Owned\\unrelated\\agent'},{installRoot:'releases\\'+silent.expectedSourceCommit+'\\agent'},{connection:'offline'},{installationVerified:false},{exitCode:null},{phase:'exited'}])await assert.rejects(invoke({...verified,...change},{},silent),{code:'INSTALLER_HANDOFF_INVALID'});

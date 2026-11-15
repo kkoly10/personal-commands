@@ -107,25 +107,86 @@ if($ConnectionFile){
 $activationStarted=[DateTime]::UtcNow
 $previousTask=Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
 $previousXml=if($previousTask){Export-ScheduledTask -TaskName $TaskName}else{$null}
+$ownerSid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+function Assert-PcTaskSnapshot($Expected,[bool]$Enabled,[string]$WorkerPath) {
+ $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+ if(@($task.Actions).Count -ne 1){throw 'The Personal Commands task changed during setup.'}
+ $principal=[string]$task.Principal.UserId
+ try{$taskSid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}}catch{throw 'The Personal Commands task owner could not be verified.'}
+ if($taskSid -ne $ownerSid){throw 'The Personal Commands task owner changed during setup.'}
+ $snapshot=Get-PcDeviceTaskSnapshot $TaskName
+ if($snapshot.definition -cne $Expected -or $snapshot.enabled -ne $Enabled -or
+    (Get-PcControlWorkerPath -StateDir $StateDir -TaskName $TaskName) -ine $WorkerPath){throw 'The Personal Commands task changed during setup.'}
+ return $snapshot
+}
+function Pc-OwnerControlsDigest {
+ $rows=@()
+ foreach($root in @($StateDir,(Join-Path $StateDir 'runtime'))){
+  foreach($name in @('STOP','KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED','PRIVATE_REMOTE.json','full-control.json')){
+   $file=Join-Path $root $name
+   if(Test-Path -LiteralPath $file){
+    $item=Get-Item -LiteralPath $file -Force
+    if($item.PSIsContainer -or $item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Owner control state changed during setup.'}
+    $rows+=($file+'='+(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash)
+   }else{$rows+=($file+'=<absent>')}
+  }
+ }
+ return ($rows -join [Environment]::NewLine)
+}
 $previousRoot=''
-if($previousTask){$previousWorker=[regex]::Match($previousTask.Actions[0].Arguments,'-WorkerPath "([^"]+\\scripts\\start-device\.mjs)"').Groups[1].Value;if($previousWorker){$previousRoot=Split-Path (Split-Path $previousWorker -Parent) -Parent}}
+if($previousTask){
+ $previousWorker=Get-PcControlWorkerPath -StateDir $StateDir -TaskName $TaskName
+ if(-not $previousWorker){throw 'The previous task is not a verified Personal Commands task.'}
+ $previousRoot=Split-Path (Split-Path $previousWorker -Parent) -Parent
+ $previousSnapshot=Get-PcDeviceTaskSnapshot $TaskName
+ $null=Assert-PcTaskSnapshot $previousSnapshot.definition $previousSnapshot.enabled $previousWorker
+ $previousView=Get-PcConnectionView -StateDir $StateDir -WorkerPath $previousWorker
+}
 $keepDisconnected=(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')) -or ($previousTask -and -not $previousTask.Settings.Enabled)
+$ownerControlsBefore=Pc-OwnerControlsDigest
 $connectionStatus=Join-Path $StateDir 'connection-status.json'
 $journal=Join-Path $StateDir 'installation.json'
+function Pc-HashText([string]$Value){
+ $hash=[Security.Cryptography.SHA256]::Create()
+ try{return ([BitConverter]::ToString($hash.ComputeHash([Text.Encoding]::UTF8.GetBytes($Value)))).Replace('-','').ToLowerInvariant()}finally{$hash.Dispose()}
+}
+$replacementDefinitionSha=$null
 function Write-InstallRecord([string]$Phase){
- $value=@{schemaVersion=1;phase=$Phase;installRoot=$InstallRoot;taskName=$TaskName;sourceCommit=$sourceMeta.sourceCommit;previousInstallRoot=$previousRoot;at=[DateTime]::UtcNow.ToString('o')}
+ $value=@{schemaVersion=1;phase=$Phase;installRoot=$InstallRoot;taskName=$TaskName;sourceCommit=$sourceMeta.sourceCommit;previousInstallRoot=$previousRoot;newTaskDefinitionSha256=$replacementDefinitionSha;at=[DateTime]::UtcNow.ToString('o')}
  $temporary=$journal+'.tmp';[IO.File]::WriteAllText($temporary,($value|ConvertTo-Json),(New-Object Text.UTF8Encoding($false)));Move-Item -LiteralPath $temporary -Destination $journal -Force
 }
 # The prior task is retained for manual crash recovery as well as catch rollback.
 if($previousXml){[IO.File]::WriteAllText((Join-Path $StateDir 'task-before-install.xml'),$previousXml)}
 Write-InstallRecord 'activating'
+$newStartAttempted=$false
+$oldRestartAttempted=$false
 try {
- if($previousTask){Disable-ScheduledTask -TaskName $TaskName | Out-Null;Stop-PcDeviceTaskAndWait -TaskName $TaskName}
+ if($previousTask){
+  $null=Assert-PcTaskSnapshot $previousSnapshot.definition $previousSnapshot.enabled $previousWorker
+  Disable-ScheduledTask -TaskName $TaskName | Out-Null
+  Stop-PcDeviceTaskAndWait -TaskName $TaskName
+  $null=Assert-PcTaskSnapshot $previousSnapshot.definition $false $previousWorker
+ }
  [IO.File]::WriteAllText($connectionStatus,'{"status":"installing"}')
  $taskXml=New-PcDeviceTaskXml -InstallRoot $InstallRoot -NodePath $nodePath -StateDir $StateDir -TaskName $TaskName
  if($keepDisconnected){$taskDocument=[xml]$taskXml;$taskDocument.Task.Settings.Enabled='false';$taskXml=$taskDocument.OuterXml}
+ if($previousTask){$null=Assert-PcTaskSnapshot $previousSnapshot.definition $false $previousWorker}
  Register-ScheduledTask -TaskName $TaskName -Xml $taskXml -Force | Out-Null
- if(-not $keepDisconnected){Start-ScheduledTask -TaskName $TaskName}
+ $replacementWorker=Join-Path $InstallRoot 'scripts\start-device.mjs'
+ $replacementSnapshot=Get-PcDeviceTaskSnapshot $TaskName
+ $null=Assert-PcTaskSnapshot $replacementSnapshot.definition (-not $keepDisconnected) $replacementWorker
+ $planned=[xml]$taskXml
+ $exec=$planned.SelectSingleNode("//*[local-name()='Actions']/*[local-name()='Exec']")
+ $principal=$planned.SelectSingleNode("//*[local-name()='Principals']/*[local-name()='Principal']/*[local-name()='UserId']")
+ $plannedCommand=if($exec){$exec.SelectSingleNode("*[local-name()='Command']")}else{$null}
+ $plannedArguments=if($exec){$exec.SelectSingleNode("*[local-name()='Arguments']")}else{$null}
+ $selected=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+ if(-not $plannedCommand -or -not $plannedArguments -or -not $principal -or $selected.Actions[0].Execute -ine $plannedCommand.InnerText -or
+    $selected.Actions[0].Arguments -cne $plannedArguments.InnerText -or [string]$selected.Actions[0].WorkingDirectory -ne '' -or
+    $principal.InnerText -cne $ownerSid -or -not $selected.Settings.StartWhenAvailable -or
+    [string]$selected.Settings.MultipleInstances -ne 'IgnoreNew'){throw 'The registered Personal Commands task differs from the verified release plan.'}
+ $replacementDefinitionSha=Pc-HashText $replacementSnapshot.definition
+ if(-not $keepDisconnected){$newStartAttempted=$true;Write-InstallRecord 'start_attempted';Start-ScheduledTask -TaskName $TaskName}
  $readyDeadline=[DateTime]::UtcNow.AddSeconds(30)
  $ready=$keepDisconnected;$connection=@{status='disconnected'}
  if(-not $keepDisconnected){
@@ -139,21 +200,61 @@ try {
  Write-InstallRecord 'verified'
 }catch{
  $activationError=$_.Exception.Message
+ # Once a new task start was attempted it may have admitted work even when
+ # its acknowledgment or heartbeat was lost. Preserve both task definitions
+ # for the independent recovery watchdog; never start a second executor here.
+ if($newStartAttempted){
+  Write-InstallRecord 'recovery_required'
+  throw ('New worker startup is unconfirmed. The prior task XML and installed code were retained for independent recovery. '+$activationError)
+ }
  if(Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue){
-  try{Stop-PcDeviceTaskAndWait -TaskName $TaskName}
-  catch{Write-InstallRecord 'recovery_required';throw ('Setup could not stop its task before restoration. The saved task-before-install.xml and code are retained. '+$activationError)}
+  try{
+   $current=Get-PcDeviceTaskSnapshot $TaskName
+   if($replacementSnapshot -and $current.definition -ceq $replacementSnapshot.definition){
+    $null=Assert-PcTaskSnapshot $replacementSnapshot.definition $current.enabled $replacementWorker
+   }elseif($previousSnapshot -and $current.definition -ceq $previousSnapshot.definition){
+    $null=Assert-PcTaskSnapshot $previousSnapshot.definition $current.enabled $previousWorker
+   }else{throw 'The task changed; automatic restoration is unsafe.'}
+   $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+   if($task.State -notin @('Ready','Disabled')){Stop-PcDeviceTaskAndWait -TaskName $TaskName}
+  }
+  catch{Write-InstallRecord 'prestart_recovery_required';throw ('Setup could not stop its task before restoration. The saved task-before-install.xml and code are retained. '+$activationError)}
  }
  if($previousXml){
-  try{Register-ScheduledTask -TaskName $TaskName -Xml $previousXml -Force | Out-Null;if(-not $keepDisconnected){Start-ScheduledTask -TaskName $TaskName};Write-InstallRecord 'rolled_back'}
-  catch{Write-InstallRecord 'recovery_required';throw ('Setup and automatic task restoration failed. Inspect the saved task-before-install.xml. '+$activationError)}
-  throw ('The previous task has been restored. '+$activationError)
+  try{
+   if((Pc-OwnerControlsDigest) -cne $ownerControlsBefore){throw 'Owner control state changed during setup.'}
+   Register-ScheduledTask -TaskName $TaskName -Xml $previousXml -Force | Out-Null
+   $null=Assert-PcTaskSnapshot $previousSnapshot.definition $previousSnapshot.enabled $previousWorker
+   if(-not $keepDisconnected){
+    if($previousView.status -ne 'connected' -or -not $previousView.processId -or -not $previousView.deviceId){throw 'The prior connection was not verified before setup.'}
+    $restartedAt=[DateTime]::UtcNow
+    $oldRestartAttempted=$true
+    Start-ScheduledTask -TaskName $TaskName
+    $restored=$false;$deadline=[DateTime]::UtcNow.AddSeconds(30)
+    do{
+     Start-Sleep -Milliseconds 200
+     $null=Assert-PcTaskSnapshot $previousSnapshot.definition $true $previousWorker
+     $view=Get-PcConnectionView -StateDir $StateDir -WorkerPath $previousWorker
+     if($view.status -eq 'connected' -and $view.processId -ne $previousView.processId -and
+        $view.deviceId -eq $previousView.deviceId -and $view.control.effectiveMode -eq $previousView.control.effectiveMode -and
+        (ConvertTo-PcUtcTimestamp $view.updatedAt) -gt $restartedAt){$restored=$true;break}
+    }while([DateTime]::UtcNow -lt $deadline)
+    if(-not $restored){throw 'The prior connection did not return with a new verified worker.'}
+   }
+   Write-InstallRecord 'rolled_back'
+  }catch{
+   Write-InstallRecord $(if($oldRestartAttempted){'recovery_required'}else{'prestart_recovery_required'})
+   throw ('The previous task definition was retained, but its connection was not verified. Recovery is required. '+$activationError)
+  }
+  throw ('The previous task and connection have been verified after restoration. '+$activationError)
  }
  Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
  Write-InstallRecord 'rolled_back'
  throw $activationError
 }
 if(-not $NoShortcut){
- New-PcControlShortcut -InstallRoot $InstallRoot -StateDir $StateDir -TaskName $TaskName -PreviousInstallRoot $previousRoot | Out-Null
+ try{New-PcControlShortcut -InstallRoot $InstallRoot -StateDir $StateDir -TaskName $TaskName -PreviousInstallRoot $previousRoot | Out-Null}
+ catch{Write-Output 'Personal Commands installation is verified, but its shortcut could not be updated.'}
 }
 Write-Output "Personal Commands installed. Connection: $($connection.status). The browser may be closed. Desktop control requires an unlocked session."
 }finally{if($mutexOwned){$installMutex.ReleaseMutex()};$installMutex.Dispose()}
