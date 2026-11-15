@@ -48,7 +48,7 @@ test('public page update selects only the exact new immutable artifact and retai
  const actual=await fs.readFile(new URL('../public/download/windows/index.html',import.meta.url),'utf8');
  const current=JSON.parse(await fs.readFile(new URL('../public/setup/windows-development-release.json',import.meta.url),'utf8'));
  const updated=updatedDownloadPage(actual,current,manifest);
- assert.match(updated,new RegExp(manifest.file));assert.match(updated,new RegExp(manifest.sha256));assert.match(updated,/stage-only check on Windows 11/);
+ assert.match(updated,new RegExp(manifest.file));assert.match(updated,new RegExp(manifest.sha256));assert.match(updated,/stage-only check on Windows 10/);assert.match(updated,/does not qualify a graphical installation, a completed Windows 10 installation/);
  assert.match(updated,/Restore previous connection/);assert.doesNotMatch(updated,new RegExp(`href="/setup/${current.file}"`));
  assert.throws(()=>updatedDownloadPage(updated,current,manifest),{code:'RELEASE_PAGE_TEMPLATE_DRIFT'});
 });
