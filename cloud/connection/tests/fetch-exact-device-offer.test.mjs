@@ -4,11 +4,24 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash,generateKeyPairSync,randomUUID} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {FleetReleases} from '../src/fleet-releases.mjs';
 import {signReleaseOffer} from '../../../agent/src/updates/release-offer.mjs';
 import {fetchExactDeviceOfferMain} from '../scripts/fetch-exact-device-offer.mjs';
 
 const hash=value=>createHash('sha256').update(value).digest('hex');
+test('exact-offer CLI invokes its main through a symlink and reports invalid arguments',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-exact-offer-cli-link-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const script=fileURLToPath(new URL('../scripts/fetch-exact-device-offer.mjs',import.meta.url));
+ const link=path.join(root,'fetch-exact-device-offer.mjs');
+ try{await fs.symlink(script,link);}catch(error){if(process.platform==='win32'&&['EPERM','EACCES'].includes(error.code)){t.skip('file symlinks unavailable');return;}throw error;}
+ const result=spawnSync(process.execPath,[link],{encoding:'utf8',timeout:15000});
+ assert.equal(result.error,undefined);
+ assert.equal(result.status,1);
+ assert.equal(result.stdout,'');
+ assert.equal(JSON.parse(result.stderr).error.code,'FLEET_EXACT_OFFER_USAGE');
+});
 async function fixture(t){
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-exact-device-offer-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  const owner='synthetic-owner-credential-only-in-private-file',hub='https://hub.example',deviceId=randomUUID(),other=randomUUID(),channel='owner-development',accountId=hash(owner),{publicKey,privateKey}=generateKeyPairSync('ed25519');

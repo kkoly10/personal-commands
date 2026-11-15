@@ -64,7 +64,12 @@ export async function fetchExactDeviceOfferMain(args,{fetchImpl=fetch}={}){
  await writeNewPrivate(options['--out'],result.envelope);
  return {prepared:true,deviceId,platform,arch,releaseId:accepted.manifest.releaseId,sourceCommit:accepted.manifest.sourceCommit,sequence:accepted.manifest.sequence,expiresAt:accepted.manifest.expiresAt,headDigest:result.headDigest,digest:accepted.digest,output:options['--out']};
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+async function invokedAsMain(){
+ if(!process.argv[1])return false;
+ try{return await fs.realpath(process.argv[1])===await fs.realpath(fileURLToPath(import.meta.url));}
+ catch{return false;}
+}
+if(await invokedAsMain()){
  try{console.log(JSON.stringify(await fetchExactDeviceOfferMain(process.argv.slice(2))));}
  catch(error){console.error(JSON.stringify({error:{code:/^[A-Z][A-Z0-9_]{0,95}$/.test(error?.code??'')?error.code:'FLEET_EXACT_OFFER_FAILED'},usage}));process.exitCode=1;}
 }
