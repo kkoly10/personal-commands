@@ -12,6 +12,7 @@ import {installedHostBootstrapFile,loadInstalledHostConfig} from '../src/compani
 import {provisionExistingFleetBootstrap,rollbackUnstartedExistingFleetBootstrap} from '../src/companion/existing-fleet-bootstrap.mjs';
 import {parseExistingFleetAdoptionArgs,adoptExistingFleetMain} from '../scripts/adopt-existing-fleet.mjs';
 import {parseMacColdAdoptionArgs,assertStoppedMacColdService,macColdAdoptionMain} from '../scripts/mac-cold-fleet-adoption.mjs';
+import {parseWindowsColdBootstrapArgs,windowsColdBootstrapMain} from '../scripts/windows-cold-fleet-bootstrap.mjs';
 
 const sourceCommit='b'.repeat(40),origin='https://personal-commands-connection.vercel.app',accountId='a'.repeat(64);
 async function write(root,name,content){const file=path.join(root,name);await fs.mkdir(path.dirname(file),{recursive:true,mode:0o700});await fs.writeFile(file,content,{mode:0o600});}
@@ -122,6 +123,44 @@ test('an interrupted publication reconciles its existing bytes without replacing
  try{await assert.rejects(provisionExistingFleetBootstrap(f.options),{code:'OWNED_LOST_PUBLICATION_RESULT'});}finally{fs.link=link;}
  const before=await fs.readFile(installedHostBootstrapFile(f.config),'utf8');assert.equal((await provisionExistingFleetBootstrap(f.options)).alreadyConfigured,true);assert.equal(await fs.readFile(installedHostBootstrapFile(f.config),'utf8'),before);
  const other=await fixture(t);await write(other.runtime,'fleet-updater/bootstrap.json','retain foreign bootstrap');await assert.rejects(provisionExistingFleetBootstrap(other.options));assert.equal(await fs.readFile(installedHostBootstrapFile(other.config),'utf8'),'retain foreign bootstrap');
+});
+
+test('Windows cold bootstrap preflight, commit and unstarted rollback retain the old connection and owner state',async t=>{
+ const f=await fixture(t,'win32'),offer=path.join(f.root,'offer.json');await fs.writeFile(offer,JSON.stringify(f.options.envelope),{mode:0o600});
+ const args=['--offer',offer,'--account-id',accountId,'--installed-root',f.built.root,'--state-dir',f.runtime,'--connection-state-dir',f.state,'--kill-switch-file',f.config.killSwitchFile,'--runtime-role','desktop'];
+ const invoke=(mode,expected)=>windowsColdBootstrapMain(['--mode',mode,...args,...(expected?['--expected-bootstrap-sha256',expected]:[])],{platform:'win32',loadConfiguration:async()=>({...f.config}),readExistingConnection:async()=>({...f.connection}),publicTrust:f.publicTrust});
+ const originalStatus=await fs.readFile(path.join(f.state,'connection-status.json'));
+ const protectedState={'full-control.json':'existing Full','maintenance-executor.json':'existing administrator','idempotency.jsonl':'existing effect receipts'};
+ for(const [name,value]of Object.entries(protectedState))await write(f.runtime,name,value);
+ const preflight=await invoke('preflight');assert.equal(preflight.preflight,true);assert.equal(preflight.configured,false);assert.equal(await absent(installedHostBootstrapFile(f.config)),true);
+ const committed=await invoke('commit');assert.equal(committed.configured,true);assert.equal(committed.bootstrapSha256,preflight.bootstrapSha256);assert.equal(committed.treeDigest,f.built.treeDigest);
+ const bootstrap=await fs.readFile(installedHostBootstrapFile(f.config));
+ const rolled=await invoke('rollback',preflight.bootstrapSha256);assert.equal(rolled.rolledBack,true);assert.equal(rolled.serviceStarted,false);
+ assert.equal(await absent(installedHostBootstrapFile(f.config)),true);assert.deepEqual(await fs.readFile(path.join(f.runtime,'fleet-updater','bootstrap.rollback-'+preflight.bootstrapSha256+'.json')),bootstrap);
+ assert.deepEqual(await fs.readFile(path.join(f.state,'connection-status.json')),originalStatus);
+ for(const [name,value]of Object.entries(protectedState))assert.equal(await fs.readFile(path.join(f.runtime,name),'utf8'),value);
+ assert.equal((await invoke('rollback',preflight.bootstrapSha256)).alreadyRolledBack,true);
+});
+
+test('Windows cold rollback refuses evidence that the supervised host might have started work',async t=>{
+ const f=await fixture(t,'win32'),offer=path.join(f.root,'offer.json');await fs.writeFile(offer,JSON.stringify(f.options.envelope),{mode:0o600});
+ const args=['--offer',offer,'--account-id',accountId,'--installed-root',f.built.root,'--state-dir',f.runtime,'--connection-state-dir',f.state,'--kill-switch-file',f.config.killSwitchFile,'--runtime-role','desktop'];
+ const invoke=(mode,expected)=>windowsColdBootstrapMain(['--mode',mode,...args,...(expected?['--expected-bootstrap-sha256',expected]:[])],{platform:'win32',loadConfiguration:async()=>({...f.config}),readExistingConnection:async()=>({...f.connection}),publicTrust:f.publicTrust});
+ const committed=await invoke('commit'),bootstrap=await fs.readFile(installedHostBootstrapFile(f.config));
+ await write(f.state,'release-channel.json','retained possible selection');
+ await assert.rejects(invoke('rollback',committed.bootstrapSha256),{code:'FLEET_EXISTING_PRIOR_SELECTION_EXISTS'});
+ assert.deepEqual(await fs.readFile(installedHostBootstrapFile(f.config)),bootstrap);
+ await fs.unlink(path.join(f.state,'release-channel.json'));
+ await write(f.state,'runtime-dispatch/receipt.json','retained possible dispatch');
+ await assert.rejects(invoke('rollback',committed.bootstrapSha256),{code:'FLEET_EXISTING_PRIOR_SELECTION_EXISTS'});
+ assert.deepEqual(await fs.readFile(installedHostBootstrapFile(f.config)),bootstrap);
+});
+
+test('Windows cold bootstrap CLI accepts only its fixed local phases and exact rollback hash',()=>{
+ const root=path.resolve(os.tmpdir(),'owned-windows-cold-cli'),base=['--offer',path.join(root,'offer.json'),'--account-id',accountId,'--installed-root',path.join(root,'release'),'--state-dir',path.join(root,'runtime'),'--connection-state-dir',path.join(root,'connection'),'--kill-switch-file',path.join(root,'runtime','STOP'),'--runtime-role','desktop'];
+ assert.equal(parseWindowsColdBootstrapArgs(['--mode','preflight',...base],{platform:'win32'}).mode,'preflight');
+ for(const args of [[...base],['--mode','retry',...base],['--mode','rollback',...base],['--mode','commit',...base,'--expected-bootstrap-sha256','b'.repeat(64)],['--mode','rollback',...base,'--expected-bootstrap-sha256','bad'],['--mode','preflight','--mode','commit',...base]])assert.throws(()=>parseWindowsColdBootstrapArgs(args,{platform:'win32'}),{code:'WINDOWS_COLD_ADOPTION_USAGE'});
+ assert.throws(()=>parseWindowsColdBootstrapArgs(['--mode','preflight',...base],{platform:'darwin'}),{code:'WINDOWS_COLD_ADOPTION_WINDOWS_REQUIRED'});
 });
 
 test('adoption CLI requires explicit absolute state/offer paths and platform-specific role and pin inputs',()=>{
