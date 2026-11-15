@@ -97,7 +97,10 @@ export default async function handler(req,res){
   if(pathname==='/admin/releases/publish'&&req.method==='POST')return send(200,await fleet().publish(await json(req,100000)));
   if(pathname==='/admin/releases/exact-device-offer'&&req.method==='GET'){
    const query=new URL(req.url,'https://connection.invalid').searchParams;
-   if(['channel','deviceId','arch'].some(key=>query.getAll(key).length!==1)||[...query.keys()].some(key=>!['channel','deviceId','arch'].includes(key)))throw Object.assign(Error('Invalid exact-device offer query'),{code:'RELEASE_EXACT_DEVICE_INPUT_INVALID'});
+   // Vercel's /admin/:path* rewrite includes its capture in the query. Accept
+   // only the capture for this exact route; it cannot select a different target.
+   const capture=query.getAll('path');
+   if(['channel','deviceId','arch'].some(key=>query.getAll(key).length!==1)||[...query.keys()].some(key=>!['channel','deviceId','arch','path'].includes(key))||capture.length>1||(capture.length===1&&capture[0]!=='releases/exact-device-offer'))throw Object.assign(Error('Invalid exact-device offer query'),{code:'RELEASE_EXACT_DEVICE_INPUT_INVALID'});
    return send(200,await fleet().exactDeviceOffer({channel:query.get('channel'),deviceId:query.get('deviceId'),arch:query.get('arch')}));
   }
   if(pathname==='/admin/releases/status'&&req.method==='GET'){
