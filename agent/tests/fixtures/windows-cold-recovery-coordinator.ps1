@@ -4,7 +4,7 @@ Set-StrictMode -Version 2
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile($Source,[ref]$tokens,[ref]$errors)
 if($errors.Count){throw ('COORDINATOR_SYNTAX: '+$errors[0].Message)}
-$names=@('Deny','Digest-Bytes','Full','Canonical','Same','Task-Root','Mesh-Root','Classify-Commit','Check-Snapshot','Check-Disabled-Snapshot','Check-Original-Or-Disabled','Restore-Precommit','Capture-Proof','Property-Value','Target-Ready','Assert-Coordinator-Security')
+$names=@('Deny','Digest-Bytes','Full','Canonical','Same','Task-Root','Mesh-Root','Classify-Commit','Check-Snapshot','Check-Disabled-Snapshot','Check-Original-Or-Disabled','Restore-Precommit','Capture-Proof','Property-Value','Target-Ready','Assert-Coordinator-Security','Disarm-Unstarted','Wait-Quiet','Owner-ProcessHost-Active')
 foreach($name in $names){
  $node=@($ast.FindAll({param($value) $value -is [Management.Automation.Language.FunctionDefinitionAst] -and $value.Name -ceq $name},$true))
  if($node.Count -ne 1){throw ('COORDINATOR_FUNCTION_MISSING: '+$name)}
@@ -38,6 +38,7 @@ try{
  function Stage-Root($Plan){return $base}
  function Read-Json([string]$Value,[int]$Limit=65536){
   if($Value.EndsWith('offer.json')){return $script:offer}
+  if($Value.EndsWith('tasks.json')){return $script:unarmedSaved}
   return [pscustomobject]@{repairId=$plan.repairId;previousChannelSha256=$plan.expectedChannelSha256;target=[pscustomobject]@{input=[pscustomobject]@{root=$new}}}
  }
  $plan=[pscustomobject]@{expectedChannelSha256=('a'*64);targetRoot=$new;repairId='11111111-1111-4111-8111-111111111111';ownerSid='S-1-5-21-1-2-3-1001';oldRoot=$old;stateDir=$state}
@@ -93,6 +94,25 @@ try{
  $script:taskStates[$saved.broker.name].sddl='CHANGED'
  try{$null=Restore-Precommit $plan $saved;throw 'BROKER_SDDL_CHANGE_ACCEPTED'}catch{if($_.Exception.Message -ne 'COLD_COORDINATOR_TASK_CHANGED'){throw}}
  $script:taskStates[$saved.broker.name].sddl=$saved.broker.sddl
+ $script:unarmedSaved=$saved;$script:disabledWatchdogs=@();$script:unarmedReceipt=$null
+ $coordinatorName='PC-QA-Coordinator';$watchdogName='PC-QA-Watchdog'
+ $coordinatorXml='<Task'+$ns+'><Settings><Enabled>true</Enabled></Settings></Task>'
+ $coordinatorDisabled=$coordinatorXml.Replace('<Enabled>true</Enabled>','<Enabled>false</Enabled>')
+ $script:taskStates[$coordinatorName]=@{name=$coordinatorName;xml=$coordinatorXml;sddl='fixture';enabled=$true;state='Ready'}
+ $prepared=@{taskXml=$coordinatorXml;taskSddl='fixture';taskXmlSha256=(Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($coordinatorXml)))}
+ function Put-Json([string]$Value,$Body,[string]$ReaderSid){$script:unarmedReceipt=$Body}
+ function Disable-ScheduledTask([string]$TaskName,[string]$ErrorAction){$script:disabledWatchdogs+=@($TaskName)}
+ Disarm-Unstarted $plan $base $prepared $coordinatorName $watchdogName $false
+ if($script:unarmedReceipt.phase -cne 'unarmed_disarmed' -or $script:disabledWatchdogs.Count -ne 1){throw 'UNARMED_WATCHDOG_NOT_DISARMED'}
+ Disarm-Unstarted $plan $base $prepared $coordinatorName $watchdogName $true
+ if($script:unarmedReceipt.phase -cne 'no_run_disarmed' -or $script:disabledWatchdogs.Count -ne 2){throw 'NO_RUN_WATCHDOG_NOT_DISARMED'}
+ $script:taskStates[$coordinatorName].xml=$coordinatorDisabled;$script:taskStates[$coordinatorName].enabled=$false;$script:taskStates[$coordinatorName].state='Disabled'
+ Disarm-Unstarted $plan $base $prepared $coordinatorName $watchdogName $true
+ if($script:unarmedReceipt.phase -cne 'no_run_disarmed' -or $script:disabledWatchdogs.Count -ne 3){throw 'PRELOCK_FAILURE_NOT_DISARMED'}
+ $script:taskStates[$coordinatorName].xml=$coordinatorXml;$script:taskStates[$coordinatorName].enabled=$true;$script:taskStates[$coordinatorName].state='Ready'
+ $script:taskStates[$saved.primary.name].xml=$disabledXml;$script:taskStates[$saved.primary.name].enabled=$false
+ try{Disarm-Unstarted $plan $base $prepared $coordinatorName $watchdogName $true;throw 'PARTIAL_RETIREMENT_DISARMED'}catch{if($_.Exception.Message -ne 'COLD_COORDINATOR_TASK_CHANGED'){throw}}
+ $script:taskStates[$saved.primary.name].xml=$primaryXml;$script:taskStates[$saved.primary.name].enabled=$true
 
  if(Target-Ready $null @{state=[pscustomobject]@{selected=[pscustomobject]@{}}} 'device' $manifest.sourceCommit){throw 'ABSENT_STATUS_ACCEPTED'}
  $view=[pscustomobject]@{status='connected';deviceId='device';supervisor=[pscustomobject]@{sourceCommit=$manifest.sourceCommit};control=[pscustomobject]@{sourceCommit=$manifest.sourceCommit}}
@@ -103,10 +123,15 @@ try{
   [pscustomobject]@{Name='MeshKvmHost.exe';ExecutablePath=$hostExe;CommandLine=('"'+$hostExe+'" '+$meshArgs);ProcessId=8103;ParentProcessId=1;CreationDate=$stamp}
  )
  function Get-CimInstance([string]$ClassName,[string]$ErrorAction){return $script:processRows}
- function Invoke-CimMethod($InputObject,[string]$MethodName,[string]$ErrorAction){return @{ReturnValue=0;Sid=$plan.ownerSid}}
+ function Invoke-CimMethod($InputObject,[string]$MethodName,[string]$ErrorAction){
+  $sid=if($null -ne $InputObject.PSObject.Properties['OwnerSid']){$InputObject.OwnerSid}else{$plan.ownerSid}
+  return @{ReturnValue=0;Sid=$sid}
+ }
  $proof=Capture-Proof $plan @{trampolineRoot=$old}
  if($proof.retiredProcesses.Count -ne 3 -or @($proof.retiredProcesses|Where-Object {$_.role -eq 'opaque_owner_actor'}).Count -ne 1){throw 'MESH_ACTOR_PROOF_WRONG'}
- Write-Output '{"syntax":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"meshProof":true}'
+ $script:processRows=@([pscustomobject]@{Name='ProcessHost.exe';OwnerSid='S-1-5-21-9-9-9-1002'})
+ Wait-Quiet $plan.ownerSid
+ Write-Output '{"syntax":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"orphanWatchdog":true,"prelockFailure":true,"foreignUserProcessHost":true,"meshProof":true}'
 }finally{
  if(Test-Path -LiteralPath $base){Remove-Item -LiteralPath $base -Recurse -Force}
 }

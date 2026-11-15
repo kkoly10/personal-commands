@@ -27,6 +27,7 @@ test('Windows cold coordinator syntax, task bindings and rollback boundaries',{
   syntax:true,taskNamespace:true,primaryBinding:true,meshBinding:true,exactCommit:true,
   mixedRollback:true,postcommitNoRollback:true,stopPreserved:true,sddlPreserved:true,
   coordinatorAcl:true,
-  absentStatus:true,meshProof:true
+  absentStatus:true,orphanWatchdog:true,prelockFailure:true,
+  foreignUserProcessHost:true,meshProof:true
  });
 });

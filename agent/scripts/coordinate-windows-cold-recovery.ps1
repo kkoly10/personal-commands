@@ -234,7 +234,7 @@ function Register-Watchdog($Plan,[string]$Root,[string]$RequestHash,[string]$Scr
  $args='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $Root 'coordinator.ps1')+'" -Action Watchdog -RequestPath "'+(Join-Path $Root 'request.json')+'" -RequestSha256 '+$RequestHash+' -CoordinatorSha256 '+$ScriptHash
  $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
  $definition=$service.NewTask(0)
- $definition.RegistrationInfo.Description='Bounded, one-repair precommit recovery of owner tasks after interrupted cold cutover.'
+ $definition.RegistrationInfo.Description='One exact signed repair: interrupted precommit restore or committed target continuation; disarms after verification.'
  $definition.Principal.UserId=$Plan.ownerSid;$definition.Principal.LogonType=3;$definition.Principal.RunLevel=1
  $definition.Settings.Enabled=$true;$definition.Settings.ExecutionTimeLimit='PT5M';$definition.Settings.MultipleInstances=2
  $definition.Settings.StartWhenAvailable=$true;$definition.Settings.DisallowStartIfOnBatteries=$false;$definition.Settings.StopIfGoingOnBatteries=$false
@@ -282,10 +282,12 @@ if($Action -eq 'Prepare'){
   Protected $root
   $stageRequest=Join-Path $root 'request.json';$stageScript=Join-Path $root 'coordinator.ps1';$stagePrepared=Join-Path $root 'prepared.json'
   if((Test-Path -LiteralPath $stagePrepared) -and (Test-Path -LiteralPath $stageRequest) -and (Test-Path -LiteralPath $stageScript)){
-   $prior=Read-Json $stagePrepared 8192
+   $prior=Read-Json $stagePrepared 32768
    if($prior.repairId -cne $plan.repairId -or $prior.requestSha256 -cne (Digest $RequestPath) -or $prior.scriptSha256 -cne (Digest $PSCommandPath) -or
       $prior.targetTaskXmlSha256 -cne (Digest (Join-Path $root 'target-task.xml')) -or
-      $prior.taskName -cne $taskName -or (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes((Snapshot $taskName).xml))) -cne $prior.taskXmlSha256){Deny 'COLD_COORDINATOR_PREPARE_UNCERTAIN'}
+      $prior.taskName -cne $taskName -or (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes((Snapshot $taskName).xml))) -cne $prior.taskXmlSha256 -or
+      (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($prior.taskXml))) -cne $prior.taskXmlSha256 -or
+      (Snapshot $taskName).sddl -cne $prior.taskSddl){Deny 'COLD_COORDINATOR_PREPARE_UNCERTAIN'}
    @{prepared=$true;alreadyPrepared=$true;repairId=$plan.repairId;taskName=$taskName;requestSha256=$prior.requestSha256;coordinatorSha256=$prior.scriptSha256}|ConvertTo-Json -Compress
    return
   }
@@ -332,7 +334,7 @@ if($Action -eq 'Prepare'){
     [string]$registeredXml.Task.Principals.Principal.UserId -cne $plan.ownerSid -or
     [string]$registeredXml.Task.Principals.Principal.RunLevel -cne 'HighestAvailable' -or
     ($registeredXml.Task.Triggers -and $registeredXml.Task.Triggers.HasChildNodes)){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
- Put-Json (Join-Path $root 'prepared.json') ([ordered]@{schemaVersion=1;repairId=$plan.repairId;requestSha256=$requestHash;scriptSha256=$scriptHash;taskName=$taskName;taskXmlSha256=(Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($registered.xml)));targetTaskXmlSha256=(Digest (Join-Path $root 'target-task.xml'));preparedAt=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+ Put-Json (Join-Path $root 'prepared.json') ([ordered]@{schemaVersion=1;repairId=$plan.repairId;requestSha256=$requestHash;scriptSha256=$scriptHash;taskName=$taskName;taskXml=$registered.xml;taskXmlSha256=(Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($registered.xml)));taskSddl=$registered.sddl;targetTaskXmlSha256=(Digest (Join-Path $root 'target-task.xml'));preparedAt=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
  Receipt $root $plan.ownerSid 'prepared'
  @{prepared=$true;repairId=$plan.repairId;taskName=$taskName;requestSha256=$requestHash;coordinatorSha256=$scriptHash}|ConvertTo-Json -Compress
  return
@@ -345,7 +347,7 @@ if(-not (Same $PSCommandPath (Join-Path $root 'coordinator.ps1')) -or -not (Same
 $plan=Read-Json $path;Check-Plan $plan (Join-Path $root 'offer.json')
 if(-not (Same $root (Stage-Root $plan))){Deny 'COLD_COORDINATOR_STAGED_CHANGED'}
 Protected (Join-Path $root 'offer.json');Require-FileHash (Join-Path $root 'offer.json') $plan.offerSha256
-$prepared=Read-Json (Join-Path $root 'prepared.json') 8192
+$prepared=Read-Json (Join-Path $root 'prepared.json') 32768
 if($prepared.repairId -cne $plan.repairId -or $prepared.requestSha256 -cne $RequestSha256 -or $prepared.scriptSha256 -cne $CoordinatorSha256){Deny 'COLD_COORDINATOR_STAGED_CHANGED'}
 Require-FileHash (Join-Path $root 'target-task.xml') $prepared.targetTaskXmlSha256
 $taskName=$prepared.taskName
@@ -382,15 +384,23 @@ function Wait-Quiet([string]$OwnerSid){
  $deadline=[DateTime]::UtcNow.AddSeconds(45)
  do{
   $active=@(Get-CimInstance Win32_Process -ErrorAction Stop|Where-Object {$_.Name -ieq 'ProcessHost.exe'})
-  $ours=@($active|Where-Object {try{(Invoke-CimMethod -InputObject $_ -MethodName GetOwnerSid -ErrorAction Stop).Sid -ceq $OwnerSid}catch{$true}})
+  $ours=@($active|Where-Object {Owner-ProcessHost-Active $_ $OwnerSid})
   if($ours.Count -eq 0){
    Start-Sleep -Seconds 2
    $again=@(Get-CimInstance Win32_Process -ErrorAction Stop|Where-Object {$_.Name -ieq 'ProcessHost.exe'})
-   if($again.Count -eq 0){return}
+   $oursAgain=@($again|Where-Object {Owner-ProcessHost-Active $_ $OwnerSid})
+   if($oursAgain.Count -eq 0){return}
   }
   Start-Sleep -Milliseconds 250
  }while([DateTime]::UtcNow -lt $deadline)
  Deny 'COLD_COORDINATOR_ADMIN_JOB_ACTIVE'
+}
+function Owner-ProcessHost-Active($Row,[string]$OwnerSid){
+ try{
+  $owner=Invoke-CimMethod -InputObject $Row -MethodName GetOwnerSid -ErrorAction Stop
+  if($owner.ReturnValue -ne 0 -or [string]::IsNullOrWhiteSpace([string]$owner.Sid)){return $true}
+  return $owner.Sid -ceq $OwnerSid
+ }catch{return $true}
 }
 function Capture-Proof($Plan,$Saved){
  $session=[Diagnostics.Process]::GetCurrentProcess().SessionId
@@ -596,6 +606,19 @@ function Complete-Target($plan,$saved,$root,$prepared){
  Disable-ScheduledTask -TaskName ('PersonalCommands-ColdRecovery-Watchdog-'+$plan.repairId) -ErrorAction Stop|Out-Null
  return 'verified'
 }
+function Disarm-Unstarted($plan,$root,$prepared,[string]$TaskName,[string]$WatchdogName,[bool]$ArmValid){
+ if(Test-Path -LiteralPath (Join-Path $root 'run.lock')){Deny 'COLD_COORDINATOR_ARM_INVALID'}
+ $unarmedChannel=Channel $plan
+ $coordinator=Snapshot $TaskName
+ if($unarmedChannel.sha256 -cne $plan.expectedChannelSha256 -or $coordinator.state -notin @('Ready','Disabled') -or
+    (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($prepared.taskXml))) -cne $prepared.taskXmlSha256){Deny 'COLD_COORDINATOR_ARM_INVALID'}
+ Check-Original-Or-Disabled @{name=$TaskName;xml=$prepared.taskXml;sddl=$prepared.taskSddl;enabled=$true}
+ $unarmedTasks=Read-Json (Join-Path $root 'tasks.json') 1048576
+ foreach($task in @($unarmedTasks.primary,$unarmedTasks.mesh,$unarmedTasks.broker)){Check-Snapshot $task}
+ $phase=if($ArmValid){'no_run_disarmed'}else{'unarmed_disarmed'}
+ Put-Json (Join-Path $root 'watchdog-receipt.json') ([ordered]@{phase=$phase;repairId=$plan.repairId;at=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+ Disable-ScheduledTask -TaskName $WatchdogName -ErrorAction Stop|Out-Null
+}
 
 if($Action -eq 'Watchdog'){
  if(-not (Elevated)){Deny 'COLD_COORDINATOR_ADMIN_REQUIRED'}
@@ -606,8 +629,18 @@ if($Action -eq 'Watchdog'){
     $watchdog.requestSha256 -cne $RequestSha256 -or $watchdog.scriptSha256 -cne $CoordinatorSha256 -or
     $watchdog.taskXmlSha256 -cne (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($watchdogTask.xml))) -or
     $watchdog.taskSddl -cne $watchdogTask.sddl -or $watchdogTask.state -ne 'Running'){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
- $arm=Read-Json (Join-Path $root 'arm.json') 8192
- if($arm.schemaVersion -ne 1 -or $arm.repairId -cne $plan.repairId -or $arm.requestSha256 -cne $RequestSha256){Deny 'COLD_COORDINATOR_ARM_INVALID'}
+ $armValid=$false
+ try{
+  $arm=Read-Json (Join-Path $root 'arm.json') 8192
+  $armValid=$arm.schemaVersion -eq 1 -and $arm.repairId -ceq $plan.repairId -and $arm.requestSha256 -ceq $RequestSha256
+ }catch{}
+ $runLockPresent=Test-Path -LiteralPath (Join-Path $root 'run.lock')
+ if(-not $armValid -or -not $runLockPresent){
+  # Arm may have lost power before its durable arm file or before Run began.
+  # Disarm only when no task was retired and the exact old channel remains.
+  Disarm-Unstarted $plan $root $prepared $taskName $watchdogName $armValid
+  return
+ }
  Protected (Join-Path $root 'run.lock')
  if([IO.File]::ReadAllText((Join-Path $root 'run.lock')) -cne $plan.repairId){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
  $watchdogReceipt=Join-Path $root 'watchdog-receipt.json'
