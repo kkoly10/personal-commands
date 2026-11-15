@@ -95,6 +95,11 @@ export default async function handler(req,res){
    return send(200,await prepareCloudFleetRelease(await json(req,100000),{fleet:fleet(),store,ownerToken:process.env.PC_OWNER_TOKEN,verifyHostedArtifact:verifyHostedReleaseArtifact}));
   }
   if(pathname==='/admin/releases/publish'&&req.method==='POST')return send(200,await fleet().publish(await json(req,100000)));
+  if(pathname==='/admin/releases/exact-device-offer'&&req.method==='GET'){
+   const query=new URL(req.url,'https://connection.invalid').searchParams;
+   if(['channel','deviceId','arch'].some(key=>query.getAll(key).length!==1)||[...query.keys()].some(key=>!['channel','deviceId','arch'].includes(key)))throw Object.assign(Error('Invalid exact-device offer query'),{code:'RELEASE_EXACT_DEVICE_INPUT_INVALID'});
+   return send(200,await fleet().exactDeviceOffer({channel:query.get('channel'),deviceId:query.get('deviceId'),arch:query.get('arch')}));
+  }
   if(pathname==='/admin/releases/status'&&req.method==='GET'){
    const query=new URL(req.url,'https://connection.invalid').searchParams;
    if(query.getAll('channel').length!==1)throw Object.assign(Error('Invalid channel'),{code:'RELEASE_CHANNEL_MISMATCH'});

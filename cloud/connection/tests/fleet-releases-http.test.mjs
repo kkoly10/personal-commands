@@ -6,12 +6,12 @@ import {ConnectionStore} from '../src/store.mjs';
 import {signReleaseOffer} from '../../../agent/src/updates/release-offer.mjs';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 
-async function fixture(t){
+async function fixture(t,{releaseId='http-release',members=[],signer=true}={}){
  const {publicKey,privateKey}=generateKeyPairSync('ed25519'),owner='synthetic-fleet-owner-token',token='synthetic-fleet-device-token',deviceId=randomUUID(),accountId=hash(owner),calls=[];
- const env={PC_DB_TRANSPORT:'synthetic-transport',PC_OWNER_TOKEN:owner,PC_SUPABASE_URL:'https://db.invalid',PC_SUPABASE_KEY:'synthetic-key',PC_RELEASE_PUBLIC_KEYS:JSON.stringify({fixture:publicKey.export({type:'spki',format:'pem'})}),PC_RELEASE_ARTIFACT_ORIGINS:JSON.stringify(['https://release.invalid']),PC_RELEASE_SIGNING_KEY:privateKey.export({type:'pkcs8',format:'pem'}),PC_RELEASE_SIGNING_KEY_ID:'fixture'};
+ const env={PC_DB_TRANSPORT:'synthetic-transport',PC_OWNER_TOKEN:owner,PC_SUPABASE_URL:'https://db.invalid',PC_SUPABASE_KEY:'synthetic-key',PC_RELEASE_PUBLIC_KEYS:JSON.stringify({fixture:publicKey.export({type:'spki',format:'pem'})}),PC_RELEASE_ARTIFACT_ORIGINS:JSON.stringify(['https://release.invalid']),PC_RELEASE_SIGNING_KEY:signer?privateKey.export({type:'pkcs8',format:'pem'}):'',PC_RELEASE_SIGNING_KEY_ID:'fixture'};
  const prior=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
  t.after(()=>{for(const [key,value]of Object.entries(prior))if(value===undefined)delete process.env[key];else process.env[key]=value;});
- const manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'http-release',sourceCommit:'b'.repeat(40),sequence:1,channel:'stable',accountId,deviceIds:[deviceId],issuedAt:Date.now()-1000,expiresAt:Date.now()+172800000,protocolVersion:1,stateVersion:1,artifacts:[{platform:'win32',arch:'x64',format:'tar.gz',url:'https://release.invalid/windows.tar.gz',bytes:100,sha256:'c'.repeat(64),treeDigest:'d'.repeat(64),entrypoint:'src/devices/runtime-child.mjs'}]};
+ const manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId,sourceCommit:'b'.repeat(40),sequence:1,channel:'stable',accountId,deviceIds:[deviceId],issuedAt:Date.now()-1000,expiresAt:Date.now()+172800000,protocolVersion:1,stateVersion:1,artifacts:[{platform:'win32',arch:'x64',format:'tar.gz',url:'https://release.invalid/windows.tar.gz',bytes:100,sha256:'c'.repeat(64),treeDigest:'d'.repeat(64),entrypoint:'src/devices/runtime-child.mjs'}]};
  const envelope=signReleaseOffer(manifest,{keyId:'fixture',privateKey}),template={manifest,envelope,digest:hash(Buffer.from(envelope.payload,'base64'))};
  let offer=null;
  t.mock.method(ConnectionStore.prototype,'releaseRpc',async(action,body)=>{
@@ -22,7 +22,7 @@ async function fixture(t){
   }
   if(action==='current')return {platform:'win32',template,offer};
   if(action==='offer')return offer={envelope:body.envelope,digest:body.digest};
-  if(action==='status')return {template,devices:[]};
+  if(action==='status')return {template,devices:typeof members==='function'?members(deviceId):members};
   return {accepted:true,published:true};
  });
  const {default:handler}=await import('../api/index.mjs?fleet='+randomUUID());
@@ -70,4 +70,22 @@ test('HTTP report cannot select another account/device or expose private backend
 test('HTTP owner status explicitly labels endpoint reports as observations',async t=>{
  const f=await fixture(t);assert.equal((await f.request('/admin/releases/status?channel=stable',{auth:null})).status,401);assert.equal(f.calls.length,0);
  const result=await f.request('/admin/releases/status?channel=stable');assert.equal(result.status,200);assert.equal(result.body.deviceReports,'observations_not_attestations');assert.equal(result.body.automaticRenewal,true);assert(!JSON.stringify(result.body).includes('signature'));
+});
+test('HTTP exact-device offer requires owner credential and never presents a device session or writes an offer',async t=>{
+ const f=await fixture(t,{releaseId:'targeted-v1-http-release',members:deviceId=>[{deviceId,platform:'win32'}]});
+ const path='/admin/releases/exact-device-offer?channel=stable&deviceId='+f.deviceId+'&arch=x64';
+ assert.equal((await f.request(path,{auth:null})).status,401);
+ assert.equal((await f.request(path,{auth:f.token})).status,401);
+ assert.equal(f.calls.length,0);
+ for(const invalid of [path+'&arch=x64',path+'&session=active-session',path.replace('&arch=x64','')])assert.equal((await f.request(invalid)).body.error.code,'RELEASE_EXACT_DEVICE_INPUT_INVALID');
+ assert.equal(f.calls.length,0);
+ const result=await f.request(path);
+ assert.equal(result.status,200);assert.equal(result.cache,'no-store');assert.equal(result.body.prepared,true);
+ assert.deepEqual(JSON.parse(Buffer.from(result.body.envelope.payload,'base64')).deviceIds,[f.deviceId]);
+ assert.deepEqual(f.calls.map(call=>call.action),['status']);
+ assert(!JSON.stringify(result.body).includes('synthetic-fleet-owner-token'));
+ assert(!JSON.stringify(result.body).includes('synthetic-fleet-device-token'));
+ const wrong=await f.request(path.replace(f.deviceId,randomUUID()));
+ assert.equal(wrong.body.error.code,'RELEASE_AUDIENCE_DENIED');
+ assert.deepEqual(f.calls.map(call=>call.action),['status','status']);
 });

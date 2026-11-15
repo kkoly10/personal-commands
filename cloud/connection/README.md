@@ -12,6 +12,14 @@ SCOPE-076 adds explicit `mesh.kvm.observe`, `mesh.kvm.act` and `mesh.kvm.read_ca
 
 ## Development
 
+### Existing-device cold adoption offer
+
+An owner-authenticated `GET /admin/releases/exact-device-offer?channel=<channel>&deviceId=<uuid>&arch=<x64|arm64>` returns a freshly signed, exact-device envelope from the current approved `targeted-v1-` channel head. Send the existing owner Bearer token in the `Authorization` header; never put it in the URL. The route requires that the device is still an enrolled, nonrevoked member of this owner account and that its stored platform has the requested architecture in the head's artifacts. The device may be offline: this route never needs or changes its live session.
+
+The response includes the current source commit, head digest, exact envelope digest and expiration. It does not renew the head, persist an offer, dispatch a command, or change device state. It refuses an expired or shared head, missing signer, unlisted or inactive device, and unsupported platform/architecture. Verify the signed envelope and hosted artifact bytes before using it with `agent/scripts/adopt-existing-fleet.mjs`; a response does not establish that an agent was installed or activated.
+
+The source CLI `node cloud/connection/scripts/fetch-exact-device-offer.mjs --owner-file ABS --trust ABS --hub HTTPS_ORIGIN --channel ID --device-id UUID --platform darwin --arch arm64 --out NEW_ABS` reads the owner credential only from a private file, validates the hub against pinned public trust, verifies the exact signature/audience/source, and creates a new 0600 envelope in an existing owner-private output directory. It prints only digest and release metadata. It refuses to overwrite an existing output; use a fresh absolute path for each offer.
+
 From the repository root:
 
 ```powershell

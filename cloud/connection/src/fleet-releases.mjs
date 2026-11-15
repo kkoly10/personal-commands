@@ -76,6 +76,27 @@ export class FleetReleases {
   }
   return renewalDeferred?{...current,renewalDeferred:true}:current;
  }
+ // A cold existing-device adoption cannot present the live device session.
+ // Read the current approved head and active account membership only; unlike
+ // current()/offer(), this path must neither renew nor persist an offer.
+ async exactDeviceOffer({channel,deviceId,arch}={}){
+  if(!id(channel)||!uuid(deviceId)||!['x64','arm64'].includes(arch))fail('RELEASE_EXACT_DEVICE_INPUT_INVALID');
+  if(!this.signer)fail('RELEASE_SIGNER_NOT_CONFIGURED');
+  const current=await this.rpc('status',{channel}),template=current?.template;
+  if(!template)fail('RELEASE_CURRENT_HEAD_REQUIRED');
+  const approved=this.verify(template.envelope,channel),manifest=approved.manifest;
+  if(approved.digest!==template.digest||canonical(manifest)!==canonical(template.manifest))fail('RELEASE_STORAGE_CORRUPT');
+  if(!listedAudience(manifest))fail('RELEASE_EXACT_DEVICE_TARGET_REQUIRED');
+  if(!manifest.deviceIds.includes(deviceId))fail('RELEASE_AUDIENCE_DENIED');
+  if(!Array.isArray(current.devices))fail('RELEASE_STORAGE_CORRUPT');
+  const members=current.devices.filter(device=>device?.deviceId===deviceId);
+  if(members.length!==1)fail(members.length?'RELEASE_STORAGE_CORRUPT':'RELEASE_DEVICE_NOT_ELIGIBLE');
+  const platform=members[0].platform;
+  if(!['darwin','win32','linux'].includes(platform)||!manifest.artifacts.some(artifact=>artifact.platform===platform&&artifact.arch===arch))fail('RELEASE_PLATFORM_UNSUPPORTED');
+  const derived=this.verify(this.sign({...manifest,deviceIds:[deviceId]}),channel);
+  if(derived.manifest.deviceIds.length!==1||derived.manifest.deviceIds[0]!==deviceId||canonical({...derived.manifest,deviceIds:manifest.deviceIds})!==canonical(manifest))fail('RELEASE_STORAGE_CORRUPT');
+  return {prepared:true,deviceId,platform,arch,releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit,sequence:manifest.sequence,expiresAt:manifest.expiresAt,headDigest:approved.digest,digest:derived.digest,envelope:derived.envelope};
+ }
  async offer(deviceId,token,query){
   if(!uuid(deviceId)||typeof token!=='string'||token.length<16||!exact(query,['session','channel','arch','protocolVersion','stateVersion'])||typeof query.session!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(query.session)||!['x64','arm64'].includes(query.arch))fail('RELEASE_DEVICE_INPUT_INVALID');
   const device={deviceId,tokenHash:hash(token),session:query.session};
