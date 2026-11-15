@@ -42,6 +42,15 @@ test('HTTP publication requires existing owner authentication before any release
  const result=await f.request('/admin/releases/publish',{body});assert.equal(result.status,200);assert.equal(result.body.published,true);assert.equal(result.cache,'no-store');
  assert.deepEqual(f.calls.map(x=>x.action),['publish']);
 });
+test('HTTP cloud signing route authenticates before loading the fixed hosted verifier',async t=>{
+ const f=await fixture(t),body={};
+ const denied=await f.request('/admin/releases/prepare-sign',{auth:null,body});
+ assert.equal(denied.status,401);assert.equal(denied.body.error.code,'CONNECTION_OWNER_REQUIRED');
+ assert.equal(f.calls.length,0);
+ const malformed=await f.request('/admin/releases/prepare-sign',{body});
+ assert.equal(malformed.status,400);assert.equal(malformed.body.error.code,'RELEASE_SIGN_PREPARE_INVALID');
+ assert.equal(f.calls.length,0);
+});
 test('HTTP feed binds URL device, bearer token, current session and unique bounded query fields',async t=>{
  const f=await fixture(t);
  assert.equal((await f.request(f.feed,{auth:null})).status,401);assert.equal(f.calls.length,0);

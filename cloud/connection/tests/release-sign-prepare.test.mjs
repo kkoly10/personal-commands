@@ -1,0 +1,128 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash,generateKeyPairSync,randomUUID} from 'node:crypto';
+import {FleetReleases} from '../src/fleet-releases.mjs';
+import {prepareCloudFleetRelease} from '../src/release-sign-prepare.mjs';
+import {protectedWindowsComponentPaths,validateProtectedReadbackConfig} from '../src/release-protected-readback.mjs';
+
+const h=value=>createHash('sha256').update(value).digest('hex');
+const targetHash='a'.repeat(64),oldHash='b'.repeat(64),scriptHash='c'.repeat(64),oldManifest='d'.repeat(64),newManifest='e'.repeat(64),tree='f'.repeat(64);
+function fixture({priorRemainingMs=10800000}={}){
+ const now=Date.now(),ownerToken='owner-'+randomUUID(),accountId=h(ownerToken),deviceId=randomUUID(),sourceCommit='1'.repeat(40),oldSourceCommit='2'.repeat(40);
+ const {publicKey,privateKey}=generateKeyPairSync('ed25519');
+ const fleet=new FleetReleases({store:{},accountId,keys:new Map([['test',publicKey]]),artifactOrigins:['https://example.test'],signer:{keyId:'test',privateKey},now:()=>now});
+ let signCalls=0;const originalSign=fleet.sign.bind(fleet);fleet.sign=manifest=>{signCalls++;return originalSign(manifest);};
+ const files=protectedWindowsComponentPaths.map(path=>({path,kind:'file',sha256:targetHash,size:10}));
+ const readback={schemaVersion:1,kind:'windows-protected-installed-readback-v1',deviceId,manifest:{sha256:newManifest,previousManifestSha256:oldManifest,ownerSid:'S-1-5-21-1-2-3-4',adminDeviceId:deviceId,adminTicketVersion:1,processHostContractVersion:2},journal:{state:'committed',oldManifestSha256:oldManifest,newManifestSha256:newManifest,rollbackAvailable:true},files:files.map(row=>({...row,kind:undefined,administratorOwned:true,canonicalPath:true})).map(({kind,...row})=>row)};
+ const qualification=(platform,arch,archiveSha256)=>({schemaVersion:1,kind:'local-fleet-release-qualification-v1',sourceCommit,platform,arch,treeDigest:tree,archiveSha256,result:'passed',checks:3});
+ const artifact=(platform,arch,archiveSha256,componentBaseline)=>({platform,arch,format:'tar.gz',url:`https://example.test/releases/${platform}-${arch}.tar.gz`,bytes:1024,sha256:archiveSha256,treeDigest:tree,qualification:qualification(platform,arch,archiveSha256),componentBaseline});
+ const baseline={schemaVersion:1,kind:'installed-protected-components-v1',deviceId,sourceCommit:'2'.repeat(40),files:files.map((row,i)=>({path:row.path,sha256:i===0?oldHash:row.sha256,size:row.size}))};
+ const plan={releaseId:'targeted-v1-cloud-test',sourceCommit,sequence:2,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now,expiresAt:now+3600000,artifacts:[artifact('darwin','arm64','3'.repeat(64),null),artifact('win32','x64','4'.repeat(64),baseline)]};
+ const previousManifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'prior-release',sourceCommit:oldSourceCommit,sequence:1,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now-priorRemainingMs+3600000,expiresAt:now+priorRemainingMs,protocolVersion:1,stateVersion:1,artifacts:plan.artifacts.map(a=>({platform:a.platform,arch:a.arch,format:a.format,url:a.url,bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}))};
+ const previousEnvelope=originalSign(previousManifest);fleet.rpc=async(action,request)=>{assert.equal(action,'status');assert.equal(request.channel,'owner-development');return {template:{manifest:previousManifest,envelope:previousEnvelope,digest:h(Buffer.from(previousEnvelope.payload,'base64'))}};};
+ const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Owner\\.personal-commands-device',protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-1-2-3-4',nonce:randomUUID(),scriptSha256:scriptHash,powerShellPath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'};
+ const body={schemaVersion:1,requestId:randomUUID(),plan,protectedReadbackConfig:config};
+ const saved=new Map();let calls=0,verifications=0;
+ const store={
+  async releaseSignRpc(action,request){
+   const existing=saved.get(request.requestId);
+   if(action==='read')return existing?{prepared:true,idempotent:true,...existing}:{prepared:false};
+   if(action!=='prepare')throw Error('unexpected');
+   if(existing)throw Error('duplicate prepare');
+   const record={digest:request.digest,manifest:request.manifest,envelope:request.envelope,summary:request.summary};saved.set(request.requestId,record);
+   return {prepared:true,idempotent:false,...record};
+  },
+  async call({deviceId:actual,tool,args,requestId,principal}){
+   calls++;assert.equal(actual,deviceId);assert.equal(tool,'process.exec');assert.equal(principal,accountId);assert.equal(args.executable,config.powerShellPath);assert.equal(args.args[0],'-NoLogo');
+   const command=Buffer.from(args.args.at(-1),'base64').toString('utf16le');assert.ok(command.includes(config.scriptSha256));assert.ok(command.includes(config.nonce));
+   return {requestId,exitCode:0,timedOut:false,outputComplete:true,truncated:false,sourceTruncated:false,moreAvailable:false,lines:[{kind:'stdout',text:JSON.stringify(readback)}]};
+  },
+  async receipt(){throw Error('unexpected receipt');}
+ };
+ const verifyHostedArtifact=async (a)=>{verifications++;return {bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,executableProfileVerified:true,platformMetadataVerified:true,files:a.platform==='win32'?[...files,{path:'scripts/read-windows-protected-upgrade.ps1',kind:'file',sha256:scriptHash,size:100}]:[{path:'src/devices/runtime-child.mjs',kind:'file',sha256:targetHash,size:10},{path:'bin/komlan-ax',kind:'file',sha256:targetHash,size:10},{path:'native/Accessibility.swift',kind:'file',sha256:targetHash,size:10},{path:'runtime/node',kind:'file',sha256:targetHash,size:100}]};};
+ return {body,fleet,store,ownerToken,verifyHostedArtifact,readback,oldSourceCommit,counts:()=>({calls,verifications,signCalls}),now:()=>now};
+}
+
+test('cloud prepare signs only after hosted bytes and fresh protected readback; lost reply is idempotent',async()=>{
+ const f=fixture();const first=await prepareCloudFleetRelease(f.body,f);
+ assert.equal(first.prepared,true);assert.equal(first.idempotent,false);assert.equal(first.summary.protectedJournalState,'committed');assert.equal(first.summary.macNativeContinuityVerified,true);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
+ const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
+});
+
+test('cloud prepare fails closed on wrong artifact digest, script or live journal',async()=>{
+ const mismatch=fixture();await assert.rejects(prepareCloudFleetRelease(mismatch.body,{...mismatch,verifyHostedArtifact:async(a,context)=>{const result=await mismatch.verifyHostedArtifact(a,context);return context.sourceCommit===mismatch.body.plan.sourceCommit?{...result,sha256:oldHash}:result;}}),{code:'RELEASE_HOSTED_ARTIFACT_MISMATCH'});assert.equal(mismatch.counts().signCalls,0);
+ const script=fixture();script.body.protectedReadbackConfig.scriptSha256=oldHash;await assert.rejects(prepareCloudFleetRelease(script.body,script),{code:'WINDOWS_PROTECTED_READBACK_SCRIPT_MISMATCH'});assert.equal(script.counts().calls,0);assert.equal(script.counts().signCalls,0);
+ const journal=fixture();journal.readback.journal.state='pending';await assert.rejects(prepareCloudFleetRelease(journal.body,journal),{code:'FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED'});assert.equal(journal.counts().signCalls,0);
+});
+
+test('cloud prepare rejects missing fixed verifier and unbound owner before touching device',async()=>{
+ const f=fixture();await assert.rejects(prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:null}),{code:'RELEASE_SIGN_SERVICE_UNAVAILABLE'});
+ await assert.rejects(prepareCloudFleetRelease(f.body,{...f,ownerToken:'wrong-owner-credential-with-sufficient-length'}),{code:'RELEASE_SIGN_SERVICE_UNAVAILABLE'});
+ assert.deepEqual(f.counts(),{calls:0,verifications:0,signCalls:0});
+ const channel=fixture();channel.body.plan.channel='stable';await assert.rejects(prepareCloudFleetRelease(channel.body,channel),{code:'RELEASE_SIGN_PLAN_INVALID'});assert.equal(channel.counts().signCalls,0);
+});
+
+test('forged equal Windows baseline cannot skip live installed proof',async()=>{
+ const forged=fixture();forged.body.plan.artifacts[1].componentBaseline.files[0].sha256=targetHash;forged.body.protectedReadbackConfig=null;
+ await assert.rejects(prepareCloudFleetRelease(forged.body,forged),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});assert.deepEqual(forged.counts(),{calls:0,verifications:0,signCalls:0});
+ const unchanged=fixture();unchanged.body.plan.artifacts[1].componentBaseline.files[0].sha256=targetHash;
+ const prepared=await prepareCloudFleetRelease(unchanged.body,unchanged);assert.equal(prepared.prepared,true);assert.deepEqual(unchanged.counts(),{calls:1,verifications:3,signCalls:1});
+});
+
+test('alternate-drive or redirected PowerShell cannot forge a protected readback',async()=>{
+ const f=fixture();
+ for(const change of [
+  {powerShellPath:'X:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'},
+  {powerShellPath:'C:\\Users\\Owner\\fake-powershell.exe'},
+  {stateDirectory:'X:\\Users\\Owner\\.personal-commands-device'},
+  {protectedRoot:'X:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-1-2-3-4'}
+ ]){
+  const config={...f.body.protectedReadbackConfig,...change};
+  assert.throws(()=>validateProtectedReadbackConfig(config),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});
+  await assert.rejects(prepareCloudFleetRelease({...f.body,protectedReadbackConfig:config},f),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});
+ }
+ assert.deepEqual(f.counts(),{calls:0,verifications:0,signCalls:0});
+});
+
+test('abandoned signed intent expires before the prior head and cannot starve renewal',async()=>{
+ const tooClose=fixture({priorRemainingMs:5400000});
+ await assert.rejects(prepareCloudFleetRelease(tooClose.body,tooClose),{code:'RELEASE_PRIOR_HEAD_TOO_CLOSE'});
+ assert.equal(tooClose.counts().calls,0);assert.equal(tooClose.counts().signCalls,0);
+ const tooLong=fixture();tooLong.body.plan.expiresAt=tooLong.now()+7200000;
+ await assert.rejects(prepareCloudFleetRelease(tooLong.body,tooLong),{code:'RELEASE_SIGN_PLAN_INVALID'});
+ assert.equal(tooLong.counts().signCalls,0);
+});
+
+test('a new or changed Mac native binary cannot be signed from owner metadata',async()=>{
+ const f=fixture();const verify=async(a,context)=>{
+  const result=await f.verifyHostedArtifact(a,context);
+  const native={path:'bin/pc-pty-relay',kind:'file',sha256:targetHash,size:10};
+  if(context.sourceCommit===f.body.plan.sourceCommit)return {...result,files:[...result.files,native]};
+  return result;
+ };
+ await assert.rejects(prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:verify}),{code:'RELEASE_MAC_NATIVE_CONTINUITY_REQUIRED'});
+ assert.equal(f.counts().calls,0);assert.equal(f.counts().signCalls,0);
+ const changed=fixture(),changedVerifier=async(a,context)=>{
+  const result=await changed.verifyHostedArtifact(a,context);
+  return a.platform==='darwin'&&context.sourceCommit===changed.body.plan.sourceCommit?{...result,files:result.files.map(row=>row.path==='bin/komlan-ax'?{...row,sha256:oldHash}:row)}:result;
+ };
+ await assert.rejects(prepareCloudFleetRelease(changed.body,{...changed,verifyHostedArtifact:changedVerifier}),{code:'RELEASE_MAC_NATIVE_CONTINUITY_REQUIRED'});assert.equal(changed.counts().signCalls,0);
+});
+
+test('only the three reviewed Mac PTY additions may extend prior native inventory',async()=>{
+ const f=fixture(),pins=[
+  {path:'bin/pc-pty-relay',kind:'file',sha256:'b7602254591c17ef1691a05ecbe50e291026401cf1c1f1873d3e8a23f4738fab',size:52496},
+  {path:'bin/pty-build.json',kind:'file',sha256:'d5f0eb5c9129e90edf92a36835aadd010469eb8fe715eecc78a9bd7b489a4dbb',size:165},
+  {path:'native/macos/PtyRelay.c',kind:'file',sha256:'5bdefdbc16c03bcaf60bc3f150425d52b3006d1b399fb767302ebb6cfea8aa36',size:5446}
+ ];
+ const verify=async(a,context)=>{
+  const result=await f.verifyHostedArtifact(a,context);
+  return a.platform==='darwin'&&context.sourceCommit===f.body.plan.sourceCommit?{...result,files:[...result.files,...pins]}:result;
+ };
+ const prepared=await prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:verify});assert.equal(prepared.prepared,true);assert.equal(f.counts().signCalls,1);
+ const altered=fixture(),tampered=async(a,context)=>{
+  const result=await altered.verifyHostedArtifact(a,context);
+  return a.platform==='darwin'&&context.sourceCommit===altered.body.plan.sourceCommit?{...result,files:[...result.files,{...pins[0],sha256:oldHash},...pins.slice(1)]}:result;
+ };
+ await assert.rejects(prepareCloudFleetRelease(altered.body,{...altered,verifyHostedArtifact:tampered}),{code:'RELEASE_MAC_NATIVE_CONTINUITY_REQUIRED'});assert.equal(altered.counts().signCalls,0);
+});

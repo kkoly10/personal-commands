@@ -15,6 +15,22 @@ test('a frozen legacy task checkpoint is business uncertainty, without claiming 
  // Changing calendar time is irrelevant to this no-auto-resume classification.
  assert.equal(frozenUncertainProcessCheckpoint({...record(),createdAt:'2099-01-01',updatedAt:'1900-01-01'},complete()),true);
 });
+test('legacy click/type checkpoints stay uncertain without permanently blocking software updates',()=>{
+ for(const [tool,reasonCode] of [['ui.click_coordinates','COORDINATE_CLICK_DISABLED'],['ui.type','CONTROL_MISSING']]){
+  const r={...record(),reasonCode,inFlight:{index:0,tool,sideEffect:true}},before=JSON.stringify(r);
+  assert.equal(frozenUncertainProcessCheckpoint(r,complete()),true);
+  assert.equal(JSON.stringify(r),before);
+  assert.equal(frozenUncertainProcessCheckpoint({...r,inFlight:{...r.inFlight,uncertainOutcome:true}},complete()),true);
+  for(const patch of [{uncertainOutcome:false},{sideEffect:false},{index:1},{futureFlag:true}])assert.equal(frozenUncertainProcessCheckpoint({...r,inFlight:{...r.inFlight,...patch}},complete()),false);
+  for(const patch of [{reasonCode:''},{reasonCode:'private message'},{reasonCode:'x'.repeat(97)},{status:'running'},{status:'paused'}])assert.equal(frozenUncertainProcessCheckpoint({...r,...patch},complete()),false);
+  const failure=taskFailureEvidence(tool,0,{executionVerified:false});
+  assert.equal(frozenUncertainProcessCheckpoint({...r,failure},complete()),true);
+  assert.equal(frozenUncertainProcessCheckpoint({...r,failure:{...failure,tool:'process.exec'}},complete()),false);
+  assert.equal(frozenUncertainProcessCheckpoint(r,new Map([['live',{tool,status:'reserved'}]])),false);
+ }
+ // Other effects have no qualified dormant-checkpoint contract here.
+ for(const tool of ['mail.send','ui.key','ui.set_text','browser.session.act'])assert.equal(frozenUncertainProcessCheckpoint({...record(),inFlight:{index:0,tool,sideEffect:true}},complete()),false);
+});
 test('unknown or automatic checkpoints remain blocking',()=>{
  for(const patch of [{version:2},{id:'bad'},{fingerprint:'bad'},{status:'running'},{status:'paused'},{status:'completed'},{reasonCode:'OTHER'},{steps:0},{completedSteps:2},{skipUnknown:true},{bootTime:1},{failure:{}},{stepKeyStrategy:'other'}])assert.equal(frozenUncertainProcessCheckpoint({...record(),...patch},complete()),false);
  for(const patch of [{tool:'shell.exec'},{tool:'terminal.exec'},{uncertainOutcome:false},{sideEffect:false},{index:1},{skipUnknown:true}])assert.equal(frozenUncertainProcessCheckpoint({...record(),inFlight:{...record().inFlight,...patch}},complete()),false);

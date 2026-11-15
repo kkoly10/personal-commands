@@ -13,6 +13,7 @@ import {issueMeshRecoveryKey,meshRecoveryBootstrapSession} from '../src/mesh-rec
 import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mjs';
 import {reconciledRemoteControlConfig} from '../src/remote-control.mjs';
 import {FleetReleases,releaseConfigFromEnv} from '../src/fleet-releases.mjs';
+import {prepareCloudFleetRelease} from '../src/release-sign-prepare.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery,fleetReleases;
 function fleet(){return fleetReleases??=new FleetReleases({store,accountId:createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex'),...releaseConfigFromEnv()});}
@@ -87,6 +88,12 @@ export default async function handler(req,res){
    }
   }
   if(!owner)return send(401,{error:{code:'CONNECTION_OWNER_REQUIRED'}});
+  if(pathname==='/admin/releases/prepare-sign'&&req.method==='POST'){
+   // The verifier is a fixed server module, never a client-selected callback.
+   // If it is absent or cannot prove hosted bytes/profile, signing is closed.
+   const {verifyHostedReleaseArtifact}=await import('../src/hosted-release-verifier.mjs');
+   return send(200,await prepareCloudFleetRelease(await json(req,100000),{fleet:fleet(),store,ownerToken:process.env.PC_OWNER_TOKEN,verifyHostedArtifact:verifyHostedReleaseArtifact}));
+  }
   if(pathname==='/admin/releases/publish'&&req.method==='POST')return send(200,await fleet().publish(await json(req,100000)));
   if(pathname==='/admin/releases/status'&&req.method==='GET'){
    const query=new URL(req.url,'https://connection.invalid').searchParams;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-02",
+  "asOf": "2026-11-05",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -6827,6 +6827,15 @@
       "publicInstallersUpdated": false,
       "sharedFleetRollout20261030": {
         "scopeId": "SCOPE-078",
+        "latest20261102DormantUiCheckpoint": {
+          "status": "SOURCE_CORRECTED_INDEPENDENT_REVIEW_AND_COMMON_RELEASE_PENDING",
+          "report": "docs/SHARED-FLEET-G3-2026-11-02.md",
+          "frozenG2Source": "56bbfa3c6032e132e4f549ca64a855c8ca0b8107",
+          "g2OfferedOrInstalled": false,
+          "nativeWindowsBundleChanged": false,
+          "historicalBusinessOutcomesReconciled": false,
+          "installedConvergenceVerified": false
+        },
         "status": "WINDOWS11_AND_LINUX_D_ACTIVE_WINDOWS_RETAINED_LIFETIME_REPAIR_IN_PROGRESS_OTHER_DEVICES_HELD",
         "report": "docs/SHARED-FLEET-UPDATER-2026-10-30.md",
         "macFocused": {
@@ -6885,5 +6894,13 @@
     "publicPublisherSigningQualified": false,
     "windowsReleaseInstalled": false,
     "historicalBranchScope": "SCOPE-078 on PR85; mapped to080 because global078 already tracks the shared fleet."
+  },
+  "windowsUncleanCustodyRecovery20261105": {
+    "scope": "SCOPE-081",
+    "status": "SOURCE_IMPLEMENTED_FOCUSED_REGRESSIONS_PASSED_NATIVE_AND_INSTALLED_ACCEPTANCE_PENDING",
+    "report": "docs/WINDOWS-UNCLEAN-CUSTODY-RECOVERY-2026-11-05.md",
+    "installed": false,
+    "sharedReleasePublished": false,
+    "fullControlAndHistoryPreservationRequired": true
   }
 }

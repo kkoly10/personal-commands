@@ -13,6 +13,7 @@ $writer=Join-Path $platform 'windows-maintenance-cold-writer.ps1';$reader=Join-P
 function Get-MaintenanceColdKernelSnapshot {
  $script:kernelCalls++
  if($script:fixtureScenario -ceq 'kernel-refusal'){throw 'MAINTENANCE_COLD_ACTOR_OPAQUE'}
+ if($script:fixtureScenario -ceq 'raw-kernel-error'){throw [InvalidOperationException]::new('SENSITIVE_TEST_TOKEN')}
  if($script:fixtureScenario -ceq 'post-kernel-refusal' -and $script:kernelCalls -ge 3){throw 'MAINTENANCE_COLD_ACTOR_PRESENT'}
  return [ordered]@{version=1;kind='TEST_INJECTED_KERNEL_NOT_NATIVE_PROOF';call=$script:kernelCalls;retiredBroker=@{observationBasis='retained_handle_exit'}}
 }
@@ -49,7 +50,7 @@ function Get-MaintenanceColdNativeIdentity {return @{ownerSid=$script:fixtureSid
 function Assert-MaintenanceColdWriterNative {return $script:fixtureManifest}
 function Assert-MaintenanceColdContext {}
 function Assert-AdminControlActive {if($script:fixtureScenario -ceq 'owner-control'){throw 'OWNER_CONTROL_STOPPED'}}
-function Read-CompletedMaintenanceLifetime($State,$Storage,$Owner,$Binding,[switch]$OriginalOutcomeOnly){if(-not $OriginalOutcomeOnly -and $Binding.id -ceq ('a'*64) -and (Test-Path -LiteralPath (Join-Path $Storage ('runs\'+$Binding.id+'\lifetime.json')))){throw 'TEST_INCOMPLETE_GRAPH_RECURSION'};return @{state=$(if($Binding.id -ceq ('c'*64)){'completed'}else{'unknown'});completed=($Binding.id -ceq ('c'*64));executionEnded=($Binding.id -ceq ('c'*64))}}
+function Read-CompletedMaintenanceLifetime($State,$Storage,$Owner,$Binding,[switch]$OriginalOutcomeOnly){if(-not $OriginalOutcomeOnly -and $Binding.id -ceq ('a'*64) -and (Test-Path -LiteralPath (Join-Path $Storage ('runs\'+$Binding.id+'\lifetime.json')))){throw 'TEST_INCOMPLETE_GRAPH_RECURSION'};$completed=$Binding.id -ceq ('c'*64);$state=if($completed){'completed'}elseif($Binding.id -ceq ('b'*64)){'absent'}else{'unknown'};return @{state=$state;completed=$completed;executionEnded=$completed}}
 function Read-MaintenanceColdWriterInitiator {return $script:fixtureInitiator}
 $script:fixtureSid=$sid;$script:fixtureStorage=$storage;$script:fixtureState=$state
 $script:fixtureSources=@{writer=(Get-FileHash -LiteralPath $writer -Algorithm SHA256).Hash.ToLowerInvariant();scanner=(Get-FileHash -LiteralPath $scanner -Algorithm SHA256).Hash.ToLowerInvariant()}
@@ -62,6 +63,11 @@ foreach($id in @($a,$b)){
 }
 $job=Join-Path $storage ('runs\'+$a);[void][IO.Directory]::CreateDirectory($job)
 WriteJson (Join-Path $job 'request.json') @{id=$a;originalRequest=$true};WriteJson (Join-Path $job 'result.json') @{id=$a;state='unknown';originalOutcome=$true}
+if($Scenario -ceq 'orphan-preserved'){
+ $orphanJob=Join-Path $storage ('runs\'+$b);[void][IO.Directory]::CreateDirectory($orphanJob)
+ WriteJson (Join-Path $orphanJob 'orphan-claim.json') @{version=1;id=$b;state='reconciliation_required';reasonCode='MAINTENANCE_BROKER_CLAIM_INCOMPLETE';effectOutcome='unconfirmed';observedAt='2026-11-15T04:59:13.007Z'}
+ $script:orphanBefore=(Get-FileHash -LiteralPath (Join-Path $orphanJob 'orphan-claim.json') -Algorithm SHA256).Hash
+}
 $history=Get-MaintenanceColdHistoryInventory $state $storage $sid
 $memberA=@($history.members|Where-Object {$_.id -ceq $a})[0];$memberB=@($history.members|Where-Object {$_.id -ceq $b})[0]
 $members=@([pscustomobject][ordered]@{id=$a;mode='claimed_terminal';originalState='unknown';queueFiles=$memberA.queueFiles;protectedFiles=$memberA.protectedFiles},[pscustomobject][ordered]@{id=$b;mode='fenced_unclaimed';originalState='absent';queueFiles=$memberB.queueFiles;protectedFiles=$memberB.protectedFiles})
@@ -111,21 +117,40 @@ if($Scenario -ceq 'canonical-conflict'){
  try{$null=Write-MaintenanceColdLifetimeBatch -StateDirectory $state -Storage $storage -OwnerSid $sid -BatchId $batch -PlanPath $planPath -PlanSha256 $planSha;throw 'CONFLICT_ACCEPTED'}catch{if($_.Exception.Message -cne 'MAINTENANCE_COLD_CANONICAL_CONFLICT'){throw};$failure=$_.Exception.Message}
  if([Convert]::ToBase64String([IO.File]::ReadAllBytes($bodyPath)) -cne [Convert]::ToBase64String($conflictBefore)){throw 'CONFLICT_BYTES_CHANGED'}
 }
-if($Scenario -cin @('success','recover-first-ref','recover-body-ack','recover-seal-ack','recover-partial-body')){
+if($Scenario -cin @('success','orphan-preserved','recover-first-ref','recover-body-ack','recover-seal-ack','recover-partial-body')){
  if($null -ne $failure){throw ($failure+' '+$failureStack)}
  if(-not (Test-Path -LiteralPath $seal) -or $outcome.memberCount -ne 2 -or $outcome.unclaimedFenceCount -ne 1){throw 'FIXTURE_PUBLICATION_FAILED'}
  $last=[string]$script:writes[$script:writes.Count-1];if($last -cne $seal -and $Scenario -cne 'recover-seal-ack'){throw 'SEAL_NOT_LAST'}
  if($Scenario -ceq 'recover-partial-body' -and @(Get-ChildItem -LiteralPath (Split-Path $seal -Parent) -Filter 'archived-*.bin').Count -ne 1){throw 'TORN_BYTES_NOT_ARCHIVED'}
  Reset-MaintenanceColdReadCache;$graph=Read-MaintenanceColdGraph $state $storage $sid $a;if($graph.member.originalState -cne 'unknown'){throw 'OUTCOME_RECLASSIFIED'}
  $fence=Read-MaintenanceColdGraph $state $storage $sid $b;if($fence.member.originalState -cne 'absent' -or (Test-Path -LiteralPath (Join-Path $storage ('runs\'+$b+'\request.json'))) -or (Test-Path -LiteralPath (Join-Path $storage ('runs\'+$b+'\result.json')))){throw 'FAKE_CLAIM_OR_RESULT'}
+ if($Scenario -ceq 'orphan-preserved'){
+  $orphanPath=Join-Path $storage ('runs\'+$b+'\orphan-claim.json')
+  if((Get-FileHash -LiteralPath $orphanPath -Algorithm SHA256).Hash -cne $script:orphanBefore -or $fence.member.protectedFiles.Count -ne 1 -or $fence.member.protectedFiles[0].path -cne 'orphan-claim.json'){throw 'ORPHAN_NOT_FROZEN_AND_PRESERVED'}
+ }
  $originalBody=(Get-FileHash -LiteralPath (Join-Path (Split-Path $seal -Parent) 'body.json') -Algorithm SHA256).Hash
  $null=Write-MaintenanceColdLifetimeBatch -StateDirectory $state -Storage $storage -OwnerSid $sid -BatchId $batch -PlanPath $planPath -PlanSha256 $planSha
  if((Get-FileHash -LiteralPath (Join-Path (Split-Path $seal -Parent) 'body.json') -Algorithm SHA256).Hash -cne $originalBody){throw 'IMMUTABLE_BODY_CHANGED'}
  if([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $job 'result.json'))) -cne [Convert]::ToBase64String($beforeResult) -or [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $job 'request.json'))) -cne [Convert]::ToBase64String($beforeRequest)){throw 'ORIGINAL_BYTES_CHANGED'}
+ if($Scenario -ceq 'orphan-preserved'){
+  $orphanPath=Join-Path $storage ('runs\'+$b+'\orphan-claim.json')
+  $changed=Get-Content -LiteralPath $orphanPath -Raw|ConvertFrom-Json;$changed.observedAt='2026-11-15T04:59:13.018Z';WriteJson $orphanPath $changed
+  Reset-MaintenanceColdReadCache
+  try{$null=Read-MaintenanceColdGraph $state $storage $sid $b;throw 'MUTATED_ORPHAN_ACCEPTED'}catch{if($_.Exception.Message -ceq 'MUTATED_ORPHAN_ACCEPTED'){throw}}
+ }
 }elseif($Scenario -cne 'canonical-conflict'){
  if($null -eq $failure -or (Test-Path -LiteralPath $seal)){throw 'REFUSAL_MISSING_OR_SEAL_PUBLISHED'}
- $wanted=@{'kernel-refusal'='MAINTENANCE_COLD_ACTOR_OPAQUE';'post-kernel-refusal'='MAINTENANCE_COLD_ACTOR_PRESENT';'lost-ref-ack'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'mutate-original-after-ref'='MAINTENANCE_COLD_HISTORY_CHANGED';'owner-control'='OWNER_CONTROL_STOPPED';'claim-after-fence'='MAINTENANCE_COLD_HISTORY_CHANGED'}
+ $wanted=@{'kernel-refusal'='MAINTENANCE_COLD_ACTOR_OPAQUE';'raw-kernel-error'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'post-kernel-refusal'='MAINTENANCE_COLD_ACTOR_PRESENT';'lost-ref-ack'='MAINTENANCE_COLD_PUBLICATION_UNCONFIRMED';'mutate-original-after-ref'='MAINTENANCE_COLD_HISTORY_CHANGED';'owner-control'='OWNER_CONTROL_STOPPED';'claim-after-fence'='MAINTENANCE_COLD_HISTORY_CHANGED'}
  if($failure -cne $wanted[$Scenario]){throw ('WRONG_REFUSAL '+$failure+' '+$failureStack)}
+ if($Scenario -ceq 'raw-kernel-error'){
+  $diagnosticPath=Join-Path $transaction 'writer-failure.json'
+  if(-not (Test-Path -LiteralPath $diagnosticPath)){throw 'MISSING_PRIVATE_DIAGNOSTIC'}
+  $diagnostic=Get-Content -LiteralPath $diagnosticPath -Raw|ConvertFrom-Json
+  if($diagnostic.kind -cne 'maintenance-cold-writer-failure-v1' -or $diagnostic.batchId -cne $batch -or
+   $diagnostic.planSha256 -cne $planSha -or $diagnostic.exceptionType -notmatch 'InvalidOperationException' -or
+   [string]$diagnostic.messageSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+   (Get-Content -LiteralPath $diagnosticPath -Raw).Contains('SENSITIVE_TEST_TOKEN')){throw 'PRIVATE_DIAGNOSTIC_INVALID'}
+ }
  if($Scenario -cin @('kernel-refusal','owner-control') -and $script:writes.Count -ne 0){throw 'PREFLIGHT_REFUSAL_WROTE_PROTOCOL'}
  if($Scenario -ceq 'lost-ref-ack' -and -not (Test-Path -LiteralPath (Join-Path $job 'lifetime.json'))){throw 'LOST_ACK_NOT_PRESERVED'}
  if(Test-Path -LiteralPath (Join-Path $job 'lifetime.json')){Reset-MaintenanceColdReadCache;try{$null=Read-MaintenanceColdGraph $state $storage $sid $a;throw 'PARTIAL_GRAPH_ACCEPTED'}catch{if($_.Exception.Message -ceq 'PARTIAL_GRAPH_ACCEPTED'){throw}}}

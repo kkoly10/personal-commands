@@ -41,7 +41,7 @@ export async function effectiveAuthorizationConfig(config, ownerAuthority) {
     // second Terminal/.env flag; owner revocation still removes this grant.
     allowCoordinateClicks: true,
     allowedExecutables: executables,
-    allowUnlistedExecutables: config.controlBasis === 'local_user_consent',
+    allowUnlistedExecutables: ['local_user_consent','owner_selected_windows_install'].includes(config.controlBasis),
     // Not raised by trusted-owner profile: human auth, catastrophic actions,
     // unsigned installers, AppleScript, bypassed CAPTCHA or secret exposure.
     allowCatastrophic: false,

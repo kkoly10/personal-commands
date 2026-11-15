@@ -57,7 +57,12 @@ test('Windows relaunches only its own disposable Chrome profile after a saved PI
  foreign=spawn(await browser.executable('chrome'),['--user-data-dir='+profile+'-foreign','--headless=new','--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:true,stdio:'ignore'});
  for(let i=0;i<60&&!(await processIdentity(foreign.pid)).pid;i++)await delay(100);
  assert.equal((await processIdentity(foreign.pid)).pid,foreign.pid,'the disposable sibling Chrome must be observable');
- assert.deepEqual(await profileOccupants('chrome',profile),{complete:true,pids:[]});
+ // Process creation precedes readable CIM command lines for Chrome's children.
+ // Retry observation only; an incomplete result never authorizes a relaunch.
+ let occupants;
+ for(let i=0;i<60;i++){occupants=await profileOccupants('chrome',profile);if(occupants.complete)break;await delay(100);}
+ assert.equal((await processIdentity(foreign.pid)).pid,foreign.pid,'the sibling must remain live during the exact-profile observation');
+ assert.deepEqual(occupants,{complete:true,pids:[]});
  foreign.kill();for(let i=0;i<60&&(await processIdentity(foreign.pid)).pid;i++)await delay(100);
  recovered=new WindowsBrowser(config,{
   processIdentity:pid=>pid===prior.pid?Promise.resolve({pid,executable:'C:\\Windows\\System32\\cmd.exe',commandLine:'cmd.exe'}):processIdentity(pid),

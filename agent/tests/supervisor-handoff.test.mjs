@@ -135,6 +135,9 @@ test('actual supervisor IPC loss is latched before construction, during init, an
  ].join('\n'));
  for(const mode of ['before','init','active']){
   const config=await tempConfig();config.localMcpToken='owned-supervisor-event-credential-123456789';
+  // Match the production Windows authority: its TCP server can be transferred
+  // over IPC; the temporary-directory named-pipe fallback cannot.
+  if(process.platform==='win32')config.deviceAuthorityKey='personal-commands:win32:'+config.__root;
   t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));
   const connection={url:'https://hub.invalid',deviceId:randomUUID(),token:'owned-supervisor-device-credential-123456789'},child=fork(entry,[mode],{stdio:['ignore','ignore','pipe','ipc'],serialization:'advanced',windowsHide:true});
   let diagnostics='';child.stderr.on('data',bytes=>diagnostics=(diagnostics+bytes).slice(-4096));t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill();});

@@ -73,9 +73,11 @@ export async function buildFleetReleasePublication(input,{trust,keyId,privateKey
   const rows=new Map(inventoryRecord.files.map(row=>[row.path,row]));
   for(const file of [...(artifact.platform==='linux'?browserSupervisorFiles:supervisorFiles),...(artifact.platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs']:[])])if(rows.get(file)?.kind!=='file'||!rows.get(file).size)fail('FLEET_SUPERVISOR_PACKAGE_INCOMPLETE');
   if(artifact.platform==='win32'){
+   const targetFiles=protectedWindowsComponentPaths.map(name=>{const row=rows.get(name);return row?.kind==='file'&&hex(row.sha256)&&Number.isSafeInteger(row.size)&&row.size>0?{path:name,sha256:row.sha256,size:row.size}:null;});
+   if(targetFiles.includes(null))fail('FLEET_PROTECTED_COMPONENT_TARGET_INVALID');
    const changes=artifact.componentBaseline.files.filter(old=>{const row=rows.get(old.path);return !row||row.kind!=='file'||row.sha256!==old.sha256||row.size!==old.size;});
    protectedChanges ||= changes.length>0;
-   if(changes.length&&!(typeof verifyProtectedUpgrade==='function'&&await verifyProtectedUpgrade({sourceCommit:plan.sourceCommit,platform:artifact.platform,arch:artifact.arch,treeDigest:verified.treeDigest,baseline:structuredClone(artifact.componentBaseline),changedPaths:changes.map(row=>row.path)})===true))fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');
+   if(changes.length&&!(typeof verifyProtectedUpgrade==='function'&&await verifyProtectedUpgrade({sourceCommit:plan.sourceCommit,platform:artifact.platform,arch:artifact.arch,treeDigest:verified.treeDigest,baseline:structuredClone(artifact.componentBaseline),changedPaths:changes.map(row=>row.path),targetFiles})===true))fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');
   }
   if(verified.treeDigest!==artifact.qualification.treeDigest||await archiveHash(artifact.archivePath)!==artifact.qualification.archiveSha256)fail('FLEET_PUBLICATION_QUALIFICATION_DRIFT');
  }

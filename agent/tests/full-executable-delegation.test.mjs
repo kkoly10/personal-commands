@@ -43,6 +43,17 @@ test('private executable grant is derived from verified local Full and reset on 
   assert.equal(disabled.enableProcessExecution,false,'Full delegation does not enable an explicitly disabled capability');
 });
 
+test('Windows installer Full selection delegates ordinary executables while revocation clears the grant',async()=>{
+  const installed={...baseConfig,controlBasis:'owner_selected_windows_install',platform:'win32'};
+  const active=await effectiveAuthorizationConfig(installed,owner);
+  assert.equal(active.mode,'full');
+  assert.equal(active.allowUnlistedExecutables,true);
+  assert.equal(active.allowCatastrophic,false);
+  const inactive=await effectiveAuthorizationConfig(installed,revoked);
+  assert.equal(inactive.allowUnlistedExecutables,false);
+  assert.notEqual(inactive.mode,'full');
+});
+
 test('direct process classifier recognizes hazardous primitives without executing any fixture',()=>{
   const posix={platform:'darwin',cwd:'/tmp/fixture',homeDir:'/Users/fixture'};
   for(const [exe,args,expected]of [
@@ -153,6 +164,16 @@ test('verified local Full dispatches ordinary unlisted tools and revocation prev
   assert.equal(revokedStatus.allowUnlistedExecutables,false,'status immediately reflects revocation of the derived grant');
   await assert.rejects(runtime.call('process.exec',{executable:'psql',args:['--version'],cwd:config.__root,operationId:'full-executable-revoked'}),{code:'EXECUTABLE_DENIED'});
   assert.equal(calls.length,6);
+});
+
+test('verified Windows installer Full dispatches an unlisted compiler and revocation denies it',async(t)=>{
+  let selected=true;
+  const {runtime,config,calls}=await runtimeFixture(t,{controlBasis:'owner_selected_windows_install',platform:'win32'},{verifiedOwnerTrust:async()=>selected});
+  await runtime.call('process.exec',{executable:'csc.exe',args:['/help'],cwd:config.__root,operationId:'windows-owner-compiler'});
+  assert.equal(calls.length,1);
+  selected=false;
+  await assert.rejects(runtime.call('process.exec',{executable:'csc.exe',args:['/help'],cwd:config.__root,operationId:'windows-owner-compiler-revoked'}),{code:'EXECUTABLE_DENIED'});
+  assert.equal(calls.length,1);
 });
 
 test('restricted callers cannot grant unlisted execution using public arguments or environment variables',async(t)=>{

@@ -98,11 +98,13 @@ function Test-MaintenanceColdExact($Value,[string[]]$Keys){
 }
 function Get-MaintenanceColdSources {
  # Replaced only after the independently reviewed fixed writer/scanner freeze.
- return @{writer='438a4aa57914c09e70e5dd79ca6b99aa781ceeb1241d9e0907a3911e66eae7e3';scanner='8d3b362704e36376b3a9ef0b7f9c3512c4bae586bbd29af1ca0a0c8e34ef7b84'}
+ return @{writer='664af0c652620b00355a1c0dc48c91257dae14b116078d09558a46fe885019e8';scanner='9eae023e56b9ebcebb72875f3a95ed1772435b400f51509b13f7fcb80b537d4a'}
 }
 function Test-MaintenanceColdSupportedSources([string]$Writer,[string]$Scanner) {
  $current=Get-MaintenanceColdSources
- return ($Writer -ceq $current.writer -and $Scanner -ceq $current.scanner -and $Writer -cne ('0'*64) -and $Scanner -cne ('0'*64)) -or ($Writer -ceq '91fa86252570dd4523456b07eeff0a3ce4618db761aadada1831d012e42ce8a3' -and $Scanner -ceq '38194682322f0a5424ff8c8ae3204728b8521078849924a57088b6051159695e')
+ return ($Writer -ceq $current.writer -and $Scanner -ceq $current.scanner -and $Writer -cne ('0'*64) -and $Scanner -cne ('0'*64)) -or
+  ($Writer -ceq 'ea2ee30bebb25cc9d1d8ae0c91c1f71f57b2ee607aa1fa3bbf3dda7f4da21c76' -and $Scanner -ceq '9eae023e56b9ebcebb72875f3a95ed1772435b400f51509b13f7fcb80b537d4a') -or
+  ($Writer -ceq '91fa86252570dd4523456b07eeff0a3ce4618db761aadada1831d012e42ce8a3' -and $Scanner -ceq '38194682322f0a5424ff8c8ae3204728b8521078849924a57088b6051159695e')
 }
 function Get-MaintenanceColdNativeIdentity {
  $ownerSid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
@@ -195,6 +197,9 @@ function Assert-MaintenanceColdMemberIdentity([string]$State,[string]$Storage,$M
  $localRequest=Read-MaintenanceJson (Join-Path $localRoot 'request.json') 131072
  Assert-MaintenanceColdLocalRequest $localRequest $id $DeviceId
  if($Member.mode -ceq 'fenced_unclaimed'){
+  $frozenOrphan=@($Member.protectedFiles|Where-Object {$_.path -ceq 'orphan-claim.json'})
+  if($Member.protectedFiles.Count -gt 1 -or ($Member.protectedFiles.Count -eq 1 -and $frozenOrphan.Count -ne 1)){throw 'MAINTENANCE_COLD_UNCLAIMED_CHANGED'}
+  if($frozenOrphan.Count -eq 1){Assert-MaintenanceColdCurrentFile $job $frozenOrphan[0] $true}
   if(Test-Path -LiteralPath (Join-Path $job 'request.json')){throw 'MAINTENANCE_COLD_UNCLAIMED_CHANGED'}
   if(Test-Path -LiteralPath (Join-Path $job 'result.json')){throw 'MAINTENANCE_COLD_UNCLAIMED_CHANGED'}
   foreach($item in @(Get-ChildItem -LiteralPath $job -Force -ErrorAction Stop)){
@@ -237,7 +242,7 @@ function Read-MaintenanceColdGraph([string]$State,[string]$Storage,[string]$Owne
   Assert-MaintenanceColdMemberIdentity $State $Storage $cachedMember[0] $cached.body.deviceId
   return @{body=$cached.body;member=$cachedMember[0];bodySha256=$cached.bodySha256;sealSha256=$cached.sealSha256;referenceSha256=$reference.sha256}
  }
- if($bodyFile.sha256 -cne $ref.batchBodySha256 -or -not (Test-MaintenanceColdExact $body @('version','kind','batchId','ownerSid','deviceId','adminPublicKeySha256','stateDirectory','protectedRoot','writerSha256','scannerSha256','oldNative','targetNative','initiator','preKernelSha256','historySha256','members')) -or $body.version -ne 1 -or $body.kind -cne 'maintenance-cold-lifetime-body-v1' -or $body.batchId -cne $ref.batchId -or $body.members -isnot [array] -or $body.members.Count -lt 1 -or $body.members.Count -gt 256 -or [string]$body.deviceId -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){throw 'MAINTENANCE_COLD_BODY_INVALID'}
+ if($bodyFile.sha256 -cne $ref.batchBodySha256 -or -not (Test-MaintenanceColdExact $body @('version','kind','batchId','ownerSid','deviceId','adminPublicKeySha256','stateDirectory','protectedRoot','writerSha256','scannerSha256','oldNative','targetNative','initiator','preKernelSha256','historySha256','members')) -or $body.version -ne 1 -or $body.kind -cne 'maintenance-cold-lifetime-body-v1' -or $body.batchId -cne $ref.batchId -or $body.members -isnot [array] -or $body.members.Count -gt 256 -or [string]$body.deviceId -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){throw 'MAINTENANCE_COLD_BODY_INVALID'}
  $sources=Get-MaintenanceColdSources
  if($sources.writer -ceq ('0'*64) -or $sources.scanner -ceq ('0'*64)){throw 'MAINTENANCE_COLD_PROTOCOL_UNSUPPORTED'}
  foreach($name in @('adminPublicKeySha256','writerSha256','scannerSha256','preKernelSha256','historySha256')){if([string]$body.$name -cnotmatch '^[a-f0-9]{64}$'){throw 'MAINTENANCE_COLD_BODY_INVALID'}}
@@ -259,7 +264,7 @@ function Read-MaintenanceColdGraph([string]$State,[string]$Storage,[string]$Owne
   if(-not (Test-MaintenanceColdExact $entry @('id','mode','originalState','queueFiles','protectedFiles')) -or [string]$entry.id -cnotmatch '^[a-f0-9]{64}$' -or [StringComparer]::Ordinal.Compare($prior,[string]$entry.id) -ge 0 -or $entry.mode -cnotin @('claimed_terminal','fenced_unclaimed') -or ($entry.mode -ceq 'claimed_terminal' -and $entry.originalState -cnotin @('failed','cancelled','unknown')) -or ($entry.mode -ceq 'fenced_unclaimed' -and $entry.originalState -cne 'absent')){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
   Assert-MaintenanceColdFileRows $entry.queueFiles;Assert-MaintenanceColdFileRows $entry.protectedFiles
   foreach($name in @('request.json','dispatch.json','lease.json')){if(@($entry.queueFiles|Where-Object {$_.path -ceq $name}).Count -ne 1){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}}
-  if($entry.mode -ceq 'claimed_terminal'){foreach($name in @('request.json','result.json')){if(@($entry.protectedFiles|Where-Object {$_.path -ceq $name}).Count -ne 1){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}}}elseif($entry.protectedFiles.Count -ne 0){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
+  if($entry.mode -ceq 'claimed_terminal'){foreach($name in @('request.json','result.json')){if(@($entry.protectedFiles|Where-Object {$_.path -ceq $name}).Count -ne 1){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}}}elseif($entry.protectedFiles.Count -gt 1 -or ($entry.protectedFiles.Count -eq 1 -and $entry.protectedFiles[0].path -cne 'orphan-claim.json')){throw 'MAINTENANCE_COLD_MEMBER_INVALID'}
   $sealed=$seal.memberReferences[$index]
   if(-not (Test-MaintenanceColdExact $sealed @('id','sha256')) -or $sealed.id -cne $entry.id -or [string]$sealed.sha256 -cnotmatch '^[a-f0-9]{64}$'){throw 'MAINTENANCE_COLD_BATCH_INCOMPLETE'}
   $otherFile=Read-MaintenanceColdProtected (Join-Path $Storage ('runs\'+$entry.id+'\lifetime.json')) 8192;$other=$otherFile.value

@@ -45,7 +45,12 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));
   assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs','scripts/repair-offline-fleet.mjs']);
   const source=await fs.readFile(fileURLToPath(new URL('../src/runtime.mjs',import.meta.url)));const copied=await fs.readFile(path.join(root,'src/runtime.mjs'));assert.deepEqual(copied,source);
-  const {loadConfig}=await import(pathToFileURL(path.join(root,'src/config.mjs'))),config=await loadConfig();assert.equal(config.controlBasis,'restricted');assert(config.protectedRoots.includes(await fs.realpath(root)));
+  // Inspect the package under the fixture's own state. Importing loadConfig in
+  // this test process can read the owner's real Full Control selection.
+  const configModule=pathToFileURL(path.join(root,'src/config.mjs')).href;
+  const configProbe=`import {loadConfig} from ${JSON.stringify(configModule)};const config=await loadConfig();console.log(JSON.stringify({controlBasis:config.controlBasis,protectedRoots:config.protectedRoots}));`;
+  const config=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',configProbe],{cwd:owned,env,encoding:'utf8'}));
+  assert.equal(config.controlBasis,'restricted');assert(config.protectedRoots.includes(await fs.realpath(root)));
  });
  await t.test('archive excludes AppleDouble metadata, reopens correctly and preserves output collisions',async()=>{
   execFileSync('/usr/bin/xattr',['-w','com.personalcommands.archive-fixture','owned non-security test metadata',path.join(root,'personal-commands')]);

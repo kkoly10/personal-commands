@@ -6,7 +6,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.mjs": {
-      "maxDuration": 120
+      "maxDuration": 300
     }
   },
   "daemons": {
