@@ -34,7 +34,10 @@ function fixture({priorRemainingMs=10800000}={}){
   },
   async call({deviceId:actual,tool,args,requestId,principal}){
    calls++;assert.equal(actual,deviceId);assert.equal(tool,'process.exec');assert.equal(principal,accountId);assert.equal(args.executable,config.powerShellPath);assert.equal(args.args[0],'-NoLogo');
-   const command=Buffer.from(args.args.at(-1),'base64').toString('utf16le');assert.ok(command.includes(config.scriptSha256));assert.ok(command.includes(config.nonce));
+   assert.equal(args.args.at(-2),'-EncodedCommand');
+   const command=Buffer.from(args.args.at(-1),'base64').toString('utf16le');
+   assert.ok(command.startsWith("$ProgressPreference='SilentlyContinue';"));
+   assert.ok(command.includes(config.scriptSha256));assert.ok(command.includes(config.nonce));
    return {requestId,exitCode:0,timedOut:false,outputComplete:true,truncated:false,sourceTruncated:false,moreAvailable:false,lines:[{kind:'stdout',text:JSON.stringify(readback)}]};
   },
   async receipt(){throw Error('unexpected receipt');}
