@@ -14,7 +14,7 @@ export function parseExistingFleetAdoptionArgs(args,{platform=process.platform}=
  if(platform==='linux'&&path.dirname(options['--connection-file'])!==path.resolve(options['--connection-state-dir']))fail('FLEET_EXISTING_USAGE');
  return options;
 }
-export async function adoptExistingFleetMain(args,{loadConfiguration=loadConfig,readConnection:readExistingConnection,publicTrust}={}){
+export async function adoptExistingFleetMain(args,{loadConfiguration=loadConfig,readConnection:readExistingConnection,publicTrust,publish=true}={}){
  const options=parseExistingFleetAdoptionArgs(args);
  // Existing state must be present. loadConfig uses the ordinary installed
  // authority namespace and reads owner settings; it never selects Full.
@@ -26,7 +26,7 @@ export async function adoptExistingFleetMain(args,{loadConfiguration=loadConfig,
   const envelope=JSON.parse((await readPublisherInput(options['--offer'],65536)).toString('utf8'));
   const nativePins=options['--native-pins']?JSON.parse((await readPublisherInput(options['--native-pins'],65536)).toString('utf8')):null;
   const readConnection=readExistingConnection??(process.platform==='linux'?()=>readPrivateJson(options['--connection-file'],{maxBytes:16384}):(await import('../src/companion/connection.mjs')).readConnection);
-  return await provisionExistingFleetBootstrap({config,connectionStateDir:options['--connection-state-dir'],installedRoot:options['--installed-root'],envelope,accountId:options['--account-id'],nativePins,runtimeRole:options['--runtime-role'],readConnection,...(publicTrust?{publicTrust}:{})});
+  return await provisionExistingFleetBootstrap({config,connectionStateDir:options['--connection-state-dir'],installedRoot:options['--installed-root'],envelope,accountId:options['--account-id'],nativePins,runtimeRole:options['--runtime-role'],readConnection,publish,...(publicTrust?{publicTrust}:{})});
  }finally{for(const [key,value]of Object.entries(previous)){if(value===undefined)delete process.env[key];else process.env[key]=value;}}
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

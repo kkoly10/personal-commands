@@ -9,8 +9,9 @@ import {inventory,sha256} from '../src/installation/release-kit.mjs';
 import {prepareExecutableReleasePackage} from '../src/updates/executable-release.mjs';
 import {signReleaseOffer} from '../src/updates/release-offer.mjs';
 import {installedHostBootstrapFile,loadInstalledHostConfig} from '../src/companion/bootstrap-config.mjs';
-import {provisionExistingFleetBootstrap} from '../src/companion/existing-fleet-bootstrap.mjs';
+import {provisionExistingFleetBootstrap,rollbackUnstartedExistingFleetBootstrap} from '../src/companion/existing-fleet-bootstrap.mjs';
 import {parseExistingFleetAdoptionArgs,adoptExistingFleetMain} from '../scripts/adopt-existing-fleet.mjs';
+import {parseMacColdAdoptionArgs,assertStoppedMacColdService,macColdAdoptionMain} from '../scripts/mac-cold-fleet-adoption.mjs';
 
 const sourceCommit='b'.repeat(40),origin='https://personal-commands-connection.vercel.app',accountId='a'.repeat(64);
 async function write(root,name,content){const file=path.join(root,name);await fs.mkdir(path.dirname(file),{recursive:true,mode:0o700});await fs.writeFile(file,content,{mode:0o600});}
@@ -164,4 +165,85 @@ test('adoption main does not repair permissive state directory modes before refu
  const args=['--offer',path.join(f.root,'offer.json'),'--account-id',accountId,'--installed-root',f.built.root,'--state-dir',f.runtime,'--connection-state-dir',f.state,'--kill-switch-file',f.config.killSwitchFile,'--runtime-role',f.options.runtimeRole];
  if(process.platform==='darwin')args.push('--native-pins',path.join(f.root,'pins.json'));if(process.platform==='linux')args.push('--connection-file',path.join(f.state,'device.json'));
  let loads=0;await assert.rejects(adoptExistingFleetMain(args,{loadConfiguration:async()=>{loads++;throw Error('must not normalize state');}}),{code:'FLEET_EXISTING_STATE_INVALID'});assert.equal(loads,0);assert.equal((await fs.stat(f.runtime)).mode&0o777,0o770);
+});
+
+test('Mac cold preflight verifies exact offer and authority without publishing or clearing retained history',{skip:process.platform!=='darwin'},async t=>{
+ const f=await fixture(t,'darwin'),retained={'full-control.json':'owner full selection','idempotency.jsonl':'uncertain historical tombstone','documents/read-old/source.pdf':'private captured source'};
+ for(const [name,content]of Object.entries(retained))await write(f.runtime,name,content);
+ const before=await Promise.all(Object.keys(retained).map(name=>fs.readFile(path.join(f.runtime,name))));
+ const result=await provisionExistingFleetBootstrap({...f.options,publish:false});
+ assert.equal(result.preflight,true);assert.equal(result.configured,false);assert.match(result.bootstrapSha256,/^[a-f0-9]{64}$/);
+ assert.equal(await absent(installedHostBootstrapFile(f.config)),true);
+ assert.deepEqual(await Promise.all(Object.keys(retained).map(name=>fs.readFile(path.join(f.runtime,name)))),before);
+ const held=new DeviceAuthority(f.config);await held.acquire();
+ try{await assert.rejects(provisionExistingFleetBootstrap({...f.options,publish:false}),{code:'DEVICE_AUTHORITY_BUSY'});}finally{await held.release();}
+});
+
+test('Mac cold rollback retains exact bootstrap bytes and all owner history before any new admission',{skip:process.platform!=='darwin'},async t=>{
+ const f=await fixture(t,'darwin'),history={'full-control.json':'owner selection','idempotency.jsonl':'old uncertain effect','documents/read-frozen/source.pdf':'private owner document'};
+ for(const [name,content]of Object.entries(history))await write(f.runtime,name,content);
+ const before=await Promise.all(Object.keys(history).map(name=>fs.readFile(path.join(f.runtime,name))));
+ const preflight=await provisionExistingFleetBootstrap({...f.options,publish:false});
+ const committed=await provisionExistingFleetBootstrap(f.options);
+ assert.equal(committed.bootstrapSha256,preflight.bootstrapSha256);
+ const file=installedHostBootstrapFile(f.config),bytes=await fs.readFile(file);
+ const result=await rollbackUnstartedExistingFleetBootstrap({...f.options,expectedBootstrapSha256:preflight.bootstrapSha256});
+ assert.equal(result.rolledBack,true);assert.equal(result.alreadyRolledBack,false);assert.equal(await absent(file),true);
+ assert.deepEqual(await fs.readFile(path.join(f.runtime,'fleet-updater','bootstrap.rollback-'+preflight.bootstrapSha256+'.json')),bytes);
+ assert.deepEqual(await Promise.all(Object.keys(history).map(name=>fs.readFile(path.join(f.runtime,name)))),before);
+ const again=await rollbackUnstartedExistingFleetBootstrap({...f.options,expectedBootstrapSha256:preflight.bootstrapSha256});assert.equal(again.alreadyRolledBack,true);
+});
+
+test('Mac cold rollback accepts an expired retained offer only when exact committed bytes match',{skip:process.platform!=='darwin'},async t=>{
+ const f=await fixture(t,'darwin');
+ const now=Date.now(),envelope=f.sign({...f.manifest,issuedAt:now-1000,expiresAt:now+1200});
+ const options={...f.options,envelope},committed=await provisionExistingFleetBootstrap(options);
+ await new Promise(resolve=>setTimeout(resolve,1300));
+ const rolled=await rollbackUnstartedExistingFleetBootstrap({...options,expectedBootstrapSha256:committed.bootstrapSha256});
+ assert.equal(rolled.rolledBack,true);
+ assert.equal(await absent(installedHostBootstrapFile(f.config)),true);
+});
+
+test('Mac cold rollback refuses a wrong hash, active authority, changed bootstrap or any selection/dispatch/custody/staging evidence',{skip:process.platform!=='darwin'},async t=>{
+ for(const changed of ['wrong-hash','changed-offer','active-authority','changed-bootstrap','selection','dispatch','custody','staging','updater-alias']){
+  const f=await fixture(t,'darwin'),committed=await provisionExistingFleetBootstrap(f.options),file=installedHostBootstrapFile(f.config),before=await fs.readFile(file);
+  const options={...f.options,expectedBootstrapSha256:changed==='wrong-hash'?'0'.repeat(64):committed.bootstrapSha256};
+  if(changed==='changed-offer')options.envelope=f.sign({...f.manifest,releaseId:'another-valid-release'});
+  let held;
+  if(changed==='active-authority'){held=new DeviceAuthority(f.config);await held.acquire();}
+  if(changed==='changed-bootstrap')await fs.appendFile(file,' ');
+  if(changed==='selection')await write(f.state,'release-channel.json','retained');
+  if(changed==='dispatch')await write(f.state,'runtime-dispatch/receipt.json','retained');
+  if(changed==='custody')await write(f.state,'runtime-custody/receipt.json','retained');
+  if(changed==='staging')await write(f.runtime,'fleet-updater/staging/receipt.json','retained');
+  if(changed==='updater-alias'){const updater=path.join(f.runtime,'fleet-updater'),moved=path.join(f.runtime,'updater-retained');await fs.rename(updater,moved);await fs.symlink(moved,updater);}
+  try{await assert.rejects(rollbackUnstartedExistingFleetBootstrap(options));}finally{await held?.release();}
+  assert.equal(await absent(file),false,changed);assert.deepEqual(await fs.readFile(file),changed==='changed-bootstrap'?Buffer.concat([before,Buffer.from(' ')]):before);
+ }
+});
+
+test('Mac cold CLI requires exact old identity and stopped LaunchAgent before preflight, commit, rollback',{skip:process.platform!=='darwin'},async t=>{
+ const f=await fixture(t,'darwin'),oldSource='5'.repeat(40),offer=path.join(f.root,'offer.json'),pins=path.join(f.root,'pins.json');
+ await fs.writeFile(offer,JSON.stringify(f.options.envelope),{mode:0o600});await fs.writeFile(pins,JSON.stringify(f.options.nativePins),{mode:0o600});
+ const base=['--offer',offer,'--account-id',accountId,'--installed-root',f.built.root,'--state-dir',f.runtime,'--connection-state-dir',f.state,'--kill-switch-file',f.config.killSwitchFile,'--runtime-role','desktop','--native-pins',pins,'--expected-old-source',oldSource,'--expected-old-pid','99999999'];
+ assert.throws(()=>parseMacColdAdoptionArgs([...base,'--mode','rollback']),{code:'MAC_COLD_ADOPTION_USAGE'});
+ let calls=0;const deps={loadConfiguration:async()=>({...f.config}),readConnection:async()=>f.connection,publicTrust:f.publicTrust,assertStopped:async()=>{calls++;}};
+ const preflight=await macColdAdoptionMain([...base,'--mode','preflight'],deps);assert.equal(preflight.configured,false);assert.equal(await absent(installedHostBootstrapFile(f.config)),true);
+ const committed=await macColdAdoptionMain([...base,'--mode','commit'],deps);assert.equal(committed.configured,true);assert.equal(committed.bootstrapSha256,preflight.bootstrapSha256);
+ const rolled=await macColdAdoptionMain([...base,'--mode','rollback','--expected-bootstrap-sha256',preflight.bootstrapSha256],deps);assert.equal(rolled.rolledBack,true);assert.equal(calls,6);
+ await assert.rejects(macColdAdoptionMain([...base,'--mode','commit'],{...deps,assertStopped:async()=>{throw Object.assign(Error(),{code:'MAC_COLD_ADOPTION_SERVICE_ACTIVE'});}}),{code:'MAC_COLD_ADOPTION_SERVICE_ACTIVE'});
+ assert.equal(await absent(installedHostBootstrapFile(f.config)),true);
+});
+
+test('Mac cold service proof rejects loaded label, old PID and wrong retained source',{skip:process.platform!=='darwin'},async t=>{
+ const f=await fixture(t,'darwin'),home=path.join(f.root,'home'),plist=path.join(home,'Library','LaunchAgents','com.komlan.computer-agent.plist'),oldSource='5'.repeat(40),oldRoot=path.join(f.root,oldSource),node=path.join(f.root,'node');
+ await write(home,'Library/LaunchAgents/com.komlan.computer-agent.plist','test plist');await write(oldRoot,'apps/mcp-http/src/index.mjs','inert old agent');await write(f.root,'node','inert node');
+ const run=async(_command,args)=>{if(args[0]==='-extract')return {stdout:args[1]==='ProgramArguments'?JSON.stringify([node,path.join(oldRoot,'apps/mcp-http/src/index.mjs')]):oldRoot};
+  throw Object.assign(Error('not found'),{code:113,stderr:'Could not find service "com.komlan.computer-agent" in domain for user gui: '+process.getuid()});};
+ const proof=await assertStoppedMacColdService({oldSource,oldPid:99999999},{run,home,uid:process.getuid()});assert.equal(proof.serviceStopped,true);
+ await assert.rejects(assertStoppedMacColdService({oldSource:'6'.repeat(40),oldPid:99999999},{run,home,uid:process.getuid()}),{code:'MAC_COLD_ADOPTION_SERVICE_CHANGED'});
+ await assert.rejects(assertStoppedMacColdService({oldSource,oldPid:process.pid},{run,home,uid:process.getuid()}),{code:'MAC_COLD_ADOPTION_OLD_PROCESS_ACTIVE'});
+ const loaded=async(_command,args)=>args[0]==='-extract'?run(_command,args):{stdout:'loaded'};
+ await assert.rejects(assertStoppedMacColdService({oldSource,oldPid:99999999},{run:loaded,home,uid:process.getuid()}),{code:'MAC_COLD_ADOPTION_SERVICE_ACTIVE'});
+ assert.equal((await fs.stat(plist)).mode&0o777,0o600);
 });
