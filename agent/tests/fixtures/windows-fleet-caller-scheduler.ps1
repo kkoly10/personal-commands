@@ -36,7 +36,7 @@ if($OperationKey){
   return $null # the former wininit parent exited
  }
  function Fail([string]$Code){throw $Code}
- $checks=@{}
+ $checks=@{};$diagnostic=$null
  try{
   Invoke-Expression (Import-Function 'Assert-ScheduledCaller')
   Invoke-Expression (Import-Function 'Assert-IndependentCaller')
@@ -55,10 +55,19 @@ if($OperationKey){
   try{Assert-IndependentCaller $script:probeWorker;throw 'FIXTURE_SPOOFED_TASK_NOT_REJECTED'}catch{if($_.Exception.Message -cne 'FLEET_COLD_CALLER_UNVERIFIED'){throw}}
   $checks.spoofedTaskRejected=$true
   $phase='passed';$reason=''
- }catch{$phase='failed';$reason=[string]$_.Exception.Message}
+ }catch{
+  $phase='failed';$reason=[string]$_.Exception.Message
+  # All fields below refer only to this disposable dummy task and dummy offer.
+  $name='PersonalCommands.FleetAdopt.'+$OperationKey
+  $actual=ScheduledTasks\Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+  $expectedArgs='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Offer "'+$Offer+'" -AccountId '+$AccountId+' -InstallRoot "'+$InstallRoot+'" -OperationKey '+$OperationKey+' -ExpectedOfferSha256 '+$ExpectedOfferSha256+' -StateDir "'+$StateDir+'"'
+  $running=@()
+  try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$running=@($service.GetRunningTasks(0)|Where-Object {[string]$_.Path -like ('*'+$OperationKey)}|ForEach-Object {@{path=[string]$_.Path;enginePid=[int]$_.EnginePID}})}catch{$running=@(@{error=[string]$_.Exception.Message})}
+  $diagnostic=@{childPid=$PID;principal=if($actual){[string]$actual.Principal.UserId}else{'missing'};runLevel=if($actual){[string]$actual.Principal.RunLevel}else{'missing'};state=if($actual){[string]$actual.State}else{'missing'};enabled=if($actual){[bool]$actual.Settings.Enabled}else{$false};exeMatches=if($actual){$actual.Actions[0].Execute -ieq $script:taskExe}else{$false};argsMatch=if($actual){$actual.Actions[0].Arguments -ceq $expectedArgs}else{$false};workingDirectoryMatches=if($actual){$actual.Actions[0].WorkingDirectory -ieq $script:receipt}else{$false};actualArguments=if($actual){[string]$actual.Actions[0].Arguments}else{''};expectedArguments=$expectedArgs;running=$running}
+ }
  $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
  $elevated=([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
- $body=@{schemaVersion=1;phase=$phase;reason=$reason;checks=$checks;childSid=$script:sid;childElevated=$elevated}
+ $body=@{schemaVersion=1;phase=$phase;reason=$reason;checks=$checks;childSid=$script:sid;childElevated=$elevated;diagnostic=$diagnostic}
  $file=Join-Path $script:receipt 'caller-result.json'
  [IO.File]::WriteAllText(($file+'.tmp'),($body|ConvertTo-Json -Compress -Depth 4),(New-Object Text.UTF8Encoding($false)))
  Move-Item -LiteralPath ($file+'.tmp') -Destination $file -Force
