@@ -49,6 +49,22 @@ test('cloud prepare signs only after hosted bytes and fresh protected readback; 
  const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
 });
 
+test('previous signed Mac artifact is projected to the hosted verifier input shape',async()=>{
+ const f=fixture();
+ const previous=(await f.fleet.rpc('status',{channel:'owner-development'})).template.manifest.artifacts[0];
+ assert.equal(previous.entrypoint,'src/devices/runtime-child.mjs');
+ const keys=['arch','bytes','format','platform','sha256','treeDigest','url'];
+ let priorChecked=false;
+ const strictVerifier=async(artifact,context)=>{
+  if(Object.keys(artifact).sort().join(',')!==keys.join(','))throw Object.assign(Error('HOSTED_RELEASE_INPUT_INVALID'),{code:'HOSTED_RELEASE_INPUT_INVALID'});
+  if(context.sourceCommit===f.oldSourceCommit){assert.equal(artifact.platform,'darwin');priorChecked=true;}
+  return f.verifyHostedArtifact(artifact,context);
+ };
+ const prepared=await prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:strictVerifier});
+ assert.equal(prepared.prepared,true);assert.equal(priorChecked,true);
+ assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
+});
+
 test('cloud prepare fails closed on wrong artifact digest, script or live journal',async()=>{
  const mismatch=fixture();await assert.rejects(prepareCloudFleetRelease(mismatch.body,{...mismatch,verifyHostedArtifact:async(a,context)=>{const result=await mismatch.verifyHostedArtifact(a,context);return context.sourceCommit===mismatch.body.plan.sourceCommit?{...result,sha256:oldHash}:result;}}),{code:'RELEASE_HOSTED_ARTIFACT_MISMATCH'});assert.equal(mismatch.counts().signCalls,0);
  const script=fixture();script.body.protectedReadbackConfig.scriptSha256=oldHash;await assert.rejects(prepareCloudFleetRelease(script.body,script),{code:'WINDOWS_PROTECTED_READBACK_SCRIPT_MISMATCH'});assert.equal(script.counts().calls,0);assert.equal(script.counts().signCalls,0);

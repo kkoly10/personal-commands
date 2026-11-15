@@ -86,7 +86,10 @@ async function loadMacNativeBaseline({fleet,plan,verifyHostedArtifact}){
  await Promise.all(plan.artifacts.filter(a=>a.platform==='darwin').map(async artifact=>{
   const old=prior.manifest.artifacts.find(a=>a.platform==='darwin'&&a.arch===artifact.arch);
   if(!old||old.format!=='tar.gz')fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
-  const result=await verifyHostedArtifact(old,{sourceCommit:prior.manifest.sourceCommit});
+  // A signed offer includes its entrypoint; the hosted byte verifier accepts
+  // only the seven artifact identity fields. Keep that input shape exact.
+  const {platform,arch,format,url,bytes,sha256,treeDigest}=old;
+  const result=await verifyHostedArtifact({platform,arch,format,url,bytes,sha256,treeDigest},{sourceCommit:prior.manifest.sourceCommit});
   if(result?.bytes!==old.bytes||result?.sha256!==old.sha256||result?.treeDigest!==old.treeDigest)fail('RELEASE_MAC_NATIVE_BASELINE_CHANGED');
   priorFiles.set(artifact.arch,verifiedFiles(result));
  }));
