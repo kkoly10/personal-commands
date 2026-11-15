@@ -11,6 +11,7 @@ $primary='Personal Commands Device'
 $directory=Join-Path (Join-Path $StateDir 'installer-handoffs') $OperationKey
 $requestFile=Join-Path $directory 'request.json'
 $resultFile=Join-Path $directory 'watchdog-result.json'
+$deferLimitMinutes=23*60
 $mutex=New-Object Threading.Mutex($false,('Local\PersonalCommands.Install.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value))
 $owned=$false
 function Hash-Text([string]$Value){
@@ -31,6 +32,17 @@ function Owner-Control-Digest {
  }
  return (Hash-Text ($rows -join [Environment]::NewLine))
 }
+function Disarm-Watchdog {
+ try{
+  $name='PersonalCommands.InstallerWatch.'+$OperationKey
+  $task=Get-ScheduledTask -TaskName $name -ErrorAction Stop
+  if(@($task.Actions).Count -ne 1 -or $task.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0){return}
+  $principal=[string]$task.Principal.UserId
+  $taskSid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}
+  if($taskSid -ne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value){return}
+  Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null
+ }catch{} # The durable result still makes later scheduled runs idempotent.
+}
 function Write-Result([string]$Phase,[string]$Reason=''){
  $result=@{schemaVersion=1;operationKey=$OperationKey;phase=$Phase;reasonCode=$Reason;taskName=$primary;requestSha256=(Get-FileHash -LiteralPath $requestFile -Algorithm SHA256).Hash.ToLowerInvariant();watchdogSha256=$request.watchdogSha256;at=[DateTime]::UtcNow.ToString('o')}
  if(-not (Test-Path -LiteralPath $resultFile)){
@@ -38,6 +50,7 @@ function Write-Result([string]$Phase,[string]$Reason=''){
   [IO.File]::WriteAllText($temporary,($result|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
   Move-Item -LiteralPath $temporary -Destination $resultFile -ErrorAction Stop
  }
+ Disarm-Watchdog
  $result|ConvertTo-Json -Compress
 }
 function Assert-Task([string]$ExpectedWorker,[string]$ExpectedRunLevel){
@@ -81,6 +94,7 @@ try{
     $request.expectedSourceCommit -cnotmatch '^[a-f0-9]{40}$' -or $request.previousTaskDefinitionSha256 -cnotmatch '^[a-f0-9]{64}$' -or
     $request.previousTaskXmlSha256 -cnotmatch '^[a-f0-9]{64}$' -or $request.previousDeviceId -cnotmatch '^[a-f0-9-]{36}$' -or
     $request.previousProcessId -le 0 -or $request.ownerControlDigest -cnotmatch '^[a-f0-9]{64}$' -or
+    $request.previousSessionId -isnot [int] -and $request.previousSessionId -isnot [long] -or $request.previousSessionId -lt 0 -or
     (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.watchdogSha256 -or
     (Get-FileHash -LiteralPath $oldXml -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.previousTaskXmlSha256 -or
     (Get-FileHash -LiteralPath $lifecycle -Algorithm SHA256).Hash.ToLowerInvariant() -cne $request.lifecycleSha256){throw 'INSTALLER_WATCH_REQUEST_CHANGED'}
@@ -91,7 +105,7 @@ try{
   if($owned){break}
  }while([DateTime]::UtcNow -lt $deadline)
  if(-not $owned){
-  if(([DateTime]::UtcNow-(ConvertTo-PcUtcTimestamp $request.at)).TotalMinutes -lt 30){@{schemaVersion=1;phase='pending_setup';operationKey=$OperationKey}|ConvertTo-Json -Compress;exit 3}
+  if(([DateTime]::UtcNow-(ConvertTo-PcUtcTimestamp $request.at)).TotalMinutes -lt $deferLimitMinutes){@{schemaVersion=1;phase='pending_setup';operationKey=$OperationKey}|ConvertTo-Json -Compress;exit 3}
   throw 'INSTALLER_WATCH_SETUP_BUSY'
  }
  if(Test-Path -LiteralPath $resultFile){
@@ -102,19 +116,23 @@ try{
      $prior.requestSha256 -cne (Get-FileHash -LiteralPath $requestFile -Algorithm SHA256).Hash.ToLowerInvariant() -or
      $prior.watchdogSha256 -cne $request.watchdogSha256 -or
      $prior.phase -notin @('new_legacy_connected','old_connected','old_restored','recovery_required')){throw 'INSTALLER_WATCH_RESULT_CHANGED'}
+  Disarm-Watchdog
   $prior|ConvertTo-Json -Compress
   if($prior.phase -eq 'recovery_required'){exit 2}else{exit 0}
  }
  if((Owner-Control-Digest) -cne $request.ownerControlDigest){throw 'INSTALLER_OWNER_CONTROL_CHANGED'}
  $runnerTask=Get-ScheduledTask -TaskName ('PersonalCommands.Installer.'+$OperationKey) -ErrorAction SilentlyContinue
  if($runnerTask -and $runnerTask.State -eq 'Running'){
-  if(([DateTime]::UtcNow-(ConvertTo-PcUtcTimestamp $request.at)).TotalMinutes -lt 30){@{schemaVersion=1;phase='pending_installer';operationKey=$OperationKey}|ConvertTo-Json -Compress;exit 3}
+  if(([DateTime]::UtcNow-(ConvertTo-PcUtcTimestamp $request.at)).TotalMinutes -lt $deferLimitMinutes){@{schemaVersion=1;phase='pending_installer';operationKey=$OperationKey}|ConvertTo-Json -Compress;exit 3}
   throw 'INSTALLER_WATCH_INSTALLER_STILL_RUNNING'
  }
  $worker=Get-PcControlWorkerPath -StateDir $DeviceStateDir -TaskName $primary
  $oldWorker=[string]$request.previousWorkerPath
  $newWorker=Join-Path $env:USERPROFILE ('PersonalCommands\releases\'+$request.expectedSourceCommit+'\agent\scripts\start-device.mjs')
  $liveWorkers=@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction Stop)
+ foreach($candidate in $liveWorkers){
+  if(-not $candidate.CommandLine -and $candidate.SessionId -eq $request.previousSessionId){throw 'INSTALLER_ORPHAN_WORKER_UNVERIFIED'}
+ }
  if($worker -ieq $newWorker){
   $journal=Join-Path $DeviceStateDir 'installation.json'
   if(-not (Test-Path -LiteralPath $journal -PathType Leaf) -or (Get-Item -LiteralPath $journal -Force).Length -gt 8192){throw 'INSTALLER_JOURNAL_UNVERIFIED'}
@@ -163,6 +181,6 @@ try{
  Write-Result 'old_restored';exit 0
 }catch{
  $code=if($_.Exception.Message -match '^[A-Z][A-Z0-9_]{0,95}$'){$_.Exception.Message}else{'INSTALLER_WATCH_FAILED'}
- if(Test-Path -LiteralPath $directory -PathType Container){Write-Result 'recovery_required' $code}else{@{schemaVersion=1;phase='recovery_required';reasonCode=$code}|ConvertTo-Json -Compress}
+ if($request -and (Test-Path -LiteralPath $requestFile -PathType Leaf)){Write-Result 'recovery_required' $code}else{@{schemaVersion=1;phase='recovery_required';reasonCode=$code}|ConvertTo-Json -Compress}
  exit 2
 }finally{if($owned){$mutex.ReleaseMutex()};$mutex.Dispose()}

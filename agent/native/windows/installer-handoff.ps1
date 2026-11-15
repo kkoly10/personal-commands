@@ -126,7 +126,15 @@ function Verify-SilentResult($Request,$ExitCode,$ProcessId){
   if($record.phase -eq 'rolled_back'){
    if($Request.previousWorkerPath -and $worker -ieq [string]$Request.previousWorkerPath){
     $old=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath $worker
-    Save 'rolled_back' 'INSTALLER_ROLLBACK_OBSERVED' $ProcessId $ExitCode $false $null $null $old.status ($old.status -eq 'connected')
+    $snapshot=Get-PcDeviceTaskSnapshot -TaskName 'Personal Commands Device'
+    $principal=[string]$task.Principal.UserId
+    try{$sid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}}catch{$sid=''}
+    $restored=($old.status -eq 'connected' -and $old.processId -gt 0 -and $old.processId -ne $Request.previousProcessId -and
+       $old.deviceId -ceq $Request.previousDeviceId -and $old.control.effectiveMode -ceq $Request.previousMode -and
+       (ConvertTo-PcUtcTimestamp $old.updatedAt) -gt $started.UtcDateTime -and $snapshot.enabled -and
+       (Hash-Text $snapshot.definition) -ceq $Request.previousTaskDefinitionSha256 -and $sid -ceq $Request.ownerSid)
+    if($restored){Save 'rolled_back' 'INSTALLER_ROLLBACK_OBSERVED' $ProcessId $ExitCode $false $null $null $old.status $true}
+    else{Save 'unverified' 'INSTALLER_ROLLBACK_UNVERIFIED' $ProcessId $ExitCode}
    }else{Save 'unverified' 'INSTALLER_ROLLBACK_UNVERIFIED' $ProcessId $ExitCode}
    return
   }
@@ -181,6 +189,8 @@ try{
    . (Join-Path $PSScriptRoot 'device-lifecycle.ps1')
    $previousView=Get-PcConnectionView -StateDir $DeviceStateDir -WorkerPath $previousWorkerPath
    if($previousView.status -ne 'connected' -or -not $previousView.processId -or -not $previousView.deviceId){throw 'INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED'}
+   $previousProcess=Get-CimInstance Win32_Process -Filter ('ProcessId='+[int]$previousView.processId) -ErrorAction Stop
+   if(-not $previousProcess -or $previousProcess.SessionId -lt 0){throw 'INSTALLER_PREVIOUS_CONNECTION_UNVERIFIED'}
    if(-not $deviceTask.Settings.Enabled){throw 'INSTALLER_PREVIOUS_TASK_INVALID'}
    $previousSnapshot=Get-PcDeviceTaskSnapshot -TaskName 'Personal Commands Device'
    $previousTaskXml=Export-ScheduledTask -TaskName 'Personal Commands Device' -ErrorAction Stop
@@ -207,7 +217,7 @@ try{
   }
   Copy-Item -LiteralPath $Target -Destination $staged
   if((Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash){throw 'INSTALLER_SOURCE_CHANGED'}
-  $request=@{schemaVersion=1;operationKey=$OperationKey;originalPath=$Target;sha256=$hash;bytes=$info.Length;killSwitchFile=$KillSwitchFile;runnerSha256=(Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant();jobSha256=(Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant();silentUpdate=[bool]$SilentUpdate;deviceStateDir=$DeviceStateDir;releasePrefix=$releasePrefix;expectedSourceCommit=$ExpectedSourceCommit;previousWorkerPath=$previousWorkerPath;previousProcessId=if($SilentUpdate){$previousView.processId}else{$null};previousDeviceId=if($SilentUpdate){$previousView.deviceId}else{$null};previousMode=if($SilentUpdate){$previousView.control.effectiveMode}else{$null};ownerSid=if($SilentUpdate){$ownerSid}else{$null};previousRunLevel=if($SilentUpdate){$runLevel}else{$null};previousTaskDefinitionSha256=if($SilentUpdate){Hash-Text $previousSnapshot.definition}else{$null};previousTaskXmlSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $oldXml -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null};ownerControlDigest=if($SilentUpdate){$controlDigest}else{$null};watchdogSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $watchScript -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null};at=[DateTime]::UtcNow.ToString('o');lifecycleSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $lifecycle -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null}}
+  $request=@{schemaVersion=1;operationKey=$OperationKey;originalPath=$Target;sha256=$hash;bytes=$info.Length;killSwitchFile=$KillSwitchFile;runnerSha256=(Get-FileHash -LiteralPath $runner -Algorithm SHA256).Hash.ToLowerInvariant();jobSha256=(Get-FileHash -LiteralPath $jobScript -Algorithm SHA256).Hash.ToLowerInvariant();silentUpdate=[bool]$SilentUpdate;deviceStateDir=$DeviceStateDir;releasePrefix=$releasePrefix;expectedSourceCommit=$ExpectedSourceCommit;previousWorkerPath=$previousWorkerPath;previousProcessId=if($SilentUpdate){$previousView.processId}else{$null};previousSessionId=if($SilentUpdate){$previousProcess.SessionId}else{$null};previousDeviceId=if($SilentUpdate){$previousView.deviceId}else{$null};previousMode=if($SilentUpdate){$previousView.control.effectiveMode}else{$null};ownerSid=if($SilentUpdate){$ownerSid}else{$null};previousRunLevel=if($SilentUpdate){$runLevel}else{$null};previousTaskDefinitionSha256=if($SilentUpdate){Hash-Text $previousSnapshot.definition}else{$null};previousTaskXmlSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $oldXml -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null};ownerControlDigest=if($SilentUpdate){$controlDigest}else{$null};watchdogSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $watchScript -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null};at=[DateTime]::UtcNow.ToString('o');lifecycleSha256=if($SilentUpdate){(Get-FileHash -LiteralPath $lifecycle -Algorithm SHA256).Hash.ToLowerInvariant()}else{$null}}
   [IO.File]::WriteAllText($recordPath,($request|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
   Save 'prepared'
   if(OwnedTask){throw 'INSTALLER_TASK_ALREADY_EXISTS'}
@@ -220,7 +230,7 @@ try{
    if(Get-ScheduledTask -TaskName $watchName -ErrorAction SilentlyContinue){throw 'INSTALLER_TASK_ALREADY_EXISTS'}
    $watchArgs='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$watchScript+'" -StateDir "'+$StateDir+'" -DeviceStateDir "'+$DeviceStateDir+'" -OperationKey '+$OperationKey
    $watchSettings=New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit ([TimeSpan]::FromMinutes(5)) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-   $watchTrigger=New-ScheduledTaskTrigger -Once -At ([DateTime]::Now.AddMinutes(2)) -RepetitionInterval ([TimeSpan]::FromMinutes(1)) -RepetitionDuration ([TimeSpan]::FromHours(1))
+   $watchTrigger=New-ScheduledTaskTrigger -Once -At ([DateTime]::Now.AddMinutes(2)) -RepetitionInterval ([TimeSpan]::FromMinutes(1)) -RepetitionDuration ([TimeSpan]::FromDays(1))
    Register-ScheduledTask -TaskName $watchName -Action (New-ScheduledTaskAction -Execute $exe -Argument $watchArgs -WorkingDirectory $directory) -Principal $principal -Trigger $watchTrigger -Settings $watchSettings -ErrorAction Stop|Out-Null
    $watchTask=Get-ScheduledTask -TaskName $watchName -ErrorAction Stop
    if(-not $watchTask.Settings.Enabled -or -not $watchTask.Settings.StartWhenAvailable -or $watchTask.State -ne 'Ready' -or

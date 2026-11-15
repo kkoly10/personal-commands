@@ -31,5 +31,7 @@ The release archive must include the final scripts; a sidecar script does not
 make an old immutable runtime fleet capable. A crash after `start_attempted`
 may leave `recovery_required` even if the new worker did no work; this is a
 deliberate unknown-admission boundary requiring reconciliation. The repeating
-watchdog runs for one hour and reports a terminal failure if setup stays busy
-for 30 minutes.
+watchdog repeats for 24 hours with StartWhenAvailable and reports a terminal
+failure if setup is still running after 23 hours. A machine that stays off
+beyond the trigger horizon requires an explicit receipt and connection check
+before any retry.
