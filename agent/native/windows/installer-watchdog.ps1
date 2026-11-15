@@ -41,8 +41,27 @@ function Disarm-Watchdog {
   $taskSid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}
   if($taskSid -ne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value){throw 'INSTALLER_WATCH_TASK_CHANGED'}
   if($task.Settings.Enabled){Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null}
+  # Task Scheduler can acknowledge Disable while its running instance still
+  # reports the prior Enabled value. Do not claim terminal cleanup until a
+  # fresh read confirms the persistent task setting.
+  for($attempt=0;$attempt -lt 20;$attempt++){
+   $after=Get-ScheduledTask -TaskName $name -ErrorAction Stop
+   if(-not $after.Settings.Enabled){return}
+   Start-Sleep -Milliseconds 250
+  }
   $after=Get-ScheduledTask -TaskName $name -ErrorAction Stop
-  if($after.Settings.Enabled){throw 'INSTALLER_WATCH_DISARM_UNVERIFIED'}
+  $afterPrincipal=[string]$after.Principal.UserId
+  $afterSid=if($afterPrincipal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($afterPrincipal)).Value}else{(New-Object Security.Principal.NTAccount($afterPrincipal)).Translate([Security.Principal.SecurityIdentifier]).Value}
+  if(@($after.Actions).Count -ne 1 -or $after.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0 -or
+     $afterSid -ne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value){throw 'INSTALLER_WATCH_TASK_CHANGED'}
+  $service=New-Object -ComObject Schedule.Service;$service.Connect()
+  $service.GetFolder('\').GetTask($name).Enabled=$false
+  for($attempt=0;$attempt -lt 20;$attempt++){
+   $after=Get-ScheduledTask -TaskName $name -ErrorAction Stop
+   if(-not $after.Settings.Enabled){return}
+   Start-Sleep -Milliseconds 250
+  }
+  throw 'INSTALLER_WATCH_DISARM_UNVERIFIED'
  }catch{throw 'INSTALLER_WATCH_DISARM_UNVERIFIED'}
 }
 function Write-Result([string]$Phase,[string]$Reason=''){
