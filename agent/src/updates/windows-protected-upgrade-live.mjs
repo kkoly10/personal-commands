@@ -38,7 +38,9 @@ export function createLiveWindowsProtectedUpgradeReader({config,call,receipt,now
  // pinned script reads it explicitly; the process must start outside it.
  const cwd=path.win32.dirname(path.win32.dirname(pinned.stateDirectory));
  const script=path.win32.join(pinned.protectedRoot,'operator-handoffs',pinned.nonce,'payload','scripts','read-windows-protected-upgrade.ps1');
- const command=`$ErrorActionPreference='Stop';$p=${literal(script)};$expected=${literal(pinned.scriptSha256)};`+
+ // PowerShell progress records can appear as CLIXML output and break the
+ // single-line authenticated readback contract despite a successful script.
+ const command=`$ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';$p=${literal(script)};$expected=${literal(pinned.scriptSha256)};`+
   `if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected){throw 'MAINTENANCE_READBACK_SCRIPT_CHANGED'};`+
   `& $p -StateDirectory ${literal(pinned.stateDirectory)}`;
  const encoded=Buffer.from(command,'utf16le').toString('base64');
