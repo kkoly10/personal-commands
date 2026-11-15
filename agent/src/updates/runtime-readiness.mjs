@@ -11,6 +11,7 @@ import {validCommandOutcome} from '../command-outcome.mjs';
 import {validTaskFailure} from '../tasks/task-execution-evidence.mjs';
 import {browserHostedToolNames} from '../devices/browser-hosted-runtime.mjs';
 import {observeProtectedMaintenance} from '../platform/windows-maintenance-observer.mjs';
+import {loadWindowsFrozenCheckpoint,frozenRowMatches} from './windows-frozen-idempotency.mjs';
 import {observeFrozenTaskCheckpoint,recheckFrozenTaskCheckpoints} from './frozen-task-checkpoint.mjs';
 import {observeFrozenUnpublishedDocument,recheckFrozenUnpublishedDocuments} from './frozen-document-checkpoint.mjs';
 
@@ -107,6 +108,9 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
  const map=(value)=>{if(!(value instanceof Map))throw Error();return value;};
  const states=(value,field,allowed,pending)=>{let n=0;for(const row of map(value).values()){if(!row||!allowed.has(row[field]))throw Error();if(pending.has(row[field]))n++;}return n;};
  const disk=async(name,fn)=>{try{await fn();}catch{unavailable(name);counts[name]=null;}};
+ let frozenRows=new Map();
+ if((runtime.config.platform??process.platform)==='win32'){try{const checkpoint=await loadWindowsFrozenCheckpoint(runtime.config);if(checkpoint)frozenRows=checkpoint.rows;}catch{unavailable('idempotencyJournal');}}
+ const frozen=row=>frozenRowMatches(frozenRows,row);
  const activity=runtime.updateReadinessActivity;
  const before=activity?.generation;
  const controlBefore=runtime.updateControlEpoch,privacyBefore=runtime.privacy?.refresh().generation;
@@ -120,8 +124,8 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
  inspect('queued',()=>{if(!Array.isArray(runtime.coordinator.waiters))throw Error();count('queued',runtime.coordinator.waiters.length);count('resourceLeases',[...map(runtime.coordinator.active).values()].filter(row=>{if(!Array.isArray(row.resources))throw Error();return row.resources.length>0;}).length);});
  inspect('activeTasks',()=>count('activeTasks',map(runtime.activeTasks).size));
  inspect('taskWrites',()=>count('taskWrites',map(runtime.tasks.queue).size));
- inspect('idempotency',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(idempotencyBlocksUpdate(r))n++;count('idempotency',n);});
- inspect('terminalUnconfirmed',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(terminalAppExecutionUnconfirmed(r))n++;count('terminalUnconfirmed',n);});
+ inspect('idempotency',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(idempotencyBlocksUpdate(r)&&!frozen(r))n++;count('idempotency',n);});
+ inspect('terminalUnconfirmed',()=>{let n=0;for(const r of map(runtime.idempotency.entries).values())if(terminalAppExecutionUnconfirmed(r)&&!frozen(r))n++;count('terminalUnconfirmed',n);});
  inspect('downloads',()=>{if(browserOnly&&runtime.registry.downloadManager===undefined){count('downloads',0);return;}count('downloads',states(runtime.registry.downloadManager.jobs,'status',downloadStates,new Set(['running','interrupted'])));});
  inspect('searches',()=>{if(browserOnly&&runtime.registry.searches===undefined){count('searches',0);return;}let n=0;for(const s of map(runtime.registry.searches.sessions).values()){if(!['running','completed','limited','failed','timed_out','cancelled'].includes(s.status))throw Error();if(s.status==='running'||s.workerStopped!==true)n++;}count('searches',n);});
  for(const key of ['maintenance','admin'])inspect(key,()=>{
@@ -150,10 +154,10 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
  // create state). Unknown/oversized/symlinked journals always defer.
  let durableReceipts,durableReceiptsVerified=false;const frozenTaskCheckpoints=[],frozenDocumentCheckpoints=[];
  await disk('idempotencyJournal',async()=>{
-  if(counts.inflight>0||[...runtime.idempotency.entries.values()].some(row=>row.status==='reserved')){unsampled.add('idempotencyJournal');count('idempotencyJournal',0);return;}
+  if(counts.inflight>0||[...runtime.idempotency.entries.values()].some(row=>row.status==='reserved'&&!frozen(row))){unsampled.add('idempotencyJournal');count('idempotencyJournal',0);return;}
   let rows;try{rows=await readIdempotencyHistory(runtime.config.idempotencyFile,Math.max(BYTE_LIMIT,(runtime.config.maxToolOutputBytes??0)+65536));}catch(e){if(e.code==='ENOENT'&&runtime.idempotency.entries.size===0){durableReceipts=new Map();count('idempotencyJournal',0);return;}throw e;}
-  if(rows.size!==runtime.idempotency.entries.size)throw Error();
-  let n=0;for(const [id,row] of rows){const live=runtime.idempotency.entries.get(id);if(!live||receiptLifetimeMetadata(live)!==receiptLifetimeMetadata(row))throw Error();if(idempotencyBlocksUpdate(row)||terminalAppExecutionUnconfirmed(row))n++;}durableReceipts=rows;durableReceiptsVerified=true;count('idempotencyJournal',n);
+  if(rows.size!==runtime.idempotency.entries.size)throw Error();for(const id of frozenRows.keys())if(!rows.has(id)||!frozen(rows.get(id)))throw Error();
+  let n=0;for(const [id,row] of rows){const live=runtime.idempotency.entries.get(id);if(!live||receiptLifetimeMetadata(live)!==receiptLifetimeMetadata(row))throw Error();if((idempotencyBlocksUpdate(row)||terminalAppExecutionUnconfirmed(row))&&!frozen(row))n++;}durableReceipts=rows;durableReceiptsVerified=true;count('idempotencyJournal',n);
  });
  await disk('taskJournal',async()=>{
   const d=await directory(runtime.config.stateDir,['tasks']);if(!d)throw Error();let n=0;

@@ -18,7 +18,7 @@ async function fixture(t,oldSource=source){
  const task={version:1,id:'c'.repeat(64),fingerprint:'d'.repeat(64),status:'uncertain',reasonCode:'TASK_STEP_FAILED',steps:1,completedSteps:0,inFlight:{index:0,tool:'process.exec',sideEffect:true,uncertainOutcome:true},receipts:[],failure:{version:1,stepIndex:0,tool:'process.exec',reasonCode:'NONZERO_EXIT',observedAt:'2026-10-29T00:00:00.000Z',process:{sessionId,status:'exited',exitCode:7,timedOut:false,outputComplete:true,signal:null}}},taskFile=await write(runtime,'tasks/'+task.id+'.json',JSON.stringify(task));
  const config={stateDir:runtime,deviceConnectionStateDir:state,platform:'win32',arch:'x64',runtimeRole:'desktop',deviceAuthorityKey:'personal-commands:win32:'+os.homedir(),killSwitchFile:path.join(runtime,'KILL_SWITCH'),idempotencyFile};
  const proof={schemaVersion:1,kind:'windows-cold-process-proof-v1',ownerSid:sid,sessionId:1,retiredProcesses:[{pid:999997,creationTicks:'638900000000000000',ownerSid:sid,executable:path.join(packages[0].root,'runtime','node.exe'),role:'monitor'},{pid:999998,creationTicks:'638900000000000001',ownerSid:sid,executable:path.join(packages[0].root,'runtime','node.exe'),role:'runtime'}]};
- const verifyBoundary=async()=>({kind:'observed-windows-cold-boundary',ownerSid:sid,sessionId:1,retiredProcesses:proof.retiredProcesses,observedAt:'2026-10-30T00:00:00.000Z',oldOwnedProcesses:0,browserProfileProcesses:0,cleanRuntimeCustodyClaimed:false});
+ const verifyBoundary=async()=>({kind:'observed-windows-cold-boundary',ownerSid:sid,sessionId:1,retiredProcesses:proof.retiredProcesses,observedAt:'2026-10-30T00:00:00.000Z',oldOwnedProcesses:0,browserProfileProcesses:0,visibleTerminalProcesses:0,globalMeshSocketBlockers:0,cleanRuntimeCustodyClaimed:false});
  const authorityConfig={...config,deviceAuthorityKey:undefined};
  const options={authorityFactory:()=>new DeviceAuthority(authorityConfig),config,stateDir:state,installedRoot:packages[1].root,envelope:offers[1],releaseTrust:trust,readConnection:async()=>({...connection}),expectedChannelSha256:sha256(original),repairId:randomUUID(),proof,verifyBoundary};
  const readState=()=>fs.readFile(path.join(state,'release-channel.json'),'utf8').then(JSON.parse),startup=state=>({config,connection,stateDir:state?options.stateDir:options.stateDir,releaseTrust:trust,state,verifyBoundary});
@@ -68,7 +68,7 @@ test('explicit custody recovery preserves unresolved-job and owner-control refus
  }
 });
 test('the real unchanged DeviceAuthority excludes a live peer before any publication',async t=>{const f=await fixture(t),peer=await new DeviceAuthority(f.authorityConfig).acquire();try{await assert.rejects(repair(f.options),{code:'DEVICE_AUTHORITY_BUSY'});}finally{await peer.release();}assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);});
-test('wrong device/account/signature/sequence/source/role/tree and channel CAS all refuse',async t=>{for(const change of [f=>({expectedChannelSha256:'0'.repeat(64)}),f=>({envelope:f.sign({...f.manifests[1],deviceIds:[randomUUID()]})}),f=>({envelope:f.sign({...f.manifests[1],accountId:'0'.repeat(64)})}),f=>({envelope:f.offers[0]}),f=>({config:{...f.config,runtimeRole:'browser-only-worker'}}),f=>({envelope:{...f.offers[1],signature:'A'.repeat(88)}})]){const f=await fixture(t);await assert.rejects(repair({...f.options,...change(f)}));assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);}const f=await fixture(t);await fs.appendFile(path.join(f.packages[1].root,'src/devices/runtime-child.mjs'),'drift');await assert.rejects(repair(f.options));const g=await fixture(t),p={...g.prior,selected:{...g.prior.selected,input:{...g.prior.selected.input,envelope:g.sign({...g.manifests[0],sourceCommit:'b'.repeat(40)})}}};p.selected.digest=sha256(Buffer.from(p.selected.input.envelope.payload,'base64'));const text=wire(p);await write(g.state,'release-channel.json',text);await assert.rejects(repair({...g.options,expectedChannelSha256:sha256(text)}),{code:'WINDOWS_REPAIR_SOURCE_UNSUPPORTED'});});
+test('wrong device/account/signature/sequence/source/role/tree and channel CAS all refuse',async t=>{for(const change of [f=>({expectedChannelSha256:'0'.repeat(64)}),f=>({envelope:f.sign({...f.manifests[1],deviceIds:[randomUUID(),randomUUID()]})}),f=>({envelope:f.sign({...f.manifests[1],accountId:'0'.repeat(64)})}),f=>({envelope:f.offers[0]}),f=>({config:{...f.config,runtimeRole:'browser-only-worker'}}),f=>({envelope:{...f.offers[1],signature:'A'.repeat(88)}})]){const f=await fixture(t);await assert.rejects(repair({...f.options,...change(f)}));assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);}const f=await fixture(t);await fs.appendFile(path.join(f.packages[1].root,'src/devices/runtime-child.mjs'),'drift');await assert.rejects(repair(f.options));const g=await fixture(t),p={...g.prior,selected:{...g.prior.selected,input:{...g.prior.selected.input,envelope:g.sign({...g.manifests[0],sourceCommit:'b'.repeat(40)})}}};p.selected.digest=sha256(Buffer.from(p.selected.input.envelope.payload,'base64'));const text=wire(p);await write(g.state,'release-channel.json',text);await assert.rejects(repair({...g.options,expectedChannelSha256:sha256(text)}),{code:'WINDOWS_REPAIR_SOURCE_UNSUPPORTED'});});
 test('every global RPC uncertainty and nonclosed browser refuses while retaining bytes',async t=>{for(const state of ['intent','awaiting_delivery','unknown']){const f=await fixture(t);await write(f.state,'runtime-dispatch/'+ 'f'.repeat(64)+'.json',JSON.stringify({version:1,jobSha256:'f'.repeat(64),dispatchSha256:'e'.repeat(64),generation:1,state}));await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_RPC_UNCONFIRMED'});}for(const state of ['ready','opening','disconnected','recovery_required']){const f=await fixture(t),text=JSON.stringify({...f.browser,state});await fs.writeFile(f.browserFile,text);await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_BROWSER_NOT_CLOSED'});assert.equal(await fs.readFile(f.browserFile,'utf8'),text);}});
 test('reserved execution, unconfirmed terminal app and task mismatch are never waived',async t=>{for(const row of [{operationId:'reserved',tool:'app.open_path',status:'reserved'},{operationId:'terminal',tool:'terminal.app_run',status:'failed_or_uncertain'}]){const f=await fixture(t);await fs.appendFile(f.idempotencyFile,JSON.stringify({...row,fingerprint:'e'.repeat(64),ts:'2026-10-30T00:00:00.000Z'})+'\n');await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_OPERATION_ACTIVE_OR_UNCONFIRMED'});}const f=await fixture(t);await fs.writeFile(f.taskFile,JSON.stringify({...f.task,failure:{...f.task.failure,process:{...f.task.failure.process,exitCode:8}}}));await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_TASK_NOT_TERMINAL'});});
 test('private protected maintenance must be exactly authenticated completed, never assumed from local absence',async t=>{const f=await fixture(t),id='a'.repeat(64),b=JSON.stringify({version:2,id,tool:'system.admin.exec',executorBasis:'existing_enrolled_executor'});await write(f.runtime,'maintenance/'+id+'/request.json',b);const inspectHistory=(config,stateDir)=>inspect(config,stateDir,{observeMaintenance:async({requests})=>new Map(requests.map(r=>[r.id,{...r,state:'running',completed:false,executionEnded:false}]))});await assert.rejects(repair({...f.options,inspectHistory}),{code:'WINDOWS_REPAIR_MAINTENANCE_UNCONFIRMED'});const completed=(config,stateDir)=>inspect(config,stateDir,{observeMaintenance:async({requests})=>new Map(requests.map(r=>[r.id,{...r,state:'completed',completed:true,executionEnded:true}]))});assert.equal((await repair({...f.options,inspectHistory:completed})).repaired,true);assert.equal(await fs.readFile(path.join(f.runtime,'maintenance',id,'request.json'),'utf8'),b);});
@@ -80,3 +80,99 @@ test('all four opaque DPAPI files bind startup, including mesh refresh which is 
 test('an already accepted target watermark is retained exactly rather than reset or incremented',async t=>{const f=await fixture(t),prior={...f.prior,highestSequence:4,highestDigest:f.digests[1]},text=wire(prior);await write(f.state,'release-channel.json',text);assert.equal((await repair({...f.options,expectedChannelSha256:sha256(text)})).highestSequence,4);assert.equal((await f.readState()).highestDigest,f.digests[1]);});
 test('native request remnants and Mesh uncertain tombstones refuse without replay or deletion',async t=>{const f=await fixture(t);await write(f.runtime,'native-requests/'+randomUUID()+'.ps1','// retained request');await assert.rejects(repair(f.options),{code:'WINDOWS_REPAIR_NATIVE_REQUEST_UNCONFIRMED'});const g=await fixture(t);await write(g.state,'mesh-recovery-requests/'+ 'a'.repeat(64)+'.json',JSON.stringify({version:1,fingerprint:'b'.repeat(64),state:'attempted',at:'2026-10-30T00:00:00.000Z'}));await assert.rejects(repair(g.options),{code:'WINDOWS_REPAIR_MESH_REQUEST_UNCONFIRMED'});});
 test('client authorization metadata and sentinel remain exact pre-enable identity bindings',async t=>{const f=await fixture(t);await repair(f.options);const state=await f.readState();await fs.appendFile(path.join(f.runtime,'clients.json'),' ');await assert.rejects(validate(f.startup(state)),{code:'WINDOWS_REPAIR_HISTORY_CHANGED'});});
+
+test('cold recovery preserves exact historical UI reservation and pending terminal receipt without replay',async t=>{
+ const {recoverWindowsOfflineFleet:recover}=await import('../src/companion/windows-offline-fleet-repair.mjs');
+ const {loadWindowsFrozenCheckpoint}=await import('../src/updates/windows-frozen-idempotency.mjs');
+ const f=await fixture(t,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');
+ const frozen=[
+  {operationId:'historical-ui-click',tool:'ui.click_element',fingerprint:'a'.repeat(64),ts:'2026-10-26T14:08:16.767Z',status:'reserved'},
+  {operationId:'historical-terminal',tool:'terminal.app_run',fingerprint:'b'.repeat(64),ts:'2026-10-29T00:18:32.416Z',status:'completed',resultHash:'c'.repeat(64),executionOutcome:{version:1,successful:false,status:'unknown',exitCode:null,pending:true,timedOut:false,signal:null,sessionId:randomUUID()}}
+ ];
+ await fs.appendFile(f.idempotencyFile,frozen.map(JSON.stringify).join('\n')+'\n');
+ const before=await fs.readFile(f.idempotencyFile);
+ const offer=f.sign({...f.manifests[1],deviceIds:[randomUUID(),f.connection.deviceId]});
+ const result=await recover({...f.options,envelope:offer});
+ assert.equal(result.repaired,true);
+ assert.deepEqual(await fs.readFile(f.idempotencyFile),before);
+ const state=await f.readState(),record=JSON.parse(await fs.readFile(path.join(f.state,'operator-cold-repairs-windows',f.options.repairId+'.json')));
+ assert.equal(record.history.frozenIdempotency.length,2);
+ const checkpoint=await loadWindowsFrozenCheckpoint(f.config);
+ assert.equal(checkpoint.rows.size,2);
+ assert.equal(checkpoint.checkpoint.originalJournalSha256,sha256(before));
+ assert.equal(await validate(f.startup(state)),true);
+ assert.equal((await recover({...f.options,envelope:offer})).alreadyRepaired,true);
+});
+
+test('frozen cold recovery rejects live terminal, changed journal, and Stop or Private controls',async t=>{
+ const {recoverWindowsOfflineFleet:recover}=await import('../src/companion/windows-offline-fleet-repair.mjs');
+ const row={operationId:'historical-ui-click',tool:'ui.click_element',fingerprint:'a'.repeat(64),ts:'2026-10-26T14:08:16.767Z',status:'reserved'};
+ for(const setup of [
+  async f=>{const prior=f.options.verifyBoundary;f.options.verifyBoundary=async args=>({...await prior(args),visibleTerminalProcesses:1});},
+  async f=>{await write(f.runtime,'KILL_SWITCH','stop');},
+  async f=>{await write(f.runtime,'PRIVATE_HUMAN','private');},
+ ]){
+  const f=await fixture(t,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');await fs.appendFile(f.idempotencyFile,JSON.stringify(row)+'\n');await setup(f);
+  await assert.rejects(recover(f.options));
+  assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);
+ }
+ const f=await fixture(t,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');await fs.appendFile(f.idempotencyFile,JSON.stringify(row)+'\n');
+ let n=0;const boundary=f.options.verifyBoundary;
+ await assert.rejects(recover({...f.options,verifyBoundary:async args=>{const v=await boundary(args);if(++n===2)await fs.appendFile(f.idempotencyFile,JSON.stringify({...row,operationId:'new-reservation'})+'\n');return v;}}),{code:'WINDOWS_REPAIR_STATE_CHANGED'});
+ assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);
+});
+
+test('a precommit or tampered frozen checkpoint cannot waive a historical row',async t=>{
+ const {recoverWindowsOfflineFleet:recover}=await import('../src/companion/windows-offline-fleet-repair.mjs');
+ const {loadWindowsFrozenCheckpoint,windowsFrozenCheckpointFile}=await import('../src/updates/windows-frozen-idempotency.mjs');
+ const f=await fixture(t,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');
+ const row={operationId:'historical-ui-click',tool:'ui.click_element',fingerprint:'a'.repeat(64),ts:'2026-10-26T14:08:16.767Z',status:'reserved'};
+ await fs.appendFile(f.idempotencyFile,JSON.stringify(row)+'\n');
+ let observations=0;
+ await assert.rejects(recover({...f.options,verifyBoundary:async args=>{const boundary=await f.options.verifyBoundary(args);if(++observations===2)throw Object.assign(Error('injected before channel CAS'),{code:'WINDOWS_COLD_PROOF_LOST'});return boundary;}}),{code:'WINDOWS_COLD_PROOF_LOST'});
+ assert.equal(await fs.readFile(path.join(f.state,'release-channel.json'),'utf8'),f.original);
+ await assert.rejects(loadWindowsFrozenCheckpoint(f.config),{code:'WINDOWS_FROZEN_CHECKPOINT_INVALID'});
+ assert.equal((await recover(f.options)).repaired,true);
+ assert.equal((await loadWindowsFrozenCheckpoint(f.config)).rows.size,1);
+ const file=windowsFrozenCheckpointFile(f.config),checkpoint=JSON.parse(await fs.readFile(file));
+ await fs.writeFile(file,JSON.stringify({...checkpoint,rows:[]})+'\n');
+ await assert.rejects(loadWindowsFrozenCheckpoint(f.config),{code:'WINDOWS_FROZEN_CHECKPOINT_INVALID'});
+});
+
+test('durable frozen checkpoint makes only exact historical rows idle across append and compaction',async t=>{
+ const {recoverWindowsOfflineFleet:recover}=await import('../src/companion/windows-offline-fleet-repair.mjs');
+ const {AgentRuntime}=await import('../src/runtime.mjs');
+ const {tempConfig}=await import('./helpers.mjs');
+ const f=await fixture(t,'ae2f2269b26561d33ad330d1e56323ce00cbccf0');
+ const frozen=[
+  {operationId:'historical-ui-click',tool:'ui.click_element',fingerprint:'a'.repeat(64),ts:'2026-10-26T14:08:16.767Z',status:'reserved'},
+  {operationId:'historical-terminal',tool:'terminal.app_run',fingerprint:'b'.repeat(64),ts:'2026-10-29T00:18:32.416Z',status:'completed',resultHash:'c'.repeat(64),executionOutcome:{version:1,successful:false,status:'unknown',exitCode:null,pending:true,timedOut:false,signal:null,sessionId:randomUUID()}}
+ ];
+ await fs.appendFile(f.idempotencyFile,frozen.map(JSON.stringify).join('\n')+'\n');
+ await recover(f.options);
+ const base=await tempConfig({stateDir:f.runtime,deviceConnectionStateDir:f.state,platform:'win32',killSwitchFile:path.join(f.runtime,'KILL_SWITCH'),idempotencyFile:f.idempotencyFile});
+ t.after(()=>fs.rm(base.__root,{recursive:true,force:true}));
+ const runtime=await new AgentRuntime(base).init();t.after(()=>runtime.close());
+ let ready=await runtime.updateReadinessSnapshot();
+ assert.equal(ready.counts.idempotency,0,JSON.stringify(ready));assert.equal(ready.counts.terminalUnconfirmed,0);assert.equal(ready.counts.idempotencyJournal,0);assert.equal(ready.resourceState,'observed_idle');
+ await write(f.runtime,'KILL_SWITCH',JSON.stringify({version:1,action:'stop_ai_and_automation',initiatedBy:'local_control_ui',confirmedOnDevice:true,createdAt:new Date().toISOString()}));ready=await runtime.updateReadinessSnapshot();assert.equal(ready.controls.stop,true);assert.ok(ready.reasons.includes('STOP_OR_SAFETY_HOLD'));await fs.rm(path.join(f.runtime,'KILL_SWITCH'));
+ await write(f.runtime,'PRIVATE_HUMAN','private');ready=await runtime.updateReadinessSnapshot();assert.equal(ready.controls.privateHuman,true);assert.ok(ready.reasons.includes('PRIVATE_HUMAN'));await fs.rm(path.join(f.runtime,'PRIVATE_HUMAN'));
+ await runtime.idempotency.compact();
+ ready=await runtime.updateReadinessSnapshot();assert.equal(ready.resourceState,'observed_idle',JSON.stringify(ready));
+ const successor=f.sign({...f.manifests[1],sequence:5,releaseId:'owned-cold-successor'}),successorDigest=sha256(Buffer.from(successor.payload,'base64'));
+ const channel=await f.readState(),{checksum:ignored,...channelBody}=channel;
+ await write(f.state,'release-channel.json',wire({...channelBody,highestSequence:5,highestDigest:successorDigest,selected:{input:{root:f.packages[1].root,envelope:successor},digest:successorDigest,custodyId:randomUUID()},transition:null}));
+ ready=await runtime.updateReadinessSnapshot();assert.equal(ready.resourceState,'observed_idle',JSON.stringify(ready));
+ const next={operationId:'new-live-reservation',tool:'ui.click_element',fingerprint:'d'.repeat(64),ts:new Date().toISOString(),status:'reserved'};
+ await fs.appendFile(f.idempotencyFile,JSON.stringify(next)+'\n');
+ await runtime.idempotency._withLock(()=>runtime.idempotency._reloadUnlocked());
+ ready=await runtime.updateReadinessSnapshot();assert.equal(ready.counts.idempotency,1);assert.equal(ready.resourceState,'busy');
+ await fs.appendFile(f.idempotencyFile,JSON.stringify({...next,status:'failed_or_uncertain'})+'\n');
+ await runtime.idempotency._withLock(()=>runtime.idempotency._reloadUnlocked());
+ await fs.appendFile(f.idempotencyFile,JSON.stringify({...frozen[0],fingerprint:'e'.repeat(64)})+'\n');
+ await runtime.idempotency._withLock(()=>runtime.idempotency._reloadUnlocked());
+ ready=await runtime.updateReadinessSnapshot();assert.ok(ready.counts.idempotency>=1);assert.ok(ready.unsampled.includes('idempotencyJournal'),JSON.stringify(ready));
+ const checkpointFile=path.join(f.runtime,'frozen-idempotency-checkpoint.json'),checkpoint=JSON.parse(await fs.readFile(checkpointFile));
+ await fs.writeFile(checkpointFile,JSON.stringify({...checkpoint,rows:[]})+'\n');
+ ready=await runtime.updateReadinessSnapshot();assert.ok(ready.unavailable.includes('idempotencyJournal'));assert.equal(ready.resourceState,'unknown');
+});
