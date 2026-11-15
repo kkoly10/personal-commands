@@ -123,10 +123,11 @@ foreach($kind in @('network_adapter','service_control','driver_package_remove'))
 }
 foreach($name in @('export-driver','remove-driver')){
  $path=$name+'.request.json';$member.protectedFiles+=,[pscustomobject]@{path=$path;sha256=('3'*64)}
- $launches.Add(('C:\protected\runs\'+$id+'\'+$path),@{sha256=('3'*64);value=[pscustomobject]@{executable=$leaf.executable;args=@('/'+$name,'oem1.inf')}})
+ $launches.Add(('C:\protected\runs\'+$id+'\'+$path),@{sha256=('3'*64);value=[pscustomobject]@{executable=$leaf.executable;args=@('/'+$name,'oem1.inf','--expression=a|b','C:\safe\driver.mjs')}})
 }
 $bindings=Bindings
 if(@($bindings.payloads|Where-Object {$_.executable -ieq $leaf.executable}).Count -ne 3){throw 'EXPORT_REMOVE_LAUNCH_ROWS_IGNORED'}
+if(@($bindings.roots|Where-Object {$_ -ceq 'C:\safe\driver.mjs'}).Count -ne 1){throw 'LAUNCH_SCRIPT_ROOT_NOT_BOUND'}
 $refusals=0
 function Refuse([scriptblock]$Change,[string]$Code){
  $saved=ConvertTo-Json -InputObject $request -Depth 10 -Compress
@@ -143,6 +144,12 @@ Refuse {$request.plan='signed_driver_install';$request.driverUpdateSha256='7'*64
 Refuse {$request.plan='arbitrary_native'} 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'
 $request=[pscustomobject]@{version=2;processHostSha256='ffcb8f2a138300c17acf976e8b24cdebabd8d6b839e098487d835799b9683bef';helperSha256='41b25b0981f1762bacdadf5d535b2ab920bea3693226bd081e410a051df0376c';adminArgsCanonical=('{"executable":"'+$exe.Replace('\','\\')+'","arguments":["-NoLogo","-Command","Start-Sleep 999"]}')}
 $null=Bindings
+$request.adminArgsCanonical=([ordered]@{executable=$exe;arguments=@('--expression=a|b','C:\safe\worker.ps1')}|ConvertTo-Json -Compress)
+$bindings=Bindings
+if(@($bindings.roots|Where-Object {$_ -ceq 'C:\safe\worker.ps1'}).Count -ne 1){throw 'SCRIPT_ROOT_NOT_BOUND'}
+$request.adminArgsCanonical=([ordered]@{executable=$exe;arguments=@('C:\safe\bad|name.ps1')}|ConvertTo-Json -Compress)
+try{$null=Bindings;throw 'INVALID_SCRIPT_PATH_ACCEPTED'}catch{if($_.Exception.Message -cne 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'){throw}}
+$request.adminArgsCanonical=([ordered]@{executable=$exe;arguments=@('-NoLogo','-Command','Start-Sleep 999')}|ConvertTo-Json -Compress)
 Refuse {$request.helperSha256='7'*64} 'MAINTENANCE_COLD_HISTORICAL_HELPER_UNSUPPORTED'
 Refuse {$request.processHostSha256='7'*64} 'MAINTENANCE_COLD_HISTORICAL_HOST_UNSUPPORTED'
 # The pre-assignment legacy host is recognized only for its exact old helper,

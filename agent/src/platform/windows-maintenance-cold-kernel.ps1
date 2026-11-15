@@ -11,6 +11,14 @@ namespace PCMaintenanceCold {public static class CommandLineV1 {
 '@}
  return ,([PCMaintenanceCold.CommandLineV1]::Read($CommandLine))
 }
+function Add-MaintenanceColdScriptRoot($Roots,[string]$Argument) {
+ # Windows Path APIs reject characters that are ordinary command-line data.
+ # Only arguments naming script files can add a root to the actor census.
+ if($Argument -inotmatch '\.(ps1|mjs|cjs|js|py)$'){return}
+ try{
+  if([IO.Path]::IsPathRooted($Argument)){[void]$Roots.Add([IO.Path]::GetFullPath($Argument))}
+ }catch{throw 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'}
+}
 function Get-MaintenanceColdActorBindings([string]$State,[string]$Storage,[string]$ContinuationPath,[string]$PlanSha256) {
  $transaction=Split-Path $ContinuationPath -Parent;$planFile=Read-MaintenanceColdProtected (Join-Path $transaction 'plan.json') 1048576
  if($planFile.sha256 -cne $PlanSha256){throw 'MAINTENANCE_COLD_PLAN_INVALID'}
@@ -37,7 +45,7 @@ function Get-MaintenanceColdActorBindings([string]$State,[string]$Storage,[strin
    $argsValue=ConvertFrom-Json -InputObject ([string]$request.adminArgsCanonical)
    if($argsValue.executable -isnot [string] -or -not [IO.Path]::IsPathRooted($argsValue.executable) -or $argsValue.arguments -isnot [array] -or $argsValue.arguments.Count -gt 128){throw 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'}
    [void]$payloads.Add([ordered]@{executable=[IO.Path]::GetFullPath($argsValue.executable);argumentsSha256=(Get-MaintenanceColdValueHash @($argsValue.arguments));sharedInterpreter=([IO.Path]::GetFileName($argsValue.executable) -imatch '^(powershell|pwsh|node|python(?:3)?)\.exe$')})
-   foreach($argument in $argsValue.arguments){if($argument -isnot [string]){throw 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'};if([IO.Path]::IsPathRooted($argument) -and $argument -imatch '\.(ps1|mjs|cjs|js|py)$'){[void]$roots.Add([IO.Path]::GetFullPath($argument))}}
+   foreach($argument in $argsValue.arguments){if($argument -isnot [string]){throw 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'};Add-MaintenanceColdScriptRoot $roots $argument}
   }elseif($request.version -eq 1){
    if(-not $legacyFixed -and $request.helperSha256 -cne '0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d'){throw 'MAINTENANCE_COLD_HISTORICAL_HELPER_UNSUPPORTED'}
    if($request.plan -ceq 'portable_os_reset' -and $request.portableLibrarySha256 -cne 'c20eb8ecf09a7955a200c151e9095a41352382a42d49bf14d87453b936196f97'){throw 'MAINTENANCE_COLD_HISTORICAL_HELPER_UNSUPPORTED'}
@@ -61,7 +69,7 @@ function Get-MaintenanceColdActorBindings([string]$State,[string]$Storage,[strin
    $launch=$launchFile.value
    if($launch.executable -isnot [string] -or -not [IO.Path]::IsPathRooted($launch.executable) -or $launch.args -isnot [array] -or $launch.args.Count -gt 128){throw 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'}
    [void]$payloads.Add([ordered]@{executable=[IO.Path]::GetFullPath($launch.executable);argumentsSha256=(Get-MaintenanceColdValueHash @($launch.args));sharedInterpreter=([IO.Path]::GetFileName($launch.executable) -imatch '^(powershell|pwsh|node|python(?:3)?)\.exe$')})
-   foreach($argument in $launch.args){if($argument -isnot [string]){throw 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'};if([IO.Path]::IsPathRooted($argument) -and $argument -imatch '\.(ps1|mjs|cjs|js|py)$'){[void]$roots.Add([IO.Path]::GetFullPath($argument))}}
+   foreach($argument in $launch.args){if($argument -isnot [string]){throw 'MAINTENANCE_COLD_REQUEST_UNSUPPORTED'};Add-MaintenanceColdScriptRoot $roots $argument}
   }
  }
  return [ordered]@{roots=@($roots);payloads=@($payloads.ToArray())}
