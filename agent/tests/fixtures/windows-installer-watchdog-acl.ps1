@@ -30,8 +30,8 @@ if($Action -eq 'Child'){
    $name='PersonalCommands.InstallerWatch.'+$OperationKey
    $task=Get-ScheduledTask -TaskName $name -ErrorAction Stop
    $diagnostic=@{actionMatches=$task.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -ge 0;principal=[string]$task.Principal.UserId;enabled=[bool]$task.Settings.Enabled;directCmdlet='not_attempted';directCom='not_attempted';comBefore=$null;comAfter=$null}
-   try{Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null;$diagnostic.directCmdlet='succeeded'}catch{$diagnostic.directCmdlet=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}
-   try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$registered=$service.GetFolder('\').GetTask($name);$diagnostic.comBefore=[bool]$registered.Enabled;$registered.Enabled=$false;$diagnostic.comAfter=[bool]$service.GetFolder('\').GetTask($name).Enabled;$diagnostic.directCom='succeeded'}catch{$diagnostic.directCom=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}
+   try{Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null;$diagnostic.directCmdlet='succeeded'}catch{$diagnostic.directCmdlet=$_.Exception.GetType().Name+':0x'+$_.Exception.HResult.ToString('x8')+':'+[string]$_.Exception.Message}
+   try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$registered=$service.GetFolder('\').GetTask($name);$diagnostic.comBefore=[bool]$registered.Enabled;$registered.Enabled=$false;$diagnostic.comAfter=[bool]$service.GetFolder('\').GetTask($name).Enabled;$diagnostic.directCom='succeeded'}catch{$diagnostic.directCom=$_.Exception.GetType().Name+':0x'+$_.Exception.HResult.ToString('x8')+':'+[string]$_.Exception.Message}
   }
  }
  $owner=[Security.Principal.WindowsIdentity]::GetCurrent()
