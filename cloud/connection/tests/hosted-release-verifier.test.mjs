@@ -33,7 +33,7 @@ async function fixture({profileChange=null,extra=null}={}){
 
 async function withFixture(options,fn){const made=await fixture(options);try{return await fn(made);}finally{await fs.rm(made.temporary,{recursive:true,force:true});}}
 const response=buffer=>new Response(buffer,{status:200,headers:{'content-length':String(buffer.length)}});
-const verify=(artifact,buffer,fetchImpl=async()=>response(buffer))=>verifyHostedReleaseArtifact(artifact,{sourceCommit:commit,fetchImpl});
+const verify=(artifact,buffer,fetchImpl=async()=>response(buffer),options={})=>verifyHostedReleaseArtifact(artifact,{sourceCommit:commit,fetchImpl,...options});
 
 async function windowsFixture({omitCoordinator=false}={}){
  const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'pc-hosted-windows-test-'));
@@ -88,11 +88,13 @@ test('verifies a complete hosted executable package without running it',async()=
 
 test('Windows hosted package must include the cold recovery coordinator before signing',async()=>{
  await withWindowsFixture({},async({buffer,artifact})=>{
-  const result=await verify(artifact,buffer);
+  const result=await verify(artifact,buffer,undefined,{requireWindowsColdCoordinator:true});
   assert.ok(result.files.some(row=>row.path==='scripts/coordinate-windows-cold-recovery.ps1'));
  });
  await withWindowsFixture({omitCoordinator:true},async({buffer,artifact})=>{
-  await assert.rejects(verify(artifact,buffer),{code:'HOSTED_RELEASE_REQUIRED_FILE'});
+  await assert.rejects(verify(artifact,buffer,undefined,{requireWindowsColdCoordinator:true}),{code:'HOSTED_RELEASE_REQUIRED_FILE'});
+  const historical=await verify(artifact,buffer);
+  assert.equal(historical.executableProfileVerified,true);
  });
 });
 

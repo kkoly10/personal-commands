@@ -124,7 +124,7 @@ export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,veri
  // Run the two bounded hosted-verification phases concurrently. The native
  // readback begins only after both complete; this fits the 300 s function cap.
  const [hosted,macBaseline]=await Promise.all([
-  Promise.all(plan.artifacts.map(input=>verifyHostedArtifact({platform:input.platform,arch:input.arch,format:input.format,url:input.url,bytes:input.bytes,sha256:input.sha256,treeDigest:input.treeDigest},{sourceCommit:plan.sourceCommit}))),
+  Promise.all(plan.artifacts.map(input=>verifyHostedArtifact({platform:input.platform,arch:input.arch,format:input.format,url:input.url,bytes:input.bytes,sha256:input.sha256,treeDigest:input.treeDigest},{sourceCommit:plan.sourceCommit,requireWindowsColdCoordinator:input.platform==='win32'}))),
   loadMacNativeBaseline({fleet,plan,verifyHostedArtifact,macOnlyTargeted})
  ]);
  const artifacts=[];let windowsFiles=null;const macFiles=new Map();
@@ -132,7 +132,10 @@ export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,veri
   const input=plan.artifacts[index],result=hosted[index];
   if(!result||result.bytes!==input.bytes||result.sha256!==input.sha256||result.treeDigest!==input.treeDigest)fail('RELEASE_HOSTED_ARTIFACT_MISMATCH');
   const files=verifiedFiles(result);
-  if(input.platform==='win32')windowsFiles=files;
+  if(input.platform==='win32'){
+   if(!files.get('scripts/coordinate-windows-cold-recovery.ps1')?.size)fail('RELEASE_HOSTED_COORDINATOR_MISSING');
+   windowsFiles=files;
+  }
   if(input.platform==='darwin')macFiles.set(input.arch,files);
   artifacts.push({platform:input.platform,arch:input.arch,format:input.format,url:input.url,bytes:result.bytes,sha256:result.sha256,treeDigest:result.treeDigest,entrypoint:'src/devices/runtime-child.mjs'});
  }
