@@ -24,7 +24,7 @@ try {
     if ($request.additionalCodeRoots -isnot [array] -or $request.additionalCodeRoots.Count -gt 1) { throw 'INPUT' }
     $additionalRoots = @($request.additionalCodeRoots)
   }
-  $roots = @($request.oldRoot, $request.targetRoot, $request.managedRoot, $request.legacyBrowserRoot) + $additionalRoots
+  $roots = @($request.oldRoot, $request.targetRoot, $request.managedRoot, $request.legacyBrowserRoot, $request.visibleTerminalRoot) + $additionalRoots
   $rows = @()
   foreach ($item in $all) {
     $code = Normalize-PathText ([string]$item.ExecutablePath)
@@ -73,13 +73,14 @@ try {
       if ($code.IndexOf($normalizedOldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $privateArgs.IndexOf($normalizedOldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0) { $oldReference = $true }
     }
     $targetReference = $code.IndexOf((Normalize-PathText $request.targetRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $privateArgs.IndexOf((Normalize-PathText $request.targetRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0
+    $terminalReference = $privateArgs.IndexOf((Normalize-PathText $request.visibleTerminalRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0
     $profileReference = $false
     foreach ($profileRoot in @($request.managedRoot,$request.legacyBrowserRoot)) { if ($privateArgs.IndexOf((Normalize-PathText $profileRoot),[StringComparison]::OrdinalIgnoreCase) -ge 0) { $profileReference = $true } }
-    $rows += [ordered]@{ pid = [int]$item.ProcessId; parentPid = [int]$item.ParentProcessId; ownerSid = [string]$owner.Sid; sessionId = [int]$item.SessionId; creationTicks = $item.CreationDate.ToUniversalTime().Ticks.ToString([Globalization.CultureInfo]::InvariantCulture); executable = $code; commandKind = $kind; entrypoint = $entry; oldCodeReference = [bool]$oldReference; targetCodeReference = [bool]$targetReference; profileReference = [bool]$profileReference }
+    $rows += [ordered]@{ pid = [int]$item.ProcessId; parentPid = [int]$item.ParentProcessId; ownerSid = [string]$owner.Sid; sessionId = [int]$item.SessionId; creationTicks = $item.CreationDate.ToUniversalTime().Ticks.ToString([Globalization.CultureInfo]::InvariantCulture); executable = $code; commandKind = $kind; entrypoint = $entry; oldCodeReference = [bool]$oldReference; targetCodeReference = [bool]$targetReference; profileReference = [bool]$profileReference; terminalReference = [bool]$terminalReference }
   }
   $stage = 'socket_query'
   $meshConnections = @(Get-NetTCPConnection -ErrorAction Stop | Where-Object { $_.LocalPort -in @(48790,48791) -and [string]$_.State -notin @('TimeWait','DeleteTCB','Closed') })
-  [ordered]@{ schemaVersion = 1; kind = 'windows-kernel-process-snapshot-v1'; ownerSid = $identity.User.Value; helperPid = [int]$PID; oldRoot = [string]$request.oldRoot; targetRoot = [string]$request.targetRoot; additionalCodeRoots = @($additionalRoots); connectionStateDir = [string]$request.connectionStateDir; meshSocketBlockers = $meshConnections.Count; processes = @($rows) } | ConvertTo-Json -Depth 5 -Compress
+  [ordered]@{ schemaVersion = 1; kind = 'windows-kernel-process-snapshot-v1'; ownerSid = $identity.User.Value; helperPid = [int]$PID; oldRoot = [string]$request.oldRoot; targetRoot = [string]$request.targetRoot; additionalCodeRoots = @($additionalRoots); connectionStateDir = [string]$request.connectionStateDir; visibleTerminalRoot = [string]$request.visibleTerminalRoot; meshSocketBlockers = $meshConnections.Count; processes = @($rows) } | ConvertTo-Json -Depth 5 -Compress
 } catch {
   $type = $_.Exception.GetType().FullName
   if ($type -notin @('System.Management.Automation.RuntimeException','System.Management.Automation.MethodInvocationException','System.Management.Automation.ParameterBindingException','System.UnauthorizedAccessException','System.ArgumentException','Microsoft.Management.Infrastructure.CimException')) { $type = 'UNCLASSIFIED' }
