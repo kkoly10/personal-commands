@@ -132,7 +132,7 @@ function verifyInventory(files,metadata,sourceCommit,treeDigest){
  return release.files;
 }
 
-function verifyProfile(rows,metadata,{sourceCommit,platform,arch}){
+function verifyProfile(rows,metadata,{sourceCommit,platform,arch,requireWindowsColdCoordinator=false}){
  const profile=parseMetadata(metadata,'EXECUTABLE.json',2*1024*1024),actual=new Map(rows.map(row=>[row.path,row]));
  if(!exact(profile,['schemaVersion','profile','sourceCommit','platform','arch','files','native'])||profile.schemaVersion!==1||profile.profile!=='personal-commands-executable-v1'||profile.sourceCommit!==sourceCommit||profile.platform!==platform||profile.arch!==arch||!Array.isArray(profile.files)||profile.files.length!==rows.length||!Array.isArray(profile.native))fail('HOSTED_RELEASE_PROFILE_INVALID');
  const modes=new Map();for(const row of profile.files){if(!exact(row,['path','mode'])||![0o600,0o700].includes(row.mode)||!actual.has(row.path)||modes.has(row.path))fail('HOSTED_RELEASE_PROFILE_INVALID');modes.set(row.path,row.mode);}
@@ -143,7 +143,7 @@ function verifyProfile(rows,metadata,{sourceCommit,platform,arch}){
  for(const row of profile.native){if(!exact(row,['path','sha256','size'])||!hex(row.sha256)||!Number.isSafeInteger(row.size)||row.size<0||actual.get(row.path)?.sha256!==row.sha256||actual.get(row.path)?.size!==row.size)fail('HOSTED_RELEASE_NATIVE_INVALID');}
  if(platform==='linux'&&[...actual.keys()].some(name=>name.startsWith('bin/windows/')||nativeMac.filter(file=>file.startsWith('bin/')).includes(name)))fail('HOSTED_RELEASE_NATIVE_INVALID');
  const requiredSupervisor=platform==='linux'?[...supervisor,'src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs']:[...supervisor,'apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs'];
- for(const name of [...requiredSupervisor,...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs','scripts/read-windows-protected-upgrade.ps1',...protectedWindows]:[])])if(!actual.get(name)?.size)fail('HOSTED_RELEASE_REQUIRED_FILE');
+ for(const name of [...requiredSupervisor,...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs','scripts/read-windows-protected-upgrade.ps1',...(requireWindowsColdCoordinator?['scripts/coordinate-windows-cold-recovery.ps1']:[]),...protectedWindows]:[])])if(!actual.get(name)?.size)fail('HOSTED_RELEASE_REQUIRED_FILE');
  if(platform==='win32'){
   const features=parseMetadata(metadata,'bin/windows/NATIVE-FEATURES.json',65536);
   if(features.schemaVersion!==1||features.profile!=='extended'||nativeWindows.some(name=>features.sha256?.[name.split('/').at(-1)]!==actual.get(name)?.sha256))fail('HOSTED_RELEASE_NATIVE_INVALID');
@@ -157,13 +157,13 @@ function verifyProfile(rows,metadata,{sourceCommit,platform,arch}){
 }
 
 /** Verify exact hosted bytes, inventory and executable profile without executing package content. */
-export async function verifyHostedReleaseArtifact(artifact,{sourceCommit,fetchImpl=fetch}={}){
- if(!exact(artifact,['platform','arch','format','url','bytes','sha256','treeDigest'])||!['darwin','win32','linux'].includes(artifact.platform)||!['x64','arm64'].includes(artifact.arch)||artifact.platform==='linux'&&artifact.arch!=='x64'||artifact.format!=='tar.gz'||!source(sourceCommit)||!hex(artifact.sha256)||!hex(artifact.treeDigest)||!Number.isSafeInteger(artifact.bytes)||artifact.bytes<1||artifact.bytes>maxArchive||typeof fetchImpl!=='function')fail('HOSTED_RELEASE_INPUT_INVALID');
+export async function verifyHostedReleaseArtifact(artifact,{sourceCommit,fetchImpl=fetch,requireWindowsColdCoordinator=false}={}){
+ if(!exact(artifact,['platform','arch','format','url','bytes','sha256','treeDigest'])||!['darwin','win32','linux'].includes(artifact.platform)||!['x64','arm64'].includes(artifact.arch)||artifact.platform==='linux'&&artifact.arch!=='x64'||artifact.format!=='tar.gz'||!source(sourceCommit)||!hex(artifact.sha256)||!hex(artifact.treeDigest)||!Number.isSafeInteger(artifact.bytes)||artifact.bytes<1||artifact.bytes>maxArchive||typeof fetchImpl!=='function'||typeof requireWindowsColdCoordinator!=='boolean')fail('HOSTED_RELEASE_INPUT_INVALID');
  let url;try{url=new URL(artifact.url);}catch{fail('HOSTED_RELEASE_ORIGIN_DENIED');}
  if(url.protocol!=='https:'||url.origin!=='https://personal-commands-connection.vercel.app'||url.username||url.password||url.search||url.hash||url.href!==artifact.url||!url.pathname.endsWith('.tar.gz'))fail('HOSTED_RELEASE_ORIGIN_DENIED');
  const snapshot=await download(artifact,fetchImpl),{files,metadata}=await inspectTar(snapshot);
  const rows=verifyInventory(files,metadata,sourceCommit,artifact.treeDigest);
- verifyProfile(rows,metadata,{sourceCommit,platform:artifact.platform,arch:artifact.arch});
+ verifyProfile(rows,metadata,{sourceCommit,platform:artifact.platform,arch:artifact.arch,requireWindowsColdCoordinator});
  const companion=parseMetadata(metadata,'COMPANION.json',16384);
  if(companion.schemaVersion!==1||companion.sourceCommit!==sourceCommit||companion.platform!==artifact.platform||companion.arch!==artifact.arch||companion.distribution!=='development'||companion.sourceDirty!==false||!/^v24\./.test(companion.nodeVersion)||companion.publisherAuthenticated!==false||artifact.platform==='win32'&&companion.windowsService!==true||artifact.platform==='linux'&&companion.browserService!==true)fail('HOSTED_RELEASE_PLATFORM_MISMATCH');
  return {bytes:artifact.bytes,sha256:artifact.sha256,treeDigest:artifact.treeDigest,files:structuredClone(rows),executableProfileVerified:true,platformMetadataVerified:true};

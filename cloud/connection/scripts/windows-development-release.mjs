@@ -166,7 +166,7 @@ export function updatedDownloadPage(page,previous,next){
  result=replaceExactlyOnce(result,`${(previous.bytes/1e6).toFixed(1)} MB · Windows 10 or later, 64-bit`,`${(next.bytes/1e6).toFixed(1)} MB · Windows 10 or later, 64-bit`);
  const paragraph=/<p><strong>This is an unsigned development installer\.<\/strong>[^<]*<\/p>/;
  if(!paragraph.test(result))fail('RELEASE_PAGE_TEMPLATE_DRIFT');
- return result.replace(paragraph,'<p><strong>This is an unsigned development installer.</strong> The exact installer payload passed a nonactivating stage-only check on Windows 11. This does not qualify a graphical installation, a Windows 10 installation, publisher signing, or automatic update delivery. If Windows blocks it, keep the exact message for diagnosis; this page does not ask you to disable protections.</p>');
+ return result.replace(paragraph,'<p><strong>This is an unsigned development installer.</strong> The exact installer payload passed a nonactivating stage-only check on Windows 10. This does not qualify a graphical installation, a completed Windows 10 installation, publisher signing, or automatic update delivery. If Windows blocks it, keep the exact message for diagnosis; this page does not ask you to disable protections.</p>');
 }
 
 async function optionalText(file){return fs.readFile(file,'utf8').catch(error=>{if(error.code==='ENOENT')return null;throw error;});}

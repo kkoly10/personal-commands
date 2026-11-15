@@ -42,7 +42,7 @@ function fixture({priorRemainingMs=10800000}={}){
   },
   async receipt(){throw Error('unexpected receipt');}
  };
- const verifyHostedArtifact=async (a)=>{verifications++;return {bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,executableProfileVerified:true,platformMetadataVerified:true,files:a.platform==='win32'?[...files,{path:'scripts/read-windows-protected-upgrade.ps1',kind:'file',sha256:scriptHash,size:100}]:[{path:'src/devices/runtime-child.mjs',kind:'file',sha256:targetHash,size:10},{path:'bin/komlan-ax',kind:'file',sha256:targetHash,size:10},{path:'native/Accessibility.swift',kind:'file',sha256:targetHash,size:10},{path:'runtime/node',kind:'file',sha256:targetHash,size:100}]};};
+ const verifyHostedArtifact=async (a)=>{verifications++;return {bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,executableProfileVerified:true,platformMetadataVerified:true,files:a.platform==='win32'?[...files,{path:'scripts/read-windows-protected-upgrade.ps1',kind:'file',sha256:scriptHash,size:100},{path:'scripts/coordinate-windows-cold-recovery.ps1',kind:'file',sha256:targetHash,size:100}]:[{path:'src/devices/runtime-child.mjs',kind:'file',sha256:targetHash,size:10},{path:'bin/komlan-ax',kind:'file',sha256:targetHash,size:10},{path:'native/Accessibility.swift',kind:'file',sha256:targetHash,size:10},{path:'runtime/node',kind:'file',sha256:targetHash,size:100}]};};
  return {body,fleet,store,ownerToken,verifyHostedArtifact,readback,oldSourceCommit,counts:()=>({calls,verifications,signCalls}),now:()=>now};
 }
 
@@ -50,6 +50,23 @@ test('cloud prepare signs only after hosted bytes and fresh protected readback; 
  const f=fixture();const first=await prepareCloudFleetRelease(f.body,f);
  assert.equal(first.prepared,true);assert.equal(first.idempotent,false);assert.equal(first.summary.protectedJournalState,'committed');assert.equal(first.summary.macNativeContinuityVerified,true);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
  const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
+});
+
+test('new Windows signing requires the coordinator while prior Mac verification remains historical',async()=>{
+ const f=fixture(),contexts=[];
+ const result=await prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:async(a,context)=>{
+  contexts.push({platform:a.platform,sourceCommit:context.sourceCommit,required:context.requireWindowsColdCoordinator});
+  return f.verifyHostedArtifact(a,context);
+ }});
+ assert.equal(result.prepared,true);
+ assert.ok(contexts.some(row=>row.platform==='win32'&&row.sourceCommit===f.body.plan.sourceCommit&&row.required===true));
+ assert.ok(contexts.some(row=>row.platform==='darwin'&&row.sourceCommit===f.oldSourceCommit&&row.required===undefined));
+ const missing=fixture();
+ await assert.rejects(prepareCloudFleetRelease(missing.body,{...missing,verifyHostedArtifact:async(a,context)=>{
+  const verified=await missing.verifyHostedArtifact(a,context);
+  return a.platform==='win32'?{...verified,files:verified.files.filter(row=>row.path!=='scripts/coordinate-windows-cold-recovery.ps1')}:verified;
+ }}),{code:'RELEASE_HOSTED_COORDINATOR_MISSING'});
+ assert.equal(missing.counts().signCalls,0);
 });
 
 test('Mac-only targeted preparation verifies hosted bytes and signed Mac native continuity without Windows readback',async()=>{
