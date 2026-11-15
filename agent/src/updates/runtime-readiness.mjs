@@ -12,6 +12,7 @@ import {validTaskFailure} from '../tasks/task-execution-evidence.mjs';
 import {browserHostedToolNames} from '../devices/browser-hosted-runtime.mjs';
 import {observeProtectedMaintenance} from '../platform/windows-maintenance-observer.mjs';
 import {observeFrozenTaskCheckpoint,recheckFrozenTaskCheckpoints} from './frozen-task-checkpoint.mjs';
+import {observeFrozenUnpublishedDocument,recheckFrozenUnpublishedDocuments} from './frozen-document-checkpoint.mjs';
 
 const BYTE_LIMIT=1024*1024;
 const pendingTask=new Set(['queued','running','committing','paused','uncertain']);
@@ -147,7 +148,7 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
  inspect('routines',()=>{if(runtime.routines.fault||!Array.isArray(runtime.routines.state.runs))throw Error();const runs=runtime.routines.state.runs;if(runs.length>10000)throw Error();let n=runtime.routines.ticking?1:0;for(const r of runs){if(!['queued','running','submitted','completed','failed','uncertain'].includes(r.status))throw Error();if(['queued','running','submitted','uncertain'].includes(r.status))n++;}count('routines',n);});
  // Inspect durable metadata without calling status handlers (some reconcile or
  // create state). Unknown/oversized/symlinked journals always defer.
- let durableReceipts,durableReceiptsVerified=false;const frozenTaskCheckpoints=[];
+ let durableReceipts,durableReceiptsVerified=false;const frozenTaskCheckpoints=[],frozenDocumentCheckpoints=[];
  await disk('idempotencyJournal',async()=>{
   if(counts.inflight>0||[...runtime.idempotency.entries.values()].some(row=>row.status==='reserved')){unsampled.add('idempotencyJournal');count('idempotencyJournal',0);return;}
   let rows;try{rows=await readIdempotencyHistory(runtime.config.idempotencyFile,Math.max(BYTE_LIMIT,(runtime.config.maxToolOutputBytes??0)+65536));}catch(e){if(e.code==='ENOENT'&&runtime.idempotency.entries.size===0){durableReceipts=new Map();count('idempotencyJournal',0);return;}throw e;}
@@ -186,7 +187,7 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
    // the bytes untouched while live reads are separately fenced above.
    if(/^read-[A-Za-z0-9]{6}$/.test(name))continue;
    if(!hashPattern.test(name))throw Error();
-   let confirmed;try{confirmed=await json(path.join(job,'confirmed.json'));}catch(e){if(e.code==='ENOENT'){n++;continue;}throw e;}
+   let confirmed;try{confirmed=await json(path.join(job,'confirmed.json'));}catch(e){if(e.code==='ENOENT'){const checkpoint=(runtime.config.platform??process.platform)==='darwin'?observeFrozenUnpublishedDocument({job,stateDir:runtime.config.stateDir}):null;if(checkpoint)frozenDocumentCheckpoints.push(checkpoint);else n++;continue;}throw e;}
    const a=confirmed.artifact;
    if(!hashPattern.test(confirmed.commandSha256??'')||a?.version!==1||a.reconciled!==true||!hashPattern.test(a.sha256??'')||!hashPattern.test(a.inputSha256??'')||typeof a.path!=='string'||!Array.isArray(a.files)||a.files.length<1||a.files.length>32||a.files.some(f=>typeof f?.name!=='string'||!hashPattern.test(f.sha256??'')||!Number.isSafeInteger(f.size)||f.size<0))throw Error();
    // confirmed.json is the codec's durable completion proof. Bind it to the
@@ -215,6 +216,7 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
  });
  try{await fs.lstat(path.join(runtime.config.stateDir,'CONNECTION_PAUSED'));controls.connectionPaused=true;reasons.add('CONNECTION_PAUSED');}catch(e){if(e.code==='ENOENT')controls.connectionPaused=false;else unavailable('controls');}
  if(frozenTaskCheckpoints.length)try{recheckFrozenTaskCheckpoints(frozenTaskCheckpoints);}catch{unavailable('taskJournal');counts.taskJournal=null;}
+ if(frozenDocumentCheckpoints.length)try{recheckFrozenUnpublishedDocuments(frozenDocumentCheckpoints);}catch{unavailable('documentJournal');counts.documentJournal=null;}
  // Refresh the safe control metadata again after asynchronous disk observation.
  try{const s=await killSwitchStatus(runtime.config);controls.stop=s.ownerEmergencyStopActive;controls.safetyHold=s.safetyHoldActive;if(s.active)reasons.add('STOP_OR_SAFETY_HOLD');const p=runtime.privacy.refresh();controls.privateHuman=p.privateHuman;if(p.privateHuman)reasons.add('PRIVATE_HUMAN');if(runtime.privacy.faulted)unavailable('controls');}catch{unavailable('controls');}
  if(!Number.isSafeInteger(before)||activity?.generation!==before||admissionBefore!==runtime.coordinator?.nextId||controlBefore!==runtime.updateControlEpoch||privacyBefore!==runtime.privacy?.generation)reasons.add('OBSERVATION_CHANGED');

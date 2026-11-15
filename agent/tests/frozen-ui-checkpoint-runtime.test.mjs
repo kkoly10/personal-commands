@@ -8,18 +8,18 @@ import {tempConfig} from './helpers.mjs';
 import {jsonStable} from '../src/utils.mjs';
 
 const sha=value=>createHash('sha256').update(value).digest('hex');
-test('cold runtime keeps legacy UI uncertainty, refuses replay and still defers real active work',async t=>{
+test('cold runtime keeps legacy UI and mail uncertainty, refuses replay and still defers real active work',async t=>{
  const config=await tempConfig({mode:'full'}),uiCalls=[];
  // Synthetic native providers make attempted replay observable on every OS.
  // These tests never send real input or inspect a personal application.
- const capabilityProviders=['ui.type','ui.click_coordinates'].map(tool=>({tool,platform:config.platform??process.platform,execute:async()=>{uiCalls.push(tool);throw Error('Frozen UI effect must never dispatch');}}));
+ const capabilityProviders=['ui.type','ui.click_coordinates','ui.click_element','mail.open'].map(tool=>({tool,platform:config.platform??process.platform,execute:async()=>{uiCalls.push(tool);throw Error('Frozen UI or mail effect must never dispatch');}}));
  let runtime=await new AgentRuntime(config,{capabilityProviders}).init();
  t.after(async()=>{await runtime.close();await fs.rm(config.__root,{recursive:true,force:true});});
  // A verified durable terminal journal is mandatory for checkpoint sampling.
  // An absent journal intentionally does not qualify the fallback observer.
  await runtime.call('filesystem.write',{path:path.join(config.__root,'past-effect'),content:'past',operationId:'past-terminal-effect'});
  const saved=[];
- for(const [tool,reasonCode,args] of [['ui.click_coordinates','COORDINATE_CLICK_DISABLED',{expectedApp:'Fixture',x:1,y:1}],['ui.type','CONTROL_MISSING',{expectedApp:'Fixture',text:'never replay'}]]){
+ for(const [tool,reasonCode,args] of [['ui.click_coordinates','COORDINATE_CLICK_DISABLED',{expectedApp:'Fixture',x:1,y:1}],['ui.click_element','CONTROL_MISSING',{expectedApp:'Fixture',name:'Frozen control'}],['ui.type','CONTROL_MISSING',{expectedApp:'Fixture',text:'never replay'}],['mail.open','MAIL_WINDOW_UNAVAILABLE',{}]]){
   const request={operationId:'frozen-'+tool,steps:[{tool,args}]},id=sha('legacy-mcp\0'+request.operationId);
   const record={version:1,id,fingerprint:sha(jsonStable(request.steps)),status:'uncertain',steps:1,completedSteps:0,createdAt:'2026-11-01T23:44:40.235Z',updatedAt:'2026-11-01T23:44:40.322Z',reasonCode,inFlight:{index:0,tool,sideEffect:true},stepKeyStrategy:'explicit-or-derived-v1'};
   const file=path.join(runtime.tasks.dir,id+'.json'),bytes=Buffer.from(JSON.stringify(record));

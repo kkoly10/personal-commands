@@ -17,7 +17,7 @@ const fail=()=>{throw Object.assign(Error('FROZEN_TASK_CHECKPOINT_UNAVAILABLE'),
 export function frozenUncertainProcessCheckpoint(record,receipts){
  if(!record||Object.keys(record).some(k=>!allowed.has(k))||record.version!==1||!/^[a-f0-9]{64}$/.test(record.id??'')||!/^[a-f0-9]{64}$/.test(record.fingerprint??'')||record.status!=='uncertain')return false;
  const step=record.inFlight;
- const legacyUi=['ui.click_coordinates','ui.type'].includes(step?.tool);
+ const legacyUi=['ui.click_coordinates','ui.click_element','ui.type','mail.open'].includes(step?.tool);
  if(legacyUi){
   // Legacy native input errors can leave an uncertain side-effect checkpoint
   // without the newer uncertainOutcome field. The task runner never starts

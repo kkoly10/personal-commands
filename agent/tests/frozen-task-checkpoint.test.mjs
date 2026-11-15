@@ -15,8 +15,8 @@ test('a frozen legacy task checkpoint is business uncertainty, without claiming 
  // Changing calendar time is irrelevant to this no-auto-resume classification.
  assert.equal(frozenUncertainProcessCheckpoint({...record(),createdAt:'2099-01-01',updatedAt:'1900-01-01'},complete()),true);
 });
-test('legacy click/type checkpoints stay uncertain without permanently blocking software updates',()=>{
- for(const [tool,reasonCode] of [['ui.click_coordinates','COORDINATE_CLICK_DISABLED'],['ui.type','CONTROL_MISSING']]){
+test('legacy UI and mail checkpoints stay uncertain without permanently blocking software updates',()=>{
+ for(const [tool,reasonCode] of [['ui.click_coordinates','COORDINATE_CLICK_DISABLED'],['ui.click_element','CONTROL_MISSING'],['ui.type','CONTROL_MISSING'],['mail.open','MAIL_WINDOW_UNAVAILABLE']]){
   const r={...record(),reasonCode,inFlight:{index:0,tool,sideEffect:true}},before=JSON.stringify(r);
   assert.equal(frozenUncertainProcessCheckpoint(r,complete()),true);
   assert.equal(JSON.stringify(r),before);
