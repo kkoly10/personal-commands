@@ -6,7 +6,7 @@ import {readPublisherInput} from '../src/updates/release-publisher.mjs';
 import {createLiveWindowsProtectedUpgradeReader,validateWindowsProtectedReadbackConfig,windowsProtectedReadbackScriptMaxBytes} from '../src/updates/windows-protected-upgrade-live.mjs';
 
 const deviceId='168acccf-016e-492c-8543-26b8b33c7049';
-const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Komlan\\.personal-commands-device',
+const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Komlan\\.personal-commands-device\\runtime',
  protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-111-222-333-1001',
  nonce:'d830354b-d8db-4e77-beb7-c976e068100a',scriptSha256:'a'.repeat(64),
  powerShellPath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'};
@@ -31,7 +31,7 @@ test('live readback runs the pinned protected script on the exact device and sta
  assert.match(observed.requestId,/^[a-f0-9]{8}-[a-f0-9-]{27}$/);
  assert.equal(observed.tool,'process.exec');
  assert.equal(observed.args.executable,config.powerShellPath);
- assert.equal(observed.args.cwd,'C:\\Users\\Komlan');
+ assert.equal(observed.args.cwd,'C:\\Users\\Komlan\\.personal-commands-device');
  assert.deepEqual(observed.args.args.slice(0,-1),['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand']);
  assert.match(observed.args.operationId,/^protected-readback-[a-f0-9-]{36}$/);
  const command=Buffer.from(observed.args.args.at(-1),'base64').toString('utf16le');
@@ -76,6 +76,8 @@ test('lost acknowledgement with no exact receipt remains unconfirmed',async()=>{
 test('readback configuration rejects ambiguous paths and unknown fields',()=>{
  assert.deepEqual(validateWindowsProtectedReadbackConfig(config),config);
  for(const bad of [{...config,protectedRoot:'C:\\Users\\Komlan\\Downloads'},
+  {...config,stateDirectory:'C:\\Users\\Komlan\\.personal-commands-device'},
+  {...config,stateDirectory:'C:\\Users\\Komlan\\.personal-commands-device\\runtime\\..'},
   {...config,protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-111-222-333-1001\\..'},
   {...config,powerShellPath:'C:\\Users\\Komlan\\Tools\\WindowsPowerShell\\v1.0\\powershell.exe'},
   {...config,scriptSha256:'A'.repeat(64)},
@@ -88,7 +90,7 @@ test('local release publisher cannot use an alternate-drive executable to forge 
  for(const bad of [
   {...config,powerShellPath:'D:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'},
   {...config,protectedRoot:'D:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-111-222-333-1001'},
-  {...config,stateDirectory:'D:\\Users\\Komlan\\.personal-commands-device'},
+  {...config,stateDirectory:'D:\\Users\\Komlan\\.personal-commands-device\\runtime'},
   {...config,powerShellPath:'C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe'}
  ]){
   assert.throws(()=>createLiveWindowsProtectedUpgradeReader({config:bad,call,receipt:async()=>{}}),

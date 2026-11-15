@@ -20,7 +20,7 @@ function fixture({priorRemainingMs=10800000}={}){
  const plan={releaseId:'targeted-v1-cloud-test',sourceCommit,sequence:2,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now,expiresAt:now+3600000,artifacts:[artifact('darwin','arm64','3'.repeat(64),null),artifact('win32','x64','4'.repeat(64),baseline)]};
  const previousManifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:'prior-release',sourceCommit:oldSourceCommit,sequence:1,channel:'owner-development',accountId,deviceIds:[deviceId],issuedAt:now-priorRemainingMs+3600000,expiresAt:now+priorRemainingMs,protocolVersion:1,stateVersion:1,artifacts:plan.artifacts.map(a=>({platform:a.platform,arch:a.arch,format:a.format,url:a.url,bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,entrypoint:'src/devices/runtime-child.mjs'}))};
  const previousEnvelope=originalSign(previousManifest);fleet.rpc=async(action,request)=>{assert.equal(action,'status');assert.equal(request.channel,'owner-development');return {template:{manifest:previousManifest,envelope:previousEnvelope,digest:h(Buffer.from(previousEnvelope.payload,'base64'))}};};
- const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Owner\\.personal-commands-device',protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-1-2-3-4',nonce:randomUUID(),scriptSha256:scriptHash,powerShellPath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'};
+ const config={schemaVersion:1,deviceId,stateDirectory:'C:\\Users\\Owner\\.personal-commands-device\\runtime',protectedRoot:'C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-1-2-3-4',nonce:randomUUID(),scriptSha256:scriptHash,powerShellPath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'};
  const body={schemaVersion:1,requestId:randomUUID(),plan,protectedReadbackConfig:config};
  const saved=new Map();let calls=0,verifications=0;
  const store={
@@ -74,7 +74,9 @@ test('alternate-drive or redirected PowerShell cannot forge a protected readback
  for(const change of [
   {powerShellPath:'X:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'},
   {powerShellPath:'C:\\Users\\Owner\\fake-powershell.exe'},
-  {stateDirectory:'X:\\Users\\Owner\\.personal-commands-device'},
+  {stateDirectory:'C:\\Users\\Owner\\.personal-commands-device'},
+  {stateDirectory:'C:\\Users\\Owner\\.personal-commands-device\\runtime\\..'},
+  {stateDirectory:'X:\\Users\\Owner\\.personal-commands-device\\runtime'},
   {protectedRoot:'X:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-1-2-3-4'}
  ]){
   const config={...f.body.protectedReadbackConfig,...change};
