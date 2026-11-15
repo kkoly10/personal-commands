@@ -78,6 +78,44 @@ test('signed targeted-v1 release offers only listed devices while legacy release
   assert.equal(excluded.desiredReleaseId,null);assert.equal(excluded.desiredSourceCommit,null);assert.equal(excluded.desiredSequence,null);
  }
 });
+test('owner exact-device envelope is the same signed derivative as the device feed without writing an offer',async()=>{
+ const mac=randomUUID(),base=manifest(),targeted=manifest({releaseId:'targeted-v1-cold-adoption',deviceIds:[deviceId,mac],artifacts:[...base.artifacts,{...base.artifacts[0],platform:'darwin',arch:'arm64',url:'https://release.invalid/mac.tar.gz'}]}),approved=template(targeted),calls=[];
+ const store={releaseRpc:async(action,body)=>{
+  calls.push({action,body});
+  if(action==='status')return {template:approved,devices:[{deviceId,platform:'win32'},{deviceId:mac,platform:'darwin'}]};
+  if(action==='current')return {platform:'darwin',template:approved,offer:null};
+  if(action==='offer')return {envelope:body.envelope,digest:body.digest};
+  assert.fail(action);
+ }};
+ const service=new FleetReleases({store,...context,signer:{keyId:'release-test',privateKey},now:()=>now});
+ const exact=await service.exactDeviceOffer({channel:'stable',deviceId:mac,arch:'arm64'});
+ assert.deepEqual(calls.map(row=>row.action),['status']);assert.equal(exact.prepared,true);
+ assert.equal(exact.headDigest,approved.digest);assert.equal(exact.sourceCommit,targeted.sourceCommit);
+ const verified=verifyReleaseOffer(exact.envelope,{...context,deviceId:mac,platform:'darwin',arch:'arm64'});
+ assert.equal(verified.digest,exact.digest);assert.deepEqual(verified.manifest.deviceIds,[mac]);
+ assert.deepEqual({...verified.manifest,deviceIds:targeted.deviceIds},targeted);
+ const normal=await service.offer(mac,'synthetic-device-token',{...offerQuery,arch:'arm64'});
+ assert.deepEqual(normal.envelope,exact.envelope);assert.equal(normal.digest,exact.digest);
+});
+test('exact-device envelope fails closed on stale, unlisted, unregistered or unsupported current heads',async()=>{
+ const approved=template(manifest({releaseId:'targeted-v1-cold-adoption'})),row={deviceId,platform:'win32'};
+ const run=async({head=approved,devices=[row],signer=true,requested=deviceId,arch='x64'}={})=>{
+  const calls=[],service=new FleetReleases({store:{releaseRpc:async(action,body)=>{calls.push({action,body});assert.equal(action,'status');return {template:head,devices};}},...context,signer:signer?{keyId:'release-test',privateKey}:null,now:()=>now});
+  let error;try{await service.exactDeviceOffer({channel:'stable',deviceId:requested,arch});}catch(e){error=e;}
+  assert(error);assert(calls.every(call=>call.action==='status'));return {error,calls};
+ };
+ assert.equal((await run({head:null})).error.code,'RELEASE_CURRENT_HEAD_REQUIRED');
+ assert.equal((await run({head:template(manifest())})).error.code,'RELEASE_EXACT_DEVICE_TARGET_REQUIRED');
+ assert.equal((await run({head:template(manifest({releaseId:'targeted-v1-expired',issuedAt:now-604800000,expiresAt:now}))})).error.code,'RELEASE_EXPIRED');
+ assert.equal((await run({requested:otherDevice})).error.code,'RELEASE_AUDIENCE_DENIED');
+ assert.equal((await run({devices:[]})).error.code,'RELEASE_DEVICE_NOT_ELIGIBLE');
+ assert.equal((await run({devices:[row,row]})).error.code,'RELEASE_STORAGE_CORRUPT');
+ assert.equal((await run({devices:[{deviceId,platform:'darwin'}]})).error.code,'RELEASE_PLATFORM_UNSUPPORTED');
+ assert.equal((await run({arch:'arm64'})).error.code,'RELEASE_PLATFORM_UNSUPPORTED');
+ assert.equal((await run({head:{...approved,digest:'f'.repeat(64)}})).error.code,'RELEASE_STORAGE_CORRUPT');
+ assert.equal((await run({head:{...approved,manifest:{...approved.manifest,sourceCommit:'e'.repeat(40)}}})).error.code,'RELEASE_STORAGE_CORRUPT');
+ const absent=await run({signer:false});assert.equal(absent.error.code,'RELEASE_SIGNER_NOT_CONFIGURED');assert.equal(absent.calls.length,0);
+});
 test('unconfigured signer does not broaden audience and unsupported components get explicit reasons',async()=>{
  const approved=template(manifest()),store={releaseRpc:async()=>({platform:'win32',template:approved})};
  const service=new FleetReleases({store,...context,now:()=>now});
