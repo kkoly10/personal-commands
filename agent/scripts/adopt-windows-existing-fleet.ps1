@@ -36,12 +36,33 @@ function Write-DurableText([string]$Path,[string]$Value){
  $stream=[IO.File]::Open($Path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
  try{$bytes=[Text.Encoding]::UTF8.GetBytes($Value);$stream.Write($bytes,0,$bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()}
 }
+function Assert-ScheduledCaller {
+ $name='PersonalCommands.FleetAdopt.'+$OperationKey
+ $task=Get-ScheduledTask -TaskName $name -ErrorAction Stop
+ $principal=[string]$task.Principal.UserId
+ try{$taskSid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}}catch{Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+ $exe=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+ $arguments='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Offer "'+$Offer+'" -AccountId '+$AccountId+' -InstallRoot "'+$InstallRoot+'" -OperationKey '+$OperationKey+' -ExpectedOfferSha256 '+$ExpectedOfferSha256+' -StateDir "'+$StateDir+'"'
+ if($taskSid -cne $sid -or [string]$task.Principal.RunLevel -cne 'Limited' -or
+    -not $task.Settings.Enabled -or $task.State -ne 'Running' -or @($task.Actions).Count -ne 1 -or
+    $task.Actions[0].Execute -ine $exe -or $task.Actions[0].Arguments -cne $arguments -or
+    $task.Actions[0].WorkingDirectory -ine $receipt){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+ try{
+  $service=New-Object -ComObject Schedule.Service;$service.Connect()
+  $matches=@($service.GetRunningTasks(0)|Where-Object {[string]$_.Path -ieq ('\'+$name)})
+  if($matches.Count -ne 1 -or [int]$matches[0].EnginePID -ne $PID){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+ }catch{Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+}
 function Assert-IndependentCaller([int]$WorkerPid){
+ Assert-ScheduledCaller
  $seen=@{};$current=$PID
  for($i=0;$i -lt 32;$i++){
   if($seen.ContainsKey($current)){Fail 'FLEET_COLD_CALLER_UNVERIFIED'};$seen[$current]=$true
-  $process=Get-CimInstance Win32_Process -Filter ('ProcessId='+$current) -ErrorAction Stop
-  if(-not $process){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+  try{$process=Get-CimInstance Win32_Process -Filter ('ProcessId='+$current) -ErrorAction Stop}catch{Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
+  # Wininit's recorded parent can have exited before the scheduled task
+  # inspects it. The exact Task Scheduler EnginePID proof above still binds
+  # this live process to the one-use adoption task.
+  if(-not $process){if($i -gt 0){return};Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
   if($current -eq $WorkerPid -or [string]$process.CommandLine -match '(?i)(start-device|cloud-device|runtime-child)\.mjs'){Fail 'FLEET_COLD_CALLER_ATTACHED'}
   if($process.ParentProcessId -le 4){return}
   $current=[int]$process.ParentProcessId

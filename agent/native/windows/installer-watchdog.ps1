@@ -36,12 +36,14 @@ function Disarm-Watchdog {
  try{
   $name='PersonalCommands.InstallerWatch.'+$OperationKey
   $task=Get-ScheduledTask -TaskName $name -ErrorAction Stop
-  if(@($task.Actions).Count -ne 1 -or $task.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0){return}
+  if(@($task.Actions).Count -ne 1 -or $task.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0){throw 'INSTALLER_WATCH_TASK_CHANGED'}
   $principal=[string]$task.Principal.UserId
   $taskSid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}
-  if($taskSid -ne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value){return}
-  Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null
- }catch{} # The durable result still makes later scheduled runs idempotent.
+  if($taskSid -ne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value){throw 'INSTALLER_WATCH_TASK_CHANGED'}
+  if($task.Settings.Enabled){Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null}
+  $after=Get-ScheduledTask -TaskName $name -ErrorAction Stop
+  if($after.Settings.Enabled){throw 'INSTALLER_WATCH_DISARM_UNVERIFIED'}
+ }catch{throw 'INSTALLER_WATCH_DISARM_UNVERIFIED'}
 }
 function Write-Result([string]$Phase,[string]$Reason=''){
  $result=@{schemaVersion=1;operationKey=$OperationKey;phase=$Phase;reasonCode=$Reason;taskName=$primary;requestSha256=(Get-FileHash -LiteralPath $requestFile -Algorithm SHA256).Hash.ToLowerInvariant();watchdogSha256=$request.watchdogSha256;at=[DateTime]::UtcNow.ToString('o')}
@@ -181,6 +183,12 @@ try{
  Write-Result 'old_restored';exit 0
 }catch{
  $code=if($_.Exception.Message -match '^[A-Z][A-Z0-9_]{0,95}$'){$_.Exception.Message}else{'INSTALLER_WATCH_FAILED'}
- if($request -and (Test-Path -LiteralPath $requestFile -PathType Leaf)){Write-Result 'recovery_required' $code}else{@{schemaVersion=1;phase='recovery_required';reasonCode=$code}|ConvertTo-Json -Compress}
+ if(Test-Path -LiteralPath $resultFile -PathType Leaf){
+  # The primary outcome was recorded, but this recurring task is still armed.
+  # Keep its trigger for an idempotent retry and return a nonzero result.
+  @{schemaVersion=1;phase='disarm_pending';operationKey=$OperationKey;reasonCode=$code}|ConvertTo-Json -Compress
+ }elseif($request -and (Test-Path -LiteralPath $requestFile -PathType Leaf)){
+  try{Write-Result 'recovery_required' $code}catch{@{schemaVersion=1;phase='disarm_pending';operationKey=$OperationKey;reasonCode='INSTALLER_WATCH_DISARM_UNVERIFIED'}|ConvertTo-Json -Compress}
+ }else{@{schemaVersion=1;phase='recovery_required';reasonCode=$code}|ConvertTo-Json -Compress}
  exit 2
 }finally{if($owned){$mutex.ReleaseMutex()};$mutex.Dispose()}
