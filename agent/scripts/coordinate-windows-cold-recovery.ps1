@@ -1,0 +1,752 @@
+param(
+ [Parameter(Mandatory=$true)][ValidateSet('Prepare','Arm','Run','Watchdog','Status')][string]$Action,
+ [Parameter(Mandatory=$true)][string]$RequestPath,
+ [string]$RequestSha256='',
+ [string]$CoordinatorSha256=''
+)
+$ErrorActionPreference='Stop'
+Set-StrictMode -Version 2
+$env:PSModulePath=[IO.Path]::Combine([Environment]::GetFolderPath([Environment+SpecialFolder]::System),'WindowsPowerShell\v1.0\Modules')
+
+# Only a short, ticketed administrator job prepares and arms this transaction.
+# The on-demand Scheduler task runs this protected copy independently of the
+# old agent, whose task and administrator broker it must stop before recovery.
+function Deny([string]$Code){throw $Code}
+function Elevated(){
+ $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
+ return ([Security.Principal.WindowsPrincipal]$identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+function Digest([string]$File){return (Get-FileHash -LiteralPath $File -Algorithm SHA256 -ErrorAction Stop).Hash.ToLowerInvariant()}
+function Digest-Bytes([byte[]]$Bytes){$sha=[Security.Cryptography.SHA256]::Create();try{return ([BitConverter]::ToString($sha.ComputeHash($Bytes))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}}
+function Full([string]$Value){
+ if([string]::IsNullOrWhiteSpace($Value) -or -not [IO.Path]::IsPathRooted($Value)){Deny 'COLD_COORDINATOR_PATH_INVALID'}
+ $normal=[IO.Path]::GetFullPath($Value)
+ if($normal -ine $Value -or $Value -match '[\x00-\x1f]'){Deny 'COLD_COORDINATOR_PATH_INVALID'}
+ return $normal
+}
+function Canonical([string]$Value){
+ $current=Full $Value
+ while($true){
+  $item=Get-Item -LiteralPath $current -Force -ErrorAction Stop
+  if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){Deny 'COLD_COORDINATOR_REPARSE_DENIED'}
+  $parent=[IO.Directory]::GetParent($current);if($null -eq $parent){break};$current=$parent.FullName
+ }
+}
+function Protected([string]$Value){
+ Canonical $Value
+ $acl=Get-Acl -LiteralPath $Value
+ if($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -notin @('S-1-5-18','S-1-5-32-544')){Deny 'COLD_COORDINATOR_ACL_INVALID'}
+ $write=[Security.AccessControl.FileSystemRights]::Write -bor [Security.AccessControl.FileSystemRights]::ChangePermissions -bor [Security.AccessControl.FileSystemRights]::TakeOwnership -bor [Security.AccessControl.FileSystemRights]::Delete
+ foreach($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){
+  if($rule.AccessControlType -eq 'Allow' -and ($rule.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly) -eq 0 -and ($rule.FileSystemRights -band $write) -ne 0 -and $rule.IdentityReference.Value -notin @('S-1-5-18','S-1-5-32-544')){Deny 'COLD_COORDINATOR_ACL_INVALID'}
+ }
+}
+function Security([bool]$Directory,[string]$ReaderSid){
+ $acl=if($Directory){New-Object Security.AccessControl.DirectorySecurity}else{New-Object Security.AccessControl.FileSecurity}
+ $acl.SetAccessRuleProtection($true,$false);$acl.SetOwner([Security.Principal.SecurityIdentifier]'S-1-5-32-544')
+ $inherit=if($Directory){[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'}else{[Security.AccessControl.InheritanceFlags]::None}
+ foreach($entry in @(@('S-1-5-32-544','FullControl'),@('S-1-5-18','FullControl'),@($ReaderSid,'ReadAndExecute'))){
+  $acl.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule(([Security.Principal.SecurityIdentifier]$entry[0]),$entry[1],$inherit,[Security.AccessControl.PropagationFlags]::None,[Security.AccessControl.AccessControlType]::Allow)))
+ }
+ return $acl
+}
+function Make-Directory([string]$Value,[string]$ReaderSid){
+ if(Test-Path -LiteralPath $Value){Protected $Value;return}
+ Canonical ([IO.Path]::GetDirectoryName($Value))
+ $null=[IO.Directory]::CreateDirectory($Value,(Security $true $ReaderSid));Protected $Value
+}
+function Put-File([string]$Value,[byte[]]$Bytes,[string]$ReaderSid){
+ Protected ([IO.Path]::GetDirectoryName($Value))
+ $stream=New-Object IO.FileStream($Value,[IO.FileMode]::CreateNew,[Security.AccessControl.FileSystemRights]::Write,[IO.FileShare]::None,4096,[IO.FileOptions]::WriteThrough,(Security $false $ReaderSid))
+ try{$stream.Write($Bytes,0,$Bytes.Length);$stream.Flush($true)}finally{$stream.Dispose()};Protected $Value
+}
+function Put-Json([string]$Value,$Body,[string]$ReaderSid){
+ $bytes=[Text.Encoding]::UTF8.GetBytes(($Body|ConvertTo-Json -Depth 12 -Compress))
+ $temp=Join-Path ([IO.Path]::GetDirectoryName($Value)) ('pc-'+[Guid]::NewGuid().ToString('N')+'.tmp')
+ Put-File $temp $bytes $ReaderSid
+ if(Test-Path -LiteralPath $Value){Protected $Value;[IO.File]::Replace($temp,$Value,[NullString]::Value)}else{[IO.File]::Move($temp,$Value)}
+ Protected $Value
+}
+function Read-Json([string]$Value,[int]$Limit=65536){
+ Canonical $Value
+ $item=Get-Item -LiteralPath $Value -Force
+ if($item.PSIsContainer -or $item.Length -gt $Limit){Deny 'COLD_COORDINATOR_FILE_INVALID'}
+ return (ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($Value,[Text.Encoding]::UTF8)) -ErrorAction Stop)
+}
+function Exact($Value,[string[]]$Keys){
+ if($null -eq $Value -or $Value -isnot [pscustomobject] -or (@($Value.PSObject.Properties.Name|Sort-Object) -join ',') -cne (@($Keys|Sort-Object) -join ',')){Deny 'COLD_COORDINATOR_REQUEST_INVALID'}
+}
+function Same([string]$A,[string]$B){return [IO.Path]::GetFullPath($A) -ieq [IO.Path]::GetFullPath($B)}
+function Require-FileHash([string]$Value,[string]$Expected){
+ Canonical $Value
+ $item=Get-Item -LiteralPath $Value -Force
+ if($item.PSIsContainer -or (Digest $Value) -cne $Expected){Deny 'COLD_COORDINATOR_INPUT_CHANGED'}
+}
+function Check-Plan($Plan,[string]$RetainedOfferFile=''){
+ Exact $Plan @('schemaVersion','repairId','deviceId','ownerSid','oldRoot','targetRoot','stateDir','connectionStateDir','killSwitchFile','offerFile','offerSha256','accountId','expectedChannelSha256','nodeSha256','recoverySha256','lifecycleSha256')
+ if($Plan.schemaVersion -ne 1 -or [string]$Plan.repairId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$' -or [string]$Plan.deviceId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$' -or [string]$Plan.ownerSid -cnotmatch '^S-1-5-(?:\d+-){1,13}\d+$'){Deny 'COLD_COORDINATOR_REQUEST_INVALID'}
+ foreach($field in @('offerSha256','accountId','expectedChannelSha256','nodeSha256','recoverySha256','lifecycleSha256')){if([string]$Plan.$field -cnotmatch '^[a-f0-9]{64}$'){Deny 'COLD_COORDINATOR_REQUEST_INVALID'}}
+ $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+ if($Plan.ownerSid -cne $sid){Deny 'COLD_COORDINATOR_OWNER_CHANGED'}
+ $profile=Full ([Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile))
+ foreach($field in @('oldRoot','targetRoot','stateDir','connectionStateDir','killSwitchFile','offerFile')){
+  $value=Full ([string]$Plan.$field)
+  if(-not $value.StartsWith($profile.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase)){Deny 'COLD_COORDINATOR_OWNER_PATH_REQUIRED'}
+ }
+ if((Same $Plan.oldRoot $Plan.targetRoot) -or -not (Same $Plan.killSwitchFile (Join-Path $Plan.stateDir 'KILL_SWITCH')) -or
+    -not (Same $Plan.connectionStateDir (Join-Path $profile '.personal-commands-device')) -or
+    -not (Same $Plan.stateDir (Join-Path $Plan.connectionStateDir 'runtime'))){Deny 'COLD_COORDINATOR_REQUEST_INVALID'}
+ foreach($value in @($Plan.oldRoot,$Plan.targetRoot,$Plan.stateDir,$Plan.connectionStateDir)){Canonical $value}
+ if([string]::IsNullOrWhiteSpace($RetainedOfferFile)){$RetainedOfferFile=$Plan.offerFile}
+ Require-FileHash $RetainedOfferFile $Plan.offerSha256
+ Require-FileHash (Join-Path $Plan.targetRoot 'runtime\node.exe') $Plan.nodeSha256
+ Require-FileHash (Join-Path $Plan.targetRoot 'scripts\recover-windows-custody.mjs') $Plan.recoverySha256
+ Require-FileHash (Join-Path $Plan.targetRoot 'native\windows\device-lifecycle.ps1') $Plan.lifecycleSha256
+}
+function Controls($Plan){
+ foreach($base in @($Plan.stateDir,$Plan.connectionStateDir)){
+  foreach($name in @('KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED')){if(Test-Path -LiteralPath (Join-Path $base $name)){Deny 'COLD_COORDINATOR_OWNER_CONTROL_ACTIVE'}}
+  $remote=Join-Path $base 'PRIVATE_REMOTE.json'
+  if(Test-Path -LiteralPath $remote){$privacy=Read-Json $remote 4096;if($privacy.version -ne 1 -or $privacy.active -ne $false){Deny 'COLD_COORDINATOR_OWNER_CONTROL_ACTIVE'}}
+ }
+ $control=Read-Json (Join-Path $Plan.stateDir 'full-control.json') 2048
+ Exact $control @('version','mode','noticeVersion','confirmedOnDevice','updatedAt')
+ if($control.version -ne 1 -or $control.mode -cne 'full' -or $control.noticeVersion -ne 1 -or $control.confirmedOnDevice -ne $true){Deny 'COLD_COORDINATOR_FULL_REQUIRED'}
+}
+function Channel($Plan){
+ $file=Join-Path $Plan.connectionStateDir 'release-channel.json'
+ Canonical $file
+ $before=Get-Item -LiteralPath $file -Force
+ if($before.PSIsContainer -or $before.Length -gt 262144){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ $bytes=[IO.File]::ReadAllBytes($file)
+ $after=Get-Item -LiteralPath $file -Force
+ $hash=Digest-Bytes $bytes
+ if($before.Length -ne $bytes.Length -or $after.Length -ne $bytes.Length -or $before.LastWriteTimeUtc.Ticks -ne $after.LastWriteTimeUtc.Ticks -or (Digest $file) -cne $hash){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ $state=ConvertFrom-Json -InputObject ([Text.Encoding]::UTF8.GetString($bytes)) -ErrorAction Stop
+ if($state.deviceId -cne $Plan.deviceId -or $state.accountId -cne $Plan.accountId){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ return @{file=$file;sha256=$hash;state=$state}
+}
+function Snapshot([string]$Name,[bool]$Optional=$false){
+ $task=Get-ScheduledTask -TaskName $Name -ErrorAction SilentlyContinue
+ if($null -eq $task){if($Optional){return $null};Deny 'COLD_COORDINATOR_TASK_MISSING'}
+ if(@($task.Actions).Count -ne 1){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $service=New-Object -ComObject 'Schedule.Service';$service.Connect()
+ $security=[string]$service.GetFolder('\').GetTask($Name).GetSecurityDescriptor(5)
+ if([string]::IsNullOrWhiteSpace($security)){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ return @{name=$Name;xml=[string](Export-ScheduledTask -TaskName $Name -ErrorAction Stop);sddl=$security;enabled=[bool]$task.Settings.Enabled;state=[string]$task.State}
+}
+function Assert-Coordinator-Security([string]$Sddl,[string]$OwnerSid){
+ $raw=[Security.AccessControl.RawSecurityDescriptor]::new($Sddl)
+ if($raw.Owner.Value -cne 'S-1-5-32-544' -or $null -eq $raw.DiscretionaryAcl -or
+    ($raw.ControlFlags -band [Security.AccessControl.ControlFlags]::DiscretionaryAclProtected) -eq 0 -or
+    $raw.DiscretionaryAcl.Count -ne 3){Deny 'COLD_COORDINATOR_TASK_ACL_INVALID'}
+ $expected=@{'S-1-5-18'=0x1f01ff;'S-1-5-32-544'=0x1f01ff}
+ $expected[$OwnerSid]=0x1200a9
+ $seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+ foreach($ace in $raw.DiscretionaryAcl){
+  if($ace.AceType -ne [Security.AccessControl.AceType]::AccessAllowed -or
+     -not $expected.ContainsKey($ace.SecurityIdentifier.Value) -or
+     $ace.AccessMask -ne $expected[$ace.SecurityIdentifier.Value] -or
+     -not $seen.Add($ace.SecurityIdentifier.Value)){Deny 'COLD_COORDINATOR_TASK_ACL_INVALID'}
+ }
+ if($seen.Count -ne $expected.Count){Deny 'COLD_COORDINATOR_TASK_ACL_INVALID'}
+}
+function Check-Snapshot($Saved){
+ if($null -eq $Saved){return}
+ $now=Snapshot $Saved.name
+ if($now.xml -cne $Saved.xml -or $now.enabled -ne $Saved.enabled -or $now.sddl -cne $Saved.sddl){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+}
+function Check-Disabled-Snapshot($Saved){
+ if($null -eq $Saved){return}
+ $now=Snapshot $Saved.name
+ if($now.enabled -or $now.sddl -cne $Saved.sddl){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $a=[xml]$Saved.xml;$b=[xml]$now.xml
+ foreach($doc in @($a,$b)){
+  $settings=$doc.SelectSingleNode("//*[local-name()='Settings']")
+  if($null -eq $settings){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+  foreach($enabled in @($settings.SelectNodes("*[local-name()='Enabled']"))){[void]$settings.RemoveChild($enabled)}
+ }
+ if($a.OuterXml -cne $b.OuterXml){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+}
+function Check-Original-Or-Disabled($Saved){
+ if($null -eq $Saved){return}
+ $now=Snapshot $Saved.name
+ if($now.sddl -cne $Saved.sddl){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ if($now.xml -cne $Saved.xml -or $now.enabled -ne $Saved.enabled){Check-Disabled-Snapshot $Saved}
+}
+function Task-Root($Snapshot,[string]$Script,[string]$ExpectedState){
+ $xml=[xml]$Snapshot.xml
+ $execute=[string]$xml.Task.Actions.Exec.Command
+ $args=[string]$xml.Task.Actions.Exec.Arguments
+ $pattern='^-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "([^"\r\n]+\\native\\windows\\launch-device\.ps1)" -NodePath "([^"\r\n]+)" -WorkerPath "([^"\r\n]+\\scripts\\start-device\.mjs)" -StateDir "([^"\r\n]+)"$'
+ $match=[regex]::Match($args,$pattern,[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+ if(-not $match.Success -or $execute -ine (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -or [IO.Path]::GetFileName($match.Groups[1].Value) -ine $Script){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $scriptPath=Full $match.Groups[1].Value
+ Canonical $scriptPath
+ $root=[IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($scriptPath)))
+ if($match.Groups[2].Value -ine (Join-Path $root 'runtime\node.exe') -or
+    $match.Groups[3].Value -ine (Join-Path $root 'scripts\start-device.mjs') -or
+    $match.Groups[4].Value -ine $ExpectedState){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ return $root
+}
+function Mesh-Root($Snapshot,[string]$ExpectedState){
+ $xml=[xml]$Snapshot.xml
+ $execute=[string]$xml.Task.Actions.Exec.Command
+ $args=[string]$xml.Task.Actions.Exec.Arguments
+ $legacy=$execute -ieq (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe')
+ $pattern=if($legacy){'^-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "([^"\r\n]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)" -NodePath "([^"\r\n]+)" -WorkerPath "([^"\r\n]+\\scripts\\start-mesh-kvm-sidecar\.mjs)" -StateDir "([^"\r\n]+)"$'}else{'^--mesh-kvm-task "([^"\r\n]+\\native\\windows\\launch-mesh-kvm-sidecar\.ps1)" "([^"\r\n]+)" "([^"\r\n]+\\scripts\\start-mesh-kvm-sidecar\.mjs)" "([^"\r\n]+)"$'}
+ $match=[regex]::Match($args,$pattern,[Text.RegularExpressions.RegexOptions]::IgnoreCase)
+ if(-not $match.Success){Deny 'COLD_COORDINATOR_MESH_FOREIGN'}
+ $launcher=Full $match.Groups[1].Value;Canonical $launcher
+ $root=[IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($launcher)))
+ if(($legacy -and $execute -ine (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe')) -or
+    (-not $legacy -and $execute -ine (Join-Path $root 'bin\windows\MeshKvmHost.exe')) -or
+    $match.Groups[2].Value -ine (Join-Path $root 'runtime\node.exe') -or
+    $match.Groups[3].Value -ine (Join-Path $root 'scripts\start-mesh-kvm-sidecar.mjs') -or
+    $match.Groups[4].Value -ine $ExpectedState){Deny 'COLD_COORDINATOR_MESH_FOREIGN'}
+ return $root
+}
+function Stage-Root($Plan){
+ $base=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) 'PersonalCommandsColdRecovery'
+ return (Join-Path (Join-Path $base $Plan.ownerSid) $Plan.repairId)
+}
+function Receipt([string]$Root,[string]$Sid,[string]$Phase,[string]$Reason=''){
+ Put-Json (Join-Path $Root 'receipt.json') ([ordered]@{schemaVersion=1;phase=$Phase;reasonCode=$Reason;at=[DateTime]::UtcNow.ToString('o')}) $Sid
+}
+function Register-Watchdog($Plan,[string]$Root,[string]$RequestHash,[string]$ScriptHash){
+ $name='PersonalCommands-ColdRecovery-Watchdog-'+$Plan.repairId
+ $record=Join-Path $Root 'watchdog.json'
+ $existing=Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+ if($null -ne $existing){
+  if(-not (Test-Path -LiteralPath $record)){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
+  $prior=Read-Json $record 8192
+  $snapshot=Snapshot $name
+  Assert-Coordinator-Security $snapshot.sddl $Plan.ownerSid
+  if($prior.taskName -cne $name -or $prior.requestSha256 -cne $RequestHash -or
+     $prior.scriptSha256 -cne $ScriptHash -or $prior.taskXmlSha256 -cne (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($snapshot.xml))) -or
+     $prior.taskSddl -cne $snapshot.sddl -or $snapshot.state -ne 'Ready'){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
+  $trigger=([xml]$snapshot.xml).Task.Triggers.TimeTrigger
+  if($null -eq $trigger -or [DateTimeOffset]::Parse($trigger.StartBoundary) -le [DateTimeOffset]::Now.AddMinutes(5)){Deny 'COLD_COORDINATOR_WATCHDOG_EXPIRED'}
+  return
+ }
+ if(Test-Path -LiteralPath $record){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
+ $powerShell=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+ $args='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $Root 'coordinator.ps1')+'" -Action Watchdog -RequestPath "'+(Join-Path $Root 'request.json')+'" -RequestSha256 '+$RequestHash+' -CoordinatorSha256 '+$ScriptHash
+ $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
+ $definition=$service.NewTask(0)
+ $definition.RegistrationInfo.Description='One exact signed repair: interrupted precommit restore or committed target continuation; disarms after verification.'
+ $definition.Principal.UserId=$Plan.ownerSid;$definition.Principal.LogonType=3;$definition.Principal.RunLevel=1
+ $definition.Settings.Enabled=$true;$definition.Settings.ExecutionTimeLimit='PT5M';$definition.Settings.MultipleInstances=2
+ $definition.Settings.StartWhenAvailable=$true;$definition.Settings.DisallowStartIfOnBatteries=$false;$definition.Settings.StopIfGoingOnBatteries=$false
+ $trigger=$definition.Triggers.Create(1)
+ $trigger.StartBoundary=[DateTimeOffset]::Now.AddMinutes(18).ToString('yyyy-MM-ddTHH:mm:sszzz')
+ # Keep exact-repair continuation available after owner Private/Stop, including
+ # a later sign-in. The hash-bound task disables itself after verified recovery.
+ $trigger.Repetition.Interval='PT5M'
+ $action=$definition.Actions.Create(0);$action.Path=$powerShell;$action.Arguments=$args;$action.WorkingDirectory=$Root
+ $descriptor='O:BAG:BAD:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;'+$Plan.ownerSid+')'
+ $null=$folder.RegisterTaskDefinition($name,$definition,18,$Plan.ownerSid,$null,3,$descriptor)
+ $snapshot=Snapshot $name
+ Assert-Coordinator-Security $snapshot.sddl $Plan.ownerSid
+ $xml=[xml]$snapshot.xml
+ if($snapshot.state -ne 'Ready' -or [string]$xml.Task.Actions.Exec.Command -ine $powerShell -or
+    [string]$xml.Task.Actions.Exec.Arguments -cne $args -or [string]$xml.Task.Actions.Exec.WorkingDirectory -ine $Root -or
+    [string]$xml.Task.Principals.Principal.UserId -cne $Plan.ownerSid -or
+    [string]$xml.Task.Principals.Principal.RunLevel -cne 'HighestAvailable' -or
+    $null -eq $xml.Task.Triggers.TimeTrigger){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
+ Put-Json $record ([ordered]@{schemaVersion=1;taskName=$name;requestSha256=$RequestHash;scriptSha256=$ScriptHash;taskXmlSha256=(Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($snapshot.xml)));taskSddl=$snapshot.sddl}) $Plan.ownerSid
+}
+
+if($Action -eq 'Prepare'){
+ if(-not (Elevated)){Deny 'COLD_COORDINATOR_ADMIN_REQUIRED'}
+ $plan=Read-Json $RequestPath;Check-Plan $plan;Controls $plan
+ if(-not (Same $plan.targetRoot ([IO.Path]::GetDirectoryName($PSScriptRoot)))){Deny 'COLD_COORDINATOR_SOURCE_MISMATCH'}
+ $channel=Channel $plan
+ if($channel.sha256 -cne $plan.expectedChannelSha256 -or -not (Same $channel.state.selected.input.root $plan.oldRoot) -or $channel.state.transition -ne $null){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ $primary=Snapshot 'Personal Commands Device';if($primary.state -ne 'Running'){Deny 'COLD_COORDINATOR_PRIMARY_NOT_RUNNING'}
+ $taskRoot=Task-Root $primary 'launch-device.ps1' $plan.connectionStateDir
+ if(-not (Same $taskRoot $plan.oldRoot)){
+  $node=Join-Path $taskRoot 'runtime\node.exe';Canonical $node
+ }
+ $mesh=Snapshot 'Personal Commands Mesh KVM' $true
+ if($null -ne $mesh -and -not (Same (Mesh-Root $mesh $plan.connectionStateDir) $plan.oldRoot)){Deny 'COLD_COORDINATOR_MESH_FOREIGN'}
+ $enrollment=Read-Json (Join-Path $plan.stateDir 'maintenance-executor.json') 8192
+ if($enrollment.ownerSid -cne $plan.ownerSid -or $enrollment.taskName -cne ('PersonalCommands-Maintenance-'+$plan.ownerSid)){Deny 'COLD_COORDINATOR_BROKER_CHANGED'}
+ $broker=Snapshot $enrollment.taskName
+ if($broker.state -ne 'Running' -or [string]([xml]$broker.xml).Task.Actions.Exec.Arguments -notlike ('*'+$enrollment.installRoot+'*')){Deny 'COLD_COORDINATOR_BROKER_NOT_IDLE'}
+ $root=Stage-Root $plan
+ $base=[IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($root));Make-Directory $base $plan.ownerSid
+ Make-Directory ([IO.Path]::GetDirectoryName($root)) $plan.ownerSid
+ $taskName='PersonalCommands-ColdRecovery-'+$plan.repairId
+ if(Test-Path -LiteralPath $root){
+  Protected $root
+  $stageRequest=Join-Path $root 'request.json';$stageScript=Join-Path $root 'coordinator.ps1';$stagePrepared=Join-Path $root 'prepared.json'
+  if((Test-Path -LiteralPath $stagePrepared) -and (Test-Path -LiteralPath $stageRequest) -and (Test-Path -LiteralPath $stageScript)){
+   $prior=Read-Json $stagePrepared 32768
+   if($prior.repairId -cne $plan.repairId -or $prior.requestSha256 -cne (Digest $RequestPath) -or $prior.scriptSha256 -cne (Digest $PSCommandPath) -or
+      $prior.targetTaskXmlSha256 -cne (Digest (Join-Path $root 'target-task.xml')) -or
+      $prior.taskName -cne $taskName -or (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes((Snapshot $taskName).xml))) -cne $prior.taskXmlSha256 -or
+      (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($prior.taskXml))) -cne $prior.taskXmlSha256 -or
+      (Snapshot $taskName).sddl -cne $prior.taskSddl){Deny 'COLD_COORDINATOR_PREPARE_UNCERTAIN'}
+   @{prepared=$true;alreadyPrepared=$true;repairId=$plan.repairId;taskName=$taskName;requestSha256=$prior.requestSha256;coordinatorSha256=$prior.scriptSha256}|ConvertTo-Json -Compress
+   return
+  }
+  if((Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $root 'arm.json')) -or (Test-Path -LiteralPath (Join-Path $root 'run.lock'))){Deny 'COLD_COORDINATOR_PREPARE_UNCERTAIN'}
+  $allowed=@('coordinator.ps1','request.json','offer.json','tasks.json','target-task.xml','receipt.json')
+  foreach($item in @(Get-ChildItem -LiteralPath $root -Force)){
+   if($item.PSIsContainer -or $item.Name -cnotin $allowed){Deny 'COLD_COORDINATOR_PREPARE_UNCERTAIN'}
+   Protected $item.FullName
+  }
+  Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction Stop
+ }
+ Make-Directory $root $plan.ownerSid
+ $coordinator=[IO.File]::ReadAllBytes($PSCommandPath)
+ $request=[IO.File]::ReadAllBytes($RequestPath)
+ Put-File (Join-Path $root 'coordinator.ps1') $coordinator $plan.ownerSid
+ Put-File (Join-Path $root 'request.json') $request $plan.ownerSid
+ Put-File (Join-Path $root 'offer.json') ([IO.File]::ReadAllBytes($plan.offerFile)) $plan.ownerSid
+ if((Digest (Join-Path $root 'request.json')) -cne (Digest $RequestPath) -or
+    (Digest (Join-Path $root 'coordinator.ps1')) -cne (Digest $PSCommandPath) -or
+    (Digest (Join-Path $root 'offer.json')) -cne $plan.offerSha256){Deny 'COLD_COORDINATOR_INPUT_CHANGED'}
+ Put-Json (Join-Path $root 'tasks.json') ([ordered]@{primary=$primary;mesh=$mesh;broker=$broker;trampolineRoot=$taskRoot}) $plan.ownerSid
+ . (Join-Path $plan.targetRoot 'native\windows\device-lifecycle.ps1')
+ $targetXml=New-PcDeviceTaskXml -InstallRoot $plan.targetRoot -NodePath (Join-Path $plan.targetRoot 'runtime\node.exe') -StateDir $plan.connectionStateDir -TaskName $primary.name
+ Put-File (Join-Path $root 'target-task.xml') ([Text.Encoding]::UTF8.GetBytes($targetXml)) $plan.ownerSid
+ $scriptHash=Digest (Join-Path $root 'coordinator.ps1');$requestHash=Digest (Join-Path $root 'request.json')
+ $powerShell=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+ $args='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+(Join-Path $root 'coordinator.ps1')+'" -Action Run -RequestPath "'+(Join-Path $root 'request.json')+'" -RequestSha256 '+$requestHash+' -CoordinatorSha256 '+$scriptHash
+ $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$folder=$service.GetFolder('\')
+ if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){Deny 'COLD_COORDINATOR_TASK_EXISTS'}
+ $definition=$service.NewTask(0)
+ $definition.RegistrationInfo.Description='One-use owner-authorized signed Personal Commands cold recovery; no recurring trigger.'
+ $definition.Principal.UserId=$plan.ownerSid;$definition.Principal.LogonType=3;$definition.Principal.RunLevel=1
+ $definition.Settings.Enabled=$true;$definition.Settings.ExecutionTimeLimit='PT15M';$definition.Settings.MultipleInstances=2
+ $definition.Settings.DisallowStartIfOnBatteries=$false;$definition.Settings.StopIfGoingOnBatteries=$false
+ $action=$definition.Actions.Create(0);$action.Path=$powerShell;$action.Arguments=$args;$action.WorkingDirectory=$root
+ $descriptor='O:BAG:BAD:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;'+$plan.ownerSid+')'
+ $null=$folder.RegisterTaskDefinition($taskName,$definition,18,$plan.ownerSid,$null,3,$descriptor)
+ $registered=Snapshot $taskName
+ Assert-Coordinator-Security $registered.sddl $plan.ownerSid
+ $registeredXml=[xml]$registered.xml
+ if($registered.state -ne 'Ready' -or [string]$registeredXml.Task.Actions.Exec.Command -ine $powerShell -or
+    [string]$registeredXml.Task.Actions.Exec.Arguments -cne $args -or
+    [string]$registeredXml.Task.Actions.Exec.WorkingDirectory -ine $root -or
+    [string]$registeredXml.Task.Principals.Principal.UserId -cne $plan.ownerSid -or
+    [string]$registeredXml.Task.Principals.Principal.RunLevel -cne 'HighestAvailable' -or
+    ($registeredXml.Task.Triggers -and $registeredXml.Task.Triggers.HasChildNodes)){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ Put-Json (Join-Path $root 'prepared.json') ([ordered]@{schemaVersion=1;repairId=$plan.repairId;requestSha256=$requestHash;scriptSha256=$scriptHash;taskName=$taskName;taskXml=$registered.xml;taskXmlSha256=(Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($registered.xml)));taskSddl=$registered.sddl;targetTaskXmlSha256=(Digest (Join-Path $root 'target-task.xml'));preparedAt=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+ Receipt $root $plan.ownerSid 'prepared'
+ @{prepared=$true;repairId=$plan.repairId;taskName=$taskName;requestSha256=$requestHash;coordinatorSha256=$scriptHash}|ConvertTo-Json -Compress
+ return
+}
+
+$path=Full $RequestPath
+ $root=[IO.Path]::GetDirectoryName($path)
+Protected $root;Protected $path;Protected $PSCommandPath
+if(-not (Same $PSCommandPath (Join-Path $root 'coordinator.ps1')) -or -not (Same $path (Join-Path $root 'request.json')) -or $RequestSha256 -cnotmatch '^[a-f0-9]{64}$' -or $CoordinatorSha256 -cnotmatch '^[a-f0-9]{64}$' -or (Digest $path) -cne $RequestSha256 -or (Digest $PSCommandPath) -cne $CoordinatorSha256){Deny 'COLD_COORDINATOR_STAGED_CHANGED'}
+$plan=Read-Json $path;Check-Plan $plan (Join-Path $root 'offer.json')
+if(-not (Same $root (Stage-Root $plan))){Deny 'COLD_COORDINATOR_STAGED_CHANGED'}
+Protected (Join-Path $root 'offer.json');Require-FileHash (Join-Path $root 'offer.json') $plan.offerSha256
+$prepared=Read-Json (Join-Path $root 'prepared.json') 32768
+if($prepared.repairId -cne $plan.repairId -or $prepared.requestSha256 -cne $RequestSha256 -or $prepared.scriptSha256 -cne $CoordinatorSha256){Deny 'COLD_COORDINATOR_STAGED_CHANGED'}
+Require-FileHash (Join-Path $root 'target-task.xml') $prepared.targetTaskXmlSha256
+$taskName=$prepared.taskName
+if($Action -ne 'Watchdog' -and (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes((Snapshot $taskName).xml))) -cne $prepared.taskXmlSha256){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+if($Action -eq 'Status'){Read-Json (Join-Path $root 'receipt.json') 8192|ConvertTo-Json -Compress;return}
+
+if($Action -eq 'Arm'){
+ if(-not (Elevated)){Deny 'COLD_COORDINATOR_ADMIN_REQUIRED'}
+ if(Test-Path -LiteralPath (Join-Path $root 'arm.json')){Deny 'COLD_COORDINATOR_ALREADY_ARMED'}
+ Controls $plan
+ $channel=Channel $plan
+ if($channel.sha256 -cne $plan.expectedChannelSha256 -or -not (Same $channel.state.selected.input.root $plan.oldRoot)){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ $saved=Read-Json (Join-Path $root 'tasks.json') 1048576
+ foreach($task in @($saved.primary,$saved.mesh,$saved.broker)){Check-Snapshot $task}
+ if((Snapshot $taskName).state -ne 'Ready'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ Register-Watchdog $plan $root $RequestSha256 $CoordinatorSha256
+ Put-Json (Join-Path $root 'arm.json') ([ordered]@{schemaVersion=1;repairId=$plan.repairId;requestSha256=$RequestSha256;armedAt=[DateTime]::UtcNow.ToString('o');expiresAt=[DateTime]::UtcNow.AddMinutes(5).ToString('o')}) $plan.ownerSid
+ Receipt $root $plan.ownerSid 'armed'
+ Start-ScheduledTask -TaskName $taskName -ErrorAction Stop
+ @{armed=$true;repairId=$plan.repairId;taskName=$taskName}|ConvertTo-Json -Compress
+ return
+}
+
+if($Action -notin @('Run','Watchdog')){Deny 'COLD_COORDINATOR_ACTION_INVALID'}
+if(-not (Elevated)){Deny 'COLD_COORDINATOR_ADMIN_REQUIRED'}
+if($Action -eq 'Run'){
+ $arm=Read-Json (Join-Path $root 'arm.json') 8192
+ if($arm.schemaVersion -ne 1 -or $arm.repairId -cne $plan.repairId -or $arm.requestSha256 -cne $RequestSha256 -or [DateTimeOffset]::UtcNow -gt [DateTimeOffset]::Parse($arm.expiresAt)){Deny 'COLD_COORDINATOR_ARM_INVALID'}
+ if((Snapshot $taskName).state -ne 'Running'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ Put-File (Join-Path $root 'run.lock') ([Text.Encoding]::UTF8.GetBytes($plan.repairId)) $plan.ownerSid
+}
+
+function Wait-Quiet([string]$OwnerSid){
+ $deadline=[DateTime]::UtcNow.AddSeconds(45)
+ do{
+  $active=@(Get-CimInstance Win32_Process -ErrorAction Stop|Where-Object {$_.Name -ieq 'ProcessHost.exe'})
+  $ours=@($active|Where-Object {Owner-ProcessHost-Active $_ $OwnerSid})
+  if($ours.Count -eq 0){
+   Start-Sleep -Seconds 2
+   $again=@(Get-CimInstance Win32_Process -ErrorAction Stop|Where-Object {$_.Name -ieq 'ProcessHost.exe'})
+   $oursAgain=@($again|Where-Object {Owner-ProcessHost-Active $_ $OwnerSid})
+   if($oursAgain.Count -eq 0){return}
+  }
+  Start-Sleep -Milliseconds 250
+ }while([DateTime]::UtcNow -lt $deadline)
+ Deny 'COLD_COORDINATOR_ADMIN_JOB_ACTIVE'
+}
+function Owner-ProcessHost-Active($Row,[string]$OwnerSid){
+ try{
+  $owner=Invoke-CimMethod -InputObject $Row -MethodName GetOwnerSid -ErrorAction Stop
+  if($owner.ReturnValue -ne 0 -or [string]::IsNullOrWhiteSpace([string]$owner.Sid)){return $true}
+  return $owner.Sid -ceq $OwnerSid
+ }catch{return $true}
+}
+function Capture-Proof($Plan,$Saved){
+ $session=[Diagnostics.Process]::GetCurrentProcess().SessionId
+ $rows=@(Get-CimInstance Win32_Process -ErrorAction Stop)
+ $candidates=@();$launcherPids=@()
+ foreach($row in $rows){
+  $code=[string]$row.ExecutablePath;$line=[string]$row.CommandLine
+  $old=$code.IndexOf($Plan.oldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $line.IndexOf($Plan.oldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0
+  $trampoline=$code.IndexOf($Saved.trampolineRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $line.IndexOf($Saved.trampolineRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0
+  $broker=$line.IndexOf('windows-maintenance-broker.ps1',[StringComparison]::OrdinalIgnoreCase) -ge 0 -and $line.IndexOf('PersonalCommandsMaintenance',[StringComparison]::OrdinalIgnoreCase) -ge 0
+  if(-not $old -and -not $trampoline -and -not $broker){continue}
+  $owner=Invoke-CimMethod -InputObject $row -MethodName GetOwnerSid -ErrorAction Stop
+  if($owner.ReturnValue -ne 0 -or $owner.Sid -cne $Plan.ownerSid -or $null -eq $row.CreationDate){Deny 'COLD_COORDINATOR_PROCESS_UNCONFIRMED'}
+  $role='';$exe=$code
+  $oldNode=Join-Path $Plan.oldRoot 'runtime\node.exe';$trampolineNode=Join-Path $Saved.trampolineRoot 'runtime\node.exe'
+  if($broker){$role='opaque_owner_actor';$exe=$null}
+  elseif($code -ieq (Join-Path $Plan.oldRoot 'bin\windows\MeshKvmHost.exe') -and $line -match '(?i)^"?[^"\r\n]+MeshKvmHost\.exe"? --mesh-kvm-task '){$role='opaque_owner_actor';$exe=$null}
+  elseif($row.Name -in @('ProcessHost.exe','DesktopAgent.exe','UtilityAgent.exe') -and
+         $code -ieq (Join-Path $Plan.oldRoot ('bin\windows\'+$row.Name))){$role='opaque_owner_actor';$exe=$null}
+  elseif($code -ieq $trampolineNode -and $line -match '(?i)[\\/]scripts[\\/]start-device\.mjs'){$role=if(Same $Saved.trampolineRoot $Plan.oldRoot){'monitor'}else{'trampoline_monitor'}}
+  elseif($code -ieq $oldNode -and $line -match '(?i)[\\/]scripts[\\/]start-device\.mjs'){$role='monitor'}
+  elseif($code -ieq $oldNode){$role='runtime'}
+  elseif($row.Name -ieq 'powershell.exe' -and $line -match '(?i)[\\/]native[\\/]windows[\\/]launch-(device|mesh-kvm-sidecar)\.ps1'){$role='launcher';$launcherPids+=@([int]$row.ProcessId)}
+  else{Deny 'COLD_COORDINATOR_PROCESS_UNCONFIRMED'}
+  $candidates+=@([ordered]@{pid=[int]$row.ProcessId;creationTicks=$row.CreationDate.ToUniversalTime().Ticks.ToString([Globalization.CultureInfo]::InvariantCulture);ownerSid=$Plan.ownerSid;executable=$exe;role=$role})
+ }
+ foreach($row in $rows){
+  if($row.Name -notin @('conhost.exe','OpenConsole.exe') -or $launcherPids -notcontains [int]$row.ParentProcessId){continue}
+  $owner=Invoke-CimMethod -InputObject $row -MethodName GetOwnerSid -ErrorAction Stop
+  if($owner.ReturnValue -ne 0 -or $owner.Sid -cne $Plan.ownerSid -or $null -eq $row.CreationDate -or [string]::IsNullOrWhiteSpace($row.ExecutablePath)){Deny 'COLD_COORDINATOR_PROCESS_UNCONFIRMED'}
+  $candidates+=@([ordered]@{pid=[int]$row.ProcessId;creationTicks=$row.CreationDate.ToUniversalTime().Ticks.ToString([Globalization.CultureInfo]::InvariantCulture);ownerSid=$Plan.ownerSid;executable=[string]$row.ExecutablePath;role='console'})
+ }
+ if($candidates.Count -lt 2 -or $candidates.Count -gt 16 -or @($candidates|Where-Object {$_.role -in @('monitor','trampoline_monitor')}).Count -lt 1 -or @($candidates|Where-Object {$_.role -in @('runtime','host')}).Count -lt 1){Deny 'COLD_COORDINATOR_PROCESS_UNCONFIRMED'}
+ return [ordered]@{schemaVersion=1;kind='windows-cold-process-proof-v1';ownerSid=$Plan.ownerSid;sessionId=$session;retiredProcesses=@($candidates)}
+}
+function Stop-Wait([string]$Name){
+ Stop-ScheduledTask -TaskName $Name -ErrorAction Stop
+ $until=[DateTime]::UtcNow.AddSeconds(30)
+ do{$current=Get-ScheduledTask -TaskName $Name -ErrorAction Stop;if($current.State -in @('Ready','Disabled')){return};Start-Sleep -Milliseconds 200}while([DateTime]::UtcNow -lt $until)
+ Deny 'COLD_COORDINATOR_TASK_STILL_RUNNING'
+}
+function Wait-Retired($Proof){
+ $until=[DateTime]::UtcNow.AddSeconds(45)
+ do{
+  $rows=@(Get-CimInstance Win32_Process -ErrorAction Stop)
+  $live=$false
+  foreach($actor in $Proof.retiredProcesses){
+   $row=$rows|Where-Object {$_.ProcessId -eq $actor.pid}|Select-Object -First 1
+   if($null -ne $row -and $null -ne $row.CreationDate -and $row.CreationDate.ToUniversalTime().Ticks.ToString() -ceq $actor.creationTicks){$live=$true;break}
+  }
+  if(-not $live){return}
+  Start-Sleep -Milliseconds 250
+ }while([DateTime]::UtcNow -lt $until)
+ Deny 'COLD_COORDINATOR_OLD_GENERATION_ALIVE'
+}
+function Restore-Precommit($Plan,$Saved){
+ $channel=Channel $Plan
+ if($channel.sha256 -cne $Plan.expectedChannelSha256){Deny 'COLD_COORDINATOR_NO_POSTCOMMIT_ROLLBACK'}
+ # Only Enabled may differ from the original XML. The repeating primary/Mesh
+ # triggers were disabled before Stop, so they cannot reappear mid-repair.
+ foreach($task in @($Saved.primary,$Saved.mesh,$Saved.broker)){Check-Original-Or-Disabled $task}
+ $controlsActive=$false
+ try{Controls $Plan}catch{$controlsActive=$true}
+ foreach($task in @($Saved.primary,$Saved.mesh,$Saved.broker)){
+  if($null -eq $task){continue}
+  # Registration would replace Task Scheduler's out-of-band task SDDL,
+  # including the protected maintenance broker security descriptor.
+  $current=Snapshot $task.name
+  if($task.enabled -and -not $current.enabled){Enable-ScheduledTask -TaskName $task.name -ErrorAction Stop|Out-Null}
+  Check-Snapshot $task
+ }
+ if($controlsActive){return 'owner_control_active'}
+ foreach($task in @($Saved.broker,$Saved.primary,$Saved.mesh)){
+  if($null -ne $task -and $task.enabled -and $task.state -eq 'Running' -and (Snapshot $task.name).state -ne 'Running'){
+   Start-ScheduledTask -TaskName $task.name -ErrorAction Stop
+  }
+ }
+ return 'old_tasks_restart_dispatched_unverified'
+}
+function Classify-Commit($Plan,$Observed){
+ if($Observed.sha256 -ceq $Plan.expectedChannelSha256){return 'precommit'}
+ $selected=$Observed.state.selected
+ $marker=if($null -ne $selected){$selected.PSObject.Properties['operatorRepairId']}else{$null}
+ if($null -eq $selected -or -not (Same $selected.input.root $Plan.targetRoot)){return 'ambiguous'}
+ if($null -eq $marker){
+  # Startup can consume the marker before a delayed observer runs. Its
+  # durable signed-recovery record must still bind the exact repair.
+  $recordPath=Join-Path (Join-Path $Plan.stateDir 'operator-cold-repairs-windows') ($Plan.repairId+'.json')
+  if(-not (Test-Path -LiteralPath $recordPath)){return 'ambiguous'}
+  $record=Read-Json $recordPath 1048576
+  if($record.repairId -cne $Plan.repairId -or $record.previousChannelSha256 -cne $Plan.expectedChannelSha256 -or
+     -not (Same $record.target.input.root $Plan.targetRoot)){return 'ambiguous'}
+ }elseif($marker.Value -cne $Plan.repairId){return 'ambiguous'}
+ $envelope=Read-Json (Join-Path (Stage-Root $Plan) 'offer.json') 65536
+ $manifest=ConvertFrom-Json ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($envelope.payload)))
+ $digest=Digest-Bytes ([Convert]::FromBase64String($envelope.payload))
+ if($Observed.state.highestSequence -eq $manifest.sequence -and
+    $Observed.state.highestDigest -ceq $digest -and $selected.digest -ceq $digest -and
+    $selected.input.envelope.keyId -ceq $envelope.keyId -and
+    $selected.input.envelope.payload -ceq $envelope.payload -and
+    $selected.input.envelope.signature -ceq $envelope.signature){return 'committed'}
+ return 'ambiguous'
+}
+function Property-Value($Object,[string]$Name){
+ if($null -eq $Object){return $null}
+ $property=$Object.PSObject.Properties[$Name]
+ if($null -eq $property){return $null}
+ return $property.Value
+}
+function Target-Ready($View,$Channel,[string]$DeviceId,[string]$SourceCommit){
+ return ((Property-Value $View 'status') -ceq 'connected' -and
+  (Property-Value $View 'deviceId') -ceq $DeviceId -and
+  (Property-Value (Property-Value $View 'supervisor') 'sourceCommit') -ceq $SourceCommit -and
+  (Property-Value (Property-Value $View 'control') 'sourceCommit') -ceq $SourceCommit -and
+  $null -eq (Property-Value (Property-Value $Channel.state 'selected') 'operatorRepairId'))
+}
+
+function Complete-Target($plan,$saved,$root,$prepared){
+ $channel=Channel $plan
+ if((Classify-Commit $plan $channel) -cne 'committed'){Deny 'COLD_COORDINATOR_CHANNEL_AMBIGUOUS'}
+ Receipt $root $plan.ownerSid 'committed'
+ $controlsActive=$false
+ try{Controls $plan}catch{$controlsActive=$true}
+ $node=Join-Path $plan.targetRoot 'runtime\node.exe'
+ Require-FileHash $node $plan.nodeSha256
+ Require-FileHash (Join-Path $plan.targetRoot 'native\windows\device-lifecycle.ps1') $plan.lifecycleSha256
+ . (Join-Path $plan.targetRoot 'native\windows\device-lifecycle.ps1')
+ $xmlPath=Join-Path $root 'target-task.xml'
+ Require-FileHash $xmlPath $prepared.targetTaskXmlSha256
+ Protected $xmlPath
+ $current=Snapshot $saved.primary.name
+ $currentRoot=Task-Root $current 'launch-device.ps1' $plan.connectionStateDir
+ if(Same $currentRoot $plan.oldRoot){
+  Check-Disabled-Snapshot $saved.primary
+  $xml=[IO.File]::ReadAllText($xmlPath,[Text.Encoding]::UTF8)
+  if($controlsActive){
+   $doc=[xml]$xml
+   $enabled=$doc.SelectSingleNode("//*[local-name()='Settings']/*[local-name()='Enabled']")
+   if($null -eq $enabled){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
+   $enabled.InnerText='false';$xml=$doc.OuterXml
+  }
+  Register-ScheduledTask -TaskName $saved.primary.name -Xml $xml -Force -ErrorAction Stop|Out-Null
+ }elseif(-not (Same $currentRoot $plan.targetRoot)){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
+ $current=Snapshot $saved.primary.name
+ if(-not (Same (Task-Root $current 'launch-device.ps1' $plan.connectionStateDir) $plan.targetRoot)){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
+ if($controlsActive){
+  if($current.state -eq 'Running'){Stop-Wait $saved.primary.name}
+  if($current.enabled){Disable-ScheduledTask -TaskName $saved.primary.name -ErrorAction Stop|Out-Null}
+  Receipt $root $plan.ownerSid 'committed_owner_control_held'
+  return 'held'
+ }
+ if(-not $current.enabled){Enable-ScheduledTask -TaskName $saved.primary.name -ErrorAction Stop|Out-Null}
+ if($current.state -ne 'Running'){Start-ScheduledTask -TaskName $saved.primary.name -ErrorAction Stop}
+ $offer=Read-Json (Join-Path $root 'offer.json') 65536
+ $manifest=ConvertFrom-Json ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($offer.payload)))
+ $until=[DateTime]::UtcNow.AddMinutes(3)
+ $view=$null
+ do{
+  Start-Sleep -Seconds 1
+  try{$view=Get-PcConnectionView -StateDir $plan.connectionStateDir -WorkerPath (Join-Path $plan.targetRoot 'scripts\start-device.mjs')}catch{$view=$null}
+  $channel=Channel $plan
+  if(Target-Ready $view $channel $plan.deviceId $manifest.sourceCommit){break}
+ }while([DateTime]::UtcNow -lt $until)
+ if(-not (Target-Ready $view $channel $plan.deviceId $manifest.sourceCommit)){Deny 'COLD_COORDINATOR_TARGET_UNVERIFIED'}
+ Controls $plan
+ if($saved.broker.enabled -and $saved.broker.state -eq 'Running'){
+  Check-Original-Or-Disabled $saved.broker
+  $broker=Snapshot $saved.broker.name
+  if(-not $broker.enabled){Enable-ScheduledTask -TaskName $saved.broker.name -ErrorAction Stop|Out-Null}
+  Check-Snapshot $saved.broker
+  if((Snapshot $saved.broker.name).state -ne 'Running'){Start-ScheduledTask -TaskName $saved.broker.name -ErrorAction Stop}
+ }
+ if($null -ne $saved.mesh){
+  $meshCurrent=Snapshot $saved.mesh.name
+  $meshRoot=Mesh-Root $meshCurrent $plan.connectionStateDir
+  if(Same $meshRoot $plan.oldRoot){
+   Check-Disabled-Snapshot $saved.mesh
+   $meshXml=New-PcMeshKvmTaskXml -InstallRoot $plan.targetRoot -NodePath $node -StateDir $plan.connectionStateDir -TaskName $saved.mesh.name
+   if(-not $saved.mesh.enabled){$doc=[xml]$meshXml;$doc.Task.Settings.Enabled='false';$meshXml=$doc.OuterXml}
+   Register-ScheduledTask -TaskName $saved.mesh.name -Xml $meshXml -Force -ErrorAction Stop|Out-Null
+  }elseif(-not (Same $meshRoot $plan.targetRoot)){Deny 'COLD_COORDINATOR_MESH_FOREIGN'}
+  $meshCurrent=Snapshot $saved.mesh.name
+  if(-not (Same (Mesh-Root $meshCurrent $plan.connectionStateDir) $plan.targetRoot)){Deny 'COLD_COORDINATOR_MESH_FOREIGN'}
+  if($saved.mesh.enabled -and $saved.mesh.state -eq 'Running' -and $meshCurrent.state -ne 'Running' -and -not (Test-Path -LiteralPath (Join-Path $plan.connectionStateDir 'MESH_KVM_SUSPENDED'))){Start-ScheduledTask -TaskName $saved.mesh.name -ErrorAction Stop}
+ }
+ $desktopShortcut=New-PcControlShortcut -InstallRoot $plan.targetRoot -StateDir $plan.connectionStateDir -TaskName $saved.primary.name -PreviousInstallRoot $plan.oldRoot
+ $programs=[Environment]::GetFolderPath([Environment+SpecialFolder]::Programs)
+ $startShortcut=New-PcControlShortcut -InstallRoot $plan.targetRoot -StateDir $plan.connectionStateDir -TaskName $saved.primary.name -Desktop $programs -PreviousInstallRoot $plan.oldRoot
+ $shell=New-Object -ComObject WScript.Shell
+ $shortcutReadback=@()
+ foreach($entry in @($desktopShortcut,$startShortcut)){
+  $shortcut=Full ([string]$entry.path);Canonical $shortcut
+  $link=$shell.CreateShortcut($shortcut)
+  $control=Join-Path $plan.targetRoot 'scripts\device-control.ps1'
+  if($link.TargetPath -ine (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -or
+     $link.Arguments.IndexOf($control,[StringComparison]::OrdinalIgnoreCase) -lt 0 -or
+     $link.Arguments.IndexOf($plan.connectionStateDir,[StringComparison]::OrdinalIgnoreCase) -lt 0 -or
+     $link.WorkingDirectory -ine $plan.targetRoot){Deny 'COLD_COORDINATOR_SHORTCUT_UNVERIFIED'}
+  $shortcutReadback+=@([ordered]@{path=$shortcut;sha256=(Digest $shortcut)})
+ }
+ Put-Json (Join-Path $root 'shortcuts.json') ([ordered]@{schemaVersion=1;readback=$shortcutReadback}) $plan.ownerSid
+ Receipt $root $plan.ownerSid 'verified'
+ Disable-ScheduledTask -TaskName ('PersonalCommands-ColdRecovery-Watchdog-'+$plan.repairId) -ErrorAction Stop|Out-Null
+ return 'verified'
+}
+function Disarm-Unstarted($plan,$root,$prepared,[string]$TaskName,[string]$WatchdogName,[bool]$ArmValid){
+ if(Test-Path -LiteralPath (Join-Path $root 'run.lock')){Deny 'COLD_COORDINATOR_ARM_INVALID'}
+ $unarmedChannel=Channel $plan
+ $coordinator=Snapshot $TaskName
+ if($unarmedChannel.sha256 -cne $plan.expectedChannelSha256 -or $coordinator.state -notin @('Ready','Disabled') -or
+    (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($prepared.taskXml))) -cne $prepared.taskXmlSha256){Deny 'COLD_COORDINATOR_ARM_INVALID'}
+ Check-Original-Or-Disabled @{name=$TaskName;xml=$prepared.taskXml;sddl=$prepared.taskSddl;enabled=$true}
+ $unarmedTasks=Read-Json (Join-Path $root 'tasks.json') 1048576
+ foreach($task in @($unarmedTasks.primary,$unarmedTasks.mesh,$unarmedTasks.broker)){Check-Snapshot $task}
+ $phase=if($ArmValid){'no_run_disarmed'}else{'unarmed_disarmed'}
+ Put-Json (Join-Path $root 'watchdog-receipt.json') ([ordered]@{phase=$phase;repairId=$plan.repairId;at=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+ Disable-ScheduledTask -TaskName $WatchdogName -ErrorAction Stop|Out-Null
+}
+
+if($Action -eq 'Watchdog'){
+ if(-not (Elevated)){Deny 'COLD_COORDINATOR_ADMIN_REQUIRED'}
+ $watchdog=Read-Json (Join-Path $root 'watchdog.json') 8192
+ $watchdogName='PersonalCommands-ColdRecovery-Watchdog-'+$plan.repairId
+ $watchdogTask=Snapshot $watchdogName
+ if($watchdog.schemaVersion -ne 1 -or $watchdog.taskName -cne $watchdogName -or
+    $watchdog.requestSha256 -cne $RequestSha256 -or $watchdog.scriptSha256 -cne $CoordinatorSha256 -or
+    $watchdog.taskXmlSha256 -cne (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($watchdogTask.xml))) -or
+    $watchdog.taskSddl -cne $watchdogTask.sddl -or $watchdogTask.state -ne 'Running'){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
+ $armValid=$false
+ try{
+  $arm=Read-Json (Join-Path $root 'arm.json') 8192
+  $armValid=$arm.schemaVersion -eq 1 -and $arm.repairId -ceq $plan.repairId -and $arm.requestSha256 -ceq $RequestSha256
+ }catch{}
+ $runLockPresent=Test-Path -LiteralPath (Join-Path $root 'run.lock')
+ if(-not $armValid -or -not $runLockPresent){
+  # Arm may have lost power before its durable arm file or before Run began.
+  # Disarm only when no task was retired and the exact old channel remains.
+  Disarm-Unstarted $plan $root $prepared $taskName $watchdogName $armValid
+  return
+ }
+ Protected (Join-Path $root 'run.lock')
+ if([IO.File]::ReadAllText((Join-Path $root 'run.lock')) -cne $plan.repairId){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
+ $watchdogReceipt=Join-Path $root 'watchdog-receipt.json'
+ $coordinator=Snapshot $taskName
+ if($coordinator.state -eq 'Running'){return}
+ $channel=Channel $plan
+ if($channel.sha256 -cne $plan.expectedChannelSha256){
+  $classification=Classify-Commit $plan $channel
+  if($classification -ne 'committed'){
+   Put-Json $watchdogReceipt ([ordered]@{phase='ambiguous_no_old_task_restore';repairId=$plan.repairId;at=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+   Disable-ScheduledTask -TaskName $watchdogName -ErrorAction Stop|Out-Null
+   return
+  }
+  $recovering=@(Get-CimInstance Win32_Process -ErrorAction Stop|Where-Object {
+   $args=[string]$_.CommandLine
+   $args.IndexOf($plan.targetRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -and
+   $args.IndexOf('recover-windows-custody.mjs',[StringComparison]::OrdinalIgnoreCase) -ge 0
+  })
+  if($recovering.Count -ne 0){return}
+  Start-Sleep -Seconds 2
+  if((Snapshot $taskName).state -eq 'Running' -or (Channel $plan).sha256 -cne $channel.sha256){return}
+  $saved=Read-Json (Join-Path $root 'tasks.json') 1048576
+  try{
+   $targetState=Complete-Target $plan $saved $root $prepared
+   $phase=if($targetState -eq 'verified'){'committed_target_verified'}else{'committed_owner_control_held'}
+   Put-Json $watchdogReceipt ([ordered]@{phase=$phase;repairId=$plan.repairId;at=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+  }catch{
+   Put-Json $watchdogReceipt ([ordered]@{phase='committed_target_unverified';repairId=$plan.repairId;at=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+   throw
+  }
+  return
+ }
+ if(-not (Same $channel.state.selected.input.root $plan.oldRoot)){Deny 'COLD_COORDINATOR_WATCHDOG_UNCERTAIN'}
+ $saved=Read-Json (Join-Path $root 'tasks.json') 1048576
+ # A surviving recovery child can commit after this observer's first read.
+ # Require two quiet observations before attempting the old-task restore.
+ for($pass=0;$pass -lt 2;$pass++){
+  $actors=@(Get-CimInstance Win32_Process -ErrorAction Stop|Where-Object {
+   $path=[string]$_.ExecutablePath;$args=[string]$_.CommandLine
+   $path.IndexOf($plan.targetRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+   $args.IndexOf($plan.targetRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+   $path.IndexOf($plan.oldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+   $args.IndexOf($plan.oldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0
+  })
+  if($actors.Count -ne 0 -or (Snapshot $taskName).state -eq 'Running'){return}
+  if($pass -eq 0){Start-Sleep -Seconds 2}
+ }
+ $channel=Channel $plan
+ if($channel.sha256 -cne $plan.expectedChannelSha256){return}
+ $result=Restore-Precommit $plan $saved
+ Put-Json $watchdogReceipt ([ordered]@{phase=$result;repairId=$plan.repairId;at=[DateTime]::UtcNow.ToString('o')}) $plan.ownerSid
+ if($result -ne 'owner_control_active'){Disable-ScheduledTask -TaskName $watchdogName -ErrorAction Stop|Out-Null}
+ return
+}
+
+$saved=Read-Json (Join-Path $root 'tasks.json') 1048576
+$committed=$false;$channelChanged=$false;$stopped=$false
+try{
+ Wait-Quiet $plan.ownerSid
+ Controls $plan
+ $channel=Channel $plan
+ if($channel.sha256 -cne $plan.expectedChannelSha256 -or -not (Same $channel.state.selected.input.root $plan.oldRoot)){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ foreach($task in @($saved.primary,$saved.mesh,$saved.broker)){Check-Snapshot $task}
+ if((Snapshot 'Personal Commands Device').state -ne 'Running' -or (Snapshot $saved.broker.name).state -ne 'Running'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $proof=Capture-Proof $plan $saved
+ Put-Json (Join-Path $root 'cold-process-proof.json') $proof $plan.ownerSid
+ Receipt $root $plan.ownerSid 'retiring'
+ $stopped=$true
+ foreach($task in @($saved.mesh,$saved.primary,$saved.broker)){
+  if($null -ne $task -and $task.enabled){Disable-ScheduledTask -TaskName $task.name -ErrorAction Stop|Out-Null}
+ }
+ foreach($task in @($saved.mesh,$saved.primary,$saved.broker)){Check-Disabled-Snapshot $task}
+ if($null -ne $saved.mesh -and $saved.mesh.state -eq 'Running'){Stop-Wait $saved.mesh.name}
+ Stop-Wait $saved.primary.name
+ Stop-Wait $saved.broker.name
+ Wait-Retired $proof
+ Controls $plan
+ $channel=Channel $plan
+ if($channel.sha256 -cne $plan.expectedChannelSha256){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ Receipt $root $plan.ownerSid 'repairing'
+ $node=Join-Path $plan.targetRoot 'runtime\node.exe';$cli=Join-Path $plan.targetRoot 'scripts\recover-windows-custody.mjs'
+ $args=@($cli,'--offer',(Join-Path $root 'offer.json'),'--account-id',$plan.accountId,'--installed-root',$plan.targetRoot,'--state-dir',$plan.stateDir,'--connection-state-dir',$plan.connectionStateDir,'--connection-file',(Join-Path $plan.connectionStateDir 'cloud-connection.dpapi'),'--kill-switch-file',$plan.killSwitchFile,'--expected-channel-sha256',$plan.expectedChannelSha256,'--repair-id',$plan.repairId,'--cold-process-proof',(Join-Path $root 'cold-process-proof.json'))
+ $null=& $node @args 2>$null
+ $exit=$LASTEXITCODE
+ $channel=Channel $plan
+ $channelChanged=$channel.sha256 -cne $plan.expectedChannelSha256
+ $classification=Classify-Commit $plan $channel
+ if($classification -eq 'precommit'){Deny $(if($exit -eq 0){'COLD_COORDINATOR_COMMIT_UNVERIFIED'}else{'COLD_COORDINATOR_REPAIR_REFUSED'})}
+ if($classification -ne 'committed'){Deny 'COLD_COORDINATOR_CHANNEL_AMBIGUOUS'}
+ $committed=$true
+ Complete-Target $plan $saved $root $prepared
+}catch{
+ $reason=if([string]$_.Exception.Message -match '^COLD_COORDINATOR_[A-Z_]+$'){[string]$_.Exception.Message}else{'COLD_COORDINATOR_UNCONFIRMED'}
+ if(-not $committed -and -not $channelChanged){
+  try{
+   if($stopped){
+    $restored=Restore-Precommit $plan $saved
+    Receipt $root $plan.ownerSid $(if($restored -eq 'owner_control_active'){'precommit_held'}else{'precommit_restart_dispatched'}) $reason
+    if($restored -ne 'owner_control_active'){Disable-ScheduledTask -TaskName ('PersonalCommands-ColdRecovery-Watchdog-'+$plan.repairId) -ErrorAction Stop|Out-Null}
+   }else{Receipt $root $plan.ownerSid 'refused' $reason}
+  }
+  catch{Receipt $root $plan.ownerSid 'precommit_unconfirmed' $reason}
+ }elseif($committed){Receipt $root $plan.ownerSid 'committed_unverified' $reason}
+ else{Receipt $root $plan.ownerSid 'channel_ambiguous' $reason}
+ exit 1
+}finally{
+ # A task that outlives its purpose must not provide a reusable admin lane.
+ try{Disable-ScheduledTask -TaskName $taskName -ErrorAction Stop|Out-Null}catch{}
+}
