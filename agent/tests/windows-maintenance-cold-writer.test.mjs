@@ -123,7 +123,7 @@ foreach($kind in @('network_adapter','service_control','driver_package_remove'))
 }
 foreach($name in @('export-driver','remove-driver')){
  $path=$name+'.request.json';$member.protectedFiles+=,[pscustomobject]@{path=$path;sha256=('3'*64)}
- $launches.Add(('C:\protected\runs\'+$id+'\'+$path),@{sha256=('3'*64);value=[pscustomobject]@{executable=$leaf.executable;args=@('/'+$name,'oem1.inf','--expression=a|b','C:\safe\driver.mjs')}})
+ $launches.Add(('C:\protected\runs\'+$id+'\'+$path),@{sha256=('3'*64);value=[pscustomobject]@{executable=$leaf.executable;args=@(('/'+$name),'oem1.inf','--expression=a|b','C:\safe\driver.mjs')}})
 }
 $bindings=Bindings
 if(@($bindings.payloads|Where-Object {$_.executable -ieq $leaf.executable}).Count -ne 3){throw 'EXPORT_REMOVE_LAUNCH_ROWS_IGNORED'}
