@@ -57,6 +57,7 @@ Commercial approval matrices are not forced onto this personal installation.
 - connection health diagnostics.
 - automatic reconnect.
 - one-command/local recovery path.
+- Mesh recovery shutdown drains admitted request journals for a bounded interval. If an effect is still running at the deadline, its attempted tombstone keeps replay uncertain until the original operation settles. Qualify lost acknowledgements, restart and actual Windows fleet installation before claiming this complete on devices.
 - no dependency on Remote Desktop Commander.
 
 ### 2. Computer understanding
