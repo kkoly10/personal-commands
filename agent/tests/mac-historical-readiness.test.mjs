@@ -46,7 +46,7 @@ test('cold Mac history requires Terminal.app closure for old unresolved commands
  else assert.deepEqual(current.reasonCodes,['COLD_MAC_HISTORY_TERMINAL_ACTIVE']);
 });
 
-test('unpublished document checkpoint preserves private draft and requires no publisher or output',async t=>{
+test('unpublished document checkpoint preserves private draft and requires no publisher or output',{skip:process.platform!=='darwin'},async t=>{
  const f=await fixture(t),bytes=await fs.readFile(path.join(f.staged,'report.docx'));
  const proof=observeFrozenUnpublishedDocument({job:f.job,stateDir:f.stateDir,workerStopped:()=>true});
  assert.equal(proof?.basis,'frozen_unpublished_document');

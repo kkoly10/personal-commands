@@ -40,7 +40,7 @@ test('Mac repair CLI accepts one exact local intent and rejects ambiguous inputs
  assert.throws(()=>parseMacRepairArgs([...common,'--offer','/tmp/offer']),{code:'MAC_REPAIR_USAGE'});
  assert.equal(parseMacRepairArgs([...common.slice(0,1),'rollback',...common.slice(2)])['--mode'],'rollback');
 });
-test('alternate installed env file is private and owner controlled',async t=>{
+test('alternate installed env file is private and owner controlled',mac,async t=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pc-mac-env-test-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  const file=path.join(root,'.env'),key='PC_MAC_REPAIR_TEST_'+process.pid;
  await fs.writeFile(file,`${key}=fixture\n`,{mode:0o600});
