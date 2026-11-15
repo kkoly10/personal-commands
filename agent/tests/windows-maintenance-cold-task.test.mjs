@@ -40,7 +40,7 @@ test('PowerShell 5.1 accepts only the matching partial-upgrade journal for recov
  assert.deepEqual(JSON.parse(out.replace(/^\uFEFF/,'')),{
   mixedJournalAccepted:true,corruptTargetRejected:true,foreignJournalRejected:true,
   ambiguousJournalRejected:true,recoveredJournalIgnored:true,matchingBatchAccepted:true,
-  tamperedBatchRejected:true,oldBrokerRestartVerified:true,changedOldBrokerRejected:true,
+  tamperedBatchRejected:true,ownerControlStopRejected:true,oldBrokerRestartVerified:true,changedOldBrokerRejected:true,
   rollbackCatchAccepted:true,recoveryGuidAccepted:true,failedTargetTamperRejected:true,
   targetBrokerReadyAccepted:true,stoppedTargetBrokerRejected:true,
  });

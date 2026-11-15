@@ -14,6 +14,10 @@ function Assert-MaintenanceCanonicalPath([string]$Path){
  if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'TEST_REPARSE'}
 }
 function Test-AdministratorOwnedPath([string]$Path){return Test-Path -LiteralPath $Path}
+$script:ownerControlActive=$true
+function Assert-AdminControlActive([string]$StateDirectory){
+ if($StateDirectory -cne 'C:\Users\Owner\state' -or -not $script:ownerControlActive){throw 'OWNER_CONTROL_STOPPED'}
+}
 function Read-MaintenanceColdProtected([string]$Path,[int]$Maximum=1048576){
  $item=Get-Item -LiteralPath $Path -Force
  if($item.Length -gt $Maximum){throw 'TEST_FILE_TOO_LARGE'}
@@ -159,6 +163,10 @@ try{
  }
  $task=[pscustomobject]@{State=3;runCount=0}
  $task|Add-Member -MemberType ScriptMethod -Name Run -Value {param($ignored) $this.runCount++;return $null}
+ $script:ownerControlActive=$false
+ Expect {ConfirmOldBrokerAvailable $plan 'C:\Users\Owner\state' $installedManifestPath $task} 'OWNER_CONTROL_STOPPED'
+ if($task.runCount -ne 0){throw 'OLD_BROKER_RESTARTED_WITH_OWNER_CONTROL_STOPPED'}
+ $script:ownerControlActive=$true
  ConfirmOldBrokerAvailable $plan 'C:\Users\Owner\state' $installedManifestPath $task
  if($task.runCount -ne 1){throw 'OLD_BROKER_NOT_RESTARTED'}
  $badPlan=ConvertFrom-Json -InputObject ($plan|ConvertTo-Json -Depth 20 -Compress)
@@ -171,7 +179,7 @@ try{
  Expect {ConfirmTargetBrokerAvailable $plan 'C:\Users\Owner\state'} 'MAINTENANCE_COLD_TARGET_BROKER_UNCONFIRMED'
  [pscustomobject]@{mixedJournalAccepted=$true;corruptTargetRejected=$true;foreignJournalRejected=$true;
   ambiguousJournalRejected=$true;recoveredJournalIgnored=$true;matchingBatchAccepted=$true;
-  tamperedBatchRejected=$true;oldBrokerRestartVerified=$true;changedOldBrokerRejected=$true;
+  tamperedBatchRejected=$true;ownerControlStopRejected=$true;oldBrokerRestartVerified=$true;changedOldBrokerRejected=$true;
   rollbackCatchAccepted=$true;recoveryGuidAccepted=$true;failedTargetTamperRejected=$true;
   targetBrokerReadyAccepted=$true;stoppedTargetBrokerRejected=$true}|ConvertTo-Json -Compress
 }finally{
