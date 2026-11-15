@@ -10,6 +10,74 @@ param(
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version 2
 $env:PSModulePath=[IO.Path]::Combine([Environment]::GetFolderPath([Environment+SpecialFolder]::System),'WindowsPowerShell\v1.0\Modules')
+function Assert-NativeUpgradeRetiredHandoffs([string]$Storage,[string]$State,[string]$OwnerSid,[string]$DeviceId,[string]$ManifestSha256,[string]$CandidateRoot) {
+ $handoffs=Join-Path $Storage 'operator-handoffs'
+ if(-not (Test-Path -LiteralPath $handoffs)){return}
+ Assert-MaintenanceCanonicalPath $handoffs
+ if(-not (Test-AdministratorOwnedPath $handoffs)){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+ $entries=@(Get-ChildItem -LiteralPath $handoffs -Force -ErrorAction Stop)
+ if($entries.Count -gt 32){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+ $taskModule=Join-Path $CandidateRoot 'src\platform\windows-maintenance-cold-task.ps1'
+ Assert-MaintenanceCanonicalPath $taskModule
+ $taskModuleSha256=(Get-FileHash -LiteralPath $taskModule -Algorithm SHA256).Hash.ToLowerInvariant()
+ foreach($entry in $entries){
+  if(-not $entry.PSIsContainer -or $entry.Name -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$') {throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  $transaction=$entry.FullName
+  Assert-MaintenanceCanonicalPath $transaction
+  if(-not (Test-AdministratorOwnedPath $transaction) -or $transaction -ine (Join-Path $handoffs $entry.Name)){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  $priorPlanFile=Read-MaintenanceColdProtected (Join-Path $transaction 'plan.json') 1048576
+  $priorGoFile=Read-MaintenanceColdProtected (Join-Path $transaction 'native-go.json') 16384
+  $priorOutcomeFile=Read-MaintenanceColdProtected (Join-Path $transaction 'operator-result.json') 32768
+  $priorPlan=$priorPlanFile.value;$priorGo=$priorGoFile.value;$priorOutcome=$priorOutcomeFile.value
+  if($priorPlan.version -ne 1 -or $priorPlan.status -cne 'FROZEN_REVIEWED' -or
+   $priorPlan.nonce -cne $entry.Name -or $priorPlan.ownerSid -cne $OwnerSid -or
+   $priorPlan.deviceId -cne $DeviceId -or $priorPlan.stateDirectory -ine $State -or
+   $priorPlan.protectedRoot -ine $Storage -or $priorPlan.protectedTransactionRoot -ine $transaction -or
+   $priorPlan.oldManifestSha256 -cne $ManifestSha256 -or
+   $priorPlan.operatorScripts.task.sha256 -cne $taskModuleSha256 -or
+   $priorPlan.operatorScripts.continuation.sha256 -cnotmatch '^[a-f0-9]{64}$' -or
+   $priorPlan.systemPowerShell.path -ine (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::System)) 'WindowsPowerShell\v1.0\powershell.exe') -or
+   $priorPlan.systemPowerShell.sha256 -cnotmatch '^[a-f0-9]{64}$') {throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  if(-not (Test-MaintenanceColdExact $priorGo @('version','action','nonce','planSha256','expiresAt','recoveryUntil','maximumRecoveryAttempts')) -or
+   $priorGo.version -ne 1 -or $priorGo.action -cne 'update-existing-native-broker-once' -or
+   $priorGo.nonce -cne $entry.Name -or $priorGo.planSha256 -cne $priorPlanFile.sha256 -or
+   $priorGo.maximumRecoveryAttempts -ne 3 -or $priorGo.recoveryUntil -ne $priorPlan.nativeRecovery.expiresAt -or
+   ($priorGo.recoveryUntil -isnot [long] -and $priorGo.recoveryUntil -isnot [int]) -or
+   [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -lt [long]$priorGo.recoveryUntil) {throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  if(-not (Test-MaintenanceColdExact $priorOutcome @('version','state','reasonCode','nonce','planSha256','goSha256','observedManifestSha256','pendingUpdater','oldBrokerReady')) -or
+   $priorOutcome.version -ne 1 -or $priorOutcome.state -cne 'expired' -or
+   $priorOutcome.reasonCode -cne 'MAINTENANCE_COLD_RECOVERY_EXPIRED' -or
+   $priorOutcome.nonce -cne $entry.Name -or $priorOutcome.planSha256 -cne $priorPlanFile.sha256 -or
+   $priorOutcome.goSha256 -cne $priorGoFile.sha256 -or
+   $priorOutcome.observedManifestSha256 -cne $ManifestSha256 -or
+   $priorOutcome.pendingUpdater -ne $false -or $priorOutcome.oldBrokerReady -ne $true) {throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  $protectedTaskModule=Join-Path $transaction 'payload\src\platform\windows-maintenance-cold-task.ps1'
+  if((Read-MaintenanceColdProtected $protectedTaskModule 524288 -Raw).sha256 -cne $taskModuleSha256){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  . $protectedTaskModule
+  $priorContinuation=Join-Path $transaction 'continue-native-upgrade.ps1'
+  if((Read-MaintenanceColdProtected $priorContinuation 524288 -Raw).sha256 -cne $priorPlan.operatorScripts.continuation.sha256){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  $priorTask=Assert-MaintenanceColdTask -TaskName ('PersonalCommands-ColdUpgrade-'+$entry.Name) -OwnerSid $OwnerSid `
+   -SystemPowerShell $priorPlan.systemPowerShell.path -ContinuationPath $priorContinuation `
+   -PlanSha256 $priorPlanFile.sha256 -GoSha256 $priorGoFile.sha256 -TransactionRoot $transaction -AllowDisabled
+  if($priorTask.Enabled -ne $false -or $priorTask.Definition.Settings.Enabled -ne $false){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+ }
+ $updates=Join-Path $Storage 'updates'
+ if(Test-Path -LiteralPath $updates){
+  Assert-MaintenanceCanonicalPath $updates
+  if(-not (Test-AdministratorOwnedPath $updates)){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  $updateEntries=@(Get-ChildItem -LiteralPath $updates -Force -ErrorAction Stop)
+  if($updateEntries.Count -gt 256){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  foreach($update in $updateEntries){
+   if(-not $update.PSIsContainer){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+   Assert-MaintenanceCanonicalPath $update.FullName
+   if(-not (Test-AdministratorOwnedPath $update.FullName)){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+   $journalPath=Join-Path $update.FullName 'journal.json'
+   if(-not (Test-Path -LiteralPath $journalPath)){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+   $journal=(Read-MaintenanceColdProtected $journalPath 32768).value
+   if($journal.version -ne 1 -or $journal.state -cnotin @('committed','recovered')){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
+  }
+ }
+}
 if($RequestId -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' -or $DeviceId -cnotmatch '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){throw 'NATIVE_UPGRADE_IDENTITY_INVALID'}
 $candidate=[IO.Path]::GetFullPath($CandidateRoot)
 $state=[IO.Path]::GetFullPath($StateDirectory)
@@ -45,11 +113,7 @@ $service=New-Object -ComObject 'Schedule.Service';$service.Connect();$task=$serv
 Assert-MaintenanceTaskDefinition $task.Definition $ownerSid $storage
 $taskXml=[string]$task.Xml
 if([string]::IsNullOrWhiteSpace($taskXml)){throw 'NATIVE_UPGRADE_TASK_UNVERIFIED'}
-$handoffs=Join-Path $storage 'operator-handoffs'
-if(Test-Path -LiteralPath $handoffs){
- Assert-MaintenanceCanonicalPath $handoffs
- if(-not (Test-AdministratorOwnedPath $handoffs) -or @(Get-ChildItem -LiteralPath $handoffs -Force -ErrorAction Stop).Count -gt 0){throw 'NATIVE_UPGRADE_HANDOFF_EXISTS'}
-}
+Assert-NativeUpgradeRetiredHandoffs $storage $state $ownerSid $DeviceId $manifestFile.sha256 $candidate
 $localId=Get-NativeUpgradeLocalId $Principal $OperationId
 $history=Get-NativeUpgradeHistory $state $storage $ownerSid $DeviceId $localId
 $originalHistory=Get-MaintenanceColdOriginalProjection $history.inventory

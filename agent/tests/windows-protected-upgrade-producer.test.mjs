@@ -10,6 +10,7 @@ const root=fileURLToPath(new URL('..',import.meta.url));
 const source=path.join(root,'src','platform','windows-maintenance-cold-producer.ps1');
 const runner=path.join(root,'scripts','prepare-windows-protected-upgrade.ps1');
 const fixture=fileURLToPath(new URL('./fixtures/windows-protected-upgrade-producer-fixture.ps1',import.meta.url));
+const retiredFixture=fileURLToPath(new URL('./fixtures/windows-retired-handoff-producer-fixture.ps1',import.meta.url));
 
 test('producer pins exact 11 native files and cold operator package members',async()=>{
  const text=await fs.readFile(source,'utf8');
@@ -32,4 +33,12 @@ test('PowerShell 5.1 native package readback and identity fixture',{skip:process
  const out=execFileSync(powershell,['-NoLogo','-NoProfile','-NonInteractive','-File',fixture,'-ProducerSource',source,'-FixtureRoot',temp],{encoding:'utf8',windowsHide:true,timeout:30000});
  const row=JSON.parse(out.replace(/^\uFEFF/,''));
  assert.equal(row.packageRows,19);assert.equal(row.invalidLocalIds,3);assert.equal(row.sourceMissingRejected,true);assert.equal(row.createOnlyPreserved,true);assert.equal(row.historyClassified,3);assert.equal(row.zeroMembersClassified,true);assert.equal(row.queueOnlyFenced,true);assert.equal(row.unexpiredUnclaimedRejected,true);assert.equal(row.existingInitiatorRejected,true);assert.equal(row.tornHistoryRejected,true);assert.equal(row.targetContacted,false);assert.match(row.zipSha256,/^[a-f0-9]{64}$/);
+});
+
+test('PowerShell 5.1 retains only a verified terminal expired handoff',{skip:process.platform!=='win32'},async t=>{
+ const temp=await fs.mkdtemp(path.join(os.tmpdir(),'pc-retired-handoff-qa-'));t.after(()=>fs.rm(temp,{recursive:true,force:true}));
+ const powershell=path.join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
+ const out=execFileSync(powershell,['-NoLogo','-NoProfile','-NonInteractive','-File',retiredFixture,'-ProducerSource',runner,'-FixtureRoot',path.join(temp,'scratch')],{encoding:'utf8',windowsHide:true,timeout:30000});
+ const row=JSON.parse(out.replace(/^\uFEFF/,''));
+ for(const key of ['expiredAccepted','enabledTaskRejected','unreadyBrokerRejected','pendingOutcomeRejected','manifestDriftRejected','pendingUpdaterRejected','recoveredJournalAccepted','missingJournalRejected','priorEvidenceRetained'])assert.equal(row[key],true,key);
 });
