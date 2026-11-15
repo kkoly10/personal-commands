@@ -28,8 +28,9 @@ export async function launchCompanionInstaller(config,args,context){
   throw new AgentError(code==='INSTALLER_LAUNCH_OUTCOME_UNCERTAIN'?'Installer dispatch may have succeeded but its receipt is unavailable. Reconcile the same operation; do not start another installer.':'Installer handoff failed.',code,details);
  }
  const phases=['prepared','queued','running','exited','blocked','failed','verified','rolled_back','unverified'];
+ const expectedInstallRoot=args.silent===true?path.win32.join(path.win32.dirname(config.deviceConnectionStateDir),'PersonalCommands','releases',args.expectedSourceCommit,'agent'):null;
  if(value?.schemaVersion!==1||value.operationKey!==key||value.taskName!=='PersonalCommands.Installer.'+key||!phases.includes(value.phase)||(['running','exited','verified','rolled_back','unverified'].includes(value.phase)&&(!Number.isSafeInteger(value.processId)||value.processId<1))||(['exited','verified','rolled_back'].includes(value.phase)&&!Number.isSafeInteger(value.exitCode))||
-    (value.phase==='verified'&&(args.silent!==true||value.installationVerified!==true||value.sourceCommit!==args.expectedSourceCommit||typeof value.installRoot!=='string'||value.connection!=='connected'))||
+    (value.phase==='verified'&&(args.silent!==true||value.installationVerified!==true||value.sourceCommit!==args.expectedSourceCommit||typeof value.installRoot!=='string'||!path.win32.isAbsolute(value.installRoot)||path.win32.normalize(value.installRoot).toLowerCase()!==expectedInstallRoot.toLowerCase()||value.connection!=='connected'))||
     (value.phase!=='verified'&&value.installationVerified===true)||
     (value.phase==='rolled_back'&&typeof value.rollbackVerified!=='boolean'))throw new AgentError('Installer handoff returned a contradictory receipt.','INSTALLER_HANDOFF_INVALID');
  if(value.phase==='failed')throw new AgentError('Installer handoff failed.',known.has(value.reason)?value.reason:'INSTALLER_HANDOFF_FAILED');
