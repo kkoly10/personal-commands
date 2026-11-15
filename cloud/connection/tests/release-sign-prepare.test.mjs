@@ -49,6 +49,19 @@ test('cloud prepare signs only after hosted bytes and fresh protected readback; 
  const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
 });
 
+test('protected readback runs from the owner profile outside protected agent state',async()=>{
+ const f=fixture(),call=f.store.call.bind(f.store);
+ f.store.call=async request=>{
+  assert.equal(request.args.cwd,'C:\\Users\\Owner');
+  assert.equal(request.args.executable,f.body.protectedReadbackConfig.powerShellPath);
+  assert.equal(request.deviceId,f.body.protectedReadbackConfig.deviceId);
+  return call(request);
+ };
+ const result=await prepareCloudFleetRelease(f.body,f);
+ assert.equal(result.prepared,true);
+ assert.deepEqual(f.counts(),{calls:1,verifications:3,signCalls:1});
+});
+
 test('previous signed Mac artifact is projected to the hosted verifier input shape',async()=>{
  const f=fixture();
  const previous=(await f.fleet.rpc('status',{channel:'owner-development'})).template.manifest.artifacts[0];

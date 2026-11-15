@@ -29,6 +29,9 @@ const literal=value=>`'${value.replaceAll("'","''")}'`;
 export function createCloudProtectedReadbackReader({config,store,principal,now=Date.now,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
  const pinned=validateProtectedReadbackConfig(config);
  if(!store||typeof store.call!=='function'||typeof store.receipt!=='function'||!hex(principal))throw new TypeError('Authenticated device transport required');
+ // The validated state directory is under the protected agent root. A command
+ // may read that state through its pinned script, but cannot use it as cwd.
+ const cwd=path.win32.dirname(path.win32.dirname(pinned.stateDirectory));
  const script=path.win32.join(pinned.protectedRoot,'operator-handoffs',pinned.nonce,'payload','scripts','read-windows-protected-upgrade.ps1');
  const command=`$ErrorActionPreference='Stop';$p=${literal(script)};$expected=${literal(pinned.scriptSha256)};`+
   `if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected){throw 'MAINTENANCE_READBACK_SCRIPT_CHANGED'};`+
@@ -40,7 +43,7 @@ export function createCloudProtectedReadbackReader({config,store,principal,now=D
   let result;
   try{result=await store.call({deviceId,requestId,principal,tool:'process.exec',args:{
    executable:pinned.powerShellPath,args:['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand',encoded],
-   cwd:path.win32.dirname(pinned.stateDirectory),timeoutMs:120000,operationId:'protected-readback-'+randomUUID()
+   cwd,timeoutMs:120000,operationId:'protected-readback-'+randomUUID()
   }});}catch{/* A lost acknowledgement is reconciled by requestId, never replayed. */}
   if(result?.requestId!==undefined&&result.requestId!==requestId)fail('WINDOWS_PROTECTED_READBACK_RECEIPT_MISMATCH');
   while(!result||result.pending===true||['queued','dispatched'].includes(result.requestState)){
