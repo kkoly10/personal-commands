@@ -13,6 +13,7 @@ import {supervisorChildContext} from './supervisor-handoff.mjs';
 import {createSupervisorStatusPublisher} from './supervisor-status.mjs';
 import {validateOfflineRepairStartup} from './offline-fleet-repair.mjs';
 import {validateWindowsOfflineRepairStartup} from './windows-offline-fleet-repair.mjs';
+import {validateMacOfflineRepairStartup} from './mac-offline-fleet-repair.mjs';
 
 const fail=code=>{throw updateError(code);};
 // Explicit opt-in composition. Enrollment, installed startup and publisher trust
@@ -81,7 +82,7 @@ export class UpdatingCloudCompanion {
   if(this.state.schemaVersion!==1||this.state.accountId!==this.releaseTrust.accountId||this.state.deviceId!==this.connection.deviceId||this.state.channel!==this.releaseTrust.channel||!Number.isSafeInteger(this.state.highestSequence)||this.state.highestSequence<0||this.state.highestSequence>0&&!/^[a-f0-9]{64}$/.test(this.state.highestDigest??''))fail('UPDATE_CHANNEL_STATE_INVALID');
   await fs.mkdir(this.custodyDirectory,{recursive:true,mode:0o700});const custody=await fs.lstat(this.custodyDirectory);if(!custody.isDirectory()||custody.isSymbolicLink()||!ownerModeMatches(custody))fail('UPDATE_CHANNEL_STATE_INVALID');
   this.authority.assertHeld();
-  const validateColdRepair=this.config.platform==='win32'?validateWindowsOfflineRepairStartup:validateOfflineRepairStartup;
+  const validateColdRepair=this.config.platform==='win32'?validateWindowsOfflineRepairStartup:this.config.platform==='darwin'?validateMacOfflineRepairStartup:validateOfflineRepairStartup;
   const operatorColdRepair=this.state.selected?.operatorRepairId?await validateColdRepair({config:this.config,connection:this.connection,stateDir:this.stateDir,releaseTrust:this.releaseTrust,state:this.state}):false;
   if(operatorColdRepair){
    // Only a verified cold operator selection can omit the old runtime's clean

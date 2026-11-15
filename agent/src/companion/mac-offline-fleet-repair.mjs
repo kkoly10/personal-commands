@@ -1,0 +1,252 @@
+// Same-user, stopped-service recovery for the Mac's historical update-readiness
+// records. It never clears journals, grants control, or stops a running process.
+import fs from 'node:fs/promises';
+import {constants} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {execFile as execFileCallback} from 'node:child_process';
+import {promisify} from 'node:util';
+import {DeviceAuthority} from '../device-authority.mjs';
+import {readLocalControl} from '../authorization/local-consent.mjs';
+import {verifyReleaseOffer,verifyRetainedReleaseOffer} from '../updates/release-offer.mjs';
+import {verifyExecutableReleaseTree} from '../updates/executable-release.mjs';
+import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
+import {atomicPrivateWrite} from '../installation/release-kit.mjs';
+import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
+import {loadInstalledHostConfig} from './bootstrap-config.mjs';
+import {inspectColdMacHistoricalReadiness} from '../updates/cold-mac-history.mjs';
+
+const execFile=promisify(execFileCallback);
+const fail=code=>{throw updateError(code);};
+const hex=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(v);
+export const macColdRepairDeviceId='944ba56a-aa36-4e55-90d5-e3c143c5f5d5';
+export const macColdRepairPreviousSource='cc6df48d8bf1b12a1f8076e62d208dfc9dc3c5dd';
+const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===keys.slice().sort().join(',');
+const digest=v=>sha256(canonical(v));
+const wire=v=>JSON.stringify({...v,checksum:digest(v)})+'\n';
+const owned=(s,uid=process.getuid?.())=>s.isFile()&&!s.isSymbolicLink()&&s.uid===uid&&ownerModeMatches(s);
+const recordDir=stateDir=>path.join(stateDir,'operator-cold-repairs-mac');
+const recordFile=(stateDir,id)=>path.join(recordDir(stateDir),id+'.json');
+const plistFile=home=>path.join(home,'Library','LaunchAgents','com.komlan.computer-agent.plist');
+async function ensureRecordDir(stateDir,{create=false}={}){const dir=recordDir(stateDir);if(create)await fs.mkdir(dir,{mode:0o700}).catch(e=>{if(e.code!=='EEXIST')throw e;});const st=await fs.lstat(dir);if(!st.isDirectory()||st.isSymbolicLink()||st.uid!==process.getuid?.()||!ownerModeMatches(st))fail('MAC_REPAIR_DIRECTORY_INVALID');}
+
+async function bytes(file,{optional=false,max=16*1024*1024,uid=process.getuid?.()}={}){
+ let handle;
+ try{
+  const st=await fs.lstat(file);
+  if(!owned(st,uid)||st.size>max)fail('MAC_REPAIR_FILE_INVALID');
+  handle=await fs.open(file,constants.O_RDONLY|(constants.O_NOFOLLOW??0));
+  const opened=await handle.stat();
+  if(opened.dev!==st.dev||opened.ino!==st.ino||opened.size!==st.size||opened.mtimeMs!==st.mtimeMs||opened.ctimeMs!==st.ctimeMs)fail('MAC_REPAIR_FILE_CHANGED');
+  const data=await handle.readFile(),after=await handle.stat(),now=await fs.lstat(file);
+  if(data.length!==st.size||after.size!==st.size||after.mtimeMs!==st.mtimeMs||after.ctimeMs!==st.ctimeMs||now.dev!==st.dev||now.ino!==st.ino||now.isSymbolicLink())fail('MAC_REPAIR_FILE_CHANGED');
+  return data;
+ }catch(e){if(optional&&e.code==='ENOENT')return null;throw e;}finally{await handle?.close();}
+}
+async function json(file,options){const raw=await bytes(file,options);if(raw===null)return null;try{return JSON.parse(raw);}catch{fail('MAC_REPAIR_FILE_INVALID');}}
+async function names(dir){try{const st=await fs.lstat(dir);if(!st.isDirectory()||st.isSymbolicLink()||!ownerModeMatches(st))fail('MAC_REPAIR_DIRECTORY_INVALID');return (await fs.readdir(dir)).sort();}catch(e){if(e.code==='ENOENT')return [];throw e;}}
+async function snapshotFiles(dir,check,{required=false}={}){if(required){const st=await fs.lstat(dir);if(!st.isDirectory()||st.isSymbolicLink()||!ownerModeMatches(st))fail('MAC_REPAIR_DIRECTORY_INVALID');}const out=[];for(const name of await names(dir)){if(!/^[a-f0-9-]{8,80}(?:\.json\.hold)?\.json$/.test(name))fail('MAC_REPAIR_HISTORY_INVALID');const raw=await bytes(path.join(dir,name),{max:2*1024*1024});let value;try{value=JSON.parse(raw);}catch{fail('MAC_REPAIR_HISTORY_INVALID');}check(value,name);out.push({name,sha256:sha256(raw)});}return out;}
+function role(config){if(config?.platform!=='darwin'||config.runtimeRole!=='desktop'||config.deviceAuthorityKey!=='personal-commands:darwin:'+os.homedir()||!path.isAbsolute(config.stateDir??'')||!path.isAbsolute(config.killSwitchFile??''))fail('MAC_REPAIR_DESKTOP_REQUIRED');}
+function channel(raw){const {checksum,...body}=raw??{};if(!exact(body,['schemaVersion','accountId','deviceId','channel','highestSequence','highestDigest','selected','transition'])||checksum!==digest(body)||body.schemaVersion!==1||!hex(body.accountId)||!uuid(body.deviceId)||!Number.isSafeInteger(body.highestSequence)||body.highestSequence<1||!hex(body.highestDigest)||!body.selected||body.transition!==null)fail('MAC_REPAIR_CHANNEL_INVALID');return body;}
+function context(connection,trust,state){return {...trust,deviceId:connection.deviceId,platform:'darwin',arch:process.arch,highestSequence:state.highestSequence,highestDigest:state.highestDigest};}
+function connectionIdentity(c){if(!uuid(c?.deviceId)||typeof c.url!=='string'||typeof c.token!=='string'||c.token.length<24)fail('MAC_REPAIR_IDENTITY_INVALID');return digest({deviceId:c.deviceId,url:c.url,tokenHash:sha256(c.token)});}
+function inside(root,file){return file===root||file.startsWith(root+path.sep);}
+
+export async function inspectMacColdHistory(config,stateDir,{historical=inspectColdMacHistoricalReadiness}={}){
+ role(config);
+ if(!(await readLocalControl(config.stateDir)).enabled)fail('MAC_REPAIR_FULL_CONTROL_REQUIRED');
+ const controlFiles=[config.killSwitchFile,...[config.stateDir,stateDir].flatMap(root=>['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED','PRIVATE_REMOTE.json','full-control.json','owner-settings.json','clients.json','clients.json.initialized'].map(name=>path.join(root,name)))];
+ const controls=[];
+ for(const file of new Set(controlFiles)){
+  const b=await bytes(file,{optional:true,max:262144});controls.push({file,sha256:b===null?null:sha256(b)});
+  if(b!==null&&(file===config.killSwitchFile||['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED'].includes(path.basename(file))))fail('MAC_REPAIR_OWNER_CONTROL_ACTIVE');
+  if(b!==null&&path.basename(file)==='PRIVATE_REMOTE.json'){
+   let r;try{r=JSON.parse(b);}catch{fail('MAC_REPAIR_OWNER_CONTROL_ACTIVE');}
+   if(r.version!==1||r.active!==false||!Number.isSafeInteger(r.epoch)||r.epoch<0)fail('MAC_REPAIR_OWNER_CONTROL_ACTIVE');
+  }
+ }
+ const frozen=await historical({stateDir:config.stateDir,idempotencyFile:config.idempotencyFile??path.join(config.stateDir,'idempotency.jsonl')});
+ if(!frozen.safe||!hex(frozen.fingerprint))fail('MAC_REPAIR_HISTORICAL_OPERATION_UNCONFIRMED');
+ const dispatch=await snapshotFiles(path.join(stateDir,'runtime-dispatch'),(r,n)=>{if(r.version!==1||r.jobSha256+'.json'!==n||!hex(r.jobSha256)||!hex(r.dispatchSha256)||!Number.isSafeInteger(r.generation)||r.generation<1||r.state!=='completed'||r.resultSha256!==undefined&&!hex(r.resultSha256)||Object.keys(r).some(k=>!['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k)))fail('MAC_REPAIR_RPC_UNCONFIRMED');},{required:true});
+ const custody=await snapshotFiles(path.join(stateDir,'runtime-custody'),(r,n)=>{
+  if(n.endsWith('.hold.json')){
+   if(r.version!==1||r.custodyId+'.json.hold.json'!==n||!uuid(r.custodyId)||!hex(r.releaseDigest)||!Array.isArray(r.processes)||r.processes.length>32)fail('MAC_REPAIR_CUSTODY_INVALID');
+   for(const p of r.processes){if(!Number.isSafeInteger(p.pid)||p.pid<1)fail('MAC_REPAIR_CUSTODY_INVALID');try{process.kill(p.pid,0);fail('MAC_REPAIR_CUSTODY_PROCESS_ALIVE');}catch(e){if(e.code==='MAC_REPAIR_CUSTODY_PROCESS_ALIVE')throw e;if(e.code!=='ESRCH')fail('MAC_REPAIR_CUSTODY_PROCESS_UNCERTAIN');}}
+  }else if(r.version!==1||r.custodyId+'.json'!==n||!uuid(r.custodyId)||!hex(r.releaseDigest)||r.clean!==true)fail('MAC_REPAIR_CUSTODY_INVALID');
+ },{required:true});
+ const browsers=await snapshotFiles(path.join(config.stateDir,'managed-browser','receipts'),(r,n)=>{
+  if(!uuid(r.sessionId)||r.sessionId+'.json'!==n||r.state!=='closed'||!Array.isArray(r.operations)||!Array.isArray(r.downloads)||r.operations.some(o=>o?.state==='dispatched'||o?.state==='inProgress')||r.downloads.some(d=>d?.state==='inProgress'))fail('MAC_REPAIR_BROWSER_NOT_CLOSED');
+ });
+ for(const row of browsers){
+  const r=await json(path.join(config.stateDir,'managed-browser','receipts',row.name));
+  if(typeof r.owner!=='string'||typeof r.profileId!=='string'||!/^[a-zA-Z0-9][\w-]{0,79}$/.test(r.profileId))fail('MAC_REPAIR_BROWSER_NOT_CLOSED');
+  const base=path.join(config.stateDir,'managed-browser',sha256(r.owner+'\0'+r.profileId));
+  const owner=await json(path.join(base,'process.json'),{optional:true,max:16384});
+  if(owner){if(!Number.isSafeInteger(owner.pid)||owner.pid<1)fail('MAC_REPAIR_BROWSER_OWNER_UNCONFIRMED');try{process.kill(owner.pid,0);fail('MAC_REPAIR_BROWSER_PROCESS_ALIVE');}catch(e){if(e.code==='MAC_REPAIR_BROWSER_PROCESS_ALIVE')throw e;if(e.code!=='ESRCH')fail('MAC_REPAIR_BROWSER_OWNER_UNCONFIRMED');}}
+  const lock=path.join(base,'profile','SingletonLock');let st;try{st=await fs.lstat(lock);}catch(e){if(e.code!=='ENOENT')throw e;}
+  if(st){if(!st.isSymbolicLink())fail('MAC_REPAIR_BROWSER_OWNER_UNCONFIRMED');const match=(await fs.readlink(lock)).match(/-(\d+)$/);if(!match)fail('MAC_REPAIR_BROWSER_OWNER_UNCONFIRMED');try{process.kill(Number(match[1]),0);fail('MAC_REPAIR_BROWSER_PROCESS_ALIVE');}catch(e){if(e.code==='MAC_REPAIR_BROWSER_PROCESS_ALIVE')throw e;if(e.code!=='ESRCH')fail('MAC_REPAIR_BROWSER_OWNER_UNCONFIRMED');}}
+ }
+ const downloads=await snapshotFiles(path.join(config.stateDir,'downloads'),(r,n)=>{if(r.id+'.json'!==n||!uuid(r.id)||!['completed','failed','cancelled'].includes(r.status))fail('MAC_REPAIR_DOWNLOAD_NOT_TERMINAL');});
+ const routines=await bytes(path.join(config.stateDir,'routines.json'),{optional:true,max:2*1024*1024});
+ if(routines){let r;try{r=JSON.parse(routines);}catch{fail('MAC_REPAIR_ROUTINES_INVALID');}if(r.version!==1||!Array.isArray(r.routines)||!Array.isArray(r.runs)||r.runs.some(x=>!['completed','failed'].includes(x.status)))fail('MAC_REPAIR_ROUTINES_NOT_IDLE');}
+ for(const folder of ['maintenance','admin','native-requests','process-launch'])if((await names(path.join(config.stateDir,folder))).length)fail('MAC_REPAIR_UNSUPPORTED_ACTIVE_RESOURCE');
+ return {controls,frozenFingerprint:frozen.fingerprint,dispatch,custody,browsers,downloads,routinesSha256:routines?sha256(routines):null};
+}
+
+export async function verifyMacColdBoundary({oldRoot,oldLauncherRoot,targetRoot,oldPids=[],home=os.homedir(),startup=false,plistRoot=startup?'target':'old',run=execFile,uid=process.getuid?.()}={}){
+ if(process.platform!=='darwin'||!Number.isSafeInteger(uid)||!path.isAbsolute(oldRoot??'')||!path.isAbsolute(oldLauncherRoot??'')||!path.isAbsolute(targetRoot??'')||!Array.isArray(oldPids)||oldPids.length<1||oldPids.length>16||oldPids.some(p=>!Number.isSafeInteger(p)||p<2))fail('MAC_REPAIR_COLD_PROOF_REQUIRED');
+ const plist=plistFile(home),raw=await bytes(plist,{max:65536,uid});
+ let object;try{object=JSON.parse((await run('/usr/bin/plutil',['-convert','json','-o','-',plist],{timeout:5000,maxBuffer:65536})).stdout);}catch{fail('MAC_REPAIR_SERVICE_INVALID');}
+ const args=object.ProgramArguments;
+ if(object.Label!=='com.komlan.computer-agent'||!Array.isArray(args)||args.length!==2||typeof object.WorkingDirectory!=='string'||!path.isAbsolute(object.WorkingDirectory)||!path.isAbsolute(args[0])||!path.isAbsolute(args[1]))fail('MAC_REPAIR_SERVICE_INVALID');
+ if(!['old','target'].includes(plistRoot))fail('MAC_REPAIR_COLD_PROOF_REQUIRED');
+ const expectedRoot=plistRoot==='target'?targetRoot:oldLauncherRoot;
+ if(plistRoot==='old'&&(!path.isAbsolute(args[0])||args[1]!==path.join(expectedRoot,'apps/mcp-http/src/index.mjs'))||plistRoot==='target'&&(args[0]!==path.join(expectedRoot,'runtime/node')||args[1]!==path.join(expectedRoot,'apps/mcp-http/src/index.mjs')))fail('MAC_REPAIR_SERVICE_CHANGED');
+ if(object.WorkingDirectory!==(plistRoot==='target'?targetRoot:oldLauncherRoot))fail('MAC_REPAIR_WORKING_DIRECTORY_CHANGED');
+ if(plistRoot==='target'&&object.EnvironmentVariables?.PERSONAL_COMMANDS_ENV_FILE!==path.join(oldLauncherRoot,'.env'))fail('MAC_REPAIR_ENV_FILE_CHANGED');
+ if(!startup){
+  try{await run('/bin/launchctl',['print',`gui/${uid}/com.komlan.computer-agent`],{timeout:5000,maxBuffer:65536});fail('MAC_REPAIR_SERVICE_ACTIVE');}
+  catch(e){if(e.code==='MAC_REPAIR_SERVICE_ACTIVE')throw e;if(e.code!==113||!String(e.stderr??'').includes('Could not find service "com.komlan.computer-agent"'))fail('MAC_REPAIR_SERVICE_UNCERTAIN');}
+ }
+ for(const pid of oldPids)try{process.kill(pid,0);fail('MAC_REPAIR_OLD_PROCESS_ALIVE');}catch(e){if(e.code==='MAC_REPAIR_OLD_PROCESS_ALIVE')throw e;if(e.code!=='ESRCH')fail('MAC_REPAIR_PROCESS_UNCERTAIN');}
+ let ps;try{ps=(await run('/bin/ps',['-axo','pid=,ppid=,command='],{timeout:5000,maxBuffer:4*1024*1024})).stdout;}catch{fail('MAC_REPAIR_PROCESS_UNCERTAIN');}
+ if(!ps.endsWith('\n'))fail('MAC_REPAIR_PROCESS_UNCERTAIN');
+ let observedSelf=false;
+ for(const line of ps.slice(0,-1).split('\n')){
+  const m=line.match(/^\s*(\d+)\s+(\d+)\s+(\S.*)$/);if(!m)fail('MAC_REPAIR_PROCESS_UNCERTAIN');
+  if(Number(m[1])===process.pid){observedSelf=true;continue;}
+  const pid=Number(m[1]),cmd=m[3];
+  // A shell that invoked this exact local CLI may echo its root arguments in
+  // argv. It is not an owned release process; no other ancestor is exempted.
+  if(pid===process.ppid&&/^\S*(?:\/|^)(?:zsh|bash|sh)(?:\s|$)/.test(cmd)&&cmd.includes('mac-repair-offline-fleet.mjs'))continue;
+  if(cmd.includes(oldRoot)||cmd.includes(oldLauncherRoot)||!startup&&cmd.includes(targetRoot))fail('MAC_REPAIR_OWNED_PROCESS_ALIVE');
+ }
+ if(!observedSelf)fail('MAC_REPAIR_PROCESS_UNCERTAIN');
+ return {plistSha256:sha256(raw),plist:raw.toString('base64'),workingDirectory:object.WorkingDirectory,oldPids,oldRoot,targetRoot};
+}
+
+export async function prepareMacLaunchAgent({home,oldSha256,newRoot,expectedOldRoot,originalPlist,uid=process.getuid?.(),run=execFile}){
+ const file=plistFile(home),old=originalPlist??await bytes(file,{max:65536,uid});if(sha256(old)!==oldSha256)fail('MAC_REPAIR_SERVICE_CHANGED');
+ const temp=file+'.mac-repair-'+randomUUID()+'.tmp';
+ try{
+  const h=await fs.open(temp,'wx',0o600);try{await h.writeFile(old);await h.sync();}finally{await h.close();}
+  const args=JSON.stringify([path.join(newRoot,'runtime/node'),path.join(newRoot,'apps/mcp-http/src/index.mjs')]);
+  const before=JSON.parse((await run('/usr/bin/plutil',['-convert','json','-o','-',temp],{timeout:5000,maxBuffer:65536})).stdout);
+  if(before.WorkingDirectory!==expectedOldRoot||before.Label!=='com.komlan.computer-agent'||!exact(before.EnvironmentVariables,['PATH']))fail('MAC_REPAIR_SERVICE_CHANGED');
+  await run('/usr/bin/plutil',['-replace','ProgramArguments','-json',args,temp],{timeout:5000,maxBuffer:65536});
+  await run('/usr/bin/plutil',['-replace','WorkingDirectory','-string',newRoot,temp],{timeout:5000,maxBuffer:65536});
+  await run('/usr/bin/plutil',['-replace','EnvironmentVariables','-json',JSON.stringify({...before.EnvironmentVariables,PERSONAL_COMMANDS_ENV_FILE:path.join(expectedOldRoot,'.env')}),temp],{timeout:5000,maxBuffer:65536});
+  const transformed=await bytes(temp,{max:65536,uid});
+  const parsed=JSON.parse((await run('/usr/bin/plutil',['-convert','json','-o','-',temp],{timeout:5000,maxBuffer:65536})).stdout);
+  if(parsed.Label!=='com.komlan.computer-agent'||parsed.WorkingDirectory!==newRoot||parsed.EnvironmentVariables?.PERSONAL_COMMANDS_ENV_FILE!==path.join(expectedOldRoot,'.env')||digest(parsed.ProgramArguments)!==digest(JSON.parse(args)))fail('MAC_REPAIR_SERVICE_CHANGED');
+  const {ProgramArguments:_a,WorkingDirectory:_b,EnvironmentVariables:_c,...baseline}=before;
+  const {ProgramArguments:_d,WorkingDirectory:_e,EnvironmentVariables:environment,...changed}=parsed;
+  const {PERSONAL_COMMANDS_ENV_FILE:_f,...priorEnvironment}=environment;
+  if(digest(baseline)!==digest(changed)||digest(before.EnvironmentVariables)!==digest(priorEnvironment))fail('MAC_REPAIR_SERVICE_CHANGED');
+  return {bytes:transformed,sha256:sha256(transformed)};
+ }finally{await fs.rm(temp,{force:true});}
+}
+
+async function createRecord(file,body){const serialized=JSON.stringify({...body,checksum:digest(body)})+'\n';if(Buffer.byteLength(serialized)>1024*1024)fail('MAC_REPAIR_RECORD_TOO_LARGE');const h=await fs.open(file,'wx',0o600);try{await h.writeFile(serialized);await h.sync();}finally{await h.close();}await syncDirectory(path.dirname(file));}
+
+export async function repairMacOfflineFleet({config,stateDir,installedRoot,oldLauncherRoot,envelope,releaseTrust,readConnection,expectedChannelSha256,expectedPlistSha256,repairId,oldPids,home=os.homedir(),verifyTree=verifyExecutableReleaseTree,verifyBoundary=verifyMacColdBoundary,inspectHistory=inspectMacColdHistory,prepareService=prepareMacLaunchAgent,authorityFactory=x=>new DeviceAuthority(x)}={}){
+ role(config);if(!uuid(repairId)||!hex(expectedChannelSha256)||!hex(expectedPlistSha256)||!path.isAbsolute(stateDir??'')||!path.isAbsolute(installedRoot??'')||!path.isAbsolute(oldLauncherRoot??'')||typeof readConnection!=='function')fail('MAC_REPAIR_INPUT_INVALID');
+ const authority=authorityFactory(config);await authority.acquire();
+ try{
+  authority.assertHeld();const channelFile=path.join(stateDir,'release-channel.json'),original=await bytes(channelFile,{max:262144});
+  await ensureRecordDir(stateDir).catch(e=>{if(e.code!=='ENOENT')throw e;});const existing=await json(recordFile(stateDir,repairId),{optional:true,max:1024*1024});
+  if(sha256(original)!==expectedChannelSha256){
+   if(!existing||existing.previousChannelSha256!==expectedChannelSha256||existing.repairId!==repairId||existing.target?.input?.root!==installedRoot)fail('MAC_REPAIR_CHANNEL_CHANGED');
+   const state=channel(JSON.parse(original)),connection=await readConnection();
+   if(state.selected?.operatorRepairId!==repairId||digest(state.selected)!==digest(existing.target))fail('MAC_REPAIR_CHANNEL_CHANGED');
+   await validateMacOfflineRepairStartup({config,connection,stateDir,releaseTrust,state,verifyTree,inspectHistory,verifyBoundary});
+   if(sha256(await bytes(plistFile(home),{max:65536}))!==existing.targetPlistSha256)fail('MAC_REPAIR_SERVICE_CHANGED');
+   return {repaired:true,alreadyRepaired:true,repairId,deviceId:connection.deviceId,sourceCommit:verifyRetainedReleaseOffer(envelope,context(connection,releaseTrust,state),state.selected.digest).manifest.sourceCommit,releaseDigest:state.selected.digest,highestSequence:state.highestSequence,operationHistoryPreserved:true,serviceStarted:false};
+  }
+  const prior=channel(JSON.parse(original));if(!exact(prior.selected,['input','digest','custodyId'])||!uuid(prior.selected.custodyId)||!hex(prior.selected.digest))fail('MAC_REPAIR_PRIOR_SELECTION_INVALID');
+  const connection=await readConnection();if(connection.deviceId!==prior.deviceId||prior.accountId!==releaseTrust.accountId||prior.channel!==releaseTrust.channel)fail('MAC_REPAIR_IDENTITY_INVALID');
+  const old=verifyRetainedReleaseOffer(prior.selected.input.envelope,context(connection,releaseTrust,prior),prior.selected.digest),target=verifyReleaseOffer(envelope,context(connection,releaseTrust,prior));
+  if(connection.deviceId!==macColdRepairDeviceId||old.artifact.platform!=='darwin'||old.manifest.sourceCommit!==macColdRepairPreviousSource||target.manifest.sequence<=old.manifest.sequence||target.manifest.deviceIds.length!==1||target.manifest.deviceIds[0]!==connection.deviceId||target.manifest.sourceCommit===old.manifest.sourceCommit)fail('MAC_REPAIR_TARGET_INVALID');
+  const bootstrap=await loadInstalledHostConfig({...config,deviceConnectionStateDir:stateDir},{readConnection:async()=>connection});if(!bootstrap||bootstrap.runtimeRole!=='desktop'||bootstrap.releaseTrust.accountId!==releaseTrust.accountId)fail('MAC_REPAIR_BOOTSTRAP_INVALID');
+  await verifyTree(prior.selected.input.root,old,{nativePins:bootstrap.nativePins});await verifyTree(installedRoot,target,{nativePins:bootstrap.nativePins});
+  const currentPlist=await bytes(plistFile(home),{max:65536});
+  const prepared=await prepareService({home,oldSha256:expectedPlistSha256,newRoot:installedRoot,expectedOldRoot:oldLauncherRoot,originalPlist:existing?Buffer.from(existing.previousPlist,'base64'):currentPlist});
+  const plistRoot=sha256(currentPlist)===expectedPlistSha256?'old':sha256(currentPlist)===prepared.sha256?'target':null;
+  if(!plistRoot)fail('MAC_REPAIR_SERVICE_CHANGED');
+  const boundary=await verifyBoundary({oldRoot:prior.selected.input.root,oldLauncherRoot,targetRoot:installedRoot,oldPids,home,plistRoot});
+  if(boundary.plistSha256!==sha256(currentPlist))fail('MAC_REPAIR_SERVICE_CHANGED');
+  const history=await inspectHistory(config,stateDir),identity=connectionIdentity(connection);
+  const selection={input:{root:installedRoot,envelope:target.envelope},digest:target.digest,operatorRepairId:repairId};
+  const next={...prior,highestSequence:target.manifest.sequence,highestDigest:target.digest,selected:selection,transition:null};
+  const body={schemaVersion:1,kind:'mac-operator-cold-fleet-repair-v1',repairId,accountId:prior.accountId,deviceId:prior.deviceId,channel:prior.channel,previousChannel:original.toString('base64'),previousChannelSha256:expectedChannelSha256,previousPlist:(existing?existing.previousPlist:currentPlist.toString('base64')),previousPlistSha256:expectedPlistSha256,targetPlistSha256:prepared.sha256,oldSourceCommit:old.manifest.sourceCommit,oldSelected:prior.selected,oldLauncherRoot,target:selection,currentStateDigest:digest(next),connectionIdentity:identity,history,oldPids,workingDirectory:oldLauncherRoot,phase:'target',cleanRuntimeCustodyClaimed:false};
+  await ensureRecordDir(stateDir,{create:true});
+  if(existing){const {checksum,...saved}=existing;if(checksum!==digest(saved)||digest(saved)!==digest(body))fail('MAC_REPAIR_INTENT_CHANGED');}
+  else await createRecord(recordFile(stateDir,repairId),body);
+  const repeat=await verifyBoundary({oldRoot:prior.selected.input.root,oldLauncherRoot,targetRoot:installedRoot,oldPids,home,plistRoot});
+  if(repeat.plistSha256!==sha256(currentPlist)||digest(await inspectHistory(config,stateDir))!==digest(history)||connectionIdentity(await readConnection())!==identity||sha256(await bytes(channelFile,{max:262144}))!==expectedChannelSha256)fail('MAC_REPAIR_STATE_CHANGED');
+  authority.assertHeld();if(plistRoot==='old'){await atomicPrivateWrite(plistFile(home),prepared.bytes);await syncDirectory(path.dirname(plistFile(home)));}
+  if(sha256(await bytes(plistFile(home),{max:65536}))!==prepared.sha256)fail('MAC_REPAIR_SERVICE_CHANGED');
+  try{await atomicPrivateWrite(channelFile,wire(next));await syncDirectory(stateDir);}catch(error){
+   if(sha256(await bytes(channelFile,{max:262144}))===expectedChannelSha256)await atomicPrivateWrite(plistFile(home),Buffer.from(body.previousPlist,'base64'));
+   throw error;
+  }
+  authority.assertHeld();if(sha256(await bytes(channelFile,{max:262144}))!==sha256(Buffer.from(wire(next))))fail('MAC_REPAIR_COMMIT_UNCONFIRMED');
+  return {repaired:true,alreadyRepaired:false,repairId,deviceId:connection.deviceId,sourceCommit:target.manifest.sourceCommit,releaseDigest:target.digest,highestSequence:next.highestSequence,newPlistSha256:prepared.sha256,operationHistoryPreserved:true,serviceStarted:false};
+ }finally{await authority.release();}
+}
+
+export async function validateMacOfflineRepairStartup({config,connection,stateDir,releaseTrust,state,verifyTree=verifyExecutableReleaseTree,verifyBoundary=verifyMacColdBoundary,inspectHistory=inspectMacColdHistory}={}){
+ const selected=state?.selected;if(!selected?.operatorRepairId)return false;role(config);
+ if(!uuid(selected.operatorRepairId)||!exact(selected,['input','digest','operatorRepairId']))fail('MAC_REPAIR_STARTUP_INVALID');
+ await ensureRecordDir(stateDir);const record=await json(recordFile(stateDir,selected.operatorRepairId),{max:1024*1024}),{checksum,...body}=record??{};
+ if(checksum!==digest(body)||record.kind!=='mac-operator-cold-fleet-repair-v1'||record.schemaVersion!==1||record.repairId!==selected.operatorRepairId||record.deviceId!==connection.deviceId||record.deviceId!==macColdRepairDeviceId||record.accountId!==state.accountId||record.channel!==state.channel||record.oldSourceCommit!==macColdRepairPreviousSource||record.cleanRuntimeCustodyClaimed!==false||connectionIdentity(connection)!==record.connectionIdentity)fail('MAC_REPAIR_STARTUP_INVALID');
+ const oldBytes=Buffer.from(record.previousChannel,'base64');if(sha256(oldBytes)!==record.previousChannelSha256||sha256(Buffer.from(record.previousPlist,'base64'))!==record.previousPlistSha256)fail('MAC_REPAIR_STARTUP_INVALID');
+ const old=channel(JSON.parse(oldBytes));if(digest(old.selected)!==digest(record.oldSelected))fail('MAC_REPAIR_STARTUP_INVALID');
+ const oldOffer=verifyRetainedReleaseOffer(old.selected.input.envelope,context(connection,releaseTrust,old),old.selected.digest);if(oldOffer.manifest.sourceCommit!==record.oldSourceCommit)fail('MAC_REPAIR_STARTUP_INVALID');
+ const current={...state,transition:null};delete current.checksum;if(digest(current)!==record.currentStateDigest)fail('MAC_REPAIR_STARTUP_CHANGED');
+ if(state.transition!==null&&digest(state.transition)!==digest({from:selected,to:{input:selected.input,digest:selected.digest},phase:'staged'}))fail('MAC_REPAIR_STARTUP_TRANSITION_INVALID');
+ if(!['target','rolled_back'].includes(record.phase)||digest(selected)!==digest(record.phase==='target'?record.target:record.rollbackSelection))fail('MAC_REPAIR_STARTUP_INVALID');
+ const target=verifyRetainedReleaseOffer(record.target.input.envelope,context(connection,releaseTrust,state),record.target.digest);
+ if(target.manifest.sequence!==state.highestSequence||target.manifest.sourceCommit===record.oldSourceCommit)fail('MAC_REPAIR_TARGET_INVALID');
+ const bootstrap=await loadInstalledHostConfig({...config,deviceConnectionStateDir:stateDir},{readConnection:async()=>connection});
+ await verifyTree(record.target.input.root,target,{nativePins:bootstrap.nativePins});
+ if(record.phase==='rolled_back'){
+  if(selected.digest!==old.selected.digest||digest(selected.input)!==digest(old.selected.input))fail('MAC_REPAIR_STARTUP_INVALID');
+  await verifyTree(selected.input.root,oldOffer,{nativePins:bootstrap.nativePins});
+ }
+ const boundary=await verifyBoundary({oldRoot:old.selected.input.root,oldLauncherRoot:record.oldLauncherRoot,targetRoot:record.target.input.root,oldPids:record.oldPids,startup:true});if(boundary.workingDirectory!==record.target.input.root||boundary.plistSha256!==record.targetPlistSha256)fail('MAC_REPAIR_SERVICE_CHANGED');
+ if(digest(await inspectHistory(config,stateDir))!==digest(record.history))fail('MAC_REPAIR_HISTORY_CHANGED');return true;
+}
+
+// Roll back only before the target has produced new journal/custody history.
+// The signed target's anti-downgrade watermark remains; the new launcher reads
+// the retained old signed worker through a separately checked repair marker.
+export async function rollbackMacOfflineFleet({config,stateDir,repairId,expectedChannelSha256,releaseTrust,readConnection,home=os.homedir(),verifyTree=verifyExecutableReleaseTree,verifyBoundary=verifyMacColdBoundary,inspectHistory=inspectMacColdHistory,authorityFactory=x=>new DeviceAuthority(x)}={}){
+ role(config);if(!uuid(repairId)||!hex(expectedChannelSha256)||!path.isAbsolute(stateDir??'')||typeof readConnection!=='function')fail('MAC_REPAIR_INPUT_INVALID');
+ const authority=authorityFactory(config);await authority.acquire();
+ try{
+  authority.assertHeld();const file=path.join(stateDir,'release-channel.json'),raw=await bytes(file,{max:262144});if(sha256(raw)!==expectedChannelSha256)fail('MAC_REPAIR_CHANNEL_CHANGED');
+  await ensureRecordDir(stateDir);const state=channel(JSON.parse(raw)),record=await json(recordFile(stateDir,repairId),{max:1024*1024}),{checksum,...body}=record??{};
+  if(checksum!==digest(body)||record.kind!=='mac-operator-cold-fleet-repair-v1'||record.repairId!==repairId||!['target','rolled_back'].includes(record.phase)||state.highestSequence!==verifyRetainedReleaseOffer(record.target.input.envelope,context(await readConnection(),releaseTrust,state),record.target.digest).manifest.sequence)fail('MAC_REPAIR_ROLLBACK_INVALID');
+  const previous=Buffer.from(record.previousChannel,'base64');if(sha256(previous)!==record.previousChannelSha256)fail('MAC_REPAIR_ROLLBACK_INVALID');const old=channel(JSON.parse(previous));
+  const connection=await readConnection();if(connectionIdentity(connection)!==record.connectionIdentity||state.deviceId!==old.deviceId||state.accountId!==old.accountId||state.channel!==old.channel)fail('MAC_REPAIR_IDENTITY_INVALID');
+  const retained=verifyRetainedReleaseOffer(old.selected.input.envelope,context(connection,releaseTrust,state),old.selected.digest);
+  const bootstrap=await loadInstalledHostConfig({...config,deviceConnectionStateDir:stateDir},{readConnection:async()=>connection});await verifyTree(old.selected.input.root,retained,{nativePins:bootstrap.nativePins});
+  const boundary=await verifyBoundary({oldRoot:old.selected.input.root,oldLauncherRoot:record.oldLauncherRoot,targetRoot:record.target.input.root,oldPids:record.oldPids,home,plistRoot:'target'});
+  if(boundary.plistSha256!==record.targetPlistSha256||digest(await inspectHistory(config,stateDir))!==digest(record.history))fail('MAC_REPAIR_ROLLBACK_UNSAFE');
+  const selection={input:old.selected.input,digest:old.selected.digest,operatorRepairId:repairId};
+  const next={...state,selected:selection,transition:null};
+  const updated={...body,phase:'rolled_back',rollbackSelection:selection,currentStateDigest:digest(next)};
+  if(state.selected?.digest===old.selected.digest&&record.phase==='rolled_back'){
+   if(digest(state.selected)!==digest(record.rollbackSelection)||await validateMacOfflineRepairStartup({config,connection,stateDir,releaseTrust,state,verifyTree,verifyBoundary,inspectHistory})!==true)fail('MAC_REPAIR_ROLLBACK_INVALID');
+   return {rolledBack:true,alreadyRolledBack:true,repairId,deviceId:connection.deviceId,selectedSourceCommit:retained.manifest.sourceCommit,highestSequence:state.highestSequence,highestDigest:state.highestDigest,serviceStarted:false};
+  }
+  if(digest(state.selected)!==digest(record.target)||record.phase==='rolled_back'&&(digest(record.rollbackSelection)!==digest(selection)||record.currentStateDigest!==digest(next)))fail('MAC_REPAIR_ROLLBACK_INVALID');
+  if(sha256(await bytes(file,{max:262144}))!==expectedChannelSha256)fail('MAC_REPAIR_CHANNEL_CHANGED');
+  authority.assertHeld();if(record.phase==='target'){await atomicPrivateWrite(recordFile(stateDir,repairId),JSON.stringify({...updated,checksum:digest(updated)})+'\n');await syncDirectory(recordDir(stateDir));}
+  await atomicPrivateWrite(file,wire(next));await syncDirectory(stateDir);authority.assertHeld();
+  return {rolledBack:true,repairId,deviceId:connection.deviceId,selectedSourceCommit:retained.manifest.sourceCommit,highestSequence:next.highestSequence,highestDigest:next.highestDigest,serviceStarted:false};
+ }finally{await authority.release();}
+}

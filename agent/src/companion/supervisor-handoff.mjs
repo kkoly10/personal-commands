@@ -8,6 +8,7 @@ import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
 import {verifyReleaseOffer,verifyRetainedReleaseOffer} from '../updates/release-offer.mjs';
 import {verifyExecutableReleaseTree} from '../updates/executable-release.mjs';
 import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
+import {validateMacOfflineRepairStartup} from './mac-offline-fleet-repair.mjs';
 
 const fail=code=>{throw updateError(code);};
 const hex=/^[a-f0-9]{64}$/;
@@ -84,6 +85,7 @@ export async function selectSupervisorRelease({config,bootstrap,verifyTree=verif
    accepted=verifyReleaseOffer(input.envelope,{...context,highestSequence:state.highestSequence,highestDigest:state.highestDigest});
   }else{
    if(!hex.test(state.selected?.digest??'')||typeof state.selected.input?.root!=='string'||!path.isAbsolute(state.selected.input.root))fail('SUPERVISOR_SELECTED_STATE_INVALID');
+   if(state.selected.operatorRepairId&&(config.platform??process.platform)==='darwin')await validateMacOfflineRepairStartup({config,connection:bootstrap.connection,stateDir:bootstrap.stateDir,releaseTrust:bootstrap.releaseTrust,state});
    input=state.selected.input;accepted=verifyRetainedReleaseOffer(input.envelope,context,state.selected.digest);
    if(accepted.manifest.sequence>state.highestSequence||accepted.manifest.sequence===state.highestSequence&&accepted.digest!==state.highestDigest)fail('SUPERVISOR_SELECTED_STATE_INVALID');
   }
