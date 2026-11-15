@@ -24,6 +24,15 @@
       ]
     },
     {
+      "name": "app.fleet_adopt",
+      "workstreams": [
+        "CONN-02",
+        "FS-3",
+        "QA-02"
+      ],
+      "status": "SOURCE_ONLY_DISABLED_IN_ORDINARY_CONFIG"
+    },
+    {
       "name": "app.inspect_signature",
       "workstreams": [
         "PERSONAL-04"
