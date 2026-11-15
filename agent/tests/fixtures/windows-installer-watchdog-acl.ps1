@@ -19,15 +19,26 @@ function Import-Function([string]$Source,[string]$Name){
 }
 if($Action -eq 'Child'){
  $script:OperationKey=$OperationKey
- $phase='failed';$reason=''
+ $phase='failed';$reason='';$diagnostic=$null
  try{
   Invoke-Expression (Import-Function $Watchdog 'Disarm-Watchdog')
   Disarm-Watchdog
   $phase='disarmed'
- }catch{$reason=[string]$_.Exception.Message}
+ }catch{
+  $reason=[string]$_.Exception.Message
+  if(Test-Path -LiteralPath (Join-Path (Split-Path $ReceiptPath -Parent) 'protected.marker')){
+   $name='PersonalCommands.InstallerWatch.'+$OperationKey
+   $task=Get-ScheduledTask -TaskName $name -ErrorAction Stop
+   $diagnostic=@{actionMatches=$task.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -ge 0;principal=[string]$task.Principal.UserId;enabled=[bool]$task.Settings.Enabled;directCmdlet='not_attempted';directCom='not_attempted'}
+   try{Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null;$diagnostic.directCmdlet='succeeded'}catch{$diagnostic.directCmdlet=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}
+   if((Get-ScheduledTask -TaskName $name -ErrorAction Stop).Settings.Enabled){
+    try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$service.GetFolder('\').GetTask($name).Enabled=$false;$diagnostic.directCom='succeeded'}catch{$diagnostic.directCom=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}
+   }
+  }
+ }
  $owner=[Security.Principal.WindowsIdentity]::GetCurrent()
  $elevated=([Security.Principal.WindowsPrincipal]::new($owner)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
- $result=@{phase=$phase;reason=$reason;ownerSid=$owner.User.Value;elevated=$elevated;operationKey=$OperationKey}
+ $result=@{phase=$phase;reason=$reason;ownerSid=$owner.User.Value;elevated=$elevated;operationKey=$OperationKey;diagnostic=$diagnostic}
  $temp=$ReceiptPath+'.tmp'
  [IO.File]::WriteAllText($temp,($result|ConvertTo-Json -Compress),(New-Object Text.UTF8Encoding($false)))
  Move-Item -LiteralPath $temp -Destination $ReceiptPath -Force
@@ -73,13 +84,14 @@ try{
  }
  Protect-Watchdog-Task $taskName $ownerSid 'Limited'
  $sddl=[string]$service.GetFolder('\').GetTask($taskName).GetSecurityDescriptor(5)
+ [IO.File]::WriteAllText((Join-Path $root 'protected.marker'),'1',(New-Object Text.UTF8Encoding($false)))
  Start-ScheduledTask -TaskName $taskName -ErrorAction Stop
  for($attempt=0;$attempt -lt 120 -and -not (Test-Path -LiteralPath $receipt);$attempt++){Start-Sleep -Milliseconds 250}
  if(-not (Test-Path -LiteralPath $receipt)){throw 'FIXTURE_CHILD_TIMEOUT'}
  $result=Get-Content -LiteralPath $receipt -Raw -Encoding UTF8|ConvertFrom-Json -ErrorAction Stop
  $after=Get-ScheduledTask -TaskName $taskName -ErrorAction Stop
  if($result.phase -cne 'disarmed' -or $result.ownerSid -cne $ownerSid -or $result.elevated -ne $false -or
-    $result.operationKey -cne $key -or $after.Settings.Enabled){throw ('FIXTURE_DISARM_FAILED '+($result|ConvertTo-Json -Compress))}
+    $result.operationKey -cne $key -or $after.Settings.Enabled){throw ('FIXTURE_DISARM_FAILED '+($result|ConvertTo-Json -Compress)+' SDDL='+$sddl)}
  for($attempt=0;$attempt -lt 40 -and (Get-ScheduledTask -TaskName $taskName).State -eq 'Running';$attempt++){Start-Sleep -Milliseconds 250}
  Invoke-Expression (Import-Function $Handoff 'Remove-Unstarted-Owned-Task')
  Remove-Unstarted-Owned-Task $taskName $PSCommandPath
