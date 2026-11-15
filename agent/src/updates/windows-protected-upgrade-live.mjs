@@ -34,8 +34,13 @@ const literal=value=>`'${value.replaceAll("'","''")}'`;
 export function createLiveWindowsProtectedUpgradeReader({config,call,receipt,now=Date.now,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
  const pinned=validateWindowsProtectedReadbackConfig(config);
  if(typeof call!=='function'||typeof receipt!=='function'||typeof now!=='function'||typeof wait!=='function')throw new TypeError('A live call and receipt transport are required');
+ // The validated state directory is under the protected agent root. The
+ // pinned script reads it explicitly; the process must start outside it.
+ const cwd=path.win32.dirname(path.win32.dirname(pinned.stateDirectory));
  const script=path.win32.join(pinned.protectedRoot,'operator-handoffs',pinned.nonce,'payload','scripts','read-windows-protected-upgrade.ps1');
- const command=`$ErrorActionPreference='Stop';$p=${literal(script)};$expected=${literal(pinned.scriptSha256)};`+
+ // PowerShell progress records can appear as CLIXML output and break the
+ // single-line authenticated readback contract despite a successful script.
+ const command=`$ProgressPreference='SilentlyContinue';$ErrorActionPreference='Stop';$p=${literal(script)};$expected=${literal(pinned.scriptSha256)};`+
   `if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected){throw 'MAINTENANCE_READBACK_SCRIPT_CHANGED'};`+
   `& $p -StateDirectory ${literal(pinned.stateDirectory)}`;
  const encoded=Buffer.from(command,'utf16le').toString('base64');
@@ -45,7 +50,7 @@ export function createLiveWindowsProtectedUpgradeReader({config,call,receipt,now
   let result;
   try{result=await call({deviceId,requestId,tool:'process.exec',args:{
    executable:pinned.powerShellPath,args:['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand',encoded],
-   cwd:path.win32.dirname(pinned.stateDirectory),timeoutMs:120000,operationId:'protected-readback-'+randomUUID()
+   cwd,timeoutMs:120000,operationId:'protected-readback-'+randomUUID()
   }});}catch{/* A lost acknowledgement is reconciled by requestId, never replayed. */}
   if(result?.requestId!==undefined&&result.requestId!==requestId){
    throw Object.assign(Error('WINDOWS_PROTECTED_READBACK_RECEIPT_MISMATCH'),{code:'WINDOWS_PROTECTED_READBACK_RECEIPT_MISMATCH'});
