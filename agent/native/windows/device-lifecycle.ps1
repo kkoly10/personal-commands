@@ -80,7 +80,7 @@ function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
   if($age -gt 120 -or $age -lt -30 -or -not $state.processId -or -not $WorkerPath){return $offline}
   $worker=Get-CimInstance Win32_Process -Filter ('ProcessId='+[int]$state.processId) -ErrorAction Stop
   if(-not $worker.CommandLine -or $worker.CommandLine.IndexOf(('"'+[IO.Path]::GetFullPath($WorkerPath)+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0 -or $worker.CreationDate.ToUniversalTime() -gt $updated){return $offline}
-  return @{status=$state.status;reason=$state.reasonCode;updatedAt=$state.updatedAt;deviceId=$state.deviceId;processId=$state.processId;control=$state.control}
+  return @{status=$state.status;reason=$state.reasonCode;updatedAt=$state.updatedAt;deviceId=$state.deviceId;processId=$state.processId;control=$state.control;supervisor=$state.supervisor}
  }catch{return $offline}
 }
 function Get-PcControlWorkerPath([string]$StateDir,[string]$TaskName='Personal Commands Device') {

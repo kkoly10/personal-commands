@@ -50,13 +50,13 @@ function Get-ScheduledTask {param($TaskName,$ErrorAction)
 }
 function Get-PcConnectionView {param($StateDir,$WorkerPath)
  if($StateDir -cne $DeviceStateDir -or $WorkerPath -cne $script:worker){throw 'UNEXPECTED_CONNECTION_LOOKUP'}
- return @{status=$script:connection;processId=$script:connectedPid}
+ return @{status=$script:connection;processId=$script:connectedPid;supervisor=@{sourceCommit=$script:supervisorSource};control=@{sourceCommit=$script:runtimeSource}}
 }
 function Check([string]$Name,[string]$ExpectedPhase,[string]$ExpectedReason=''){
  $started=[DateTime]::UtcNow.AddSeconds(-1)
  $request=@{silentUpdate=$true;at=$started.ToString('o');releasePrefix=$prefix;expectedSourceCommit=$source;previousWorkerPath=$oldWorker}
  $record=@{schemaVersion=1;phase='verified';taskName='Personal Commands Device';sourceCommit=$source;installRoot=$fullRoot;at=[DateTime]::UtcNow.ToString('o')}
- $script:held=$false;$script:modeAllowed=$true;$script:connection='connected';$script:connectedPid=777;$script:worker=Join-Path $fullRoot 'scripts\\start-device.mjs';$exit=0
+ $script:held=$false;$script:modeAllowed=$true;$script:connection='connected';$script:connectedPid=777;$script:worker=Join-Path $fullRoot 'scripts\\start-device.mjs';$script:supervisorSource=$source;$script:runtimeSource=$source;$exit=0
  switch($Name){
   'short-root' {$record.installRoot=Join-Path $env:USERPROFILE ('PersonalCommands\\releases\\'+$prefix+'\\agent')}
   'arbitrary-root' {$record.installRoot=Join-Path $env:USERPROFILE 'unrelated\\agent'}
@@ -69,6 +69,11 @@ function Check([string]$Name,[string]$ExpectedPhase,[string]$ExpectedReason=''){
   'stale-journal' {$record.at=$started.AddSeconds(-1).ToString('o')}
   'offline' {$script:connection='offline'}
   'missing-live-pid' {$script:connectedPid=$null}
+  'old-supervisor' {$script:supervisorSource='a'*40}
+  'old-runtime' {$script:runtimeSource='a'*40}
+  'missing-supervisor' {$script:supervisorSource=$null}
+  'missing-runtime' {$script:runtimeSource=$null}
+  'future-runtime' {$script:runtimeSource='f'*40}
   'held' {$script:held=$true}
   'restricted' {$script:modeAllowed=$false}
   'rollback' {$record.phase='rolled_back';$script:worker=$oldWorker;$exit=1}
@@ -90,6 +95,7 @@ foreach($case in @('different-source','wrong-task-name')){Check $case 'unverifie
 foreach($case in @('wrong-selected-worker','failed-exit','unverified-journal')){Check $case 'unverified' 'INSTALLER_RESULT_UNVERIFIED'}
 Check 'stale-journal' 'unverified' 'INSTALLER_JOURNAL_STALE'
 foreach($case in @('offline','missing-live-pid')){Check $case 'unverified' 'INSTALLER_CONNECTION_UNVERIFIED'}
+foreach($case in @('old-supervisor','old-runtime','missing-supervisor','missing-runtime','future-runtime')){Check $case 'unverified' 'INSTALLER_ACTIVE_RELEASE_UNVERIFIED'}
 foreach($case in @('held','restricted')){Check $case 'unverified' 'CONTROL_STATE_CHANGED_AFTER_LAUNCH'}
 Check 'rollback' 'rolled_back' 'INSTALLER_ROLLBACK_OBSERVED'
 Check 'wrong-rollback-worker' 'unverified' 'INSTALLER_ROLLBACK_UNVERIFIED'
@@ -98,7 +104,7 @@ ConvertTo-Json -InputObject @($script:rows) -Compress
   const result=spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{encoding:'utf8',windowsHide:true,timeout:25000,env:windowsPowerShellChildEnv(ps)});
   assert.equal(result.status,0,result.stderr||result.stdout||result.error?.message);
   const rows=JSON.parse(result.stdout.trim().replace(/^\uFEFF/,''));
-  assert.equal(rows.length,16);assert.equal(rows[0].phase,'verified');
+  assert.equal(rows.length,21);assert.equal(rows[0].phase,'verified');
  }finally{
   assert.equal(path.dirname(root),temporaryRoot);assert(path.basename(root).startsWith('pc-silent-release-owned-'));
   await fs.rm(root,{recursive:true,force:true,maxRetries:5,retryDelay:100});
