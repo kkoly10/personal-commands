@@ -6,7 +6,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {createHash,randomUUID} from 'node:crypto';
 import {BrowserSessions} from '../src/browser/sessions.mjs';
-import {launchChromium} from '../src/browser/chromium.mjs';
+import {launchChromium,browserError} from '../src/browser/chromium.mjs';
 import {AgentRuntime} from '../src/runtime.mjs';
 import {tempConfig} from './helpers.mjs';
 
@@ -68,6 +68,20 @@ test('preserving save, input, media and detach failures never close browser or s
 
 test('default shutdown still deliberately closes its owned browser and retains a closed receipt',async t=>{
  const {manager,s,calls,processState}=await fixture(t);await manager.shutdown();assert.equal(processState.alive,false);assert.equal(s.state,'closed');assert(calls.includes('browser-close'));assert(!calls.includes('browser-detach'));
+});
+test('unconfirmed Chrome cleanup retains recovery state, process record, and unknown effect history',async t=>{
+ const {manager,s,calls}=await fixture(t,{controller:'agent'});
+ const processFile=path.join(s.directory,'process.json');
+ await fs.writeFile(processFile,JSON.stringify({pid:1234,endpoint:'ws://127.0.0.1:4321/devtools/browser/fixture'}),{mode:0o600});
+ s.browser.close=async()=>{calls.push('browser-close');throw browserError('BROWSER_CLEANUP_UNCONFIRMED');};
+ await assert.rejects(manager.close({sessionId:s.id},{ownerClientId:s.owner,actorKind:'ai'}),{code:'BROWSER_CLEANUP_UNCONFIRMED'});
+ const saved=JSON.parse(await fs.readFile(path.join(manager.archive,s.id+'.json'),'utf8'));
+ assert.equal(saved.state,'recovery_required');assert.equal(saved.controller,'agent');
+ assert.equal(saved.operations.find(o=>o.operationId==='uncertain').state,'unknown');
+ assert.equal(saved.downloads[0].state,'unknown');
+ assert.equal((await fs.readFile(processFile,'utf8')).includes('1234'),true);
+ assert(calls.includes('browser-detach'));
+ assert.equal((await manager.status({sessionId:s.id},{ownerClientId:s.owner})).state,'recovery_required');
 });
 
 test('an owned authenticated Chromium page survives preserving shutdown and exact recovery without a navigation replay',{timeout:45000},async t=>{

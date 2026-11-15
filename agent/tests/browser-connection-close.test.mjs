@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
-import {launchChromium,settleOwnedBrowserChild} from '../src/browser/chromium.mjs';
+import {launchChromium,settleOwnedBrowserChild,assertMacProfileStopped,chromiumExecutable} from '../src/browser/chromium.mjs';
 import {spawn} from 'node:child_process';
 
 test('owned browser-child cleanup observes actual exit and escalates an ignored graceful stop',{skip:process.platform==='win32',timeout:10000},async t=>{
@@ -12,6 +12,15 @@ test('owned browser-child cleanup observes actual exit and escalates an ignored 
  t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');});
  await new Promise((resolve,reject)=>{child.once('error',reject);child.stdout.once('data',resolve);});
  await settleOwnedBrowserChild(child,{graceMs:100,forceMs:2000});assert.equal(child.signalCode,'SIGKILL');assert.throws(()=>process.kill(child.pid,0),{code:'ESRCH'});
+});
+test('Mac profile retirement detects an exact live Chrome profile through the canonical executable and CDP',{skip:process.platform!=='darwin',timeout:20000},async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pc-chrome-occupancy-'));let browser;
+ t.after(async()=>{await browser?.close();await fs.rm(dir,{recursive:true,force:true});});
+ browser=await launchChromium({directory:dir,headless:true});
+ const executable=await fs.realpath(await chromiumExecutable());
+ await assert.rejects(assertMacProfileStopped(browser.profile,executable),{code:'BROWSER_CLEANUP_UNCONFIRMED'});
+ await browser.close();
+ assert.equal(await fs.stat(path.join(dir,'process.json')).then(()=>true,()=>false),false);
 });
 test('owned browser-child cleanup accepts graceful exit without unnecessary force',{timeout:10000},async t=>{
  const child=spawn(process.execPath,['-e',"process.on('SIGTERM',()=>process.exit(0));process.stdout.write('ready');setInterval(()=>{},1000)"],{stdio:['ignore','pipe','ignore']});
