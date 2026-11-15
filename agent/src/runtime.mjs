@@ -360,7 +360,7 @@ export class AgentRuntime {
       if(genericReceipt)await this.idempotency.complete(toolName,effectArgs,result,{storeResult:tool.meta.idempotencyStoreResult===true});
       await fence();ok=true;
       if(['system.health','policy.status'].includes(toolName)){
-        const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowUnsignedApps','allowCatastrophic','allowUnlistedExecutables'].map(key=>[key,effective[key]])):{};
+        const flags=toolName==='policy.status'?Object.fromEntries(['allowGitPush','allowMailSend','allowAppUpdates','allowAppInstalls','allowNetworkCommands','enableHostShell','enableTerminalApp','allowCoordinateClicks','allowUnsignedApps','allowCatastrophic','allowUnlistedExecutables'].map(key=>[key,effective[key]])):{};
         const localConsent=await readLocalControl(this.config.stateDir);
         const runtimeProvenance=this.config.runtimeProvenanceRoot?await readRuntimeProvenance(this.config.runtimeProvenanceRoot):this.config.runtimeProvenance??{state:'unrecorded',sourceVerified:false,nativeVerified:false,immutableRelease:false,publisherAuthenticated:false};
         const updateReadiness=toolName==='system.health'?await this.updateReadinessSnapshot():null;
