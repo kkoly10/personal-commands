@@ -9,13 +9,14 @@ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&
 const drivePath=value=>typeof value==='string'&&/^[A-Za-z]:\\[^\r\n\0]*$/.test(value)&&path.win32.normalize(value)===value;
 const fail=code=>{throw Object.assign(Error(code),{code});};
 
+// Match the cold producer's manifest-bound runtime directory, not its parent.
 export function validateProtectedReadbackConfig(input){
  if(!exact(input,['schemaVersion','deviceId','stateDirectory','protectedRoot','nonce','scriptSha256','powerShellPath'])||
   input.schemaVersion!==1||!uuid(input.deviceId)||!uuid(input.nonce)||!hex(input.scriptSha256)||
   !drivePath(input.stateDirectory)||!drivePath(input.protectedRoot)||!drivePath(input.powerShellPath)||
   input.powerShellPath!=='C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'||
   !/^C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-(?:[0-9]+-){3}[0-9]+$/.test(input.protectedRoot)||
-  !/^C:\\Users\\[^\\]+\\\.personal-commands-device$/.test(input.stateDirectory))fail('WINDOWS_PROTECTED_READBACK_CONFIG_INVALID');
+  !/^C:\\Users\\[^\\]+\\\.personal-commands-device\\runtime$/.test(input.stateDirectory))fail('WINDOWS_PROTECTED_READBACK_CONFIG_INVALID');
  return structuredClone(input);
 }
 

@@ -8,6 +8,8 @@ const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')===keys.slice().sort().join(',');
 const drivePath=value=>typeof value==='string'&&/^[A-Za-z]:\\[^\r\n\0]*$/.test(value)&&path.win32.normalize(value)===value;
 
+// The cold producer binds the broker manifest to the runtime state directory;
+// accepting its parent would pass local validation but fail the protected reader.
 // This owner-development reader targets the verified C: Windows installation.
 // Another system volume needs trusted OS-root discovery, not a caller-supplied
 // alternate executable that could emit a forged protected readback.
@@ -17,7 +19,7 @@ export function validateWindowsProtectedReadbackConfig(input){
   !drivePath(input.stateDirectory)||!drivePath(input.protectedRoot)||!drivePath(input.powerShellPath)||
   input.powerShellPath!=='C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'||
   !/^C:\\Program Files\\PersonalCommandsMaintenance\\S-1-5-21-(?:[0-9]+-){3}[0-9]+$/i.test(input.protectedRoot)||
-  !/^C:\\Users\\[^\\]+\\\.personal-commands-device$/i.test(input.stateDirectory)){
+  !/^C:\\Users\\[^\\]+\\\.personal-commands-device\\runtime$/i.test(input.stateDirectory)){
   throw Object.assign(Error('WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'),{code:'WINDOWS_PROTECTED_READBACK_CONFIG_INVALID'});
  }
  return structuredClone(input);
