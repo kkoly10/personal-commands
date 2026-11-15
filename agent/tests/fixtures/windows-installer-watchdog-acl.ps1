@@ -97,8 +97,12 @@ try{
   $timeline+=@{state=[string]$observed.State;settingsEnabled=[bool]$observed.Settings.Enabled;comEnabled=[bool]$comEnabled;xmlEnabled=[string]$exported.Task.Settings.Enabled}
  }
  $after=Get-ScheduledTask -TaskName $taskName -ErrorAction Stop
+ $final=$timeline[-1]
  if($result.phase -cne 'disarmed' -or $result.ownerSid -cne $ownerSid -or $result.elevated -ne $false -or
-    $result.operationKey -cne $key -or $after.Settings.Enabled -or $service.GetFolder('\').GetTask($taskName).Enabled){throw ('FIXTURE_DISARM_FAILED '+($result|ConvertTo-Json -Compress -Depth 5)+' timeline='+($timeline|ConvertTo-Json -Compress -Depth 4)+' SDDL='+$sddl)}
+    $result.operationKey -cne $key -or $after.State -ne 'Disabled' -or $final.settingsEnabled -or $final.comEnabled -or
+    $final.xmlEnabled -ine 'false'){
+  throw ('FIXTURE_DISARM_FAILED '+($result|ConvertTo-Json -Compress -Depth 5)+' timeline='+($timeline|ConvertTo-Json -Compress -Depth 4)+' SDDL='+$sddl)
+ }
  for($attempt=0;$attempt -lt 40 -and (Get-ScheduledTask -TaskName $taskName).State -eq 'Running';$attempt++){Start-Sleep -Milliseconds 250}
  Invoke-Expression (Import-Function $Handoff 'Remove-Unstarted-Owned-Task')
  Remove-Unstarted-Owned-Task $taskName $PSCommandPath

@@ -36,10 +36,18 @@ if($OperationKey){
   return $null # the former wininit parent exited
  }
  function Fail([string]$Code){throw $Code}
- $checks=@{};$diagnostic=$null
+ $checks=@{};$diagnostic=$null;$stage='import'
  try{
-  Invoke-Expression (Import-Function 'Assert-ScheduledCaller')
+  $scheduledDefinition=Import-Function 'Assert-ScheduledCaller'
+  # Preserve the function body but expose its otherwise collapsed inner COM
+  # or SID exception in this disposable diagnostic fixture only.
+  $scheduledDefinition=$scheduledDefinition.Replace("}catch{Fail 'FLEET_COLD_CALLER_UNVERIFIED'}","}catch{throw ('FLEET_COLD_CALLER_UNVERIFIED_INNER '+`$_.Exception.GetType().Name+':0x'+`$_.Exception.HResult.ToString('x8')+':'+[string]`$_.Exception.Message)}")
+  Invoke-Expression $scheduledDefinition
   Invoke-Expression (Import-Function 'Assert-IndependentCaller')
+  $stage='scheduled'
+  Assert-ScheduledCaller
+  $checks.scheduledProof=$true
+  $stage='independent'
   Assert-IndependentCaller $script:probeWorker
   $checks.missingSystemAncestorAccepted=$true
   try{Assert-IndependentCaller 99101;throw 'FIXTURE_WORKER_NOT_REJECTED'}catch{if($_.Exception.Message -cne 'FLEET_COLD_CALLER_ATTACHED'){throw}}
@@ -65,7 +73,7 @@ if($OperationKey){
   $expectedArgs='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Offer "'+$Offer+'" -AccountId '+$AccountId+' -InstallRoot "'+$InstallRoot+'" -OperationKey '+$OperationKey+' -ExpectedOfferSha256 '+$ExpectedOfferSha256+' -StateDir "'+$StateDir+'"'
   $running=@()
   try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$collection=$service.GetRunningTasks(0);for($index=1;$index -le $collection.Count;$index++){$instance=$collection.Item($index);if([string]$instance.Path -like ('*'+$OperationKey)){$running+=@{path=[string]$instance.Path;enginePid=[int]$instance.EnginePID}}}}catch{$running=@(@{error=[string]$_.Exception.Message})}
-  $diagnostic=@{childPid=$PID;principal=if($actual){[string]$actual.Principal.UserId}else{'missing'};resolvedSid=$resolvedSid;sidMatches=$resolvedSid -ceq $script:sid;runLevel=if($actual){[string]$actual.Principal.RunLevel}else{'missing'};state=if($actual){[string]$actual.State}else{'missing'};enabled=if($actual){[bool]$actual.Settings.Enabled}else{$false};exeMatches=if($actual){$actual.Actions[0].Execute -ieq $script:taskExe}else{$false};argsMatch=if($actual){$actual.Actions[0].Arguments -ceq $expectedArgs}else{$false};workingDirectoryMatches=if($actual){$actual.Actions[0].WorkingDirectory -ieq $script:receipt}else{$false};actualArguments=if($actual){[string]$actual.Actions[0].Arguments}else{''};expectedArguments=$expectedArgs;running=$running;exactRunningRows=@($running|Where-Object {$_.path -ieq ('\'+$name)}).Count}
+  $diagnostic=@{stage=$stage;childPid=$PID;principal=if($actual){[string]$actual.Principal.UserId}else{'missing'};resolvedSid=$resolvedSid;sidMatches=$resolvedSid -ceq $script:sid;runLevel=if($actual){[string]$actual.Principal.RunLevel}else{'missing'};state=if($actual){[string]$actual.State}else{'missing'};enabled=if($actual){[bool]$actual.Settings.Enabled}else{$false};actionCount=if($actual){@($actual.Actions).Count}else{0};exeMatches=if($actual){$actual.Actions[0].Execute -ieq $script:taskExe}else{$false};argsMatch=if($actual){$actual.Actions[0].Arguments -ceq $expectedArgs}else{$false};workingDirectoryMatches=if($actual){$actual.Actions[0].WorkingDirectory -ieq $script:receipt}else{$false};actualArguments=if($actual){[string]$actual.Actions[0].Arguments}else{''};expectedArguments=$expectedArgs;running=$running;exactRunningRows=@($running|Where-Object {$_.path -ieq ('\'+$name)}).Count}
  }
  $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
  $elevated=([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -105,6 +113,7 @@ try{
  if(-not (Test-Path -LiteralPath $file)){throw 'FIXTURE_CHILD_TIMEOUT'}
  $result=Get-Content -LiteralPath $file -Raw -Encoding UTF8|ConvertFrom-Json -ErrorAction Stop
  if($result.phase -cne 'passed' -or $result.childSid -cne $sid -or $result.childElevated -ne $false -or
+    $result.checks.scheduledProof -ne $true -or
     $result.checks.missingSystemAncestorAccepted -ne $true -or $result.checks.workerAncestorRejected -ne $true -or
     $result.checks.workerMarkerRejected -ne $true -or $result.checks.spoofedTaskRejected -ne $true){throw ('FIXTURE_CALLER_FAILED '+($result|ConvertTo-Json -Compress -Depth 4))}
  [pscustomobject]@{schemaVersion=1;phase='passed';childSid=$sid;childElevated=$result.childElevated;checks=$result.checks;taskSddl=$sddl;taskName=$taskName}|ConvertTo-Json -Compress -Depth 5
