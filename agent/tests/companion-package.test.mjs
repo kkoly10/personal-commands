@@ -43,7 +43,8 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   const inventory=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));assert.ok(!inventory.files.some(f=>/(^|\/)__pycache__(\/|$)|\.py[co]$/i.test(f.path)));
   const release=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));
   assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));
-  assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs','scripts/repair-offline-fleet.mjs']);
+  assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs','scripts/mac-cold-fleet-adoption.mjs','scripts/repair-offline-fleet.mjs']);
+  assert.deepEqual(await fs.readFile(path.join(root,'scripts/mac-cold-fleet-adoption.mjs')),await fs.readFile(new URL('../scripts/mac-cold-fleet-adoption.mjs',import.meta.url)));
   const source=await fs.readFile(fileURLToPath(new URL('../src/runtime.mjs',import.meta.url)));const copied=await fs.readFile(path.join(root,'src/runtime.mjs'));assert.deepEqual(copied,source);
   // Inspect the package under the fixture's own state. Importing loadConfig in
   // this test process can read the owner's real Full Control selection.
