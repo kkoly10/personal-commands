@@ -33,7 +33,9 @@ export function createCloudProtectedReadbackReader({config,store,principal,now=D
  // may read that state through its pinned script, but cannot use it as cwd.
  const cwd=path.win32.dirname(path.win32.dirname(pinned.stateDirectory));
  const script=path.win32.join(pinned.protectedRoot,'operator-handoffs',pinned.nonce,'payload','scripts','read-windows-protected-upgrade.ps1');
- const command=`$ErrorActionPreference='Stop';$p=${literal(script)};$expected=${literal(pinned.scriptSha256)};`+
+ // Encoded PowerShell can serialize module progress to CLIXML on stderr,
+ // which would violate the one-line readback contract despite a valid proof.
+ const command=`$ProgressPreference='SilentlyContinue';$ErrorActionPreference='Stop';$p=${literal(script)};$expected=${literal(pinned.scriptSha256)};`+
   `if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected){throw 'MAINTENANCE_READBACK_SCRIPT_CHANGED'};`+
   `& $p -StateDirectory ${literal(pinned.stateDirectory)}`;
  const encoded=Buffer.from(command,'utf16le').toString('base64');
