@@ -49,16 +49,12 @@ function Assert-ScheduledCaller {
     $task.Actions[0].WorkingDirectory -ine $receipt){Fail 'FLEET_COLD_CALLER_UNVERIFIED'}
  try{
   $service=New-Object -ComObject Schedule.Service;$service.Connect()
-  # The COM collection is one-based. Enumerate it explicitly and avoid the
-  # automatic PowerShell $Matches regex variable, which the SID check above
-  # also updates.
-  for($observation=0;$observation -lt 10;$observation++){
-   $running=$service.GetRunningTasks(0);$runningTaskRows=@()
-   for($index=1;$index -le $running.Count;$index++){
-    $instance=$running.Item($index)
-    if([string]$instance.Path -ieq ('\'+$name)){$runningTaskRows+=@{enginePid=[int]$instance.EnginePID}}
-   }
-   if($runningTaskRows.Count -eq 1 -and $runningTaskRows[0].enginePid -eq $PID){return}
+  # The COM collection's pipeline enumeration is verified on the same
+  # admin-owned Limited task. Use a nonautomatic variable: $Matches is
+  # rewritten by the principal SID regex above.
+  for($observation=0;$observation -lt 50;$observation++){
+   $runningTaskRows=@($service.GetRunningTasks(0)|Where-Object {[string]$_.Path -ieq ('\'+$name)})
+   if($runningTaskRows.Count -eq 1 -and [int]$runningTaskRows[0].EnginePID -eq $PID){return}
    Start-Sleep -Milliseconds 100
   }
   Fail 'FLEET_COLD_CALLER_UNVERIFIED'

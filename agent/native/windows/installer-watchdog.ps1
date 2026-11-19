@@ -42,16 +42,26 @@ function Disarm-Watchdog {
   if($taskSid -ne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value){throw 'INSTALLER_WATCH_TASK_CHANGED'}
   $service=New-Object -ComObject Schedule.Service;$service.Connect()
   $folder=$service.GetFolder('\')
-  if($folder.GetTask($name).Enabled){Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null}
-  # The CIM task object may retain an old Settings.Enabled value inside its
-  # own running instance. The registered COM task reports the durable flag.
-  for($attempt=0;$attempt -lt 20;$attempt++){
+  # A failed or early CIM response does not establish the durable task state.
+  # Report success only after the exact registered task reports Disabled.
+  for($attempt=0;$attempt -lt 3;$attempt++){
+   $registered=$folder.GetTask($name)
+   if(-not $registered.Enabled){return}
+   try{Disable-ScheduledTask -TaskName $name -ErrorAction Stop|Out-Null}catch{}
+   for($observation=0;$observation -lt 10;$observation++){
+    if(-not $folder.GetTask($name).Enabled){return}
+    Start-Sleep -Milliseconds 100
+   }
+   # Recheck the action and owner before trying the direct COM setter.
+   $current=Get-ScheduledTask -TaskName $name -ErrorAction Stop
+   $currentPrincipal=[string]$current.Principal.UserId
+   $currentSid=if($currentPrincipal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($currentPrincipal)).Value}else{(New-Object Security.Principal.NTAccount($currentPrincipal)).Translate([Security.Principal.SecurityIdentifier]).Value}
+   if(@($current.Actions).Count -ne 1 -or $current.Actions[0].Arguments.IndexOf(('"'+$PSCommandPath+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0 -or
+      $currentSid -ne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value){throw 'INSTALLER_WATCH_TASK_CHANGED'}
+   try{$folder.GetTask($name).Enabled=$false}catch{}
    if(-not $folder.GetTask($name).Enabled){return}
    Start-Sleep -Milliseconds 250
   }
-  # Retry via the registered task only when the first disable did not stick.
-  $folder.GetTask($name).Enabled=$false
-  if(-not $folder.GetTask($name).Enabled){return}
   throw 'INSTALLER_WATCH_DISARM_UNVERIFIED'
  }catch{throw 'INSTALLER_WATCH_DISARM_UNVERIFIED'}
 }

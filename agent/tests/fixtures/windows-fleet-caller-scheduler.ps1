@@ -35,8 +35,26 @@ if($OperationKey){
   if($id -eq 99103){return [pscustomobject]@{ProcessId=$id;ParentProcessId=99104;CommandLine='wininit.exe'}}
   return $null # the former wininit parent exited
  }
- function Fail([string]$Code){throw $Code}
- $checks=@{};$diagnostic=$null;$stage='import'
+ function Fail([string]$Code){
+  $stack=@(Get-PSCallStack)
+  $script:failCaller=if($stack.Count -gt 1){[string]$stack[1].Location}else{'unknown'}
+  if($script:stage -eq 'scheduled' -and -not $script:atFail){
+   try{
+    $name='PersonalCommands.FleetAdopt.'+$OperationKey
+    $task=ScheduledTasks\Get-ScheduledTask -TaskName $name -ErrorAction Stop
+    $principal=[string]$task.Principal.UserId
+    $taskSid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}
+    $expected='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Offer "'+$Offer+'" -AccountId '+$AccountId+' -InstallRoot "'+$InstallRoot+'" -OperationKey '+$OperationKey+' -ExpectedOfferSha256 '+$ExpectedOfferSha256+' -StateDir "'+$StateDir+'"'
+    $service=New-Object -ComObject Schedule.Service;$service.Connect()
+    $collection=$service.GetRunningTasks(0)
+    $rows=@($collection|Where-Object {[string]$_.Path -ieq ('\'+$name)})
+    $indexed=@();for($index=1;$index -le $collection.Count;$index++){$instance=$collection.Item($index);if([string]$instance.Path -ieq ('\'+$name)){$indexed+=@{enginePid=[int]$instance.EnginePID}}}
+    $script:atFail=@{taskSidMatches=$taskSid -ceq $script:sid;runLevel=[string]$task.Principal.RunLevel;enabled=[bool]$task.Settings.Enabled;actionCount=@($task.Actions).Count;exeMatches=$task.Actions[0].Execute -ieq $script:taskExe;argsMatch=$task.Actions[0].Arguments -ceq $expected;workingDirectoryMatches=$task.Actions[0].WorkingDirectory -ieq $script:receipt;comCount=[int]$collection.Count;pipelineExactRows=$rows.Count;pipelineEnginePid=if($rows.Count -eq 1){[int]$rows[0].EnginePID}else{0};indexedExactRows=$indexed.Count;indexedEnginePid=if($indexed.Count -eq 1){[int]$indexed[0].enginePid}else{0};childPid=$PID}
+   }catch{$script:atFail=@{snapshotError=$_.Exception.GetType().Name+':'+[string]$_.Exception.Message}}
+  }
+  throw $Code
+ }
+ $checks=@{};$diagnostic=$null;$stage='import';$script:atFail=$null
  try{
   $scheduledDefinition=Import-Function 'Assert-ScheduledCaller'
   # Preserve the function body but expose its otherwise collapsed inner COM
@@ -73,7 +91,7 @@ if($OperationKey){
   $expectedArgs='-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Offer "'+$Offer+'" -AccountId '+$AccountId+' -InstallRoot "'+$InstallRoot+'" -OperationKey '+$OperationKey+' -ExpectedOfferSha256 '+$ExpectedOfferSha256+' -StateDir "'+$StateDir+'"'
   $running=@()
   try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$collection=$service.GetRunningTasks(0);for($index=1;$index -le $collection.Count;$index++){$instance=$collection.Item($index);if([string]$instance.Path -like ('*'+$OperationKey)){$running+=@{path=[string]$instance.Path;enginePid=[int]$instance.EnginePID}}}}catch{$running=@(@{error=[string]$_.Exception.Message})}
-  $diagnostic=@{stage=$stage;childPid=$PID;principal=if($actual){[string]$actual.Principal.UserId}else{'missing'};resolvedSid=$resolvedSid;sidMatches=$resolvedSid -ceq $script:sid;runLevel=if($actual){[string]$actual.Principal.RunLevel}else{'missing'};state=if($actual){[string]$actual.State}else{'missing'};enabled=if($actual){[bool]$actual.Settings.Enabled}else{$false};actionCount=if($actual){@($actual.Actions).Count}else{0};exeMatches=if($actual){$actual.Actions[0].Execute -ieq $script:taskExe}else{$false};argsMatch=if($actual){$actual.Actions[0].Arguments -ceq $expectedArgs}else{$false};workingDirectoryMatches=if($actual){$actual.Actions[0].WorkingDirectory -ieq $script:receipt}else{$false};actualArguments=if($actual){[string]$actual.Actions[0].Arguments}else{''};expectedArguments=$expectedArgs;running=$running;exactRunningRows=@($running|Where-Object {$_.path -ieq ('\'+$name)}).Count}
+  $diagnostic=@{stage=$stage;failCaller=$script:failCaller;atFail=$script:atFail;childPid=$PID;principal=if($actual){[string]$actual.Principal.UserId}else{'missing'};resolvedSid=$resolvedSid;sidMatches=$resolvedSid -ceq $script:sid;runLevel=if($actual){[string]$actual.Principal.RunLevel}else{'missing'};state=if($actual){[string]$actual.State}else{'missing'};enabled=if($actual){[bool]$actual.Settings.Enabled}else{$false};actionCount=if($actual){@($actual.Actions).Count}else{0};exeMatches=if($actual){$actual.Actions[0].Execute -ieq $script:taskExe}else{$false};argsMatch=if($actual){$actual.Actions[0].Arguments -ceq $expectedArgs}else{$false};workingDirectoryMatches=if($actual){$actual.Actions[0].WorkingDirectory -ieq $script:receipt}else{$false};actualArguments=if($actual){[string]$actual.Actions[0].Arguments}else{''};expectedArguments=$expectedArgs;running=$running;exactRunningRows=@($running|Where-Object {$_.path -ieq ('\'+$name)}).Count}
  }
  $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
  $elevated=([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
