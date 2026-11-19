@@ -80,16 +80,36 @@ function OwnedTask {
  if($t -and ($t.Actions.Count -ne 1 -or -not $t.Actions[0].Arguments.Contains('"'+$runner+'"'))){throw 'INSTALLER_TASK_CHANGED'}
  return $t
 }
+function Is-Missing-Scheduler-Task($ErrorRecord){
+ $exception=$ErrorRecord.Exception
+ for($depth=0;$depth -lt 4 -and $exception;$depth++){
+  if($exception -is [Runtime.InteropServices.COMException] -and $exception.HResult -eq -2147024894){return $true} # ERROR_FILE_NOT_FOUND
+  $exception=$exception.InnerException
+ }
+ return $false
+}
 function Remove-Unstarted-Owned-Task([string]$Name,[string]$ScriptPath){
- $task=Get-ScheduledTask -TaskName $Name -ErrorAction SilentlyContinue
- if(-not $task){return}
+ try{$service=New-Object -ComObject Schedule.Service;$service.Connect();$folder=$service.GetFolder('\')}
+ catch{throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'}
+ try{$null=$folder.GetTask($Name)}catch{
+  if(Is-Missing-Scheduler-Task $_){return}
+  throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'
+ }
+ try{$task=Get-ScheduledTask -TaskName $Name -ErrorAction Stop}catch{throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'}
  $principal=[string]$task.Principal.UserId
  try{$sid=if($principal -match '^S-1-'){(New-Object Security.Principal.SecurityIdentifier($principal)).Value}else{(New-Object Security.Principal.NTAccount($principal)).Translate([Security.Principal.SecurityIdentifier]).Value}}catch{throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'}
  if($sid -cne [Security.Principal.WindowsIdentity]::GetCurrent().User.Value -or
     @($task.Actions).Count -ne 1 -or $task.Actions[0].Arguments.IndexOf(('"'+$ScriptPath+'"'),[StringComparison]::OrdinalIgnoreCase) -lt 0 -or
     $task.State -notin @('Ready','Disabled')){throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'}
  Unregister-ScheduledTask -TaskName $Name -Confirm:$false -ErrorAction Stop
- if(Get-ScheduledTask -TaskName $Name -ErrorAction SilentlyContinue){throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'}
+ for($observation=0;$observation -lt 20;$observation++){
+  try{$null=$folder.GetTask($Name)}catch{
+   if(Is-Missing-Scheduler-Task $_){return}
+   throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'
+  }
+  Start-Sleep -Milliseconds 100
+ }
+ throw 'INSTALLER_PREDISPATCH_TASK_UNVERIFIED'
 }
 function WorkerPath($Task){
  if(-not $Task -or $Task.Actions.Count -ne 1){return $null}

@@ -104,6 +104,10 @@ try{
   throw ('FIXTURE_DISARM_FAILED '+($result|ConvertTo-Json -Compress -Depth 5)+' timeline='+($timeline|ConvertTo-Json -Compress -Depth 4)+' SDDL='+$sddl)
  }
  for($attempt=0;$attempt -lt 40 -and (Get-ScheduledTask -TaskName $taskName).State -eq 'Running';$attempt++){Start-Sleep -Milliseconds 250}
+ Invoke-Expression (Import-Function $Handoff 'Is-Missing-Scheduler-Task')
+ $missing=[pscustomobject]@{Exception=[Runtime.InteropServices.COMException]::new('missing',-2147024894)}
+ $denied=[pscustomobject]@{Exception=[Runtime.InteropServices.COMException]::new('denied',-2147024891)}
+ if(-not (Is-Missing-Scheduler-Task $missing) -or (Is-Missing-Scheduler-Task $denied)){throw 'FIXTURE_TASK_QUERY_ERROR_CLASSIFICATION_FAILED'}
  Invoke-Expression (Import-Function $Handoff 'Remove-Unstarted-Owned-Task')
  Remove-Unstarted-Owned-Task $taskName $PSCommandPath
  if(Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue){throw 'FIXTURE_PREDISPATCH_CLEANUP_FAILED'}
