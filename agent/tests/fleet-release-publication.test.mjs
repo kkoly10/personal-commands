@@ -8,17 +8,21 @@ import {create as createTar} from 'tar';
 import {inventory,sha256,verifyRelease} from '../src/installation/release-kit.mjs';
 import {prepareExecutableReleasePackage} from '../src/updates/executable-release.mjs';
 import {createPublicationPlan,buildFleetReleasePublication,publishApprovedRelease,protectedWindowsComponentPaths} from '../src/updates/fleet-release-publication.mjs';
+import {buildReleaseOffer} from '../src/updates/release-publisher.mjs';
 
 const sourceCommit='b'.repeat(40),owner='synthetic-owner-credential-for-fixture-only';
 const write=async(root,name,value)=>{const file=path.join(root,name);await fs.mkdir(path.dirname(file),{recursive:true,mode:0o700});await fs.writeFile(file,value,{mode:0o600});};
-async function fixture(t,{linux=false,omitMacCli=false}={}){
+const windowsRecoveryFiles=['scripts/coordinate-windows-cold-recovery.ps1','scripts/recover-windows-custody.mjs','scripts/repair-offline-fleet.mjs',
+ 'src/companion/windows-offline-fleet-repair.mjs','src/companion/windows-cold-boundary.mjs','src/platform/windows-cold-boundary.ps1',
+ 'src/platform/windows-offline-coordinator-proof.ps1','native/windows/launch-device.ps1','native/windows/device-lifecycle.ps1','native/windows/process-job.ps1'];
+async function fixture(t,{linux=false,omitMacCli=false,omitWindowsRecoveryFile=null}={}){
  const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'pc-fleet-publication-'));t.after(async()=>{assert.equal(path.dirname(root),await fs.realpath(os.tmpdir()));assert(path.basename(root).startsWith('pc-fleet-publication-'));await fs.rm(root,{recursive:true,force:true});});
  const {publicKey,privateKey}=generateKeyPairSync('ed25519'),origin='https://fleet.invalid',deviceId=randomUUID();
  const trust={schemaVersion:1,keyId:'owned-fixture',publicKey:publicKey.export({type:'spki',format:'pem'}),publicKeySha256:sha256(publicKey.export({type:'spki',format:'der'})),accountId:sha256(owner),artifactOrigins:[origin],hubOrigin:origin,channel:'owner-development'},artifacts=[];
  for(const platform of (linux?['win32','darwin','linux']:['win32','darwin'])){
   const input=path.join(root,platform),builds=path.join(root,platform+'-builds');await fs.mkdir(input,{mode:0o700});await fs.mkdir(builds,{mode:0o700});
   await write(input,'src/devices/runtime-child.mjs','// inert fixture; no native or runtime executable is run\n');await write(input,'COMPANION.json',JSON.stringify({schemaVersion:1,sourceCommit,platform,arch:'x64'}));await write(input,platform==='win32'?'runtime/node.exe':'runtime/node','inert synthetic runtime');
-  for(const name of ['src/companion/supervisor-entry.mjs','src/companion/supervisor-bootstrap.mjs','src/companion/supervisor-handoff.mjs','src/companion/installed-host.mjs','src/companion/bootstrap-config.mjs','src/companion/fleet-updater.mjs','apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs',...(platform==='linux'?['src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs']:[]),...(platform==='darwin'&&!omitMacCli?['scripts/mac-repair-offline-fleet.mjs']:[]),...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs',...protectedWindowsComponentPaths.filter(name=>name.endsWith('.ps1'))]:[])])await write(input,name,'// inert shipped fixture '+name+'\n');
+  for(const name of ['src/companion/supervisor-entry.mjs','src/companion/supervisor-bootstrap.mjs','src/companion/supervisor-handoff.mjs','src/companion/installed-host.mjs','src/companion/bootstrap-config.mjs','src/companion/fleet-updater.mjs','apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs',...(platform==='linux'?['src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs']:[]),...(platform==='darwin'&&!omitMacCli?['scripts/mac-repair-offline-fleet.mjs']:[]),...(platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs',...windowsRecoveryFiles.filter(name=>name!==omitWindowsRecoveryFile),...protectedWindowsComponentPaths.filter(name=>name.endsWith('.ps1'))]:[])])await write(input,name,'// inert shipped fixture '+name+'\n');
   if(platform==='win32'){
    const hashes={};for(const name of ['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe']){const content='inert synthetic '+name;await write(input,'bin/windows/'+name,content);hashes[name]=sha256(content);}
    await write(input,'bin/windows/NATIVE-FEATURES.json',JSON.stringify({schemaVersion:1,profile:'extended',sha256:hashes}));
@@ -63,6 +67,33 @@ test('a targeted Mac-only release retains local profile, archive and exact audie
  await assert.rejects(buildFleetReleasePublication(unqualified,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey}),{code:'FLEET_PUBLICATION_QUALIFICATION_DRIFT'});
  assert.throws(()=>createPublicationPlan({...plan,releaseId:'shared-mac-release'},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
  assert.throws(()=>createPublicationPlan({...plan,artifacts:[f.plan.artifacts.find(artifact=>artifact.platform==='win32')]},{trust:f.trust}),{code:'RELEASE_BOTH_PLATFORMS_REQUIRED'});
+});
+test('exact Windows recovery has no Mac build dependency and disallows a protected native delta',async t=>{
+ const f=await fixture(t),options={trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey};
+ const plan={...f.plan,releaseId:'targeted-v1-windows-recovery-owner-laptop',artifacts:[f.plan.artifacts.find(artifact=>artifact.platform==='win32')]};
+ await assert.rejects(buildReleaseOffer(plan,options),{code:'FLEET_PUBLICATION_QUALIFICATION_REQUIRED'});
+ const {envelope,summary}=await buildFleetReleasePublication(plan,options);
+ const manifest=JSON.parse(Buffer.from(envelope.payload,'base64'));
+ assert.deepEqual(manifest.artifacts.map(({platform,arch})=>[platform,arch]),[['win32','x64']]);
+ assert.deepEqual(manifest.deviceIds,plan.deviceIds);
+ assert.equal(summary.protectedComponentsUnchanged,true);
+ const published=await publishApprovedRelease({...f,envelope,request:async(_connection,route,{timeoutMs})=>{
+  assert.equal(route,'/admin/releases/publish');assert.equal(timeoutMs,150000);
+  return {published:true,digest:summary.releaseDigest,sequence:plan.sequence,currentSequence:plan.sequence};
+ }});
+ assert.equal(published.published,true);
+ const differentBaseline=structuredClone(plan);differentBaseline.artifacts[0].componentBaseline.files[0].sha256='f'.repeat(64);
+ await assert.rejects(buildFleetReleasePublication(differentBaseline,{...options,verifyProtectedUpgrade:()=>assert.fail('unexpected protected update')}),{code:'FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED'});
+ for(const changed of [{deviceIds:[...plan.deviceIds,randomUUID()]},{artifacts:f.plan.artifacts},{artifacts:[{...plan.artifacts[0],arch:'arm64'}]}]){
+  assert.throws(()=>createPublicationPlan({...plan,...changed},options),{code:'RELEASE_WINDOWS_RECOVERY_SCOPE_INVALID'});
+ }
+});
+test('only Windows-only recovery publication requires the v2 native proof helper',async t=>{
+ const f=await fixture(t,{omitWindowsRecoveryFile:'src/platform/windows-offline-coordinator-proof.ps1'});
+ const options={trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey};
+ const recovery={...f.plan,releaseId:'targeted-v1-windows-recovery-owner-laptop',artifacts:[f.plan.artifacts.find(artifact=>artifact.platform==='win32')]};
+ await assert.rejects(buildFleetReleasePublication(recovery,options),{code:'FLEET_SUPERVISOR_PACKAGE_INCOMPLETE'});
+ assert.equal((await buildFleetReleasePublication(f.plan,options)).summary.executableProfileVerified,true);
 });
 test('one source can include the restricted Linux browser component alongside both desktop platforms',async t=>{
  const f=await fixture(t,{linux:true}),built=await buildFleetReleasePublication(f.plan,{trust:f.trust,keyId:f.trust.keyId,privateKey:f.privateKey});

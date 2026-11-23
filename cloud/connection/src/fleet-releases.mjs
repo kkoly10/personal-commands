@@ -10,6 +10,20 @@ const listedAudience=manifest=>manifest.releaseId.startsWith('targeted-v1-');
 const hex=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(value);
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join(',')===keys.slice().sort().join(',');
+export const isWindowsRecoveryReleaseId=value=>typeof value==='string'&&value.startsWith('targeted-v1-windows-recovery-');
+export function validateWindowsRecoveryScope({releaseId,channel,deviceIds,artifacts}){
+ if(!isWindowsRecoveryReleaseId(releaseId))return false;
+ if(releaseId==='targeted-v1-windows-recovery-'||channel!=='owner-development'||!Array.isArray(deviceIds)||deviceIds.length!==1||!uuid(deviceIds[0])||
+  !Array.isArray(artifacts)||artifacts.length!==1||artifacts[0]?.platform!=='win32'||artifacts[0].arch!=='x64'||artifacts[0].format!=='tar.gz')fail('RELEASE_WINDOWS_RECOVERY_SCOPE_INVALID');
+ return true;
+}
+export function requireEnrolledAudience(devices,deviceIds,platform){
+ if(!Array.isArray(devices))fail('RELEASE_SIGN_AUDIENCE_INVALID');
+ for(const deviceId of deviceIds){
+  const matches=devices.filter(device=>device?.deviceId===deviceId);
+  if(matches.length!==1||matches[0].platform!==platform)fail('RELEASE_SIGN_AUDIENCE_INVALID');
+ }
+}
 function base64(value,max){if(typeof value!=='string'||value.length>max||value.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(value))fail('RELEASE_ENVELOPE_INVALID');const result=Buffer.from(value,'base64');if(result.toString('base64')!==value)fail('RELEASE_ENVELOPE_INVALID');return result;}
 
 // Cloud verification intentionally has no filesystem/package dependency. Its
@@ -28,6 +42,7 @@ export function verifyFleetEnvelope(envelope,{keys,accountId,channel,artifactOri
  if(manifest.protocolVersion!==1||manifest.stateVersion!==1)fail('RELEASE_COMPATIBILITY_BLOCKED');
  if(!Array.isArray(artifactOrigins)||!artifactOrigins.length||artifactOrigins.some(origin=>{try{const url=new URL(origin);return url.protocol!=='https:'||url.origin!==origin;}catch{return true;}}))fail('RELEASE_TRUST_CONFIG_INVALID');
  if(!Array.isArray(manifest.artifacts)||!manifest.artifacts.length||manifest.artifacts.length>4)fail('RELEASE_METADATA_INVALID');
+ validateWindowsRecoveryScope(manifest);
  const targets=new Set();for(const artifact of manifest.artifacts){
   if(!exact(artifact,['platform','arch','format','url','bytes','sha256','treeDigest','entrypoint'])||!['darwin','win32','linux'].includes(artifact.platform)||!['x64','arm64'].includes(artifact.arch)||artifact.platform==='linux'&&artifact.arch!=='x64'||!['tar.gz','zip'].includes(artifact.format)||!hex(artifact.sha256)||!hex(artifact.treeDigest)||!Number.isSafeInteger(artifact.bytes)||artifact.bytes<1||artifact.bytes>512*1024*1024||artifact.entrypoint!=='src/devices/runtime-child.mjs'||typeof artifact.url!=='string'||artifact.url.length>2048)fail('RELEASE_ARTIFACT_INVALID');
   let url;try{url=new URL(artifact.url);}catch{fail('RELEASE_ARTIFACT_INVALID');}
@@ -48,13 +63,33 @@ export function releaseConfigFromEnv(env=process.env){
 }
 
 export class FleetReleases {
- constructor({store,accountId,keys,artifactOrigins,signer=null,now=()=>Date.now()}){if(!hex(accountId))fail('RELEASE_ACCOUNT_MISMATCH');Object.assign(this,{store,accountId,keys,artifactOrigins,signer,now});}
+ constructor({store,accountId,keys,artifactOrigins,signer=null,now=()=>Date.now(),verifyHostedArtifact=null}){if(!hex(accountId))fail('RELEASE_ACCOUNT_MISMATCH');Object.assign(this,{store,accountId,keys,artifactOrigins,signer,now,verifyHostedArtifact});}
  verify(envelope,channel,allowExpired=false){return verifyFleetEnvelope(envelope,{keys:this.keys,accountId:this.accountId,channel,artifactOrigins:this.artifactOrigins,now:this.now(),allowExpired});}
  rpc(action,body){return this.store.releaseRpc(action,{...body,accountId:this.accountId});}
+ async macNativeBaseline(channel,arch,expectedHeadDigest){
+  if(channel!=='owner-development'||!['x64','arm64'].includes(arch)||!hex(expectedHeadDigest))fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
+  return this.store.releasePlatformBaselineRpc({channel,arch,expectedHeadDigest,accountId:this.accountId});
+ }
  sign(manifest){if(!this.signer)fail('RELEASE_SIGNER_NOT_CONFIGURED');const bytes=Buffer.from(canonical(manifest));return {keyId:this.signer.keyId,payload:bytes.toString('base64'),signature:sign(null,bytes,this.signer.privateKey).toString('base64')};}
  async publish(body){
   if(!exact(body,['envelope','channel']))fail('RELEASE_PUBLICATION_INVALID');
   const approved=this.verify(body.envelope,body.channel);
+  if(isWindowsRecoveryReleaseId(approved.manifest.releaseId)){
+   const current=await this.rpc('status',{channel:body.channel});
+   // The status RPC lists enrolled, non-revoked devices, including offline
+   // ones. A previously confirmed identical head remains safe to reconcile.
+   if(current?.template?.digest!==approved.digest){
+    requireEnrolledAudience(current?.devices,approved.manifest.deviceIds,'win32');
+    // The offline publishing path may have an owner-signed envelope prepared
+    // locally. Independently verify its hosted v2 archive before assignment.
+    const {platform,arch,format,url,bytes,sha256,treeDigest}=approved.manifest.artifacts[0];
+    const verifyHosted=this.verifyHostedArtifact??(await import('./hosted-release-verifier.mjs')).verifyHostedReleaseArtifact;
+    await verifyHosted({platform,arch,format,url,bytes,sha256,treeDigest},{sourceCommit:approved.manifest.sourceCommit,requireWindowsRecoveryCoordinator:true});
+    this.verify(approved.envelope,body.channel);
+    const confirmed=await this.rpc('status',{channel:body.channel});
+    if(confirmed?.template?.digest!==approved.digest)requireEnrolledAudience(confirmed?.devices,approved.manifest.deviceIds,'win32');
+   }
+  }
   return this.rpc('publish',{channel:body.channel,...approved});
  }
  async current(channel,device){

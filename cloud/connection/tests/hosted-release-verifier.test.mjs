@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {create as createTar} from 'tar';
 import {verifyHostedReleaseArtifact} from '../src/hosted-release-verifier.mjs';
+import {windowsRecoveryFiles} from '../src/windows-recovery-files.mjs';
 
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const commit='a'.repeat(40);
@@ -35,12 +36,13 @@ async function withFixture(options,fn){const made=await fixture(options);try{ret
 const response=buffer=>new Response(buffer,{status:200,headers:{'content-length':String(buffer.length)}});
 const verify=(artifact,buffer,fetchImpl=async()=>response(buffer),options={})=>verifyHostedReleaseArtifact(artifact,{sourceCommit:commit,fetchImpl,...options});
 
-async function windowsFixture({omitCoordinator=false}={}){
+async function windowsFixture({omitCoordinator=false,omitWindowsRecoveryFile=null}={}){
  const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'pc-hosted-windows-test-'));
  const root=path.join(temporary,'payload');await fs.mkdir(root);
  const native=['DesktopAgent.exe','ProcessHost.exe','UtilityAgent.exe','MeshKvmHost.exe'].map(name=>'bin/windows/'+name);
  const protectedFiles=['windows-maintenance.ps1','windows-maintenance-broker.ps1','windows-maintenance-readiness.ps1','windows-portable-os.ps1','windows-signed-driver.ps1','windows-driver-update.ps1','windows-upgrade-evidence.ps1','windows-admin-operations.ps1','windows-admin-ticket.ps1','windows-admin-exec.ps1'].map(name=>'src/platform/'+name);
- const scripts=['scripts/cloud-device.mjs','scripts/start-device.mjs','scripts/read-windows-protected-upgrade.ps1',...(!omitCoordinator?['scripts/coordinate-windows-cold-recovery.ps1']:[])];
+ const scripts=['scripts/cloud-device.mjs','scripts/start-device.mjs','scripts/read-windows-protected-upgrade.ps1',
+  ...windowsRecoveryFiles.filter(name=>name!==omitWindowsRecoveryFile&&(!omitCoordinator||name!=='scripts/coordinate-windows-cold-recovery.ps1'))];
  const names=[...needed.filter(name=>!['src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs','runtime/node','personal-commands'].includes(name)),
   'apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs','runtime/node.exe',...native,...protectedFiles,...scripts];
  for(const name of names)await file(root,name,'fixture '+name);
@@ -96,6 +98,21 @@ test('Windows hosted package must include the cold recovery coordinator before s
   const historical=await verify(artifact,buffer);
   assert.equal(historical.executableProfileVerified,true);
  });
+});
+
+test('the Windows-only recovery profile requires actual archive entries for the recovery CLI and v2 proof',async()=>{
+ const options={requireWindowsRecoveryCoordinator:true};
+ await withWindowsFixture({},async({buffer,artifact})=>{
+  const result=await verify(artifact,buffer,undefined,options);
+  assert.ok(result.files.some(row=>row.path==='scripts/recover-windows-custody.mjs'));
+  assert.ok(result.files.some(row=>row.path==='src/platform/windows-offline-coordinator-proof.ps1'));
+ });
+ for(const omitWindowsRecoveryFile of ['scripts/recover-windows-custody.mjs','src/platform/windows-offline-coordinator-proof.ps1']){
+  await withWindowsFixture({omitWindowsRecoveryFile},async({buffer,artifact})=>{
+   await assert.rejects(verify(artifact,buffer,undefined,options),{code:'HOSTED_RELEASE_REQUIRED_FILE'});
+   assert.equal((await verify(artifact,buffer,undefined,{requireWindowsColdCoordinator:true})).executableProfileVerified,true);
+  });
+ }
 });
 
 test('refuses a wrong hosted byte hash before archive interpretation',async()=>withFixture({},async({buffer,artifact})=>{

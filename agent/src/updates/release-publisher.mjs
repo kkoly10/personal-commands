@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {constants} from 'node:fs';
 import path from 'node:path';
 import {createHash,createPublicKey} from 'node:crypto';
-import {signReleaseOffer,verifyReleaseOffer,verifyReleaseTree} from './release-offer.mjs';
+import {signReleaseOffer,verifyReleaseOffer,verifyReleaseTree,validateWindowsRecoveryScope} from './release-offer.mjs';
 import {verifyRelease} from '../installation/release-kit.mjs';
 import {updateError,sha256} from './prototype-manifest.mjs';
 import {ownerModeMatches} from '../state-file-platform.mjs';
@@ -40,9 +40,11 @@ async function archiveDigest(file){
 // Consume platform builders' frozen runtime trees and archives. This creates a
 // reviewable signed offer; it never uploads files, provisions trust or changes
 // installed agents. Platform build/signature qualification remains separate.
-export async function buildReleaseOffer(plan,{keyId,privateKey}){
+export async function buildReleaseOffer(plan,{keyId,privateKey,windowsRecoveryQualified=false}){
+ const windowsRecovery=plan&&validateWindowsRecoveryScope(plan);
+ if(windowsRecovery&&!windowsRecoveryQualified)fail('FLEET_PUBLICATION_QUALIFICATION_REQUIRED');
  const macOnlyTargeted=typeof plan?.releaseId==='string'&&plan.releaseId.startsWith('targeted-v1-')&&plan.artifacts?.length===1&&plan.artifacts[0]?.platform==='darwin';
- if(!plan||!Array.isArray(plan.artifacts)||plan.artifacts.length>4||!macOnlyTargeted&&(!plan.artifacts.some(a=>a.platform==='darwin')||!plan.artifacts.some(a=>a.platform==='win32')||plan.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
+ if(!plan||!Array.isArray(plan.artifacts)||plan.artifacts.length>4||!macOnlyTargeted&&!windowsRecovery&&(!plan.artifacts.some(a=>a.platform==='darwin')||!plan.artifacts.some(a=>a.platform==='win32')||plan.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
  const artifacts=[],roots=[],associations=[];
  for(const input of plan.artifacts){
   if(typeof input.runtimeRoot!=='string'||!path.isAbsolute(input.runtimeRoot)||typeof input.archivePath!=='string'||!input.archivePath.endsWith('.'+input.format))fail('RELEASE_BUILD_INPUT_INVALID');

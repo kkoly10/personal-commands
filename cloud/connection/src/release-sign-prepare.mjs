@@ -1,5 +1,7 @@
 import {createHash} from 'node:crypto';
 import {createCloudProtectedReadbackReader,protectedWindowsComponentPaths,validateFreshProtectedReadback,validateProtectedReadbackConfig} from './release-protected-readback.mjs';
+import {isWindowsRecoveryReleaseId,requireEnrolledAudience,validateWindowsRecoveryScope} from './fleet-releases.mjs';
+import {windowsRecoveryFiles} from './windows-recovery-files.mjs';
 
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+']':value&&typeof value==='object'?'{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}':JSON.stringify(value);
@@ -18,8 +20,9 @@ function validatePlan(body,fleet,now){
   !Number.isSafeInteger(p.issuedAt)||!Number.isSafeInteger(p.expiresAt)||p.issuedAt<0||p.issuedAt>now+60000||
   p.expiresAt-now<900000||p.expiresAt-p.issuedAt>3600000)fail('RELEASE_SIGN_PLAN_INVALID');
  if(!Array.isArray(p.deviceIds)||!p.deviceIds.length||p.deviceIds.length>128||p.deviceIds.some(value=>!uuid(value))||new Set(p.deviceIds).size!==p.deviceIds.length)fail('RELEASE_SIGN_AUDIENCE_INVALID');
+ const windowsRecovery=validateWindowsRecoveryScope(p);
  const macOnlyTargeted=p.releaseId.startsWith('targeted-v1-')&&p.artifacts?.length===1&&p.artifacts[0]?.platform==='darwin';
- if(!Array.isArray(p.artifacts)||p.artifacts.length>4||!macOnlyTargeted&&(!p.artifacts.some(a=>a.platform==='darwin')||!p.artifacts.some(a=>a.platform==='win32')||p.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
+ if(!Array.isArray(p.artifacts)||p.artifacts.length>4||!macOnlyTargeted&&!windowsRecovery&&(!p.artifacts.some(a=>a.platform==='darwin')||!p.artifacts.some(a=>a.platform==='win32')||p.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
  const targets=new Set();
  for(const a of p.artifacts){
   if(!exact(a,['platform','arch','format','url','bytes','sha256','treeDigest','qualification','componentBaseline'])||
@@ -38,11 +41,11 @@ function validatePlan(body,fleet,now){
  const windows=p.artifacts.filter(a=>a.platform==='win32');
  if(macOnlyTargeted){
   if(body.protectedReadbackConfig!==null)fail('WINDOWS_PROTECTED_READBACK_CONFIG_INVALID');
-  return {plan:structuredClone(p),config:null,macOnlyTargeted:true};
+  return {plan:structuredClone(p),config:null,macOnlyTargeted:true,windowsRecovery:false};
  }
  const config=validateProtectedReadbackConfig(body.protectedReadbackConfig);
  if(windows.length!==1||windows[0].arch!=='x64'||windows[0].componentBaseline.deviceId!==config.deviceId||!p.deviceIds.includes(config.deviceId))fail('WINDOWS_PROTECTED_READBACK_CONFIG_INVALID');
- return {plan:structuredClone(p),config,macOnlyTargeted:false};
+ return {plan:structuredClone(p),config,macOnlyTargeted:false,windowsRecovery};
 }
 
 function verifiedFiles(result){
@@ -74,16 +77,12 @@ function sameMacNativeRows(prior,candidate){
  return canonical(oldRows)===canonical(newRows.filter(row=>!additions.has(row.path)));
 }
 
-async function loadMacNativeBaseline({fleet,plan,verifyHostedArtifact,macOnlyTargeted}){
+async function loadMacNativeBaseline({fleet,plan,verifyHostedArtifact,macOnlyTargeted,windowsRecovery}){
  // The owner Bearer authenticates the request, but does not grant authority
  // to introduce a new native Mac binary. Compare against a previously signed
  // channel head whose hosted archive is independently verified again.
  const current=await fleet.rpc('status',{channel:plan.channel}),template=current?.template;
- if(macOnlyTargeted){
-  if(!Array.isArray(current?.devices))fail('RELEASE_SIGN_AUDIENCE_INVALID');
-  const platformByDevice=new Map(current.devices.map(device=>[device.deviceId,device.platform]));
-  if(plan.deviceIds.some(deviceId=>platformByDevice.get(deviceId)!=='darwin'))fail('RELEASE_SIGN_AUDIENCE_INVALID');
- }
+ if(macOnlyTargeted||windowsRecovery)requireEnrolledAudience(current?.devices,plan.deviceIds,windowsRecovery?'win32':'darwin');
  if(!template?.envelope||!hex(template.digest))fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
  const prior=fleet.verify(template.envelope,plan.channel,true);
  if(prior.digest!==template.digest||canonical(prior.manifest)!==canonical(template.manifest)||plan.sequence!==prior.manifest.sequence+1)fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
@@ -94,12 +93,19 @@ async function loadMacNativeBaseline({fleet,plan,verifyHostedArtifact,macOnlyTar
  if(prior.manifest.expiresAt-plan.expiresAt<3600000)fail('RELEASE_PRIOR_HEAD_TOO_CLOSE');
  const priorFiles=new Map();
  await Promise.all(plan.artifacts.filter(a=>a.platform==='darwin').map(async artifact=>{
-  const old=prior.manifest.artifacts.find(a=>a.platform==='darwin'&&a.arch===artifact.arch);
+  let baseline=prior;
+  if(isWindowsRecoveryReleaseId(prior.manifest.releaseId)){
+   const historical=(await fleet.macNativeBaseline(plan.channel,artifact.arch,prior.digest))?.template;
+   if(!historical?.envelope||!hex(historical.digest))fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
+   baseline=fleet.verify(historical.envelope,plan.channel,true);
+   if(baseline.digest!==historical.digest||canonical(baseline.manifest)!==canonical(historical.manifest)||baseline.manifest.sequence>=prior.manifest.sequence)fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
+  }
+  const old=baseline.manifest.artifacts.find(a=>a.platform==='darwin'&&a.arch===artifact.arch);
   if(!old||old.format!=='tar.gz')fail('RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE');
   // A signed offer includes its entrypoint; the hosted byte verifier accepts
   // only the seven artifact identity fields. Keep that input shape exact.
   const {platform,arch,format,url,bytes,sha256,treeDigest}=old;
-  const result=await verifyHostedArtifact({platform,arch,format,url,bytes,sha256,treeDigest},{sourceCommit:prior.manifest.sourceCommit});
+  const result=await verifyHostedArtifact({platform,arch,format,url,bytes,sha256,treeDigest},{sourceCommit:baseline.manifest.sourceCommit});
   if(result?.bytes!==old.bytes||result?.sha256!==old.sha256||result?.treeDigest!==old.treeDigest)fail('RELEASE_MAC_NATIVE_BASELINE_CHANGED');
   priorFiles.set(artifact.arch,verifiedFiles(result));
  }));
@@ -110,7 +116,7 @@ async function loadMacNativeBaseline({fleet,plan,verifyHostedArtifact,macOnlyTar
 // proofs precede FleetReleases.sign. A missing verifier fails before signing.
 export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,verifyHostedArtifact,now=Date.now}={}){
  if(!fleet||typeof fleet.sign!=='function'||typeof fleet.verify!=='function'||!store||typeof store.releaseSignRpc!=='function'||typeof ownerToken!=='string'||ownerToken.length<24||hash(ownerToken)!==fleet.accountId||typeof verifyHostedArtifact!=='function')fail('RELEASE_SIGN_SERVICE_UNAVAILABLE');
- const {plan,config,macOnlyTargeted}=validatePlan(body,fleet,now());
+ const {plan,config,macOnlyTargeted,windowsRecovery}=validatePlan(body,fleet,now());
  const fingerprint=hash(canonical(body));
  // A lost response can recover the exact previously issued envelope without
  // touching the device or re-signing a new sequence.
@@ -124,8 +130,8 @@ export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,veri
  // Run the two bounded hosted-verification phases concurrently. The native
  // readback begins only after both complete; this fits the 300 s function cap.
  const [hosted,macBaseline]=await Promise.all([
-  Promise.all(plan.artifacts.map(input=>verifyHostedArtifact({platform:input.platform,arch:input.arch,format:input.format,url:input.url,bytes:input.bytes,sha256:input.sha256,treeDigest:input.treeDigest},{sourceCommit:plan.sourceCommit,requireWindowsColdCoordinator:input.platform==='win32'}))),
-  loadMacNativeBaseline({fleet,plan,verifyHostedArtifact,macOnlyTargeted})
+  Promise.all(plan.artifacts.map(input=>verifyHostedArtifact({platform:input.platform,arch:input.arch,format:input.format,url:input.url,bytes:input.bytes,sha256:input.sha256,treeDigest:input.treeDigest},{sourceCommit:plan.sourceCommit,requireWindowsColdCoordinator:input.platform==='win32',...(windowsRecovery&&{requireWindowsRecoveryCoordinator:true})}))),
+  loadMacNativeBaseline({fleet,plan,verifyHostedArtifact,macOnlyTargeted,windowsRecovery})
  ]);
  const artifacts=[];let windowsFiles=null;const macFiles=new Map();
  for(let index=0;index<plan.artifacts.length;index++){
@@ -133,7 +139,8 @@ export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,veri
   if(!result||result.bytes!==input.bytes||result.sha256!==input.sha256||result.treeDigest!==input.treeDigest)fail('RELEASE_HOSTED_ARTIFACT_MISMATCH');
   const files=verifiedFiles(result);
   if(input.platform==='win32'){
-   if(!files.get('scripts/coordinate-windows-cold-recovery.ps1')?.size)fail('RELEASE_HOSTED_COORDINATOR_MISSING');
+   const required=windowsRecovery?windowsRecoveryFiles:['scripts/coordinate-windows-cold-recovery.ps1'];
+   if(required.some(file=>!files.get(file)?.size))fail('RELEASE_HOSTED_COORDINATOR_MISSING');
    windowsFiles=files;
   }
   if(input.platform==='darwin')macFiles.set(input.arch,files);
@@ -147,6 +154,7 @@ export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,veri
   const targetFiles=protectedWindowsComponentPaths.map(name=>{const row=windowsFiles.get(name);return row&&row.size>0?{path:name,sha256:row.sha256,size:row.size}:null;});
   if(targetFiles.includes(null))fail('FLEET_PROTECTED_COMPONENT_TARGET_INVALID');
   const windows=plan.artifacts.find(a=>a.platform==='win32');
+  if(windowsRecovery&&windows.componentBaseline.files.some(row=>{const target=windowsFiles.get(row.path);return row.sha256!==target.sha256||row.size!==target.size;}))fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');
   const reader=createCloudProtectedReadbackReader({config,store,principal:fleet.accountId,now});
   const queryStartedAt=now();
   let installed;try{installed=await reader({deviceId:config.deviceId});}catch{fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');}
@@ -156,7 +164,7 @@ export async function prepareCloudFleetRelease(body,{fleet,store,ownerToken,veri
  const manifest={schemaVersion:1,kind:'personal-commands-runtime-v1',releaseId:plan.releaseId,sourceCommit:plan.sourceCommit,sequence:plan.sequence,channel:plan.channel,accountId:fleet.accountId,deviceIds:plan.deviceIds,issuedAt:plan.issuedAt,expiresAt:plan.expiresAt,protocolVersion:1,stateVersion:1,artifacts};
  if(manifest.expiresAt-now()<900000)fail('RELEASE_EXPIRED');
  const envelope=fleet.sign(manifest),approved=fleet.verify(envelope,plan.channel);
- const summary={sourceCommit:plan.sourceCommit,sequence:plan.sequence,channel:plan.channel,releaseId:plan.releaseId,previousReleaseDigest,verifiedArtifactSha256:artifacts.map(a=>a.sha256),macNativeContinuityVerified:true,...protectedSummary,qualificationIsAttestation:false};
+ const summary={sourceCommit:plan.sourceCommit,sequence:plan.sequence,channel:plan.channel,releaseId:plan.releaseId,previousReleaseDigest,verifiedArtifactSha256:artifacts.map(a=>a.sha256),macNativeContinuityVerified:macBaseline.files.size>0,...protectedSummary,qualificationIsAttestation:false};
  const saved=await store.releaseSignRpc('prepare',{accountId:fleet.accountId,channel:plan.channel,requestId:body.requestId,fingerprint,manifest,envelope,digest:approved.digest,summary});
  if(saved?.prepared!==true)fail('RELEASE_SIGN_RECEIPT_INVALID');
  const retained=fleet.verify(saved.envelope,plan.channel,true);

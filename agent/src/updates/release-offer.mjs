@@ -14,6 +14,14 @@ const hex=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 const verifiedOffers=new WeakSet();
 const retainedOffers=new WeakSet();
+export const isWindowsRecoveryReleaseId=value=>typeof value==='string'&&value.startsWith('targeted-v1-windows-recovery-');
+export function validateWindowsRecoveryScope({releaseId,channel,deviceIds,artifacts}){
+ if(!isWindowsRecoveryReleaseId(releaseId))return false;
+ if(releaseId==='targeted-v1-windows-recovery-'||channel!=='owner-development'||!Array.isArray(deviceIds)||deviceIds.length!==1||
+  typeof deviceIds[0]!=='string'||!(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/).test(deviceIds[0])||
+  !Array.isArray(artifacts)||artifacts.length!==1||artifacts[0]?.platform!=='win32'||artifacts[0].arch!=='x64'||artifacts[0].format!=='tar.gz')fail('RELEASE_WINDOWS_RECOVERY_SCOPE_INVALID');
+ return true;
+}
 function decode(value,max){if(typeof value!=='string'||value.length>max||value.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(value))fail('RELEASE_ENVELOPE_INVALID');const bytes=Buffer.from(value,'base64');if(bytes.toString('base64')!==value)fail('RELEASE_ENVELOPE_INVALID');return bytes;}
 export function signReleaseOffer(manifest,{keyId,privateKey}){
  if(!id(keyId)||privateKey?.asymmetricKeyType!=='ed25519')fail('RELEASE_SIGNER_INVALID');
@@ -35,6 +43,7 @@ function verifyOffer(envelope,context,retainedDigest=null){
  if(!Number.isSafeInteger(now)||!Number.isSafeInteger(manifest.issuedAt)||!Number.isSafeInteger(manifest.expiresAt)||manifest.issuedAt<0||manifest.expiresAt<=manifest.issuedAt||manifest.expiresAt-manifest.issuedAt>604800000||retainedDigest===null&&(manifest.issuedAt>now+60000||manifest.expiresAt<=now))fail('RELEASE_EXPIRED');
  if(manifest.protocolVersion!==(context.protocolVersion??1)||manifest.stateVersion!==(context.stateVersion??1))fail('RELEASE_COMPATIBILITY_BLOCKED');
  if(!Array.isArray(manifest.artifacts)||!manifest.artifacts.length||manifest.artifacts.length>4)fail('RELEASE_METADATA_INVALID');
+ validateWindowsRecoveryScope(manifest);
  const origins=context.artifactOrigins;if(!Array.isArray(origins)||!origins.length||origins.some(origin=>{try{const url=new URL(origin);return url.protocol!=='https:'||url.origin!==origin;}catch{return true;}}))fail('RELEASE_TRUST_CONFIG_INVALID');
  const targets=new Set();
  for(const artifact of manifest.artifacts){

@@ -3,7 +3,7 @@ import {constants} from 'node:fs';
 import path from 'node:path';
 import {createHash,createPublicKey,randomUUID} from 'node:crypto';
 import {buildReleaseOffer} from './release-publisher.mjs';
-import {verifyReleaseOffer,verifyRetainedReleaseOffer} from './release-offer.mjs';
+import {verifyReleaseOffer,verifyRetainedReleaseOffer,isWindowsRecoveryReleaseId,validateWindowsRecoveryScope} from './release-offer.mjs';
 import {verifyExecutablePackage} from './executable-release.mjs';
 import {canonical,sha256,updateError} from './prototype-manifest.mjs';
 import {atomicPrivateWrite} from '../installation/release-kit.mjs';
@@ -21,6 +21,18 @@ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&
 export const fleetPublicationHubOrigin='https://personal-commands-connection.vercel.app';
 const supervisorFiles=['src/companion/supervisor-entry.mjs','src/companion/supervisor-bootstrap.mjs','src/companion/supervisor-handoff.mjs','src/companion/installed-host.mjs','src/companion/bootstrap-config.mjs','src/companion/fleet-updater.mjs','apps/mcp-http/src/index.mjs','apps/mcp-http/src/shutdown.mjs','apps/mcp-stdio/src/index.mjs'];
 const browserSupervisorFiles=[...supervisorFiles.filter(name=>!name.startsWith('apps/')),'src/companion/browser-installed-entry.mjs','src/devices/browser-hosted-runtime.mjs'];
+const windowsRecoveryFiles=[
+ 'scripts/coordinate-windows-cold-recovery.ps1',
+ 'scripts/recover-windows-custody.mjs',
+ 'scripts/repair-offline-fleet.mjs',
+ 'src/companion/windows-offline-fleet-repair.mjs',
+ 'src/companion/windows-cold-boundary.mjs',
+ 'src/platform/windows-cold-boundary.ps1',
+ 'src/platform/windows-offline-coordinator-proof.ps1',
+ 'native/windows/launch-device.ps1',
+ 'native/windows/device-lifecycle.ps1',
+ 'native/windows/process-job.ps1'
+];
 
 export function publicationTrust(input){
  if(!input||input.schemaVersion!==1||!id(input.keyId)||!hex(input.accountId)||typeof input.publicKey!=='string'||!input.publicKey.startsWith('-----BEGIN PUBLIC KEY-----')||input.publicKey.length>4096||!Array.isArray(input.artifactOrigins)||!input.artifactOrigins.length||input.artifactOrigins.length>8)fail('FLEET_PUBLICATION_TRUST_INVALID');
@@ -37,8 +49,9 @@ export function createPublicationPlan(input,{trust}={}){
  const pinned=publicationTrust(trust);
  if(!exact(input,['releaseId','sourceCommit','sequence','channel','accountId','deviceIds','issuedAt','expiresAt','artifacts'])||!id(input.releaseId)||!source(input.sourceCommit)||!Number.isSafeInteger(input.sequence)||input.sequence<1||!id(input.channel)||pinned.channel!==null&&input.channel!==pinned.channel||input.accountId!==pinned.accountId||!Number.isSafeInteger(input.issuedAt)||!Number.isSafeInteger(input.expiresAt)||input.issuedAt<0||input.expiresAt<=input.issuedAt||input.expiresAt-input.issuedAt>604800000)fail('FLEET_PUBLICATION_PLAN_INVALID');
  if(!Array.isArray(input.deviceIds)||!input.deviceIds.length||input.deviceIds.length>128||!input.deviceIds.every(uuid)||new Set(input.deviceIds).size!==input.deviceIds.length)fail('FLEET_PUBLICATION_AUDIENCE_INVALID');
+ const windowsRecovery=validateWindowsRecoveryScope(input);
  const macOnlyTargeted=input.releaseId.startsWith('targeted-v1-')&&input.artifacts?.length===1&&input.artifacts[0]?.platform==='darwin';
- if(!Array.isArray(input.artifacts)||input.artifacts.length>4||!macOnlyTargeted&&(!input.artifacts.some(a=>a.platform==='darwin')||!input.artifacts.some(a=>a.platform==='win32')||input.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
+ if(!Array.isArray(input.artifacts)||input.artifacts.length>4||!macOnlyTargeted&&!windowsRecovery&&(!input.artifacts.some(a=>a.platform==='darwin')||!input.artifacts.some(a=>a.platform==='win32')||input.artifacts.length<2))fail('RELEASE_BOTH_PLATFORMS_REQUIRED');
  const targets=new Set();
  for(const artifact of input.artifacts){
   if(!exact(artifact,['platform','arch','format','url','runtimeRoot','archivePath','nativePins','componentBaseline','qualification'])||!['darwin','win32','linux'].includes(artifact.platform)||!['x64','arm64'].includes(artifact.arch)||artifact.platform==='linux'&&artifact.arch!=='x64'||artifact.format!=='tar.gz'||typeof artifact.runtimeRoot!=='string'||!path.isAbsolute(artifact.runtimeRoot)||typeof artifact.archivePath!=='string'||!path.isAbsolute(artifact.archivePath)||!artifact.archivePath.endsWith('.tar.gz'))fail('FLEET_PUBLICATION_ARTIFACT_INVALID');
@@ -65,6 +78,7 @@ async function archiveHash(file){
 
 export async function buildFleetReleasePublication(input,{trust,keyId,privateKey,verifyProtectedUpgrade=null}={}){
  const pinned=publicationTrust(trust),plan=createPublicationPlan(input,{trust});
+ const windowsRecovery=isWindowsRecoveryReleaseId(plan.releaseId);
  let protectedChanges=false;
  if(keyId!==pinned.keyId||privateKey?.asymmetricKeyType!=='ed25519'||!createPublicKey(privateKey).export({type:'spki',format:'der'}).equals(pinned.key.export({type:'spki',format:'der'})))fail('FLEET_PUBLICATION_SIGNER_MISMATCH');
  for(const artifact of plan.artifacts){
@@ -72,19 +86,19 @@ export async function buildFleetReleasePublication(input,{trust,keyId,privateKey
   const inventoryRecord=JSON.parse(await fs.readFile(path.join(artifact.runtimeRoot,'RELEASE.json'),'utf8'));
   if(inventoryRecord.sourceCommit!==plan.sourceCommit||sha256(JSON.stringify(inventoryRecord.files))!==verified.treeDigest)fail('FLEET_PUBLICATION_QUALIFICATION_DRIFT');
   const rows=new Map(inventoryRecord.files.map(row=>[row.path,row]));
-  for(const file of [...(artifact.platform==='linux'?browserSupervisorFiles:supervisorFiles),...(artifact.platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs']:[]),...(artifact.platform==='darwin'?['scripts/mac-repair-offline-fleet.mjs']:[])])if(rows.get(file)?.kind!=='file'||!rows.get(file).size)fail('FLEET_SUPERVISOR_PACKAGE_INCOMPLETE');
+  for(const file of [...(artifact.platform==='linux'?browserSupervisorFiles:supervisorFiles),...(artifact.platform==='win32'?['scripts/cloud-device.mjs','scripts/start-device.mjs']:[]),...(artifact.platform==='darwin'?['scripts/mac-repair-offline-fleet.mjs']:[]),...(windowsRecovery?windowsRecoveryFiles:[])])if(rows.get(file)?.kind!=='file'||!rows.get(file).size)fail('FLEET_SUPERVISOR_PACKAGE_INCOMPLETE');
   if(artifact.platform==='win32'){
    const targetFiles=protectedWindowsComponentPaths.map(name=>{const row=rows.get(name);return row?.kind==='file'&&hex(row.sha256)&&Number.isSafeInteger(row.size)&&row.size>0?{path:name,sha256:row.sha256,size:row.size}:null;});
    if(targetFiles.includes(null))fail('FLEET_PROTECTED_COMPONENT_TARGET_INVALID');
    const changes=artifact.componentBaseline.files.filter(old=>{const row=rows.get(old.path);return !row||row.kind!=='file'||row.sha256!==old.sha256||row.size!==old.size;});
    protectedChanges ||= changes.length>0;
-   if(changes.length&&!(typeof verifyProtectedUpgrade==='function'&&await verifyProtectedUpgrade({sourceCommit:plan.sourceCommit,platform:artifact.platform,arch:artifact.arch,treeDigest:verified.treeDigest,baseline:structuredClone(artifact.componentBaseline),changedPaths:changes.map(row=>row.path),targetFiles})===true))fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');
+   if(changes.length&&(windowsRecovery||!(typeof verifyProtectedUpgrade==='function'&&await verifyProtectedUpgrade({sourceCommit:plan.sourceCommit,platform:artifact.platform,arch:artifact.arch,treeDigest:verified.treeDigest,baseline:structuredClone(artifact.componentBaseline),changedPaths:changes.map(row=>row.path),targetFiles})===true)))fail('FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED');
   }
   if(verified.treeDigest!==artifact.qualification.treeDigest||await archiveHash(artifact.archivePath)!==artifact.qualification.archiveSha256)fail('FLEET_PUBLICATION_QUALIFICATION_DRIFT');
  }
  // The existing publisher independently binds each archive to its inventoried
  // tree. No signed bytes leave this function until every association succeeds.
- const built=await buildReleaseOffer(plan,{keyId,privateKey});
+ const built=await buildReleaseOffer(plan,{keyId,privateKey,windowsRecoveryQualified:windowsRecovery});
  return {...built,summary:{...built.summary,executableProfileVerified:true,localQualificationReceiptsBound:true,qualificationIsAttestation:false,allCompatibleDevicesAssignedByService:!plan.releaseId.startsWith('targeted-v1-'),audienceScope:plan.releaseId.startsWith('targeted-v1-')?'signed_device_ids':'compatible_fleet',approvedDeviceIds:[...plan.deviceIds],publicInstallersVerified:false,protectedComponentsUnchanged:!protectedChanges,protectedNativeUpgradeVerified:protectedChanges,protectedComponentBaselineDeviceIds:[...new Set(plan.artifacts.filter(a=>a.componentBaseline).map(a=>a.componentBaseline.deviceId))],fleetProtectedComponentCoverageVerified:false}};
 }
 
@@ -138,7 +152,7 @@ export async function publishApprovedRelease({connection,envelope,trust,receiptF
  if(accepted.manifest.expiresAt<=Date.now())fail('FLEET_PUBLICATION_EXPIRED_UNCONFIRMED');
  saved={...saved,phase:'in_flight',attempts:saved.attempts+1};await writeReceipt(receiptFile,saved);
  try{
-  const result=await request(connection,'/admin/releases/publish',{body:{envelope:saved.envelope,channel:saved.channel},timeoutMs:30000});
+  const result=await request(connection,'/admin/releases/publish',{body:{envelope:saved.envelope,channel:saved.channel},timeoutMs:isWindowsRecoveryReleaseId(accepted.manifest.releaseId)?150000:30000});
   if(result?.published!==true||result.digest!==saved.digest||result.sequence!==saved.sequence||!Number.isSafeInteger(result.currentSequence)||result.currentSequence<saved.sequence)fail('FLEET_PUBLICATION_ACK_INVALID');
   saved={...saved,phase:'published',result:{published:true,digest:result.digest,sequence:result.sequence,currentSequence:result.currentSequence,idempotent:result.idempotent===true,hostedArtifactsVerified:true}};await writeReceipt(receiptFile,saved);return {...saved.result,currentAssignmentVerified:result.currentSequence===result.sequence};
  }catch(error){

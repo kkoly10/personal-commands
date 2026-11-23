@@ -4,6 +4,7 @@ import {createHash,generateKeyPairSync,randomUUID} from 'node:crypto';
 import {FleetReleases} from '../src/fleet-releases.mjs';
 import {prepareCloudFleetRelease} from '../src/release-sign-prepare.mjs';
 import {protectedWindowsComponentPaths,validateProtectedReadbackConfig} from '../src/release-protected-readback.mjs';
+import {windowsRecoveryFiles} from '../src/windows-recovery-files.mjs';
 
 const h=value=>createHash('sha256').update(value).digest('hex');
 const targetHash='a'.repeat(64),oldHash='b'.repeat(64),scriptHash='c'.repeat(64),oldManifest='d'.repeat(64),newManifest='e'.repeat(64),tree='f'.repeat(64);
@@ -42,7 +43,7 @@ function fixture({priorRemainingMs=10800000}={}){
   },
   async receipt(){throw Error('unexpected receipt');}
  };
- const verifyHostedArtifact=async (a)=>{verifications++;return {bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,executableProfileVerified:true,platformMetadataVerified:true,files:a.platform==='win32'?[...files,{path:'scripts/read-windows-protected-upgrade.ps1',kind:'file',sha256:scriptHash,size:100},{path:'scripts/coordinate-windows-cold-recovery.ps1',kind:'file',sha256:targetHash,size:100}]:[{path:'src/devices/runtime-child.mjs',kind:'file',sha256:targetHash,size:10},{path:'bin/komlan-ax',kind:'file',sha256:targetHash,size:10},{path:'native/Accessibility.swift',kind:'file',sha256:targetHash,size:10},{path:'runtime/node',kind:'file',sha256:targetHash,size:100}]};};
+ const verifyHostedArtifact=async (a)=>{verifications++;return {bytes:a.bytes,sha256:a.sha256,treeDigest:a.treeDigest,executableProfileVerified:true,platformMetadataVerified:true,files:a.platform==='win32'?[...files,{path:'scripts/read-windows-protected-upgrade.ps1',kind:'file',sha256:scriptHash,size:100},...windowsRecoveryFiles.map(path=>({path,kind:'file',sha256:targetHash,size:100}))]:[{path:'src/devices/runtime-child.mjs',kind:'file',sha256:targetHash,size:10},{path:'bin/komlan-ax',kind:'file',sha256:targetHash,size:10},{path:'native/Accessibility.swift',kind:'file',sha256:targetHash,size:10},{path:'runtime/node',kind:'file',sha256:targetHash,size:100}]};};
  return {body,fleet,store,ownerToken,verifyHostedArtifact,readback,oldSourceCommit,counts:()=>({calls,verifications,signCalls}),now:()=>now};
 }
 
@@ -78,6 +79,84 @@ test('Mac-only targeted preparation verifies hosted bytes and signed Mac native 
  assert.deepEqual(manifest.artifacts.map(artifact=>artifact.platform),['darwin']);assert.deepEqual(manifest.deviceIds,f.body.plan.deviceIds);
  const second=await prepareCloudFleetRelease(f.body,f);assert.equal(second.idempotent,true);assert.deepEqual(second.envelope,first.envelope);
  assert.deepEqual(f.counts(),{calls:0,verifications:2,signCalls:1});
+});
+
+function windowsRecovery(f){
+ const plan=f.body.plan;
+ plan.releaseId='targeted-v1-windows-recovery-test-laptop';
+ plan.artifacts=[plan.artifacts.find(artifact=>artifact.platform==='win32')];
+ plan.artifacts[0].componentBaseline.files[0].sha256=targetHash;
+ const rpc=f.fleet.rpc;
+ f.fleet.rpc=async(...args)=>({...await rpc(...args),devices:[{deviceId:plan.deviceIds[0],platform:'win32'}]});
+ return f;
+}
+
+test('exact Windows recovery signs after unchanged protected readback and uses no Mac archive',async()=>{
+ const f=windowsRecovery(fixture());
+ f.fleet.macNativeBaseline=()=>assert.fail('unexpected Mac baseline');
+ const prepared=await prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:async(artifact,context)=>{
+  assert.equal(artifact.platform,'win32');assert.equal(context.requireWindowsColdCoordinator,true);
+  assert.equal(context.requireWindowsRecoveryCoordinator,true);
+  return f.verifyHostedArtifact(artifact,context);
+ }});
+ const accepted=f.fleet.verify(prepared.envelope,f.body.plan.channel);
+ assert.deepEqual(accepted.manifest.deviceIds,f.body.plan.deviceIds);
+ assert.deepEqual(accepted.manifest.artifacts.map(({platform,arch})=>[platform,arch]),[['win32','x64']]);
+ assert.equal(prepared.summary.macNativeContinuityVerified,false);
+ assert.equal(prepared.summary.protectedDeviceId,f.body.plan.deviceIds[0]);
+ assert.deepEqual(f.counts(),{calls:1,verifications:1,signCalls:1});
+});
+
+test('Windows-only signing refuses an archived v1 coordinator without the v2 native proof before reading the device',async()=>{
+ const f=windowsRecovery(fixture());
+ await assert.rejects(prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:async(artifact,context)=>{
+  const result=await f.verifyHostedArtifact(artifact,context);
+  return {...result,files:result.files.filter(row=>row.path!=='src/platform/windows-offline-coordinator-proof.ps1')};
+ }}),{code:'RELEASE_HOSTED_COORDINATOR_MISSING'});
+ assert.deepEqual(f.counts(),{calls:0,verifications:1,signCalls:0});
+});
+
+test('Windows recovery refuses expanded scope, wrong member, or any protected delta before signing',async()=>{
+ const expanded=windowsRecovery(fixture());expanded.body.plan.deviceIds.push(randomUUID());
+ await assert.rejects(prepareCloudFleetRelease(expanded.body,expanded),{code:'RELEASE_WINDOWS_RECOVERY_SCOPE_INVALID'});
+ const member=windowsRecovery(fixture()),rpc=member.fleet.rpc;
+ member.fleet.rpc=async(...args)=>({...await rpc(...args),devices:[{deviceId:member.body.plan.deviceIds[0],platform:'darwin'}]});
+ await assert.rejects(prepareCloudFleetRelease(member.body,member),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});
+ const delta=windowsRecovery(fixture());delta.body.plan.artifacts[0].componentBaseline.files[0].sha256=oldHash;
+ await assert.rejects(prepareCloudFleetRelease(delta.body,delta),{code:'FLEET_PROTECTED_COMPONENT_UPDATE_REQUIRED'});
+ for(const f of [expanded,member,delta]){assert.equal(f.counts().calls,0);assert.equal(f.counts().signCalls,0);}
+});
+
+for(const target of ['mac-only','full','corrupt-history'])test('after a Windows recovery head, the next '+target+' plan uses the last published Mac bytes',async()=>{
+ const f=fixture(),status=await f.fleet.rpc('status',{channel:f.body.plan.channel}),old=status.template;
+ const windows={...old.manifest,releaseId:'targeted-v1-windows-recovery-prior-head',sequence:2,artifacts:old.manifest.artifacts.filter(artifact=>artifact.platform==='win32')};
+ const envelope=f.fleet.sign(windows),head=f.fleet.verify(envelope,f.body.plan.channel);
+ f.fleet.rpc=async()=>({...status,template:head});
+ f.body.plan.sequence=3;
+ if(target==='mac-only'){
+  f.body.plan.artifacts=f.body.plan.artifacts.filter(artifact=>artifact.platform==='darwin');
+  f.body.protectedReadbackConfig=null;
+ }
+ let historyQueries=0;
+ f.fleet.store.releasePlatformBaselineRpc=async request=>{
+  historyQueries++;
+  assert.deepEqual(request,{channel:f.body.plan.channel,arch:'arm64',expectedHeadDigest:head.digest,accountId:f.fleet.accountId});
+  return {template:target==='corrupt-history'?{...old,digest:head.digest}:old};
+ };
+ if(target==='corrupt-history'){
+  await assert.rejects(prepareCloudFleetRelease(f.body,f),{code:'RELEASE_MAC_NATIVE_BASELINE_UNAVAILABLE'});
+  assert.equal(historyQueries,1);assert.equal(f.counts().signCalls,1);
+  return;
+ }
+ const sources=[];
+ const result=await prepareCloudFleetRelease(f.body,{...f,verifyHostedArtifact:async(artifact,context)=>{
+  if(artifact.platform==='darwin')sources.push(context.sourceCommit);
+  return f.verifyHostedArtifact(artifact,context);
+ }});
+ assert.equal(historyQueries,1);assert.equal(result.prepared,true);
+ assert.equal(result.summary.previousReleaseDigest,head.digest);
+ assert.equal(result.summary.macNativeContinuityVerified,true);
+ assert.deepEqual(sources.sort(),[f.body.plan.sourceCommit,f.oldSourceCommit].sort());
 });
 
 test('Mac-only exception is restricted to targeted releases and known Mac audience',async()=>{

@@ -22,6 +22,72 @@ test('cloud and endpoint agree on the signed immutable release wire format',()=>
  }
 });
 
+test('dedicated Windows recovery verifies and renews only the signed exact laptop audience',async()=>{
+ const channel='owner-development',binding={...context,channel};
+ const initial=manifest({channel,releaseId:'targeted-v1-windows-recovery-fixture',expiresAt:now+1800000});
+ let approved=template(initial);const calls=[];
+ const service=new FleetReleases({store:{releaseRpc:async(action,body)=>{
+  calls.push(action);
+  if(action==='status')return {template:approved,devices:[{deviceId,platform:'win32'},{deviceId:otherDevice,platform:'win32'}]};
+  if(action==='current')return {template:approved,platform:'win32',offer:null};
+  if(action==='renew'){approved=template(body.manifest);return {renewed:true};}
+  if(action==='offer')return {digest:body.digest,envelope:body.envelope};
+  assert.fail(action);
+ }},...binding,signer:{keyId:'release-test',privateKey},now:()=>now});
+ const exact=await service.exactDeviceOffer({channel,deviceId,arch:'x64'});
+ assert.equal(exact.digest,approved.digest);
+ await assert.rejects(service.exactDeviceOffer({channel,deviceId:otherDevice,arch:'x64'}),{code:'RELEASE_AUDIENCE_DENIED'});
+ const query={...offerQuery,channel};
+ assert.equal((await service.offer(otherDevice,'synthetic-device-token',query)).reason,'RELEASE_AUDIENCE_PENDING');
+ assert.equal(calls.filter(action=>action==='renew').length,1);
+ assert.deepEqual(approved.manifest.deviceIds,[deviceId]);
+ assert.deepEqual(approved.manifest.artifacts,initial.artifacts);
+ const offered=await service.offer(deviceId,'synthetic-device-token',query);
+ const endpoint={...binding,deviceId,platform:'win32',arch:'x64'};
+ assert.equal(verifyReleaseOffer(offered.envelope,endpoint).digest,approved.digest);
+ assert.throws(()=>verifyReleaseOffer(offered.envelope,{...endpoint,deviceId:otherDevice}),{code:'RELEASE_DEVICE_MISMATCH'});
+ for(const change of [{deviceIds:[deviceId,otherDevice]},{artifacts:[{...initial.artifacts[0],arch:'arm64'}]},{artifacts:[{...initial.artifacts[0],platform:'darwin'}]}]){
+  const invalid=signed({...initial,...change});
+  assert.throws(()=>verifyFleetEnvelope(invalid,binding),{code:'RELEASE_WINDOWS_RECOVERY_SCOPE_INVALID'});
+  assert.throws(()=>verifyReleaseOffer(invalid,endpoint),{code:'RELEASE_WINDOWS_RECOVERY_SCOPE_INVALID'});
+ }
+});
+
+test('direct Windows recovery publication requires the v2 archive and an enrolled laptop even when offline',async()=>{
+ const channel='owner-development',release=manifest({channel,releaseId:'targeted-v1-windows-recovery-offline'});
+ const approved=template(release),calls=[];
+ let devices=[{deviceId,platform:'win32',connectivity:'offline',lastSeen:null}],current=null,missingProof=false,revokedDuringVerification=false;
+ const service=new FleetReleases({store:{releaseRpc:async(action,body)=>{
+  calls.push(action);
+  if(action==='status')return {template:current,devices};
+  assert.equal(action,'publish');assert.equal(body.digest,approved.digest);
+  return {published:true};
+ }},...context,now:()=>now,verifyHostedArtifact:async(artifact,options)=>{
+  calls.push('verifyHosted');
+  assert.equal(artifact.platform,'win32');assert.equal(artifact.entrypoint,undefined);
+  assert.deepEqual(options,{sourceCommit:release.sourceCommit,requireWindowsRecoveryCoordinator:true});
+  if(missingProof)throw Object.assign(Error('fixture missing v2 proof'),{code:'HOSTED_RELEASE_REQUIRED_FILE'});
+  if(revokedDuringVerification)devices=[];
+ }});
+ const body={channel,envelope:approved.envelope};
+ assert.equal((await service.publish(body)).published,true);
+ assert.deepEqual(calls,['status','verifyHosted','status','publish']);
+ for(const invalid of [[],[{deviceId:otherDevice,platform:'win32'}],[{deviceId,platform:'darwin'}]]){
+  devices=invalid;
+  await assert.rejects(service.publish(body),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});
+ }
+ assert.equal(calls.filter(action=>action==='publish').length,1);
+ devices=[{deviceId,platform:'win32',connectivity:'offline'}];missingProof=true;
+ await assert.rejects(service.publish(body),{code:'HOSTED_RELEASE_REQUIRED_FILE'});
+ assert.equal(calls.filter(action=>action==='publish').length,1);
+ missingProof=false;revokedDuringVerification=true;
+ await assert.rejects(service.publish(body),{code:'RELEASE_SIGN_AUDIENCE_INVALID'});
+ assert.equal(calls.filter(action=>action==='publish').length,1);
+ current=approved;
+ assert.equal((await service.publish(body)).published,true);
+ assert.deepEqual(calls.slice(-2),['status','publish']);
+});
+
 test('a signed Linux browser artifact has the same wire verification and truthful compatibility status',async()=>{
  const linux=manifest({artifacts:[{...manifest().artifacts[0],platform:'linux',arch:'x64'}]}),approved=template(linux);
  const cloud=verifyFleetEnvelope(approved.envelope,context),endpoint=verifyReleaseOffer(approved.envelope,{...context,deviceId,platform:'linux',arch:'x64'});assert.equal(cloud.digest,endpoint.digest);
