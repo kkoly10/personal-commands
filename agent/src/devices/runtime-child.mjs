@@ -4,6 +4,7 @@ import {createHostedRuntime} from './hosted-runtime.mjs';
 import extraCatalog from '../../protocol/device-extra-tools.json' with {type:'json'};
 import {effectiveAuthorizationConfig} from '../authorization/effective-config.mjs';
 import {readLocalControl} from '../authorization/local-consent.mjs';
+import {assertWindowsRestartControlsClear} from '../companion/windows-restart-controls.mjs';
 
 const protocol=1;
 const safeCode=error=>/^[A-Z][A-Z0-9_]{1,95}$/.test(error?.code??'')?error.code:'RUNTIME_CHILD_FAILED';
@@ -44,6 +45,11 @@ export function serveRuntimeChild(channel=process){
       if(!adapter||activating)throw Object.assign(Error(),{code:'RUNTIME_CHILD_INACTIVE'});
       if(message.type==='enable'){
         if(!prepared)throw Object.assign(Error(),{code:'RUNTIME_CHILD_NOT_PREPARED'});
+        if(message.windowsIdleRestart===true){
+          const config=adapter.agent.config;
+          await assertWindowsRestartControlsClear(config,config.deviceConnectionStateDir);
+          adapter.agent.authority.assertHeld();
+        }
         adapter.agent.routines.resumeAdmission();prepared=false;
         await send(message,'result',{result:{state:'active',pid:process.pid,metadata:await metadata()}});return;
       }

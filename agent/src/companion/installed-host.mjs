@@ -12,7 +12,7 @@ const identityOf=p=>({clientId:p.clientId,kind:p.kind,generation:p.generation});
 // The stable parent owns transport, client authentication and catalog lifetime.
 // The replaceable child owns all effectful execution and native managers.
 export class StableInstalledHost {
- constructor({config,connection,stateDir,releaseTrust,initialRelease,legacyCloudOwner=null,nativePins=null,runtimeRole=config?.runtimeRole??'desktop',verifyTree,request}={}){
+ constructor({config,connection,stateDir,releaseTrust,initialRelease,bootstrapTrampolineRelease=null,legacyCloudOwner=null,nativePins=null,runtimeRole=config?.runtimeRole??'desktop',verifyTree,request}={}){
   if(!['desktop','browser-only-worker'].includes(runtimeRole)||runtimeRole==='browser-only-worker'&&config.platform!=='linux')fail('FLEET_RUNTIME_ROLE_INVALID');config={...config,runtimeRole};
   const supervisor=supervisorChildContext();if(supervisor?.orphaned)fail('SUPERVISOR_PARENT_UNAVAILABLE');if(supervisor)config={...config,supervisorSourceCommit:supervisor.sourceCommit,supervisorReleaseDigest:supervisor.digest,supervisorTreeDigest:supervisor.treeDigest,supervisorProcessId:process.pid};
   config={...config,...(nativePins?{nativePins,protectedRoots:[...new Set([...(config.protectedRoots??[]),nativePins.root])]}:{})};this.config=config;this.connection=connection;this.initialRelease=initialRelease;this.catalogGeneration=0;this.catalogListeners=new Set();this.closed=false;
@@ -23,7 +23,7 @@ export class StableInstalledHost {
    const accepted=purpose==='rollback'?verifyRetainedReleaseOffer(input.envelope,controller.context(),expectedReleaseDigest):verifyReleaseOffer(input.envelope,controller.context());
    return verifyExecutableReleaseTree(input.root,accepted,{nativePins});
   });
-  controller=new UpdatingCloudCompanion({config,connection,stateDir,releaseTrust,verifyTree:executableVerifier,...(request?{request}:{}),hosted:{legacyOwnerPrincipal},onRuntimeActivated:async metadata=>{
+  controller=new UpdatingCloudCompanion({config,connection,stateDir,releaseTrust,bootstrapTrampolineRelease,verifyTree:executableVerifier,...(request?{request}:{}),hosted:{legacyOwnerPrincipal},onRuntimeActivated:async metadata=>{
    if(!Array.isArray(metadata.registry)||metadata.registry.length>1000)fail('UPDATE_RUNTIME_CATALOG_INVALID');
    this.catalog=metadata;this.catalogGeneration++;for(const listener of this.catalogListeners)listener();
   }});

@@ -78,5 +78,5 @@ export async function loadInstalledHostConfig(config,{readConnection=defaultConn
  let legacyCloudOwner;
  if((config.platform??process.platform)==='darwin')legacyCloudOwner=readLegacyOwner?await readLegacyOwner(config,connectionDirectory):await readPrivateJson(path.join(connectionDirectory,'owner.json'),{optional:true});
  if(legacyCloudOwner?.legacyClientId==='legacy-mcp'&&(typeof legacyCloudOwner.token!=='string'||sha256(legacyCloudOwner.token)!==raw.accountId||legacyCloudOwner.url!==connection.url))fail('FLEET_LEGACY_OWNER_MISMATCH');
- return {connection,stateDir:connectionDirectory,releaseTrust,initialRelease,runtimeRole,nativePins:raw.nativePins,pollIntervalMs:raw.pollIntervalMs,storageDir:path.join(config.stateDir,'fleet-updater','staging'),legacyCloudOwner};
+ return {connection,stateDir:connectionDirectory,releaseTrust,initialRelease,runtimeRole,nativePins:raw.nativePins,pollIntervalMs:raw.pollIntervalMs,storageDir:path.join(config.stateDir,'fleet-updater','staging'),legacyCloudOwner,...((config.platform??process.platform)==='win32'?{bootstrapTrampolineRelease:raw.initialRelease}:{})};
 }

@@ -14,17 +14,28 @@ import {createSupervisorStatusPublisher} from './supervisor-status.mjs';
 import {validateOfflineRepairStartup} from './offline-fleet-repair.mjs';
 import {validateWindowsOfflineRepairStartup} from './windows-offline-fleet-repair.mjs';
 import {validateMacOfflineRepairStartup} from './mac-offline-fleet-repair.mjs';
+import {captureWindowsIdleRestartEvidence,proveWindowsIdleRestart} from './windows-idle-restart.mjs';
+import {watchWindowsRestartControls} from './windows-restart-controls.mjs';
 
 const fail=code=>{throw updateError(code);};
 // Explicit opt-in composition. Enrollment, installed startup and publisher trust
 // provisioning remain separate. This class never changes permissions or keys.
 export class UpdatingCloudCompanion {
- constructor({config,connection,stateDir,releaseTrust,verifyTree,request=hubRequest,hosted=null,onRuntimeActivated=async()=>{}}){
+ constructor({config,connection,stateDir,releaseTrust,bootstrapTrampolineRelease=null,verifyTree,request=hubRequest,hosted=null,onRuntimeActivated=async()=>{}}){
   if(!config||!connection||typeof stateDir!=='string'||!path.isAbsolute(stateDir)||!releaseTrust?.keys||typeof releaseTrust.accountId!=='string')fail('UPDATE_CONNECTION_CONFIGURATION_INVALID');
   this.config={...config,protectedRoots:[...new Set([...(config.protectedRoots??[]),stateDir])]};this.connection=connection;this.stateDir=stateDir;this.releaseTrust=releaseTrust;this.request=request;
   this.stateFile=path.join(stateDir,'release-channel.json');this.custodyDirectory=path.join(stateDir,'runtime-custody');this.hosted=hosted;this.state=null;this.stages=new Map();this.byDigest=new Map();this.serial=Promise.resolve();this.initialized=false;this.closed=false;this.closing=false;this.stateFault=false;this.activationFence=null;
   this.authority=new DeviceAuthority(hosted?this.config:{stateDir});
   const verifier=verifyTree??createReleaseTreeVerifier(()=>this.context());
+  const restartTrampoline={input:bootstrapTrampolineRelease,verify:async input=>{
+   this.authority.assertHeld();
+   const digest=sha256(Buffer.from(input.envelope.payload,'base64')),accepted=verifyRetainedReleaseOffer(input.envelope,this.context(),digest);
+   if(accepted.manifest.sequence>this.state.highestSequence)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');
+   const verified=await verifier(input,{purpose:'rollback',expectedReleaseDigest:digest});
+   this.authority.assertHeld();
+   return verified;
+  }};
+  this.restartTrampoline=restartTrampoline;
   this.bridge=new RuntimeBridge({config:this.config,deviceToken:connection.token,stateDir:path.join(stateDir,'runtime-dispatch'),hosted,custodyDirectory:this.custodyDirectory,authorityCustody:hosted?()=>this.authority:null,verifyRelease:async(input,verification)=>{
    const digest=sha256(Buffer.from(input.envelope.payload,'base64'));
    if(this.restoringDigest===digest&&this.state?.selected?.digest===digest)verification={purpose:'rollback',expectedReleaseDigest:digest};
@@ -34,6 +45,13 @@ export class UpdatingCloudCompanion {
    this.authority.assertHeld();
    const transition=this.state?.transition,expected=purpose==='rollback'?transition?.from:transition?.to;
    if(!expected||expected.digest!==descriptor.releaseDigest)fail('UPDATE_SELECTION_COMMIT_INVALID');
+   if(this.hosted&&this.config.platform==='win32'){
+    // Witness capture is prospective. Native observation can be unavailable
+    // on an ordinary boot without delaying admission beyond its bound or
+    // turning an otherwise valid release into a failed update.
+    await captureWindowsIdleRestartEvidence({config:this.config,stateDir:this.stateDir,state:this.state,context:supervisorChildContext(),descriptor,trampoline:restartTrampoline,assertHeld:()=>this.authority.assertHeld()}).catch(()=>{});
+    this.authority.assertHeld();if(this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
+   }
    // Selection is durable before the child's routine poller or RPC admission
    // starts. The transition remains a recovery marker until enable is confirmed;
    // failure to clear it cannot turn new effects into old-source effects.
@@ -70,6 +88,7 @@ export class UpdatingCloudCompanion {
  async persist(next=this.state){this.authority.assertHeld();const value={...next};delete value.checksum;const text=JSON.stringify({...value,checksum:sha256(canonical(value))})+'\n';await atomicPrivateWrite(this.stateFile,text);await syncDirectory(this.stateDir);this.authority.assertHeld();this.state=next;}
  async init(initialInput){
   if(this.initialized||this.initializing||this.closed||this.closing)fail('UPDATE_CHANNEL_ALREADY_INITIALIZED');this.initializing=true;
+  let restartControls=null;
   let settled;this.initializationSettled=new Promise(resolve=>{settled=resolve;});
   try{
   await fs.mkdir(this.stateDir,{recursive:true,mode:0o700});const directory=await fs.lstat(this.stateDir);if(!directory.isDirectory()||directory.isSymbolicLink()||!ownerModeMatches(directory))fail('UPDATE_CHANNEL_STATE_INVALID');
@@ -85,7 +104,7 @@ export class UpdatingCloudCompanion {
   const validateColdRepair=this.config.platform==='win32'?validateWindowsOfflineRepairStartup:this.config.platform==='darwin'?validateMacOfflineRepairStartup:validateOfflineRepairStartup;
   const operatorColdRepair=this.state.selected?.operatorRepairId?await validateColdRepair({config:this.config,connection:this.connection,stateDir:this.stateDir,releaseTrust:this.releaseTrust,state:this.state}):false;
   const transitionFrom=this.config.platform==='darwin'&&!operatorColdRepair?this.state.transition?.from:null;
-  let recoveredMacColdTransition=false;
+  let recoveredMacColdTransition=false,recoveredWindowsIdle=false;
   if(transitionFrom?.operatorRepairId){
    const expected=this.state.transition.phase==='prepared'?this.state.transition.to:transitionFrom;
    if(!['prepared','rollback_prepared'].includes(this.state.transition.phase)||!this.state.selected?.custodyId||this.state.selected.digest!==expected?.digest||sha256(canonical(this.state.selected.input))!==sha256(canonical(expected.input))){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
@@ -105,21 +124,33 @@ export class UpdatingCloudCompanion {
    // rather than being killed with an external operation still outstanding.
    for(const selected of [this.state.selected,...(recoveredMacColdTransition?[]:[this.state.transition?.from])].filter(Boolean)){
     if(!/^[a-f0-9-]{36}$/.test(selected.custodyId??'')){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
-    let receipt;try{const file=path.join(this.custodyDirectory,selected.custodyId+'.json'),st=await fs.lstat(file);if(!st.isFile()||st.isSymbolicLink()||st.size>2048||!ownerModeMatches(st))throw Error();receipt=JSON.parse(await fs.readFile(file,'utf8'));}catch{this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
+    const file=path.join(this.custodyDirectory,selected.custodyId+'.json');
+    let st;
+    try{st=await fs.lstat(file);}catch(error){
+     if(error.code==='ENOENT'&&this.config.platform==='win32'&&this.state.transition===null&&selected===this.state.selected){
+      restartControls=watchWindowsRestartControls(this.config,this.stateDir);
+      recoveredWindowsIdle=await proveWindowsIdleRestart({config:this.config,stateDir:this.stateDir,state:this.state,context:supervisorChildContext(),trampoline:this.restartTrampoline,assertHeld:()=>this.authority.assertHeld()}).catch(async()=>{await restartControls.assertClear();return false;});
+      if(recoveredWindowsIdle)continue;
+     }
+     this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');
+    }
+    let receipt;try{if(!st.isFile()||st.isSymbolicLink()||st.size>2048||!ownerModeMatches(st))throw Error();receipt=JSON.parse(await fs.readFile(file,'utf8'));}catch{this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
     if(receipt.version!==1||receipt.clean!==true||receipt.custodyId!==selected.custodyId||receipt.releaseDigest!==selected.digest){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
    }
    if(!this.state.selected){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}
    this.state={...this.state,transition:null};
   }
   if(this.state.selected){const retained=verifyRetainedReleaseOffer(this.state.selected.input?.envelope,this.context(),this.state.selected.digest);if(retained.manifest.sequence>this.state.highestSequence)fail('UPDATE_CHANNEL_STATE_INVALID');this.restoringDigest=this.state.selected.digest;}
-  await this.bridge.init();if(this.hosted&&this.bridge.unknownJobs.size){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}await this.persist();this.initialized=true;
+  await this.bridge.init();if(this.hosted&&(this.bridge.unknownJobs.size||recoveredWindowsIdle&&(this.bridge.deliveryUnknownJobs.size||this.bridge.unknownOverflow||this.bridge.deliveryUnknownOverflow))){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}await this.persist();this.initialized=true;
   try{
    const input=this.state.selected?.input??initialInput;if(!input)fail('UPDATE_INITIAL_RELEASE_REQUIRED');
-   const handle=await this.#stage(input,{restoring:Boolean(this.restoringDigest)});if(handle)this.initialResult=await this.#activate(handle);else this.initialResult={decision:'already_active'};
+   const handle=await this.#stage(input,{restoring:Boolean(this.restoringDigest)});
+   if(handle)this.initialResult=await this.#activate(handle,recoveredWindowsIdle?restartControls.assertClear:null);else this.initialResult={decision:'already_active'};
+   if(this.initialResult.preAdmissionRetired){this.initialized=false;fail('RUNTIME_WINDOWS_IDLE_RESTART_HELD');}
    return this;
   }finally{this.restoringDigest=null;}
   }catch(error){if(!this.initialized){await this.bridge.retire().catch(()=>{});await this.authority.release();}throw error;}
-  finally{this.initializing=false;settled();}
+  finally{restartControls?.close();this.initializing=false;settled();}
  }
  async #stage(input,{restoring=false}={}){
   this.authority.assertHeld();if(!this.initialized||this.closed||this.closing||this.stateFault||this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
@@ -132,16 +163,22 @@ export class UpdatingCloudCompanion {
   const handle=await this.bridge.stageVerifiedRelease(captured);this.authority.assertHeld();this.stages.set(handle,{input:captured,accepted});this.byDigest.set(accepted.digest,handle);return handle;
  }
  stageRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#stage(input));}
- async #activate(handle){
+ async #activate(handle,recoveredEnableGuard=null){
   this.authority.assertHeld();if(this.closed||this.closing||this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
   const staged=this.stages.get(handle);if(!staged)fail('UPDATE_STAGE_INVALID');
   if(!this.restoringDigest&&staged.accepted.digest!==this.state.highestDigest)fail('UPDATE_STAGE_SUPERSEDED');
   if(this.stateFault||this.state.transition)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');
   let release;this.activationFence=new Promise(resolve=>{release=resolve;});
+  const prior=this.state;
   try{
    await this.persist({...this.state,transition:{from:this.state.selected,to:{input:staged.input,digest:staged.accepted.digest},phase:'staged'}});
-   const result=await this.bridge.activateVerifiedRelease(handle);
+   const result=await this.bridge.activateVerifiedRelease(handle,{recoveredEnableGuard});
    this.authority.assertHeld();
+   if(recoveredEnableGuard&&result.preAdmissionRetired){
+    // The candidate acknowledged stopPrepared and the OS verified its exit.
+    // Restore the prior exact selection/evidence for the next ordinary retry.
+    await this.persist(prior);this.stages.delete(handle);this.byDigest.delete(staged.accepted.digest);return result;
+   }
    if(result.decision==='activated'){if(this.state.selected?.digest!==staged.accepted.digest)fail('UPDATE_SELECTION_COMMIT_INVALID');this.stages.delete(handle);this.byDigest.delete(staged.accepted.digest);}
    else if(result.decision==='rolled_back'){this.stages.delete(handle);this.byDigest.delete(staged.accepted.digest);}
    await this.persist({...this.state,transition:null});return result;

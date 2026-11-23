@@ -116,13 +116,13 @@ export class RuntimeBridge {
     catch(error){await this.#disposeDormant(peer);throw error;}
     const handle=Object.freeze({releaseDigest:verified.releaseDigest,pid:peer.child.pid,generation:peer.generation});this.#stages.set(handle,peer);return handle;
   }
-  activateVerifiedRelease(handle){
+  activateVerifiedRelease(handle,{recoveredEnableGuard=null}={}){
     if(this.transition)return Promise.resolve({decision:'defer',reason:'RUNTIME_TRANSITION_ACTIVE'});
     const peer=this.#stages.get(handle);if(!peer||peer.dead||peer.state!=='preflight')return Promise.reject(fail('RUNTIME_STAGE_INVALID'));
     let release;const barrier=new Promise(resolve=>{release=resolve;});this.transition=barrier;
-    return this.#activate(peer).finally(()=>{this.transition=null;release();});
+    return this.#activate(peer,recoveredEnableGuard).finally(()=>{this.transition=null;release();});
   }
-  async #activate(peer){
+  async #activate(peer,recoveredEnableGuard){
     this.assertHostAuthority();
     const old=this.active,controlEpoch=this.controlEpoch;
     await this.#revalidate(peer);
@@ -147,9 +147,11 @@ export class RuntimeBridge {
     try{
       this.assertHostAuthority();
       await this.#revalidate(peer);
-      await this.#activatePeer(peer,controlEpoch);
+      await this.#activatePeer(peer,controlEpoch,'activation',recoveredEnableGuard);
       this.active=peer;const metadataPublication=await this.#publishActiveMetadata();return {decision:'activated',metadataPublication,pid:peer.child.pid,generation:peer.generation,releaseDigest:peer.releaseDigest};
     }catch(error){
+      if(!old&&recoveredEnableGuard&&error.code==='RUNTIME_WINDOWS_IDLE_RESTART_HELD'&&error.preAdmissionRetired===true)
+        return {decision:'defer',reason:error.code,preAdmissionRetired:true};
       this.unavailable=true;
       // Activation initializes with routine admission paused and no dispatched
       // jobs. Only a confirmed exit before enable can authorize rollback.
@@ -173,6 +175,11 @@ export class RuntimeBridge {
     }
   }
   #waitExit(peer){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(fail('RUNTIME_RETIREMENT_UNCONFIRMED')),this.controlTimeoutMs);peer.exited.then(()=>{clearTimeout(timer);resolve();});});}
+  async #stopPrepared(peer){
+    const stopped=await this.#rpc(peer,'stopPrepared');
+    if(stopped?.state!=='stopped')throw fail('RUNTIME_CANDIDATE_CLEANUP_UNCONFIRMED');
+    await this.#waitExit(peer);
+  }
   async #disposeDormant(peer){
     if(peer.dead)return;
     if(peer.initializationStarted||peer===this.active)throw fail('RUNTIME_CANDIDATE_NOT_DORMANT');
@@ -192,19 +199,37 @@ export class RuntimeBridge {
     config.protectedRoots=[...new Set([...(config.protectedRoots??[]),...this.verifiedRuntimeRoots])];
     return config;
   }
-  async #activatePeer(peer,controlEpoch,purpose='activation'){
+  async #activatePeer(peer,controlEpoch,purpose='activation',recoveredEnableGuard=null){
     this.assertHostAuthority();
     const custody=this.authorityCustody?.();
     peer.state='activating';peer.initializationStarted=true;const result=await this.#rpc(peer,'activate',{config:this.#activationConfig(peer),deviceToken:this.deviceToken,...(this.hosted?{hosted:{...this.hosted,authorityFd:peer.authorityFd,custodyFile:path.join(this.custodyDirectory,peer.custodyId+'.json'),custodyId:peer.custodyId,releaseDigest:peer.releaseDigest}}:{})},this.controlTimeoutMs,custody?.server);
     if(result?.state!=='prepared')throw fail('RUNTIME_ACTIVATION_UNCONFIRMED');peer.state='prepared';
     try{
       await this.#revalidate(peer,purpose);this.assertHostAuthority();
+      await recoveredEnableGuard?.();
       if(this.controlFaulted||controlEpoch!==this.controlEpoch)throw fail('RUNTIME_OWNER_CONTROLS_CHANGED');
       await this.beforeRuntimeEnable(structuredClone({...peer.verified,releaseDigest:peer.releaseDigest,input:peer.releaseInput,pid:peer.child.pid,generation:peer.generation,...(this.hosted?{custodyId:peer.custodyId}:{})}),{purpose});
       this.assertHostAuthority();
+      await recoveredEnableGuard?.();
       if(this.controlFaulted||controlEpoch!==this.controlEpoch)throw fail('RUNTIME_OWNER_CONTROLS_CHANGED');
-    }catch(error){await this.#rpc(peer,'stopPrepared');await this.#waitExit(peer);throw error;}
-    peer.state='enabling';const enabled=await this.#rpc(peer,'enable');if(enabled?.state!=='active'||!Array.isArray(enabled.metadata?.tools)||enabled.metadata.tools.length>1000)throw fail('RUNTIME_ACTIVATION_UNCONFIRMED');peer.metadata=enabled.metadata;peer.state='active';
+    }catch(error){
+      await this.#stopPrepared(peer);
+      if(recoveredEnableGuard&&['RUNTIME_WINDOWS_IDLE_RESTART_HELD','RUNTIME_OWNER_CONTROLS_CHANGED'].includes(error.code)){
+        const blocked=fail('RUNTIME_WINDOWS_IDLE_RESTART_HELD');blocked.preAdmissionRetired=true;throw blocked;
+      }
+      throw error;
+    }
+    peer.state='enabling';let enabled;
+    try{enabled=await this.#rpc(peer,'enable',recoveredEnableGuard?{windowsIdleRestart:true}:{});}
+    catch(error){
+      // Only this fixed child response is issued before enabling admission.
+      // Timeouts or unacknowledged enable never authorize restoration.
+      if(recoveredEnableGuard&&error.code==='RUNTIME_WINDOWS_IDLE_RESTART_HELD'&&error.runtimeResponseConfirmed===true){
+        await this.#stopPrepared(peer);error.preAdmissionRetired=true;
+      }
+      throw error;
+    }
+    if(enabled?.state!=='active'||!Array.isArray(enabled.metadata?.tools)||enabled.metadata.tools.length>1000)throw fail('RUNTIME_ACTIVATION_UNCONFIRMED');peer.metadata=enabled.metadata;peer.state='active';
   }
   async call(tool,args,invocation={}){
     if(this.transition)await this.transition;

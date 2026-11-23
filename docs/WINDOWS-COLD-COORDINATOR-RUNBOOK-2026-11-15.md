@@ -128,3 +128,27 @@ classification, mixed precommit task disable restoration, Task Scheduler
 protected ACL and Highest InteractiveToken execution. The QA task and stage
 were independently observed absent after cleanup. This does not replace the
 final signed-offer, installed-MRO and Mac readbacks.
+
+## Already-offline Windows runtime
+
+For a crashed worker, use request schema version 2 with the additional field
+`"mode": "already-offline"`. The offer must use the signed singleton
+`targeted-v1-windows-recovery-` release mode, name the existing device, and
+carry an inventoried Windows x64 target at a higher sequence. The selected
+signed old root must be the exact launcher root of the registered primary task.
+Use this mode from the enrolled owner's interactive Windows session with the
+same protected administrator preparation and one-use task. If the device
+cannot take a broker request, the enrolled owner must approve local Windows
+elevation to prepare and arm the exact reviewed package.
+
+The coordinator checks for an absent Node monitor and runtime before disabling
+the old tasks, and checks again before stopping any remaining canonical
+launcher. The native verifier checks the protected request, retained offer,
+coordinator process, Scheduler definitions and owner identity. It takes fresh
+kernel observations around the retained history checks and again on the first
+target startup. Unresolved history or an unrecognized running actor blocks
+this mode. It records no retired Node generations or clean-shutdown receipt.
+The previous channel, custody and operation history remain available for
+reconciliation. Verify that the replacement task's exact Scheduler definition
+and security descriptor match the protected expectation before confirming
+startup.

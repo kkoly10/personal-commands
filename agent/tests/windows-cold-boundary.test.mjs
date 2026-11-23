@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {fileURLToPath} from 'node:url';import {spawn} from 'node:child_process';
-import {validateWindowsColdProof,verifyWindowsColdSnapshot,observeWindowsColdProcesses} from '../src/companion/windows-cold-boundary.mjs';
+import {validateWindowsColdProof,validateWindowsCoordinatorProof,verifyWindowsColdSnapshot,observeWindowsColdProcesses} from '../src/companion/windows-cold-boundary.mjs';
 const sid='S-1-5-21-1-2-3-1001',old='C:\\owned\\old',target='C:\\owned\\new',state='C:\\owned\\state\\runtime',ps=path.join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
 const row=(pid,parentPid,executable,command,extra={})=>({pid,parentPid,executable,commandKind:command.includes('windows-cold-boundary.ps1')?'cold_helper':command.includes('launch-device.ps1')?'target_launcher':command.includes('start-device.mjs')?'target_monitor':'other',entrypoint:command.includes('windows-cold-boundary.ps1')?path.join(target,'src','platform','windows-cold-boundary.ps1'):command.includes('launch-device.ps1')?path.join(target,'native','windows','launch-device.ps1'):command.includes('start-device.mjs')?path.join(target,'scripts','start-device.mjs'):null,oldCodeReference:command.includes(old),targetCodeReference:command.includes(target),profileReference:command.includes(path.join(state,'managed-browser')),terminalReference:command.includes(path.join(state,'visible-terminal')),ownerSid:sid,sessionId:1,creationTicks:'638900000000000000',...extra});
 function fixture(startup=false){const proof={schemaVersion:1,kind:'windows-cold-process-proof-v1',ownerSid:sid,sessionId:1,retiredProcesses:[{pid:999991,creationTicks:'638900000000000000',ownerSid:sid,executable:path.join(old,'runtime','node.exe'),role:'monitor'},{pid:999992,creationTicks:'638900000000000001',ownerSid:sid,executable:path.join(old,'runtime','node.exe'),role:'runtime'}]},node=path.join(target,'runtime','node.exe'),processes=[row(100,startup?99:10,node,'"'+node+'" "'+path.join(target,'src','companion','supervisor-entry.mjs')+'"'),row(101,100,ps,'"'+ps+'" -NoProfile -NonInteractive -File "'+path.join(target,'src','platform','windows-cold-boundary.ps1')+'"')];if(startup){processes.push(row(99,98,node,'"'+node+'" "'+path.join(target,'scripts','start-device.mjs')+'"'));const tail='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+path.join(target,'native','windows','launch-device.ps1')+'" -NodePath "'+node+'" -WorkerPath "'+path.join(target,'scripts','start-device.mjs')+'" -StateDir "'+path.dirname(state)+'"';processes.push(row(98,1,ps,'"'+ps+'" '+tail));}return {snapshot:{schemaVersion:1,kind:'windows-kernel-process-snapshot-v1',ownerSid:sid,helperPid:101,meshSocketBlockers:0,oldRoot:old,targetRoot:target,connectionStateDir:path.dirname(state),visibleTerminalRoot:path.join(state,'visible-terminal'),processes},args:{config:{stateDir:state,deviceConnectionStateDir:path.dirname(state)},oldRoot:old,targetRoot:target,proof,startup,selfPid:100}};}
@@ -7,6 +7,67 @@ test('strict Windows snapshot verifies SID, executable, generation and exact rea
 test('wrong SID, session, old live generation, proof code, actor path or browser profile is never waived',()=>{for(const mutate of [f=>f.snapshot.ownerSid='S-1-5-21-9-8-7-1001',f=>f.snapshot.meshSocketBlockers=1,f=>f.snapshot.processes[0].sessionId=2,f=>f.snapshot.processes.push(row(999991,1,path.join(old,'runtime','node.exe'),'old owned actor')),f=>f.args.proof.retiredProcesses[0].executable='C:\\foreign\\node.exe',f=>f.snapshot.processes.push(row(200,1,path.join(old,'bin','windows','MeshKvmHost.exe'),'retained Mesh actor')),f=>f.snapshot.processes.push(row(200,1,'C:\\Chrome\\chrome.exe','chrome --user-data-dir="'+path.join(state,'managed-browser','profile')+'"'))]){const f=fixture();mutate(f);assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args));}});
 test('startup rejects Mac remote entry, changed launcher, mismatched state or foreign ancestor identity',()=>{for(const mutate of [f=>Object.assign(f.snapshot.processes.find(r=>r.pid===99),{commandKind:'other',entrypoint:path.join(target,'cli','personal-commands.mjs')}),f=>f.snapshot.processes.find(r=>r.pid===98).commandKind='other',f=>f.args.config.deviceConnectionStateDir='C:\\otherstate',f=>f.snapshot.processes.find(r=>r.pid===98).ownerSid='S-1-5-21-9-8-7-1001']){const f=fixture(true);mutate(f);assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args));}});
 test('proof requires exact captured generations, no force/custody assertion or duplicate PID',()=>{const f=fixture();assert.throws(()=>validateWindowsColdProof({...f.args.proof,clean:true}));const g=structuredClone(f.args.proof);g.retiredProcesses[1].pid=g.retiredProcesses[0].pid;assert.throws(()=>validateWindowsColdProof(g));});
+
+function coordinatorFixture(startup=false){
+ const f=fixture(startup);
+ const proof={schemaVersion:2,kind:'windows-already-offline-coordinator-proof-v2',ownerSid:sid,sessionId:1,
+  repairId:'a11a1111-a111-4111-8111-a11111111111',deviceId:'d11d1111-d111-4111-8111-d11111111111',accountId:'a'.repeat(64),
+  oldRoot:old,trampolineRoot:old,targetRoot:target,channelSha256:'c'.repeat(64),offerSha256:'d'.repeat(64),requestSha256:'e'.repeat(64),coordinatorSha256:'f'.repeat(64)};
+ f.args.proof=proof;
+ f.snapshot.additionalCodeRoots=[];
+ f.snapshot.coordinator={repairId:proof.repairId,requestSha256:proof.requestSha256,coordinatorSha256:proof.coordinatorSha256,phase:startup?'startup':'commit',sessionId:proof.sessionId};
+ return f;
+}
+test('v2 needs protected coordinator evidence and a selected root matching the exact retired launcher root',()=>{
+ for(const startup of [false,true]){
+  const f=coordinatorFixture(startup),proof=f.args.proof;
+  assert.equal(validateWindowsCoordinatorProof(proof,{repairId:proof.repairId,oldRoot:old,targetRoot:target}),proof);
+  assert.throws(()=>validateWindowsColdProof(proof),{code:'WINDOWS_COLD_PROOF_REQUIRED'});
+  const boundary=verifyWindowsColdSnapshot(f.snapshot,f.args);
+  assert.equal(boundary.coordinatorMode,'already-offline');
+  assert.deepEqual(boundary.retiredProcesses,[]);
+  assert.equal(boundary.cleanRuntimeCustodyClaimed,false);
+ }
+ for(const mutate of [
+  f=>delete f.snapshot.coordinator,
+  f=>f.snapshot.coordinator.phase='startup',
+  f=>f.snapshot.coordinator.requestSha256='0'.repeat(64),
+  f=>f.snapshot.additionalCodeRoots=['C:\\foreign'],
+  f=>f.snapshot.processes.push(row(222,1,path.join(old,'runtime','node.exe'),'old monitor again')),
+  f=>f.args.proof.trampolineRoot='C:\\owned\\other-launcher',
+  f=>f.snapshot.processes.push(row(222,1,'C:\\Chrome\\chrome.exe','chrome --user-data-dir="'+path.join(state,'managed-browser','profile')+'"')),
+  f=>f.snapshot.meshSocketBlockers=1,
+  f=>f.args.proof.retiredProcesses=[],
+  f=>f.args.proof.trampolineRoot='C:\\owned\\..\\outside',
+ ]){
+  const f=coordinatorFixture();mutate(f);assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args));
+ }
+ const f=coordinatorFixture(true);f.snapshot.processes.find(r=>r.pid===99).commandKind='other';
+ assert.throws(()=>verifyWindowsColdSnapshot(f.snapshot,f.args),{code:'WINDOWS_COLD_PARENT_NOT_VERIFIED'});
+});
+
+test('only exact v2 target startup can use a new interactive owner session after commit',()=>{
+ const startup=coordinatorFixture(true),freshSession=3;
+ startup.snapshot.coordinator.sessionId=freshSession;
+ for(const actor of startup.snapshot.processes)actor.sessionId=freshSession;
+ assert.equal(verifyWindowsColdSnapshot(startup.snapshot,startup.args).sessionId,freshSession);
+ assert.equal(startup.args.proof.sessionId,1);
+ for(const pid of [98,99,100,101]){
+  const drift=structuredClone(startup);
+  drift.snapshot.processes.find(r=>r.pid===pid).sessionId=7;
+  assert.throws(()=>verifyWindowsColdSnapshot(drift.snapshot,drift.args));
+ }
+ for(const drift of [f=>f.snapshot.coordinator.sessionId=0,f=>f.snapshot.processes.find(r=>r.pid===98).ownerSid='S-1-5-21-9-8-7-1001']){
+  const denied=structuredClone(startup);drift(denied);assert.throws(()=>verifyWindowsColdSnapshot(denied.snapshot,denied.args));
+ }
+ const commit=coordinatorFixture();
+ commit.snapshot.coordinator.sessionId=freshSession;
+ for(const actor of commit.snapshot.processes)actor.sessionId=freshSession;
+ assert.throws(()=>verifyWindowsColdSnapshot(commit.snapshot,commit.args),{code:'WINDOWS_COLD_COORDINATOR_OBSERVATION_REQUIRED'});
+ const original=fixture(true);
+ for(const actor of original.snapshot.processes)actor.sessionId=freshSession;
+ assert.throws(()=>verifyWindowsColdSnapshot(original.snapshot,original.args),{code:'WINDOWS_COLD_EXECUTABLE_MISMATCH'});
+});
 
 test('a separately installed retired trampoline expands cold observation without granting a live exemption',()=>{
  const f=fixture(),trampoline='C:\\owned\\bootstrap';

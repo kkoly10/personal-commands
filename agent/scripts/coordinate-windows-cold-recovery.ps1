@@ -83,8 +83,10 @@ function Require-FileHash([string]$Value,[string]$Expected){
  if($item.PSIsContainer -or (Digest $Value) -cne $Expected){Deny 'COLD_COORDINATOR_INPUT_CHANGED'}
 }
 function Check-Plan($Plan,[string]$RetainedOfferFile=''){
- Exact $Plan @('schemaVersion','repairId','deviceId','ownerSid','oldRoot','targetRoot','stateDir','connectionStateDir','killSwitchFile','offerFile','offerSha256','accountId','expectedChannelSha256','nodeSha256','recoverySha256','lifecycleSha256')
- if($Plan.schemaVersion -ne 1 -or [string]$Plan.repairId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$' -or [string]$Plan.deviceId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$' -or [string]$Plan.ownerSid -cnotmatch '^S-1-5-(?:\d+-){1,13}\d+$'){Deny 'COLD_COORDINATOR_REQUEST_INVALID'}
+ $fields=@('schemaVersion','repairId','deviceId','ownerSid','oldRoot','targetRoot','stateDir','connectionStateDir','killSwitchFile','offerFile','offerSha256','accountId','expectedChannelSha256','nodeSha256','recoverySha256','lifecycleSha256')
+ if($Plan.schemaVersion -eq 2){$fields+=@('mode')}
+ Exact $Plan $fields
+ if($Plan.schemaVersion -notin @(1,2) -or ($Plan.schemaVersion -eq 2 -and $Plan.mode -cne 'already-offline') -or [string]$Plan.repairId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$' -or [string]$Plan.deviceId -cnotmatch '^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$' -or [string]$Plan.ownerSid -cnotmatch '^S-1-5-(?:\d+-){1,13}\d+$'){Deny 'COLD_COORDINATOR_REQUEST_INVALID'}
  foreach($field in @('offerSha256','accountId','expectedChannelSha256','nodeSha256','recoverySha256','lifecycleSha256')){if([string]$Plan.$field -cnotmatch '^[a-f0-9]{64}$'){Deny 'COLD_COORDINATOR_REQUEST_INVALID'}}
  $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
  if($Plan.ownerSid -cne $sid){Deny 'COLD_COORDINATOR_OWNER_CHANGED'}
@@ -189,6 +191,16 @@ function Task-Root($Snapshot,[string]$Script,[string]$ExpectedState){
     $match.Groups[4].Value -ine $ExpectedState){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
  return $root
 }
+function Check-OfflinePrimary($Snapshot,[string]$OwnerSid){
+ $xml=[xml]$Snapshot.xml
+ $principal=@($xml.Task.Principals.Principal)
+ if($Snapshot.name -cne 'Personal Commands Device' -or $principal.Count -ne 1 -or $principal[0].LogonType -cne 'InteractiveToken'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $level=$principal[0].SelectSingleNode("*[local-name()='RunLevel']")
+ if($null -ne $level -and $level.InnerText -cne 'LeastPrivilege'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $user=[string]$principal[0].UserId
+ if($user -notmatch '^S-1-'){$user=([Security.Principal.NTAccount]$user).Translate([Security.Principal.SecurityIdentifier]).Value}
+ if($user -cne $OwnerSid){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+}
 function Mesh-Root($Snapshot,[string]$ExpectedState){
  $xml=[xml]$Snapshot.xml
  $execute=[string]$xml.Task.Actions.Exec.Command
@@ -263,13 +275,17 @@ if($Action -eq 'Prepare'){
  if(-not (Same $plan.targetRoot ([IO.Path]::GetDirectoryName($PSScriptRoot)))){Deny 'COLD_COORDINATOR_SOURCE_MISMATCH'}
  $channel=Channel $plan
  if($channel.sha256 -cne $plan.expectedChannelSha256 -or -not (Same $channel.state.selected.input.root $plan.oldRoot) -or $channel.state.transition -ne $null){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
- $primary=Snapshot 'Personal Commands Device';if($primary.state -ne 'Running'){Deny 'COLD_COORDINATOR_PRIMARY_NOT_RUNNING'}
+ $primary=Snapshot 'Personal Commands Device'
+ if($plan.schemaVersion -eq 2){Check-OfflinePrimary $primary $plan.ownerSid;if($primary.state -notin @('Ready','Disabled','Running')){Deny 'COLD_COORDINATOR_TASK_CHANGED'}}
+ elseif($primary.state -ne 'Running'){Deny 'COLD_COORDINATOR_PRIMARY_NOT_RUNNING'}
  $taskRoot=Task-Root $primary 'launch-device.ps1' $plan.connectionStateDir
+ if($plan.schemaVersion -eq 2 -and -not (Same $taskRoot $plan.oldRoot)){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
  if(-not (Same $taskRoot $plan.oldRoot)){
   $node=Join-Path $taskRoot 'runtime\node.exe';Canonical $node
  }
  $mesh=Snapshot 'Personal Commands Mesh KVM' $true
  if($null -ne $mesh -and -not (Same (Mesh-Root $mesh $plan.connectionStateDir) $plan.oldRoot)){Deny 'COLD_COORDINATOR_MESH_FOREIGN'}
+ if($plan.schemaVersion -eq 2 -and $null -ne $mesh -and $mesh.state -eq 'Running'){Deny 'COLD_COORDINATOR_OFFLINE_GENERATION_VISIBLE'}
  $enrollment=Read-Json (Join-Path $plan.stateDir 'maintenance-executor.json') 8192
  if($enrollment.ownerSid -cne $plan.ownerSid -or $enrollment.taskName -cne ('PersonalCommands-Maintenance-'+$plan.ownerSid)){Deny 'COLD_COORDINATOR_BROKER_CHANGED'}
  $broker=Snapshot $enrollment.taskName
@@ -311,6 +327,18 @@ if($Action -eq 'Prepare'){
  Put-Json (Join-Path $root 'tasks.json') ([ordered]@{primary=$primary;mesh=$mesh;broker=$broker;trampolineRoot=$taskRoot}) $plan.ownerSid
  . (Join-Path $plan.targetRoot 'native\windows\device-lifecycle.ps1')
  $targetXml=New-PcDeviceTaskXml -InstallRoot $plan.targetRoot -NodePath (Join-Path $plan.targetRoot 'runtime\node.exe') -StateDir $plan.connectionStateDir -TaskName $primary.name
+ if($plan.schemaVersion -eq 2){
+  # Preserve the scheduler engine setting from the exact enrolled task.
+  $engine=([xml]$primary.xml).SelectSingleNode("//*[local-name()='Settings']/*[local-name()='UseUnifiedSchedulingEngine']")
+  if($null -ne $engine){
+   $target=[xml]$targetXml
+   $settings=$target.SelectSingleNode("//*[local-name()='Settings']")
+   $replacement=$settings.SelectSingleNode("*[local-name()='UseUnifiedSchedulingEngine']")
+   if($null -eq $replacement){$replacement=$target.CreateElement('UseUnifiedSchedulingEngine',$settings.NamespaceURI);[void]$settings.AppendChild($replacement)}
+   $replacement.InnerText=$engine.InnerText
+   $targetXml=$target.OuterXml
+  }
+ }
  Put-File (Join-Path $root 'target-task.xml') ([Text.Encoding]::UTF8.GetBytes($targetXml)) $plan.ownerSid
  $scriptHash=Digest (Join-Path $root 'coordinator.ps1');$requestHash=Digest (Join-Path $root 'request.json')
  $powerShell=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -436,6 +464,30 @@ function Capture-Proof($Plan,$Saved){
  if($candidates.Count -lt 2 -or $candidates.Count -gt 16 -or @($candidates|Where-Object {$_.role -in @('monitor','trampoline_monitor')}).Count -lt 1 -or @($candidates|Where-Object {$_.role -in @('runtime','host')}).Count -lt 1){Deny 'COLD_COORDINATOR_PROCESS_UNCONFIRMED'}
  return [ordered]@{schemaVersion=1;kind='windows-cold-process-proof-v1';ownerSid=$Plan.ownerSid;sessionId=$session;retiredProcesses=@($candidates)}
 }
+function Confirm-OfflineGeneration($Plan,$Saved){
+ $session=[Diagnostics.Process]::GetCurrentProcess().SessionId
+ if($session -lt 1){Deny 'COLD_COORDINATOR_OWNER_CHANGED'}
+ $primary=Snapshot $Saved.primary.name;Check-OfflinePrimary $primary $Plan.ownerSid
+ if($primary.state -notin @('Ready','Disabled','Running') -or -not (Same (Task-Root $primary 'launch-device.ps1' $Plan.connectionStateDir) $Saved.trampolineRoot)){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $exec=([xml]$primary.xml).Task.Actions.Exec
+ $command=[string]$exec.Command;$args=[string]$exec.Arguments
+ $launchers=0
+ foreach($row in @(Get-CimInstance Win32_Process -ErrorAction Stop)){
+  $code=([string]$row.ExecutablePath).Replace('/','\');$line=([string]$row.CommandLine).Replace('/','\')
+  $related=$false
+  foreach($oldRoot in @($Plan.oldRoot,$Saved.trampolineRoot)){
+   if($code.IndexOf($oldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $line.IndexOf($oldRoot,[StringComparison]::OrdinalIgnoreCase) -ge 0){$related=$true;break}
+  }
+  if(-not $related -and -not ($row.Name -ieq 'node.exe' -and (-not $code -or -not $line))){continue}
+  if(-not $related -or $code -ine $command -or
+     ($line -ine ('"'+$command+'" '+$args) -and $line -ine ($command+' '+$args))){Deny 'COLD_COORDINATOR_OFFLINE_GENERATION_VISIBLE'}
+  $owner=Invoke-CimMethod -InputObject $row -MethodName GetOwnerSid -ErrorAction Stop
+  if($owner.ReturnValue -ne 0 -or $owner.Sid -cne $Plan.ownerSid -or $row.SessionId -ne $session -or $null -eq $row.CreationDate){Deny 'COLD_COORDINATOR_PROCESS_UNCONFIRMED'}
+  $launchers++
+  if($launchers -ne 1){Deny 'COLD_COORDINATOR_PROCESS_UNCONFIRMED'}
+ }
+ return $session
+}
 function Stop-Wait([string]$Name){
  Stop-ScheduledTask -TaskName $Name -ErrorAction Stop
  $until=[DateTime]::UtcNow.AddSeconds(30)
@@ -474,6 +526,7 @@ function Restore-Precommit($Plan,$Saved){
  }
  if($controlsActive){return 'owner_control_active'}
  foreach($task in @($Saved.broker,$Saved.primary,$Saved.mesh)){
+  if($Plan.schemaVersion -eq 2 -and $null -ne $task -and $task.name -ceq $Saved.primary.name){continue}
   if($null -ne $task -and $task.enabled -and $task.state -eq 'Running' -and (Snapshot $task.name).state -ne 'Running'){
    Start-ScheduledTask -TaskName $task.name -ErrorAction Stop
   }
@@ -488,7 +541,7 @@ function Classify-Commit($Plan,$Observed){
  if($null -eq $marker){
   # Startup can consume the marker before a delayed observer runs. Its
   # durable signed-recovery record must still bind the exact repair.
-  $recordPath=Join-Path (Join-Path $Plan.stateDir 'operator-cold-repairs-windows') ($Plan.repairId+'.json')
+  $recordPath=Join-Path (Join-Path $Plan.connectionStateDir 'operator-cold-repairs-windows') ($Plan.repairId+'.json')
   if(-not (Test-Path -LiteralPath $recordPath)){return 'ambiguous'}
   $record=Read-Json $recordPath 1048576
   if($record.repairId -cne $Plan.repairId -or $record.previousChannelSha256 -cne $Plan.expectedChannelSha256 -or
@@ -517,6 +570,23 @@ function Target-Ready($View,$Channel,[string]$DeviceId,[string]$SourceCommit){
   (Property-Value (Property-Value $View 'control') 'sourceCommit') -ceq $SourceCommit -and
   $null -eq (Property-Value (Property-Value $Channel.state 'selected') 'operatorRepairId'))
 }
+function Check-OfflineTarget($Current,[string]$XmlPath,[string]$OldSddl){
+ if($Current.sddl -cne $OldSddl){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
+ $expected=[xml]([IO.File]::ReadAllText($XmlPath,[Text.Encoding]::UTF8))
+ $enabled=$expected.SelectSingleNode("//*[local-name()='Settings']/*[local-name()='Enabled']")
+ if($null -eq $enabled){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
+ if(-not $Current.enabled){$enabled.InnerText='false'}
+ $actual=[xml]$Current.xml
+ foreach($doc in @($expected,$actual)){
+  foreach($user in @($doc.SelectNodes("//*[local-name()='UserId']"))){
+   if($user.InnerText -notmatch '^S-1-'){$user.InnerText=([Security.Principal.NTAccount]$user.InnerText).Translate([Security.Principal.SecurityIdentifier]).Value}
+  }
+ }
+ $service=New-Object -ComObject 'Schedule.Service';$service.Connect()
+ $planned=$service.NewTask(0);$planned.XmlText=$expected.OuterXml
+ $observed=$service.NewTask(0);$observed.XmlText=$actual.OuterXml
+ if(([xml]$planned.XmlText).Task.OuterXml -cne ([xml]$observed.XmlText).Task.OuterXml){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
+}
 
 function Complete-Target($plan,$saved,$root,$prepared){
  $channel=Channel $plan
@@ -536,16 +606,26 @@ function Complete-Target($plan,$saved,$root,$prepared){
  if(Same $currentRoot $plan.oldRoot){
   Check-Disabled-Snapshot $saved.primary
   $xml=[IO.File]::ReadAllText($xmlPath,[Text.Encoding]::UTF8)
-  if($controlsActive){
+  if($controlsActive -or $plan.schemaVersion -eq 2){
    $doc=[xml]$xml
    $enabled=$doc.SelectSingleNode("//*[local-name()='Settings']/*[local-name()='Enabled']")
    if($null -eq $enabled){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
    $enabled.InnerText='false';$xml=$doc.OuterXml
   }
-  Register-ScheduledTask -TaskName $saved.primary.name -Xml $xml -Force -ErrorAction Stop|Out-Null
+  if($plan.schemaVersion -eq 2){
+   $service=New-Object -ComObject 'Schedule.Service';$service.Connect()
+   $folder=$service.GetFolder('\')
+   $definition=$service.NewTask(0);$definition.XmlText=$xml
+   # Update the exact owned task using its saved descriptor. Flags are
+   # CREATE_OR_UPDATE, DONT_ADD_PRINCIPAL_ACE and IGNORE_REGISTRATION_TRIGGERS.
+   $null=$folder.RegisterTaskDefinition($saved.primary.name,$definition,54,$plan.ownerSid,$null,3,$saved.primary.sddl)
+  }else{
+   Register-ScheduledTask -TaskName $saved.primary.name -Xml $xml -Force -ErrorAction Stop|Out-Null
+  }
  }elseif(-not (Same $currentRoot $plan.targetRoot)){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
  $current=Snapshot $saved.primary.name
  if(-not (Same (Task-Root $current 'launch-device.ps1' $plan.connectionStateDir) $plan.targetRoot)){Deny 'COLD_COORDINATOR_TARGET_TASK_UNVERIFIED'}
+ if($plan.schemaVersion -eq 2){Check-OfflineTarget $current $xmlPath $saved.primary.sddl}
  if($controlsActive){
   if($current.state -eq 'Running'){Stop-Wait $saved.primary.name}
   if($current.enabled){Disable-ScheduledTask -TaskName $saved.primary.name -ErrorAction Stop|Out-Null}
@@ -553,6 +633,7 @@ function Complete-Target($plan,$saved,$root,$prepared){
   return 'held'
  }
  if(-not $current.enabled){Enable-ScheduledTask -TaskName $saved.primary.name -ErrorAction Stop|Out-Null}
+ if($plan.schemaVersion -eq 2){Check-OfflineTarget (Snapshot $saved.primary.name) $xmlPath $saved.primary.sddl}
  if($current.state -ne 'Running'){Start-ScheduledTask -TaskName $saved.primary.name -ErrorAction Stop}
  $offer=Read-Json (Join-Path $root 'offer.json') 65536
  $manifest=ConvertFrom-Json ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($offer.payload)))
@@ -704,25 +785,40 @@ try{
  $channel=Channel $plan
  if($channel.sha256 -cne $plan.expectedChannelSha256 -or -not (Same $channel.state.selected.input.root $plan.oldRoot)){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
  foreach($task in @($saved.primary,$saved.mesh,$saved.broker)){Check-Snapshot $task}
- if((Snapshot 'Personal Commands Device').state -ne 'Running' -or (Snapshot $saved.broker.name).state -ne 'Running'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
- $proof=Capture-Proof $plan $saved
- Put-Json (Join-Path $root 'cold-process-proof.json') $proof $plan.ownerSid
+ if((Snapshot $saved.broker.name).state -ne 'Running'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+ $node=Join-Path $plan.targetRoot 'runtime\node.exe';$cli=Join-Path $plan.targetRoot 'scripts\recover-windows-custody.mjs'
+ $proofFile=Join-Path $root 'cold-process-proof.json'
+ $args=@($cli,'--offer',(Join-Path $root 'offer.json'),'--account-id',$plan.accountId,'--installed-root',$plan.targetRoot,'--state-dir',$plan.stateDir,'--connection-state-dir',$plan.connectionStateDir,'--connection-file',(Join-Path $plan.connectionStateDir 'cloud-connection.dpapi'),'--kill-switch-file',$plan.killSwitchFile,'--expected-channel-sha256',$plan.expectedChannelSha256,'--repair-id',$plan.repairId,'--cold-process-proof',$proofFile)
+ if($plan.schemaVersion -eq 2){
+  $session=Confirm-OfflineGeneration $plan $saved
+  $proof=[ordered]@{schemaVersion=2;kind='windows-already-offline-coordinator-proof-v2';ownerSid=$plan.ownerSid;sessionId=$session;repairId=$plan.repairId;deviceId=$plan.deviceId;accountId=$plan.accountId;oldRoot=$plan.oldRoot;trampolineRoot=$saved.trampolineRoot;targetRoot=$plan.targetRoot;channelSha256=$plan.expectedChannelSha256;offerSha256=$plan.offerSha256;requestSha256=$RequestSha256;coordinatorSha256=$CoordinatorSha256}
+  Put-Json $proofFile $proof $plan.ownerSid
+  $validation=@($cli,'--validate-coordinator-offer')+$args[1..($args.Count-1)]
+  $null=& $node @validation 2>$null
+  if($LASTEXITCODE -ne 0){Deny 'COLD_COORDINATOR_SIGNED_OFFER_REFUSED'}
+  foreach($task in @($saved.primary,$saved.mesh,$saved.broker)){Check-Snapshot $task}
+  if((Confirm-OfflineGeneration $plan $saved) -ne $session){Deny 'COLD_COORDINATOR_OWNER_CHANGED'}
+ }else{
+  if((Snapshot 'Personal Commands Device').state -ne 'Running'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
+  $proof=Capture-Proof $plan $saved
+  Put-Json $proofFile $proof $plan.ownerSid
+ }
  Receipt $root $plan.ownerSid 'retiring'
  $stopped=$true
+ $primaryWasRunning=(Snapshot $saved.primary.name).state -eq 'Running'
  foreach($task in @($saved.mesh,$saved.primary,$saved.broker)){
   if($null -ne $task -and $task.enabled){Disable-ScheduledTask -TaskName $task.name -ErrorAction Stop|Out-Null}
  }
  foreach($task in @($saved.mesh,$saved.primary,$saved.broker)){Check-Disabled-Snapshot $task}
+ if($plan.schemaVersion -eq 2 -and (Confirm-OfflineGeneration $plan $saved) -ne $session){Deny 'COLD_COORDINATOR_OWNER_CHANGED'}
  if($null -ne $saved.mesh -and $saved.mesh.state -eq 'Running'){Stop-Wait $saved.mesh.name}
- Stop-Wait $saved.primary.name
+ if($plan.schemaVersion -eq 1 -or $primaryWasRunning -or (Snapshot $saved.primary.name).state -eq 'Running'){Stop-Wait $saved.primary.name}
  Stop-Wait $saved.broker.name
- Wait-Retired $proof
+ if($plan.schemaVersion -eq 1){Wait-Retired $proof}
  Controls $plan
  $channel=Channel $plan
  if($channel.sha256 -cne $plan.expectedChannelSha256){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
  Receipt $root $plan.ownerSid 'repairing'
- $node=Join-Path $plan.targetRoot 'runtime\node.exe';$cli=Join-Path $plan.targetRoot 'scripts\recover-windows-custody.mjs'
- $args=@($cli,'--offer',(Join-Path $root 'offer.json'),'--account-id',$plan.accountId,'--installed-root',$plan.targetRoot,'--state-dir',$plan.stateDir,'--connection-state-dir',$plan.connectionStateDir,'--connection-file',(Join-Path $plan.connectionStateDir 'cloud-connection.dpapi'),'--kill-switch-file',$plan.killSwitchFile,'--expected-channel-sha256',$plan.expectedChannelSha256,'--repair-id',$plan.repairId,'--cold-process-proof',(Join-Path $root 'cold-process-proof.json'))
  $null=& $node @args 2>$null
  $exit=$LASTEXITCODE
  $channel=Channel $plan

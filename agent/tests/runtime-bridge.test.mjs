@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {existsSync} from 'node:fs';
+import {existsSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fork} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
@@ -11,6 +11,7 @@ import {DeviceAuthority} from '../src/device-authority.mjs';
 import {DeviceWorker} from '../src/devices/worker.mjs';
 import {RuntimeBridge,currentRuntimeChild,runtimeChildEnvironment} from '../src/devices/runtime-bridge.mjs';
 import {UpdatingCloudCompanion} from '../src/companion/updating-connection.mjs';
+import {watchWindowsRestartControls} from '../src/companion/windows-restart-controls.mjs';
 import {tempConfig} from './helpers.mjs';
 
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -48,6 +49,35 @@ async function fixture(t,{spawnChild,config:overrides={},bridgeOptions={}}={}){
   });
   return {config,bridge,stage,children};
 }
+
+test('recovered Windows activation retires a prepared candidate when the native pause arrives at enable', {skip:process.platform!=='win32',timeout:15000},async t=>{
+ let marker,announcements=0,candidateSawEnable=false;
+ const spawnChild=(...args)=>{
+  const child=fork(...args),send=child.send.bind(child);
+  child.send=(message,...rest)=>{
+   if(message.type==='enable'&&message.windowsIdleRestart===true){
+    candidateSawEnable=true;writeFileSync(marker,'owned native pause');
+   }
+   return send(message,...rest);
+  };
+  return child;
+ };
+ const {config,bridge,stage,children}=await fixture(t,{spawnChild,bridgeOptions:{onRuntimeActivated:async()=>{announcements++;}}});
+ const connectionState=path.join(config.__root,'native-connection');await fs.mkdir(connectionState);config.deviceConnectionStateDir=connectionState;
+ marker=path.join(connectionState,'CONNECTION_PAUSED');
+ const guard=watchWindowsRestartControls(config,connectionState);t.after(()=>guard.close());
+ const result=await bridge.activateVerifiedRelease(await stage(),{recoveredEnableGuard:guard.assertClear});
+ assert.deepEqual(result,{decision:'defer',reason:'RUNTIME_WINDOWS_IDLE_RESTART_HELD',preAdmissionRetired:true});
+ assert.equal(candidateSawEnable,true,'fixture must exercise the signed child-side final gate');
+ assert.equal(children[0].exitCode,0);assert.equal(bridge.childPid,null);assert.equal(bridge.unavailable,false);assert.equal(announcements,0);
+ await assert.rejects(guard.assertClear(),{code:'RUNTIME_WINDOWS_IDLE_RESTART_HELD'});
+ await fs.unlink(marker);guard.close();
+ const retry=watchWindowsRestartControls(config,connectionState);t.after(()=>retry.close());
+ // The fixture only writes the late marker for the first guarded attempt.
+ const retryMarker=path.join(connectionState,'unrelated');marker=retryMarker;
+ assert.equal((await bridge.activateVerifiedRelease(await stage(),{recoveredEnableGuard:retry.assertClear})).decision,'activated');
+ assert.equal(announcements,1);assert.equal((await bridge.retire({shutdownOnly:true})).decision,'retired');
+});
 
 test('candidate preflight touches no runtime profile; real DeviceWorker keeps one session across an idle child replacement',async t=>{
   const {config,bridge,stage}=await fixture(t),initial=await stage();
