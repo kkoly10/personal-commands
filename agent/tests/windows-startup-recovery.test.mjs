@@ -10,6 +10,8 @@ import {setTimeout as delay} from 'node:timers/promises';
 const windows=process.platform==='win32',ps=path.join(process.env.SystemRoot??'C:/Windows','System32/WindowsPowerShell/v1.0/powershell.exe');
 const lifecycle=fileURLToPath(new URL('../native/windows/device-lifecycle.ps1',import.meta.url));
 const launcher=fileURLToPath(new URL('../native/windows/launch-device.ps1',import.meta.url));
+const drainModule=new URL('../src/companion/windows-device-drain.mjs',import.meta.url).href;
+const handleOwnerDrain=`const drain=(await import(${JSON.stringify(drainModule)})).watchWindowsDeviceDrain(state,()=>{clearInterval(keepAlive);});`;
 const quote=s=>"'"+s.replaceAll("'","''")+"'";
 function runPs(code){return new Promise((resolve,reject)=>{const child=spawn(ps,['-NoProfile','-NonInteractive','-Command',code],{windowsHide:true});let out='',err='';child.stdout.on('data',d=>out+=d);child.stderr.on('data',d=>err+=d);child.on('error',reject);child.on('close',exitCode=>exitCode===0?resolve(out.trim()):reject(Error(err||out||String(exitCode))));});}
 const alive=pid=>{try{process.kill(pid,0);return true;}catch{return false;}};
@@ -35,8 +37,8 @@ test('Windows supervisor recovers both clean and failed worker exits, avoids dup
 });
 
 test('Windows persistent disconnect blocks timer/manual starts until explicit resume', {skip:!windows,timeout:20000},async t=>{
- const f=await fixture(t,'setInterval(()=>{},1000);');await fs.writeFile(path.join(f.dir,'CONNECTION_PAUSED'),'fixture');const paused=f.start();await until(()=>paused.exitCode!==null,'paused launch exits');assert.equal((await f.starts()).length,0);
- await fs.unlink(path.join(f.dir,'CONNECTION_PAUSED'));const running=f.start();await until(async()=>(await f.starts()).length===1,'resumed worker');await fs.writeFile(path.join(f.dir,'CONNECTION_PAUSED'),'fixture');await until(()=>running.exitCode!==null,'disconnect stops running launcher');await until(async()=>(await f.starts()).every(x=>!alive(x.pid)),'disconnect kills owned worker');
+ const f=await fixture(t,`const keepAlive=setInterval(()=>{},1000);${handleOwnerDrain}`);await fs.writeFile(path.join(f.dir,'CONNECTION_PAUSED'),'fixture');const paused=f.start();await until(()=>paused.exitCode!==null,'paused launch exits');assert.equal((await f.starts()).length,0);
+ await fs.unlink(path.join(f.dir,'CONNECTION_PAUSED'));const running=f.start();await until(async()=>(await f.starts()).length===1,'resumed worker');await fs.writeFile(path.join(f.dir,'CONNECTION_PAUSED'),'fixture');await until(()=>running.exitCode!==null,'disconnect stops running launcher');await until(async()=>(await f.starts()).every(x=>!alive(x.pid)),'disconnect drains owned worker');
  const retried=f.start();await until(()=>retried.exitCode!==null,'timer honors disconnect');assert.equal((await f.starts()).length,1);
 });
 
@@ -60,13 +62,13 @@ test('Windows revoked or superseded worker stops automatic retry without erasing
 
 test('Windows supervisor recovers an unresponsive worker and caps its local event log', {skip:!windows,timeout:30000},async t=>{
  const f=await fixture(t,'setInterval(()=>{},1000);');await fs.writeFile(path.join(f.dir,'supervisor-events.jsonl'),'x'.repeat(262150));
- f.start(['-HeartbeatTimeoutSeconds','15']);await until(async()=>(await f.starts()).length>=2,'unresponsive worker restart',23000);
+ f.start(['-HeartbeatTimeoutSeconds','15','-WatchdogDrainTimeoutSeconds','1']);await until(async()=>(await f.starts()).length>=2,'unresponsive worker restart',25000);
  const starts=await f.starts();assert(!alive(starts[0].pid));assert(alive(starts[1].pid));assert((await fs.stat(path.join(f.dir,'supervisor-events.jsonl'))).size<262144);assert((await fs.stat(path.join(f.dir,'supervisor-events.jsonl.1'))).size>=262144);
  const events=await fs.readFile(path.join(f.dir,'supervisor-events.jsonl'),'utf8');assert.match(events,/worker_unresponsive/);
 });
 
 test('Windows independent scheduled timer recovers a killed launcher, honors Disconnect, and resumes explicitly', {skip:!windows,timeout:150000},async t=>{
- const f=await fixture(t,`const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{windowsHide:true,stdio:'ignore'});fs.writeFileSync(state+'/descendant.json',JSON.stringify(child.pid));setInterval(()=>{},1000);`);
+ const f=await fixture(t,`const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{windowsHide:true,stdio:'ignore'});fs.writeFileSync(state+'/descendant.json',JSON.stringify(child.pid));const keepAlive=setInterval(()=>{},1000);const {watchWindowsDeviceDrain}=await import(${JSON.stringify(drainModule)});watchWindowsDeviceDrain(state,()=>{child.once('close',()=>clearInterval(keepAlive));child.kill();});`);
  const task='PC Recovery Acceptance '+path.basename(f.dir),native=path.join(f.dir,'native/windows');
  await fs.mkdir(native,{recursive:true});await fs.mkdir(path.join(f.dir,'scripts'));await fs.copyFile(f.worker,path.join(f.dir,'scripts/start-device.mjs'));await fs.copyFile(launcher,path.join(native,'launch-device.ps1'));await fs.copyFile(lifecycle,path.join(native,'device-lifecycle.ps1'));await fs.copyFile(fileURLToPath(new URL('../native/windows/process-job.ps1',import.meta.url)),path.join(native,'process-job.ps1'));
  const call=code=>runPs(`$ErrorActionPreference='Stop'; . ${quote(lifecycle)}; ${code}`),taskArg=quote(task),stateArg=quote(f.dir);

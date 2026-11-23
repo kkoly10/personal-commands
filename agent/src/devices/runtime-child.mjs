@@ -87,14 +87,14 @@ export function serveRuntimeChild(channel=process){
         finally{clearTimeout(timer);activeJobs.delete(requestId);activeControllers.delete(requestId);}
         return;
       }
-      if(message.type==='quiesce'){
+      if(message.type==='quiesce'||message.type==='quiesceForShutdown'){
         if(activeJobs.size){await send(message,'result',{result:{decision:'defer',reason:'RUNTIME_BUSY'}});return;}
-        const result=await adapter.agent.tryQuiesceForUpdate();permit=result.permit??null;
+        const result=await (message.type==='quiesceForShutdown'?adapter.agent.tryQuiesceForShutdown():adapter.agent.tryQuiesceForUpdate());permit=result.permit??null;
         await send(message,'result',{result:{decision:result.decision,...(result.reason?{reason:result.reason}:{}),...(result.readiness?{readiness:result.readiness}:{})}});return;
       }
       if(message.type==='resume'){adapter.agent.resumeAfterUpdateDeferral();permit=null;await send(message,'result',{result:{state:'active'}});return;}
-      if(message.type==='retire'){
-        const result=await adapter.agent.retireForUpdate(permit);permit=null;
+      if(message.type==='retire'||message.type==='retireForShutdown'){
+        const result=await (message.type==='retireForShutdown'?adapter.agent.retireForShutdown(permit):adapter.agent.retireForUpdate(permit));permit=null;
         await send(message,'result',{result});
         if(result.decision==='retired'){channel.disconnect();}
         return;

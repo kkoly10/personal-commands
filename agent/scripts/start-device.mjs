@@ -5,6 +5,14 @@ import os from 'node:os';
 // import failure otherwise exits before the startup record can be written.
 let terminalWorkerExitCode=()=>0;
 const state=process.env.PC_DEVICE_STATE??path.join(os.homedir(),'.personal-commands-device');
+const recoveryRequired='UPDATE_CHANNEL_RECOVERY_REQUIRED';
+async function writeStartupFailure(code,{releaseChannelSha256,drainRequestBasename}={}){
+  await fs.mkdir(state,{recursive:true});
+  // Tie this failure to this worker and omit messages, commands and credentials.
+  const record={at:new Date().toISOString(),processId:process.pid,phase:'startup_or_worker',code:typeof code==='string'&&/^[A-Z][A-Z0-9_]{0,63}$/.test(code)?code:'DEVICE_STARTUP_FAILED'};
+  if(code===recoveryRequired&&/^[a-f0-9]{64}$/.test(releaseChannelSha256??'')&&/^\.worker-drain-[a-f0-9]{32}$/.test(drainRequestBasename??''))Object.assign(record,{releaseChannelSha256,drainRequestBasename});
+  await fs.writeFile(path.join(state,'startup-error.json'),JSON.stringify(record));
+}
 try{
  ({terminalWorkerExitCode}=await import('../src/devices/worker.mjs'));
  if(await fs.access(path.join(state,'cloud-connection.dpapi')).then(()=>true,()=>false)){
@@ -13,13 +21,18 @@ try{
   const config=await loadConfig();config.deviceConnectionStateDir=state;
   const bootstrap=await loadInstalledHostConfig(config);
   const monitor=bootstrap?await (await import('../src/companion/supervisor-bootstrap.mjs')).runSupervisorBootstrap({config,bootstrap,kind:'cloud'}):{handled:false};
-  if(monitor.handled)process.exitCode=monitor.exitCode;else{process.argv[2]='run';await import('./cloud-device.mjs');}
+  if(monitor.handled){
+   process.exitCode=monitor.exitCode;
+   if(monitor.reason===recoveryRequired)await writeStartupFailure(recoveryRequired,monitor).catch(()=>{});
+  }else{process.argv[2]='run';await import('./cloud-device.mjs');}
  }else await import('./device-worker.mjs');
 }
 catch(error){
-  await fs.mkdir(state,{recursive:true});
-  // Tie this failure to the worker, not an arbitrary earlier installation.
-  // Keep messages/command lines/credentials out of first-party diagnostics.
-  await fs.writeFile(path.join(state,'startup-error.json'),JSON.stringify({at:new Date().toISOString(),processId:process.pid,phase:'startup_or_worker',code:typeof error.code==='string'&&/^[A-Z][A-Z0-9_]{0,63}$/.test(error.code)?error.code:'DEVICE_STARTUP_FAILED'}));
-  process.exitCode=terminalWorkerExitCode(error.code)||1;
+  if(process.platform==='win32'&&error?.code===recoveryRequired){
+   process.exitCode=79;
+   await writeStartupFailure(recoveryRequired).catch(()=>{});
+  }else{
+   await writeStartupFailure(error?.code);
+   process.exitCode=terminalWorkerExitCode(error?.code)||1;
+  }
 }

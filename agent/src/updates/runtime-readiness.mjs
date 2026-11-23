@@ -25,6 +25,12 @@ const metadataTools=new Set(['system.health','policy.status']);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hashPattern=/^[a-f0-9]{64}$/;
 
+export function windowsNativePauseDirectory(config){
+ const directory=config.deviceConnectionStateDir;
+ if((config.platform??process.platform)!=='win32'||typeof directory!=='string'||!path.isAbsolute(directory))return null;
+ return path.resolve(directory).toLowerCase()===path.resolve(config.stateDir).toLowerCase()?null:directory;
+}
+
 // Observation only: never acquire a manager's authority, invoke a tool handler,
 // reconcile an external effect, initialize lazy browsers, or change controls.
 // These counts are deliberately not an atomic admission/activation permit.
@@ -218,7 +224,12 @@ export async function runtimeUpdateReadiness(runtime,{observeMaintenance=observe
   if(protectedRequests.length){const observed=await observeMaintenance({stateDir:runtime.config.stateDir,platform:runtime.config.platform??process.platform,requests:protectedRequests});for(const request of protectedRequests){const row=observed.get(request.id);if(!row||row.requestSha256!==request.requestSha256)throw Error();if(row.executionEnded!==true)n++;}}
   count('maintenanceJournal',n);
  });
- try{await fs.lstat(path.join(runtime.config.stateDir,'CONNECTION_PAUSED'));controls.connectionPaused=true;reasons.add('CONNECTION_PAUSED');}catch(e){if(e.code==='ENOENT')controls.connectionPaused=false;else unavailable('controls');}
+ controls.connectionPaused=false;
+ const nativePauseDirectory=windowsNativePauseDirectory(runtime.config);
+ for(const directory of [runtime.config.stateDir,...(nativePauseDirectory?[nativePauseDirectory]:[])]){
+  try{await fs.lstat(path.join(directory,'CONNECTION_PAUSED'));controls.connectionPaused=true;reasons.add('CONNECTION_PAUSED');}
+  catch(e){if(e.code!=='ENOENT')unavailable('controls');}
+ }
  if(frozenTaskCheckpoints.length)try{recheckFrozenTaskCheckpoints(frozenTaskCheckpoints);}catch{unavailable('taskJournal');counts.taskJournal=null;}
  if(frozenDocumentCheckpoints.length)try{recheckFrozenUnpublishedDocuments(frozenDocumentCheckpoints);}catch{unavailable('documentJournal');counts.documentJournal=null;}
  // Refresh the safe control metadata again after asynchronous disk observation.

@@ -29,8 +29,14 @@ import {assertNoUnmanagedMeshInstall} from './platform/windows-installer-guard.m
 import {policyReadiness} from './capability-contracts.mjs';
 import {taskSchema,expectationsMatch} from './tasks/task-schema.mjs';
 import {taskRequestReceipt,taskConsentContract} from './tasks/task-request-context.mjs';
-import {runtimeUpdateReadiness} from './updates/runtime-readiness.mjs';
+import {runtimeUpdateReadiness,windowsNativePauseDirectory} from './updates/runtime-readiness.mjs';
 import {watch as watchState} from 'node:fs';
+
+const shutdownControlHolds=new Set(['STOP_OR_SAFETY_HOLD','PRIVATE_HUMAN','CONNECTION_PAUSED']);
+function retirementReady(readiness,purpose){
+  return readiness.resourceState==='observed_idle'&&readiness.reasons.every(reason=>
+    reason==='STABLE_TRANSPORT_NOT_INTEGRATED'||purpose==='shutdown'&&shutdownControlHolds.has(reason));
+}
 
 export class AgentRuntime {
   #principals=new WeakMap();
@@ -85,7 +91,19 @@ export class AgentRuntime {
     try{await this.idempotency.init();await this.tasks.init();this.privacy.init();await this.routines.init();this.initialized=true;}
     catch(error){await this.authority.release();this.privacy.close();throw error;}
     this.updateControlEpoch=0;this.updateControlFaulted=false;
-    try{this.updateControlWatcher=watchState(this.config.stateDir,{persistent:false},(_event,name)=>{if(name==null||['PRIVATE_HUMAN','PRIVATE_REMOTE.json','CONNECTION_PAUSED','full-control.json',this.config.killSwitchFile.split(/[\\/]/).at(-1)].includes(String(name)))this.updateControlEpoch++;});this.updateControlWatcher.on('error',()=>{this.updateControlFaulted=true;this.updateControlEpoch++;});}catch{this.updateControlFaulted=true;}
+    this.updateControlWatchers=[];
+    const controlName=name=>(this.config.platform??process.platform)==='win32'?String(name).toUpperCase():String(name);
+    const watchControls=(directory,names)=>{
+      try{
+        const watched=names.map(controlName);
+        const watcher=watchState(directory,{persistent:false},(_event,name)=>{if(name==null||watched.includes(controlName(name)))this.updateControlEpoch++;});
+        watcher.on('error',()=>{this.updateControlFaulted=true;this.updateControlEpoch++;});
+        this.updateControlWatchers.push(watcher);
+      }catch{this.updateControlFaulted=true;}
+    };
+    watchControls(this.config.stateDir,['PRIVATE_HUMAN','PRIVATE_REMOTE.json','CONNECTION_PAUSED','full-control.json',this.config.killSwitchFile.split(/[\\/]/).at(-1)]);
+    const nativePauseDirectory=windowsNativePauseDirectory(this.config);
+    if(nativePauseDirectory)watchControls(nativePauseDirectory,['CONNECTION_PAUSED']);
     this.killWatcher=setInterval(async()=>{
       if(this.checkingKill||this.closed)return;this.checkingKill=true;
       try{
@@ -100,35 +118,44 @@ export class AgentRuntime {
     },100);this.killWatcher.unref();return this;
   }
   async _stopDownloads({includeHuman=false}={}){this.registry.maintenance?.cancelAll({includeHuman});this.registry.admin?.cancelAll({includeHuman});this.registry.browserSessions?.suspend({includeHuman});this.registry.searches?.stop({includeHuman});const jobs=await this.registry.get('download.list')?.handler({}).catch(()=>null);for(const job of jobs?.downloads??[])if(job.status==='running'&&(includeHuman||this.downloadOwners.get(job.id)?.kind!=='human'))await this.registry.get('download.cancel')?.handler({id:job.id}).catch(()=>{});}
-  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);this.updateControlWatcher?.close();this.registry.maintenance?.close();this.registry.admin?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const preserveBrowsers=process.platform==='darwin'&&(this.config.platform??process.platform)==='darwin'&&this.config.managedBrowserHeadless!==true;const browsersClosed=preserveBrowsers?Promise.resolve().then(()=>this.registry.browserSessions?.shutdown({preserveBrowsers:true})):Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));const pending=[this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed];return this.closing=preserveBrowsers?Promise.allSettled(pending).then(async results=>{const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason);if(failures.length)throw new AggregateError(failures,'Agent teardown incomplete');await this.authority.release();}):Promise.all(pending).then(()=>this.authority.release());}
+  close(){if(this.closed)return this.closing??Promise.resolve();this.closed=true;clearInterval(this.killWatcher);for(const watcher of this.updateControlWatchers??[])watcher.close();this.registry.maintenance?.close();this.registry.admin?.close();const routinesClosed=this.routines.close();const searchesClosed=this.registry.searches?.close();const preserveBrowsers=process.platform==='darwin'&&(this.config.platform??process.platform)==='darwin'&&this.config.managedBrowserHeadless!==true;const browsersClosed=preserveBrowsers?Promise.resolve().then(()=>this.registry.browserSessions?.shutdown({preserveBrowsers:true})):Promise.resolve(this.registry.browserSessions?.media?.close()).then(()=>this.registry.browserSessions?.shutdown());this.privacy.close();this.coordinator.invalidateQueued('AGENT_CLOSED');this.processManager.stopAll('SIGKILL');const processesClosed=Promise.all([...this.processManager.sessions.values()].map(s=>s.done));const pending=[this.coordinator.whenIdle(),routinesClosed,processesClosed,searchesClosed,browsersClosed];return this.closing=preserveBrowsers?Promise.allSettled(pending).then(async results=>{const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason);if(failures.length)throw new AggregateError(failures,'Agent teardown incomplete');await this.authority.release();}):Promise.all(pending).then(()=>this.authority.release());}
   async assertAiMetadataAccess(){this.privacy.begin('agent.capabilities');this.remoteSessions.assertAiToolAllowed('agent.capabilities');if(await killSwitchActive(this.config))throw new PolicyError('Kill switch active.','KILL_SWITCH_ACTIVE');}
   updateReadinessSnapshot(){return runtimeUpdateReadiness(this);}
-  async tryQuiesceForUpdate(){
+  tryQuiesceForUpdate(){return this.#tryQuiesceForRetirement('update');}
+  tryQuiesceForShutdown(){return this.#tryQuiesceForRetirement('shutdown');}
+  async #tryQuiesceForRetirement(purpose){
     const admission=this.#updateAdmission;
     // Never hold admission across already-admitted work: its nested operations
     // and ordinary routine occurrences must finish normally.
     if(admission.held||admission.active||this.routines.ticking)return {decision:'defer',reason:'RUNTIME_BUSY'};
-    const epoch=this.#updateEpoch();admission.held=true;this.routines.pauseAdmission();
+    const epoch=this.#updateEpoch(),permit=Object.freeze({});
+    admission.held=true;admission.permit=permit;admission.epoch=epoch;admission.purpose=purpose;
+    this.routines.pauseAdmission();
     try{
       const readiness=await this.updateReadinessSnapshot();
-      if(!this.#sameUpdateEpoch(epoch)||!admission.held||admission.active||readiness.resourceState!=='observed_idle'||readiness.reasons.some(r=>r!=='STABLE_TRANSPORT_NOT_INTEGRATED')){
+      if(admission.permit!==permit)return {decision:'defer',readiness};
+      if(!this.#sameUpdateEpoch(epoch)||!admission.held||admission.active||!retirementReady(readiness,purpose)){
         this.resumeAfterUpdateDeferral();return {decision:'defer',readiness};
       }
-      const permit=Object.freeze({});admission.permit=permit;admission.epoch=epoch;
       return {decision:'quiesced',permit,readiness};
-    }catch(error){this.resumeAfterUpdateDeferral();throw error;}
+    }catch(error){if(admission.permit===permit)this.resumeAfterUpdateDeferral();throw error;}
   }
-  resumeAfterUpdateDeferral(){const admission=this.#updateAdmission;admission.permit=null;admission.held=false;if(!this.closed)this.routines.resumeAdmission();}
+  resumeAfterUpdateDeferral(){const admission=this.#updateAdmission;admission.permit=null;admission.purpose=null;admission.held=false;if(!this.closed)this.routines.resumeAdmission();}
   #updateEpoch(){this.authority.assertHeld();this.privacy.refresh();return {control:this.updateControlEpoch,privacy:this.privacy.generation,server:this.authority.server,lock:this.authority.lockFile};}
   #sameUpdateEpoch(epoch){try{const now=this.#updateEpoch();return !this.updateControlFaulted&&Object.keys(epoch).every(key=>epoch[key]===now[key]);}catch{return false;}}
-  async retireForUpdate(permit){
+  retireForUpdate(permit){return this.#retireWithPermit(permit,'update');}
+  retireForShutdown(permit){return this.#retireWithPermit(permit,'shutdown');}
+  async #retireWithPermit(permit,purpose){
     const admission=this.#updateAdmission;
-    if(!admission.held||!permit||permit!==admission.permit||admission.active)throw new AgentError('Replacement permit unavailable.','RUNTIME_UPDATE_PERMIT_INVALID');
+    const valid=()=>admission.held&&permit&&permit===admission.permit&&purpose===admission.purpose&&!admission.active;
+    const invalid=()=>new AgentError('Retirement permit unavailable.',purpose==='shutdown'?'RUNTIME_SHUTDOWN_PERMIT_INVALID':'RUNTIME_UPDATE_PERMIT_INVALID');
+    if(!valid())throw invalid();
     const readiness=await this.updateReadinessSnapshot();
-    if(!this.#sameUpdateEpoch(admission.epoch)||readiness.resourceState!=='observed_idle'||readiness.reasons.some(r=>r!=='STABLE_TRANSPORT_NOT_INTEGRATED')){
+    if(!valid())throw invalid();
+    if(!this.#sameUpdateEpoch(admission.epoch)||!retirementReady(readiness,purpose)){
       this.resumeAfterUpdateDeferral();return {decision:'defer',readiness};
     }
-    admission.permit=null;
+    admission.permit=null;admission.purpose=null;
     // close() terminates managed resources. It is reached only after the real
     // runtime proved all resources idle while new admission remained held.
     this.authority.markCleanRetirement?.();await this.close();return {decision:'retired'};

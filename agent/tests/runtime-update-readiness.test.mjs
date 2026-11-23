@@ -10,6 +10,7 @@ import {RuntimeBridge,currentRuntimeChild} from '../src/devices/runtime-bridge.m
 import {DeviceWorker} from '../src/devices/worker.mjs';
 import {jsonStable} from '../src/utils.mjs';
 import {tempConfig,directoryAlias} from './helpers.mjs';
+import {setTimeout as delay} from 'node:timers/promises';
 
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
 async function fixture(t,overrides={}){
@@ -52,6 +53,7 @@ test('live handler lifetime and queued conflicting work are observed; the snapsh
   assert.equal(r.counts.inflight,1);assert.equal(r.counts.queued,1);assert.equal(r.counts.resourceLeases,1);
   assert.equal(r.counts.idempotency,1);assert.ok(!JSON.stringify(r).includes('private-payload'));
   assert.equal(runtime.coordinator.active.size,1);assert.equal(runtime.coordinator.waiters.length,1);
+  assert.equal((await runtime.tryQuiesceForShutdown()).decision,'defer');
  }finally{release.resolve();await Promise.all([one,two]);}
  const after=await snapshot(runtime);assert.equal(after.counts.inflight,0);assert.equal(after.counts.queued,0);assert.equal(after.counts.idempotency,0);
 });
@@ -218,6 +220,68 @@ test('Stop, safety hold, Private Human and connection pause defer without cleari
  assert.ok(r.reasons.includes('STOP_OR_SAFETY_HOLD'));assert.ok(r.reasons.includes('PRIVATE_HUMAN'));assert.ok(r.reasons.includes('CONNECTION_PAUSED'));
  assert.equal(await fs.readFile(config.killSwitchFile,'utf8'),stop);assert.equal(await fs.readFile(privateFile,'utf8'),'private-marker');assert.equal(await fs.readFile(paused,'utf8'),'owned-pause');
  await fs.writeFile(config.killSwitchFile,'malformed-private-marker',{mode:0o600});const hold=await snapshot(runtime);assert.equal(hold.controls.stop,false);assert.equal(hold.controls.safetyHold,true);
+});
+
+test('idle shutdown preserves owner controls and its permit cannot retire for update',async t=>{
+ const {config,runtime}=await fixture(t);
+ const before=await runtime.tryQuiesceForUpdate();
+ assert.equal(before.decision,'quiesced');
+ await assert.rejects(runtime.retireForShutdown(before.permit),{code:'RUNTIME_SHUTDOWN_PERMIT_INVALID'});
+ runtime.resumeAfterUpdateDeferral();
+
+ const files=new Map([
+  [config.killSwitchFile,'owned safety hold bytes'],
+  [path.join(config.stateDir,'PRIVATE_HUMAN'),'owned privacy marker'],
+  [path.join(config.stateDir,'CONNECTION_PAUSED'),'owned pause marker'],
+ ]);
+ for(const [file,bytes] of files)await fs.writeFile(file,bytes,{mode:0o600});
+ assert.equal((await runtime.tryQuiesceForUpdate()).decision,'defer');
+ const shutdown=await runtime.tryQuiesceForShutdown();
+ assert.equal(shutdown.decision,'quiesced');
+ assert.equal(shutdown.readiness.resourceState,'observed_idle');
+ assert.deepEqual(shutdown.readiness.controls,{stop:false,safetyHold:true,privateHuman:true,connectionPaused:true});
+ await assert.rejects(runtime.retireForUpdate(shutdown.permit),{code:'RUNTIME_UPDATE_PERMIT_INVALID'});
+ assert.equal(runtime.closed,false);
+ assert.equal((await runtime.retireForShutdown(shutdown.permit)).decision,'retired');
+ assert.equal(runtime.closed,true);
+ for(const [file,bytes] of files)assert.equal(await fs.readFile(file,'utf8'),bytes);
+});
+
+test('shutdown still defers unknown durable state while owner control is held',async t=>{
+ const {config,runtime}=await fixture(t);
+ const marker=path.join(config.stateDir,'PRIVATE_HUMAN');
+ await fs.writeFile(marker,'owned privacy marker',{mode:0o600});
+ await fs.writeFile(path.join(config.stateDir,'tasks','invalid-task.json'),'owned unresolved bytes',{mode:0o600});
+ const shutdown=await runtime.tryQuiesceForShutdown();
+ assert.equal(shutdown.decision,'defer');
+ assert.equal(shutdown.readiness.resourceState,'unknown');
+ assert(shutdown.readiness.unavailable.includes('taskJournal'));
+ assert.equal(runtime.closed,false);
+ assert.equal(await fs.readFile(marker,'utf8'),'owned privacy marker');
+});
+
+test('Windows native pause changes invalidate an update permit even after clearing',async t=>{
+ const config=await tempConfig({platform:'win32'});
+ config.deviceConnectionStateDir=path.join(config.__root,'native-control');
+ await fs.mkdir(config.deviceConnectionStateDir);
+ const runtime=await new AgentRuntime(config).init();
+ t.after(async()=>{await runtime.close();await fs.rm(config.__root,{recursive:true,force:true});});
+ const q=await runtime.tryQuiesceForUpdate();
+ assert.equal(q.decision,'quiesced');
+ const nativePause=path.join(config.deviceConnectionStateDir,'CONNECTION_PAUSED');
+ const observe=async previous=>{
+  const timeout=Date.now()+2000;
+  while(runtime.updateControlEpoch===previous&&Date.now()<timeout)await delay(5);
+  assert.notEqual(runtime.updateControlEpoch,previous,'native owner control change was not observed');
+ };
+ const before=runtime.updateControlEpoch;
+ await fs.writeFile(nativePause,'temporary owner pause');
+ await observe(before);
+ const held=runtime.updateControlEpoch;
+ await fs.unlink(nativePause);
+ await observe(held);
+ assert.equal((await runtime.retireForUpdate(q.permit)).decision,'defer');
+ assert.equal(runtime.closed,false);
 });
 
 test('bounded journal scans and a concurrent invocation during sampling fail closed',async t=>{

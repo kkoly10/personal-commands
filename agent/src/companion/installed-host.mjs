@@ -96,10 +96,11 @@ export class StableInstalledHost {
  retireOrphanedSupervisor(){
   if(this.orphanRetirement)return this.orphanRetirement;
   this.controller.orphaned=true;this.controller.worker.pausePolling();this.fleetUpdater?.requestStop();
+  const options={resumeOnDefer:false,...((this.config.platform??process.platform)==='win32'&&{shutdownOnly:true})};
   this.orphanRetirement=(async()=>{
    for(;;){
     if(this.controller.closing){await delay(50);continue;}
-    const result=await this.controller.close({resumeOnDefer:false});
+    const result=await this.controller.close(options);
     if(result.closed){this.closed=true;await this.fleetUpdater?.close();return result;}
     await delay(1000);
    }

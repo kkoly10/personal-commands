@@ -152,7 +152,7 @@ export class UpdatingCloudCompanion {
  applyRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(async()=>{const handle=await this.#stage(input);return handle?this.#activate(handle):{decision:'already_active',releaseDigest:this.state.selected?.digest};});}
  status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending)};}
  run(){this.authority.assertHeld();if(!this.initialized||this.closing||this.stateFault||this.orphaned||!this.bridge.activeRuntimeMetadata())fail('UPDATE_CHANNEL_UNAVAILABLE');return this.worker.run();}
- close({resumeOnDefer=true}={}){if(this.closed)return Promise.resolve({closed:true});if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;let release;this.closeFence=new Promise(resolve=>{release=resolve;});this.worker.pausePolling();return this.work(async()=>{try{
+ close({resumeOnDefer=true,shutdownOnly=false}={}){if(this.closed)return Promise.resolve({closed:true});if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;let release;this.closeFence=new Promise(resolve=>{release=resolve;});this.worker.pausePolling();return this.work(async()=>{try{
   if(this.initializationSettled)await this.initializationSettled;
   // A previously issued long poll may still claim a job. Pause future polls,
   // let that exact claim finish/register normally, and never lose or replay it.
@@ -160,7 +160,7 @@ export class UpdatingCloudCompanion {
   while(!this.worker.drainState().drained){if(this.worker.activeJobs.size||Date.now()>=deadline)return {closed:false,decision:'defer',reason:'DEVICE_TRANSPORT_BUSY'};await delay(20);}
   const cleanup=await this.bridge.cleanupDormantCandidates();if(cleanup.cleanupPending)return {closed:false,decision:'defer',reason:'RUNTIME_CANDIDATE_CLEANUP_PENDING',cleanupPending:true};
   for(const [handle] of this.stages){await this.bridge.discardStage(handle);this.stages.delete(handle);}this.byDigest.clear();
-  const result=await this.bridge.retire();if(result.decision!=='retired')return {closed:false,...result};
+  const result=await this.bridge.retire({shutdownOnly});if(result.decision!=='retired')return {closed:false,...result};
   this.closed=true;this.worker.stop();await this.worker.statusWrites;this.statusPublisher?.close();await this.authority.release();return {closed:true};
  }finally{this.closing=false;this.closeFence=null;release();if(!this.closed&&resumeOnDefer&&!this.orphaned)this.worker.resumePolling();}});}
 }

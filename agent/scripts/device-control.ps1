@@ -30,7 +30,12 @@ $refresh = {
   $control=Get-PcControlView -StateDir $deviceState -Connection $state
   $lines=@(("Connection: "+$state.status),$control.message,("Last update: "+$state.updatedAt),("Device: "+$state.deviceId))
   if(-not $workerPath){$lines+='The selected Personal Commands task could not be verified.'}
-  if($state.status -in @('connecting','reconnecting')){
+  if($state.status -eq 'recovery_required'){
+   $lines+='The worker could not verify the previous shutdown. A signed recovery release is required.'
+   $script:pcReconnectRequestedAt=$null
+  }elseif($state.status -eq 'disconnecting'){
+   $lines+='The worker is finishing its shutdown. The connection is paused.'
+  }elseif($state.status -in @('connecting','reconnecting')){
    $tlsFailures=@('SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')
    $lines+=if($tlsFailures -ccontains $state.reason){'Encrypted connection rejected: '+$state.reason+'. Retrying; certificate verification remains enabled.'}else{'Waiting for an encrypted connection. Automatic recovery is enabled.'}
   }
@@ -38,7 +43,10 @@ $refresh = {
    if($state.status -in @('connected','working') -and (ConvertTo-PcUtcTimestamp $state.updatedAt) -ge $script:pcReconnectRequestedAt){$lines+='Reconnect verified by a fresh running-worker heartbeat.';$script:pcReconnectRequestedAt=$null}
    else{
     $failure=Get-PcStartupFailure $deviceState
-    $lines+=if($failure -and $failure.at -ge $script:pcReconnectRequestedAt){'Reconnect worker failed to start: '+$failure.code+'. Automatic recovery remains enabled.'}else{'Reconnect requested; waiting for a verified worker heartbeat.'}
+    $lines+=if($failure -and $failure.at -ge $script:pcReconnectRequestedAt){
+     if($failure.code -eq 'UPDATE_CHANNEL_RECOVERY_REQUIRED'){'Reconnect needs a signed recovery release.'}
+     else{'Reconnect worker failed to start: '+$failure.code+'. Automatic recovery remains enabled.'}
+    }else{'Reconnect requested; waiting for a verified worker heartbeat.'}
    }
   }elseif($state.status -eq 'offline'){
    $failure=Get-PcStartupFailure $deviceState

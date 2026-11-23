@@ -56,6 +56,51 @@ function ConvertTo-PcUtcTimestamp($Value) {
  if($Value -is [DateTime]){return $Value.ToUniversalTime()}
  return [DateTimeOffset]::Parse([string]$Value,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeUniversal).UtcDateTime
 }
+function Get-PcReleaseChannelSha256([string]$StateDir) {
+ $stream=$null;$hasher=$null
+ try {
+  $file=Get-Item -LiteralPath (Join-Path $StateDir 'release-channel.json') -Force -ErrorAction Stop
+  if($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $file.Length -lt 1 -or $file.Length -gt 262144){return $null}
+  $stream=[IO.File]::Open($file.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::Read -bor [IO.FileShare]::Delete))
+  if($stream.Length -ne $file.Length){return $null}
+  $hasher=[Security.Cryptography.SHA256]::Create()
+  return [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-','').ToLowerInvariant()
+ }catch{return $null}finally{
+  if($hasher){$hasher.Dispose()}
+  if($stream){$stream.Dispose()}
+ }
+}
+function Get-PcConnectionDrainRequest([string]$StateDir) {
+ try {
+  $file=Get-Item -LiteralPath (Join-Path $StateDir 'CONNECTION_DRAIN') -Force -ErrorAction Stop
+  if($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $file.Length -lt 1 -or $file.Length -gt 1024){return $null}
+  $value=Get-Content -LiteralPath $file.FullName -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop
+  if((@($value.PSObject.Properties.Name|Sort-Object) -join ',') -cne 'ownerPid,requestId,startedUtcTicks,version' -or
+    $value.version -isnot [int] -and $value.version -isnot [long] -or $value.version -ne 1 -or
+    $value.ownerPid -isnot [int] -and $value.ownerPid -isnot [long] -or $value.ownerPid -le 0 -or
+    $value.requestId -isnot [string] -or $value.requestId -cnotmatch '^[a-f0-9]{32}$' -or
+    $value.startedUtcTicks -isnot [string] -or $value.startedUtcTicks -cnotmatch '^[0-9]{18}$'){return $null}
+  $owner=Get-Process -Id $value.ownerPid -ErrorAction Stop
+  if(!$owner.HasExited -and $owner.StartTime.ToUniversalTime().Ticks.ToString() -ceq $value.startedUtcTicks){return $value}
+ }catch{}
+ return $null
+}
+function Get-PcWorkerCustodyRecovery([string]$StateDir) {
+ try {
+  $file=Get-Item -LiteralPath (Join-Path $StateDir 'worker-custody-recovery.json') -Force -ErrorAction Stop
+  if($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $file.Length -lt 1 -or $file.Length -gt 2048){return $null}
+  $value=Get-Content -LiteralPath $file.FullName -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop
+  if((@($value.PSObject.Properties.Name|Sort-Object) -join ',') -cne 'at,code,releaseChannelSha256,version,workerPid' -or
+    $value.version -isnot [int] -and $value.version -isnot [long] -or $value.version -ne 1 -or
+    $value.code -isnot [string] -or $value.code -cne 'UPDATE_CHANNEL_RECOVERY_REQUIRED' -or
+    $value.releaseChannelSha256 -isnot [string] -or
+    $value.releaseChannelSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+    $value.workerPid -isnot [int] -and $value.workerPid -isnot [long] -or $value.workerPid -le 0){return $null}
+  $at=ConvertTo-PcUtcTimestamp $value.at
+  if($at -gt [DateTime]::UtcNow.AddSeconds(30) -or $value.releaseChannelSha256 -cne (Get-PcReleaseChannelSha256 $StateDir)){return $null}
+  return @{at=$at;code=$value.code;workerPid=$value.workerPid;releaseChannelSha256=$value.releaseChannelSha256}
+ }catch{return $null}
+}
 function Get-PcStartupFailure([string]$StateDir) {
  # Fixed first-party metadata only; never display helper stderr or enrollment.
  try {
@@ -64,15 +109,32 @@ function Get-PcStartupFailure([string]$StateDir) {
   $value=Get-Content -LiteralPath $file -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop
   $at=ConvertTo-PcUtcTimestamp $value.at
   if($value.phase -ne 'startup_or_worker' -or $value.processId -isnot [int] -and $value.processId -isnot [long] -or $value.processId -le 0){return $null}
-  $known=@('DEVICE_STARTUP_FAILED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','DEVICE_AUTHENTICATION_REQUIRED','DEVICE_SESSION_SUPERSEDED','CONFIG_INVALID','CONFIG_REQUIRED','EACCES','EPERM','ENOENT','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID')
+  $known=@('DEVICE_STARTUP_FAILED','ERR_MODULE_NOT_FOUND','ERR_DLOPEN_FAILED','DEVICE_AUTHORITY_BUSY','DEVICE_AUTHORITY_UNAVAILABLE','DEVICE_AUTHENTICATION_REQUIRED','DEVICE_SESSION_SUPERSEDED','CONFIG_INVALID','CONFIG_REQUIRED','EACCES','EPERM','ENOENT','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','WINDOWS_HELPER_FAILED','WINDOWS_HELPER_TIMEOUT','WINDOWS_DESKTOP_UNAVAILABLE','SELF_SIGNED_CERT_IN_CHAIN','DEPTH_ZERO_SELF_SIGNED_CERT','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','CERT_HAS_EXPIRED','ERR_TLS_CERT_ALTNAME_INVALID','UPDATE_CHANNEL_RECOVERY_REQUIRED')
   $code=if($value.code -is [string] -and $known -ccontains $value.code){$value.code}else{'UNCLASSIFIED_FAILURE'}
-  return @{at=$at;code=$code;processId=$value.processId}
+  $failure=@{at=$at;code=$code;processId=$value.processId;drainRequestBasename=$null;releaseChannelSha256=$null}
+  if($code -eq 'UPDATE_CHANNEL_RECOVERY_REQUIRED'){
+   $basename=$value.PSObject.Properties['drainRequestBasename'];$digest=$value.PSObject.Properties['releaseChannelSha256']
+   if($basename -and $basename.Value -is [string] -and $basename.Value -cmatch '^\.worker-drain-[a-f0-9]{32}$' -and
+      $digest -and $digest.Value -is [string] -and $digest.Value -cmatch '^[a-f0-9]{64}$'){
+    $failure.drainRequestBasename=$basename.Value;$failure.releaseChannelSha256=$digest.Value
+   }
+  }
+  return $failure
  }catch{return $null}
 }
 function Get-PcConnectionView([string]$StateDir,[string]$WorkerPath) {
- if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){return @{status='disconnected';reason='Selected locally';updatedAt=$null;deviceId=$null}}
+ if(Test-Path -LiteralPath (Join-Path $StateDir 'CONNECTION_PAUSED')){
+  $status='disconnecting'
+  try{if(!(Test-PcDeviceSupervisorRunning $StateDir)){$status='disconnected'}}catch{}
+  return @{status=$status;reason='Selected locally';updatedAt=$null;deviceId=$null}
+ }
+ if(Get-PcConnectionDrainRequest $StateDir){return @{status='disconnecting';reason='Reconnect requested';updatedAt=$null;deviceId=$null}}
  $state=Read-PcConnectionStatus $StateDir
- $offline=@{status='offline';reason='No current worker heartbeat';updatedAt=$state.updatedAt;deviceId=$state.deviceId}
+ $updatedAt=if($state){$state.updatedAt}else{$null}
+ $deviceId=if($state){$state.deviceId}else{$null}
+ $repair=Get-PcWorkerCustodyRecovery $StateDir
+ if($repair){return @{status='recovery_required';reason=$repair.code;updatedAt=$repair.at;deviceId=$deviceId}}
+ $offline=@{status='offline';reason='No current worker heartbeat';updatedAt=$updatedAt;deviceId=$deviceId}
  if($null -eq $state){return $offline}
  if($state.status -in @('revoked_or_invalid','replaced')){return @{status=$state.status;reason='Reconnect or pair this device again';updatedAt=$state.updatedAt;deviceId=$state.deviceId}}
  try {
@@ -119,6 +181,30 @@ function Stop-PcDeviceTaskAndWait([string]$TaskName,[ValidateRange(1,30000)][int
   Start-Sleep -Milliseconds 50
  }while($true)
 }
+function Get-PcDeviceSupervisorMutexName([string]$StateDir) {
+ $dir=[IO.Path]::GetFullPath($StateDir)
+ $hasher=[Security.Cryptography.SHA256]::Create()
+ try{$stateHash=([BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($dir.ToLowerInvariant())))).Replace('-','')}finally{$hasher.Dispose()}
+ return ('Global\PersonalCommands.Device.'+[Security.Principal.WindowsIdentity]::GetCurrent().User.Value+'.'+$stateHash)
+}
+function Test-PcDeviceSupervisorRunning([string]$StateDir) {
+ try{$mutex=[Threading.Mutex]::OpenExisting((Get-PcDeviceSupervisorMutexName $StateDir))}
+ catch [Threading.WaitHandleCannotBeOpenedException]{return $false}
+ try {
+  try{$available=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$available=$true}
+  if($available){$mutex.ReleaseMutex()}
+  return !$available
+ }finally{$mutex.Dispose()}
+}
+function Wait-PcDeviceTaskDrain([string]$TaskName,[string]$StateDir,[ValidateRange(1,30000)][int]$TimeoutMs=30000) {
+ $clock=[Diagnostics.Stopwatch]::StartNew()
+ do {
+  $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+  if($task.State -in @('Ready','Disabled') -and !(Test-PcDeviceSupervisorRunning $StateDir)){return}
+  if($clock.ElapsedMilliseconds -ge $TimeoutMs){throw 'Personal Commands is still stopping. The connection remains paused while the worker finishes.'}
+  Start-Sleep -Milliseconds 50
+ }while($true)
+}
 function Get-PcDeviceTaskSnapshot([string]$TaskName) {
  $task=Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
  if($task.Settings.Enabled -isnot [bool]){throw 'The task enabled state could not be read. No connection action was performed.'}
@@ -141,13 +227,28 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
   if(-not $owned){throw 'Personal Commands setup or connection control is busy. Try again when it finishes.'}
   New-Item -ItemType Directory -Path $StateDir -Force | Out-Null
   $marker=Join-Path $StateDir 'CONNECTION_PAUSED'
-  if($Action -eq 'Disconnect'){[IO.File]::WriteAllText($marker,'Selected locally by owner')}
-  $before=if($Action -eq 'Reconnect'){Get-PcDeviceTaskSnapshot $TaskName}else{$null}
-  $disableAttempted=$false;$startAttempted=$false
+  if($Action -eq 'Disconnect' -and !(Test-Path -LiteralPath $marker)){[IO.File]::WriteAllText($marker,'Selected locally by owner')}
+  if($Action -eq 'Reconnect' -and (Get-PcWorkerCustodyRecovery $StateDir)){throw 'This device requires signed recovery before it can reconnect.'}
+  $before=Get-PcDeviceTaskSnapshot $TaskName
+  $disableAttempted=$false;$startAttempted=$false;$drained=$false
+  $drainFile=Join-Path $StateDir 'CONNECTION_DRAIN'
+  $drainText=$null
   try {
+   if($Action -eq 'Reconnect'){
+    if(Get-PcConnectionDrainRequest $StateDir){throw 'Another Personal Commands reconnect is still finishing.'}
+    $prior=Get-Item -LiteralPath $drainFile -Force -ErrorAction SilentlyContinue
+    if($prior -and ($prior.PSIsContainer -or ($prior.Attributes -band [IO.FileAttributes]::ReparsePoint))){throw 'The previous connection drain request is not a regular file.'}
+    $drainText=@{version=1;ownerPid=$PID;startedUtcTicks=(Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks.ToString();requestId=[Guid]::NewGuid().ToString('N')}|ConvertTo-Json -Compress
+    [IO.File]::WriteAllText($drainFile,$drainText)
+   }
+   # Block new launches first. Let the native supervisor drain its worker
+   # before Task Scheduler changes the state of the owned task.
+   Wait-PcDeviceTaskDrain -TaskName $TaskName -StateDir $StateDir
+   $drained=$true
+   if($Action -eq 'Reconnect' -and (Get-PcWorkerCustodyRecovery $StateDir)){throw 'This device requires signed recovery before it can reconnect.'}
+   if((Get-PcDeviceTaskSnapshot $TaskName).definition -cne $before.definition){throw 'The task definition changed during connection control; its new definition was preserved.'}
    $disableAttempted=$true
    Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
-   Stop-PcDeviceTaskAndWait -TaskName $TaskName
    if($Action -eq 'Reconnect'){
     # Preserve the old telemetry before resetting terminal connection status.
     # A failed/lost start acknowledgement must not erase the failure evidence
@@ -158,8 +259,11 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
      if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Connection status is not a regular file; it was preserved.'}
      Move-Item -LiteralPath $status -Destination (Join-Path $StateDir ('connection-status.before-reconnect-'+[Guid]::NewGuid().ToString('N')+'.json')) -ErrorAction Stop
     }
-    if(Test-Path -LiteralPath $marker){Remove-Item -LiteralPath $marker -Force -ErrorAction Stop}
     Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop | Out-Null
+    if([IO.File]::ReadAllText($drainFile) -cne $drainText){throw 'The connection drain request changed during reconnect.'}
+    if(Test-Path -LiteralPath $marker){Remove-Item -LiteralPath $marker -Force -ErrorAction Stop}
+    Remove-Item -LiteralPath $drainFile -ErrorAction Stop
+    $drainText=$null
     $startAttempted=$true
     Start-ScheduledTask -TaskName $TaskName -ErrorAction Stop
     # A sidecar disabled by an installer while the primary task was paused
@@ -171,11 +275,11 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
    $originalError=$_;$restorationFailure=$null
    # Disconnect remains deliberate. A start attempt may already have run, so
    # never repeat it or roll a new worker's state back after an uncertain ACK.
-   if($Action -eq 'Reconnect' -and $disableAttempted -and -not $startAttempted){
+   if($Action -eq 'Reconnect' -and $drained -and -not $startAttempted){
     try {
      $current=Get-PcDeviceTaskSnapshot $TaskName
      if($current.definition -cne $before.definition){throw 'The task definition changed during reconnect; its new definition was preserved.'}
-     if($current.enabled -ne $before.enabled){
+     if($disableAttempted -and $current.enabled -ne $before.enabled){
       if($before.enabled){Enable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}else{Disable-ScheduledTask -TaskName $TaskName -ErrorAction Stop|Out-Null}
       $restored=Get-PcDeviceTaskSnapshot $TaskName
       if($restored.definition -cne $before.definition -or $restored.enabled -ne $before.enabled){throw 'The previous task enabled state could not be verified.'}
@@ -184,6 +288,14 @@ function Set-PcConnectionAction([ValidateSet('Reconnect','Disconnect')][string]$
    }
    if($restorationFailure){throw ($originalError.Exception.Message+' Recovery also failed: '+$restorationFailure)}
    throw $originalError
+  }finally{
+   if($drainText){
+    try {
+     $request=Get-Item -LiteralPath $drainFile -Force -ErrorAction Stop
+     if(!$request.PSIsContainer -and !($request.Attributes -band [IO.FileAttributes]::ReparsePoint) -and
+       $request.Length -le 1024 -and [IO.File]::ReadAllText($drainFile) -ceq $drainText){Remove-Item -LiteralPath $drainFile -ErrorAction Stop}
+    }catch{}
+   }
   }
  }finally{if($owned){$controlMutex.ReleaseMutex()};$controlMutex.Dispose()}
 }

@@ -6,6 +6,7 @@ import {loadConfig} from '../src/config.mjs';
 import {AgentRuntime} from '../src/runtime.mjs';
 import {windowsHelper,windowsProviders} from '../src/platform/windows.mjs';
 import {DeviceWorker,terminalWorkerExitCode} from '../src/devices/worker.mjs';
+import {runLegacyWindowsDevice} from '../src/companion/windows-device-drain.mjs';
 const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),'.personal-commands-device');
 const sealed=await fs.readFile(path.join(dir,'connection.dpapi'),'utf8');
 const connection=JSON.parse(await windowsHelper('secret',sealed,['-Action','unprotect']));
@@ -16,4 +17,6 @@ const config=await loadConfig();config.deviceConnectionStateDir=dir;config.prote
 const runtime=await new AgentRuntime(config,{capabilityProviders:windowsProviders(config)}).init();
 const worker=new DeviceWorker({config:connection,runtime,stateDir:dir});
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{worker.stop();runtime.close().finally(()=>process.exit(0));});
-try{await worker.run();process.exitCode=terminalWorkerExitCode(worker.terminalReason);}finally{await runtime.close();}
+if(process.platform==='win32')await runLegacyWindowsDevice({stateDir:dir,worker,agent:runtime,run:()=>worker.run()});
+else try{await worker.run();}finally{await runtime.close();}
+process.exitCode=terminalWorkerExitCode(worker.terminalReason);

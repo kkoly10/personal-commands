@@ -20,6 +20,7 @@ import {runAnnouncedWorker} from '../src/devices/announced-worker.mjs';
 import {createMeshRecoveryLifecycle} from '../src/devices/mesh-recovery-lifecycle.mjs';
 import {loadInstalledHostConfig} from '../src/companion/bootstrap-config.mjs';
 import {runInstalledCloudHost} from '../src/companion/installed-entry.mjs';
+import {runLegacyWindowsDevice} from '../src/companion/windows-device-drain.mjs';
 const mac=process.platform==='darwin';
 const dir=process.env.PC_DEVICE_STATE??path.join(os.homedir(),mac?'.komlan-agent/devices/cloud':'.personal-commands-device');
 await fs.mkdir(dir,{recursive:true});
@@ -63,17 +64,24 @@ if(action==='enroll'){
  const recovery=mac?null:createMeshRecoveryLifecycle({
   readCached:()=>readMeshRecoveryKey({stateDir:dir,deviceId:connection.deviceId}),
   provision:()=>provisionMeshRecoveryKey({stateDir:dir,connection,session:worker.session}),
-  createListener:credential=>createMeshRecoveryLoopback({runtime,deviceId:connection.deviceId,credential,stateDir:dir}),
+  createListener:credential=>createMeshRecoveryLoopback({runtime:{...runtime,call:(...args)=>{
+   if(worker.stopped)throw Object.assign(Error(),{code:'DEVICE_WORKER_STOPPED'});
+   return runtime.call(...args);
+  }},deviceId:connection.deviceId,credential,stateDir:dir}),
   report:state=>fs.writeFile(path.join(dir,'mesh-recovery-status.json'),JSON.stringify(state),{mode:0o600}),
   isStopped:()=>worker.stopped,onTerminal:code=>worker.stop(code)
  });
- await recovery?.start();
  for(const signal of ['SIGTERM','SIGINT'])process.on(signal,async()=>{worker.stop();await recovery?.close();await runtime.close?.();process.exit(0);});
- try{
+ const run=async()=>{
+  await recovery?.start();
   await runAnnouncedWorker({worker,
    announce:()=>hubRequest(connection,`/devices/${connection.deviceId}/announce`,{body:{hostname:os.hostname(),capabilities,tools,session:worker.session}}),
    afterAnnounce:()=>recovery?.announced()
   });
-  if(!mac)process.exitCode=terminalWorkerExitCode(worker.terminalReason);
- }finally{await recovery?.close();await runtime.close?.();}
+ };
+ if(mac)try{await run();}finally{await runtime.close?.();}
+ else{
+  await runLegacyWindowsDevice({stateDir:dir,worker,agent:runtime.agent,recovery,run});
+  process.exitCode=terminalWorkerExitCode(worker.terminalReason);
+ }
 }else if(action!=='run')throw Error('Use cloud-device.mjs enroll [url] or run');

@@ -94,7 +94,7 @@ export class RuntimeBridge {
   // These operations sample durable readiness (including the bounded native
   // maintenance observer). Other controls, exit waits and job deadlines retain
   // their existing independent budgets.
-  #rpc(peer,type,body={},timeoutMs=['enable','metadata','quiesce','retire'].includes(type)?this.readinessTimeoutMs:this.controlTimeoutMs,sendHandle=undefined){
+  #rpc(peer,type,body={},timeoutMs=['enable','metadata','quiesce','retire','quiesceForShutdown','retireForShutdown'].includes(type)?this.readinessTimeoutMs:this.controlTimeoutMs,sendHandle=undefined){
     if(peer.dead||!peer.child.connected)return Promise.reject(fail('RUNTIME_CHILD_OUTCOME_UNKNOWN'));
     const sequence=++peer.sequence;
     return new Promise((resolve,reject)=>{
@@ -306,11 +306,11 @@ export class RuntimeBridge {
     if(this.cleanupOnlyUnavailable&&!this.cleanupPending){this.assertHostAuthority();this.cleanupOnlyUnavailable=false;this.unavailable=false;}
     return {decision:this.cleanupPending?'defer':'cleaned',cleanupPending:this.cleanupPending};
   }
-  // Test/host shutdown deliberately uses the same idle-only retirement path.
-  retire(){
+  // Only terminal shutdown permits idle retirement under local control holds.
+  retire({shutdownOnly=false}={}){
     if(this.unavailable||this.cleanupPending||this.pendingJobs.size||this.awaitingDelivery.size||this.unknownJobs.size||this.transition)return Promise.resolve({decision:'defer'});
     let release;this.transition=new Promise(resolve=>{release=resolve;});
-    return this.#retire().finally(()=>{this.transition=null;release();});
+    return this.#retire(shutdownOnly).finally(()=>{this.transition=null;release();});
   }
-  async #retire(){const peer=this.active;if(!peer){this.controlWatcher?.close();return {decision:'retired'};}const q=await this.#rpc(peer,'quiesce');if(q.decision!=='quiesced')return {decision:'defer',readiness:q.readiness};const r=await this.#rpc(peer,'retire');if(r.decision==='retired'){await peer.exited;this.active=null;this.controlWatcher?.close();}return r;}
+  async #retire(shutdownOnly){const peer=this.active;if(!peer){this.controlWatcher?.close();return {decision:'retired'};}const q=await this.#rpc(peer,shutdownOnly?'quiesceForShutdown':'quiesce');if(q.decision!=='quiesced')return {decision:'defer',readiness:q.readiness};const r=await this.#rpc(peer,shutdownOnly?'retireForShutdown':'retire');if(r.decision==='retired'){await peer.exited;this.active=null;this.controlWatcher?.close();}return r;}
 }

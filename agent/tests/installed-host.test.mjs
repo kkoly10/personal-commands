@@ -15,12 +15,13 @@ import net from 'node:net';
 import {createInstalledCloudShutdown} from '../src/companion/installed-entry.mjs';
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
-async function fixture(t,overrides={}){
+async function fixture(t,overrides={},nativePause=false){
  const config=await tempConfig(overrides);config.localMcpToken='local-host-fixture-credential-123456789';
  // Production Windows uses an explicit authority key, which selects a TCP
  // server that Node can transfer to a hosted child over IPC.
  if(process.platform==='win32')config.deviceAuthorityKey='personal-commands:win32:'+config.__root;
  const connection={url:'https://fixture.example.test',deviceId:randomUUID(),token:'owned-device-fixture-credential-123456789'},stateDir=path.join(config.__root,'host-state'),children=[];
+ if(nativePause)config.deviceConnectionStateDir=stateDir;
  const {publicKey,privateKey}=generateKeyPairSync('ed25519');
  const releaseTrust={keys:new Map([['fixture-publisher',publicKey]]),accountId:'host-fixture',channel:'owner-development',artifactOrigins:['https://releases.example.test']};
  const offer=version=>{
@@ -83,6 +84,43 @@ test('clean child retirement receipts permit exact retained restart; missing rec
  await fs.unlink(path.join(h.controller.custodyDirectory,saved.selected.custodyId+'.json'));
  const blocked=f.make();await assert.rejects(blocked.init(),{code:'UPDATE_CHANNEL_RECOVERY_REQUIRED'});assert.equal(blocked.status().workerPid,null);
  await blocked.controller.authority.release();
+});
+
+test('installed Windows host shutdown retires an idle held worker without allowing handoff or clearing owner controls',{timeout:30000,skip:process.platform!=='win32'},async t=>{
+ const f=await fixture(t,{platform:'win32'},true),h=f.host;await h.init();
+ const nativePause=path.join(f.config.deviceConnectionStateDir,'CONNECTION_PAUSED');
+ await fs.writeFile(nativePause,'owned pause bytes',{mode:0o600});
+ const handoff=await h.closeForHandoff();
+ assert.equal(handoff.closed,false);
+ assert.equal(handoff.decision,'defer');
+ assert(handoff.readiness.reasons.includes('CONNECTION_PAUSED'));
+ assert(h.status().workerPid);
+ const markers=new Map([
+  [f.config.killSwitchFile,'owned safety hold bytes'],
+  [path.join(f.config.stateDir,'PRIVATE_HUMAN'),'owned privacy bytes'],
+  [nativePause,'owned pause bytes'],
+ ]);
+ for(const [file,bytes] of markers)if(file!==nativePause)await fs.writeFile(file,bytes,{mode:0o600});
+
+ const {selected}=JSON.parse(await fs.readFile(h.controller.stateFile,'utf8'));
+ const retirement=await createInstalledCloudShutdown({host:h})();
+ assert.deepEqual(retirement,{closed:true});
+ assert.equal(h.status().workerPid,null);
+ assert.deepEqual(JSON.parse(await fs.readFile(path.join(h.controller.custodyDirectory,selected.custodyId+'.json'),'utf8')),
+  {version:1,custodyId:selected.custodyId,releaseDigest:selected.digest,clean:true});
+ for(const [file,bytes] of markers)assert.equal(await fs.readFile(file,'utf8'),bytes);
+});
+
+test('retained non-Windows hosted shutdown keeps the original runtime protocol',async()=>{
+ for(const platform of ['darwin','linux']){
+  let options;
+  const host={
+   config:{platform},
+   controller:{worker:{pausePolling(){}},async close(value){options=value;return {closed:true};}},
+  };
+  assert.deepEqual(await StableInstalledHost.prototype.retireOrphanedSupervisor.call(host),{closed:true});
+  assert.deepEqual(options,{resumeOnDefer:false});
+ }
 });
 
 test('hosted restart and signed update preserve a completed effect when only its cloud result ACK was lost',{timeout:30000},async t=>{
