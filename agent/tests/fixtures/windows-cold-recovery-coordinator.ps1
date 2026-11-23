@@ -13,10 +13,11 @@ foreach($name in $names){
 $base=Join-Path ([IO.Path]::GetTempPath()) ('pc-cold-coordinator-test-'+[Guid]::NewGuid().ToString('N'))
 try{
  $old=Join-Path $base 'old';$new=Join-Path $base 'new';$state=Join-Path $base 'state'
+ $runtime=Join-Path $state 'runtime'
  $launch=Join-Path $old 'native\windows\launch-device.ps1'
  $mesh=Join-Path $old 'native\windows\launch-mesh-kvm-sidecar.ps1'
  New-Item -ItemType Directory -Path (Split-Path $launch -Parent) -Force|Out-Null
- New-Item -ItemType Directory -Path $new,$state -Force|Out-Null
+ New-Item -ItemType Directory -Path $new,$runtime -Force|Out-Null
  [IO.File]::WriteAllText($launch,'fixture');[IO.File]::WriteAllText($mesh,'fixture')
  $ps=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
  $node=Join-Path $old 'runtime\node.exe';$worker=Join-Path $old 'scripts\start-device.mjs'
@@ -41,7 +42,7 @@ try{
   if($Value.EndsWith('tasks.json')){return $script:unarmedSaved}
   return [pscustomobject]@{repairId=$plan.repairId;previousChannelSha256=$plan.expectedChannelSha256;target=[pscustomobject]@{input=[pscustomobject]@{root=$new}}}
  }
- $plan=[pscustomobject]@{expectedChannelSha256=('a'*64);targetRoot=$new;repairId='11111111-1111-4111-8111-111111111111';ownerSid='S-1-5-21-1-2-3-1001';oldRoot=$old;stateDir=$state}
+ $plan=[pscustomobject]@{schemaVersion=1;expectedChannelSha256=('a'*64);targetRoot=$new;repairId='11111111-1111-4111-8111-111111111111';ownerSid='S-1-5-21-1-2-3-1001';oldRoot=$old;stateDir=$runtime;connectionStateDir=$state}
  $safeSddl='O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)(A;;0x1200a9;;;'+$plan.ownerSid+')'
  Assert-Coordinator-Security $safeSddl $plan.ownerSid
  try{Assert-Coordinator-Security $safeSddl.Replace('D:PAI','D:AI') $plan.ownerSid;throw 'UNPROTECTED_TASK_ACCEPTED'}catch{if($_.Exception.Message -ne 'COLD_COORDINATOR_TASK_ACL_INVALID'){throw}}
