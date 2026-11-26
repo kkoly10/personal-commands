@@ -255,7 +255,7 @@ function Register-Watchdog($Plan,[string]$Root,[string]$RequestHash,[string]$Scr
  # Keep exact-repair continuation available after owner Private/Stop, including
  # a later sign-in. The hash-bound task disables itself after verified recovery.
  $trigger.Repetition.Interval='PT5M'
- $action=$definition.Actions.Create(0);$action.Path=$powerShell;$action.Arguments=$args;$action.WorkingDirectory=$Root
+ $taskAction=$definition.Actions.Create(0);$taskAction.Path=$powerShell;$taskAction.Arguments=$args;$taskAction.WorkingDirectory=$Root
  $descriptor='O:BAG:BAD:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;'+$Plan.ownerSid+')'
  $null=$folder.RegisterTaskDefinition($name,$definition,18,$Plan.ownerSid,$null,3,$descriptor)
  $snapshot=Snapshot $name
@@ -350,7 +350,7 @@ if($Action -eq 'Prepare'){
  $definition.Principal.UserId=$plan.ownerSid;$definition.Principal.LogonType=3;$definition.Principal.RunLevel=1
  $definition.Settings.Enabled=$true;$definition.Settings.ExecutionTimeLimit='PT15M';$definition.Settings.MultipleInstances=2
  $definition.Settings.DisallowStartIfOnBatteries=$false;$definition.Settings.StopIfGoingOnBatteries=$false
- $action=$definition.Actions.Create(0);$action.Path=$powerShell;$action.Arguments=$args;$action.WorkingDirectory=$root
+ $taskAction=$definition.Actions.Create(0);$taskAction.Path=$powerShell;$taskAction.Arguments=$args;$taskAction.WorkingDirectory=$root
  $descriptor='O:BAG:BAD:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;GRGX;;;'+$plan.ownerSid+')'
  $null=$folder.RegisterTaskDefinition($taskName,$definition,18,$plan.ownerSid,$null,3,$descriptor)
  $registered=Snapshot $taskName

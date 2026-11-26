@@ -24,7 +24,7 @@ test('Windows cold coordinator syntax, task bindings and rollback boundaries',{
  });
  assert.equal(outcome.code,0,outcome.stderr.slice(0,2500));
  assert.deepEqual(JSON.parse(outcome.stdout.trim()),{
-  syntax:true,taskNamespace:true,primaryBinding:true,meshBinding:true,exactCommit:true,
+  syntax:true,prepareTaskConstruction:true,prepareActionPreserved:true,taskNamespace:true,primaryBinding:true,meshBinding:true,exactCommit:true,
   mixedRollback:true,postcommitNoRollback:true,stopPreserved:true,sddlPreserved:true,
   coordinatorAcl:true,
   absentStatus:true,orphanWatchdog:true,prelockFailure:true,
