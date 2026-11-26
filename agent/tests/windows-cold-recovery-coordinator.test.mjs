@@ -48,6 +48,6 @@ test('Windows cold coordinator syntax, task bindings and rollback boundaries',{
   absentStatus:true,orphanWatchdog:true,prelockFailure:true,
   foreignUserProcessHost:true,meshProof:true,statusSelfDisable:true,statusTamperRejected:true,
   nativeStderrExit:true,nativeBoundedDrain:true,nativeArgumentRoundTrip:true,nativeMalformedRejected:true,
-  failureDiagnosticBounded:true,nativeUncertainHeld:true,nativeHelperDetails:true
+  failureDiagnosticBounded:true,nativeUncertainHeld:true,nativeHelperDetails:true,nativeProofUuidGuard:true,nativeProofContextGuard:true
  });
 });
