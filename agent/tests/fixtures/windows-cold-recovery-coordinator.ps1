@@ -1,10 +1,10 @@
-param([Parameter(Mandatory=$true)][string]$Source)
+param([Parameter(Mandatory=$true)][string]$Source,[Parameter(Mandatory=$true)][string]$NodePath)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version 2
 $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile($Source,[ref]$tokens,[ref]$errors)
 if($errors.Count){throw ('COORDINATOR_SYNTAX: '+$errors[0].Message)}
-$names=@('Deny','Digest-Bytes','Full','Canonical','Same','Task-Root','Mesh-Root','Classify-Commit','Check-Snapshot','Check-Disabled-Snapshot','Check-Original-Or-Disabled','Restore-Precommit','Capture-Proof','Property-Value','Target-Ready','Assert-Coordinator-Security','Disarm-Unstarted','Wait-Quiet','Owner-ProcessHost-Active')
+$names=@('Deny','Digest-Bytes','Full','Canonical','Same','Task-Root','Mesh-Root','Classify-Commit','Check-Snapshot','Check-Disabled-Snapshot','Check-Original-Or-Disabled','Check-Status-Task','Restore-Precommit','Capture-Proof','Property-Value','Target-Ready','Assert-Coordinator-Security','Disarm-Unstarted','Wait-Quiet','Owner-ProcessHost-Active','Failure-Diagnostic','Invoke-Recovery-Native','Recovery-Native-Result','Recovery-Native-Details')
 foreach($name in $names){
  $node=@($ast.FindAll({param($value) $value -is [Management.Automation.Language.FunctionDefinitionAst] -and $value.Name -ceq $name},$true))
  if($node.Count -ne 1){throw ('COORDINATOR_FUNCTION_MISSING: '+$name)}
@@ -179,6 +179,81 @@ $execAction=$definition.Actions.Item(1)
  try{Disarm-Unstarted $plan $base $prepared $coordinatorName $watchdogName $true;throw 'PARTIAL_RETIREMENT_DISARMED'}catch{if($_.Exception.Message -ne 'COLD_COORDINATOR_TASK_CHANGED'){throw}}
  $script:taskStates[$saved.primary.name].xml=$primaryXml;$script:taskStates[$saved.primary.name].enabled=$true
 
+ # Status is observational: accept the exact task and its deliberate one-use
+ # self-disable, while rejecting every executable/argument/ACL definition change.
+ Check-Status-Task $prepared $coordinatorName
+ $script:taskStates[$coordinatorName].xml=$coordinatorDisabled;$script:taskStates[$coordinatorName].enabled=$false
+ Check-Status-Task $prepared $coordinatorName
+ $script:taskStates[$coordinatorName].sddl='changed'
+ try{Check-Status-Task $prepared $coordinatorName;throw 'STATUS_SDDL_CHANGE_ACCEPTED'}catch{if($_.Exception.Message -ne 'COLD_COORDINATOR_TASK_CHANGED'){throw}}
+ $script:taskStates[$coordinatorName].sddl='fixture'
+ $script:taskStates[$coordinatorName].xml=$coordinatorDisabled.Replace('</Task>','<Actions><Exec><Command>foreign.exe</Command></Exec></Actions></Task>')
+ try{Check-Status-Task $prepared $coordinatorName;throw 'STATUS_ACTION_CHANGE_ACCEPTED'}catch{if($_.Exception.Message -ne 'COLD_COORDINATOR_TASK_CHANGED'){throw}}
+ $script:taskStates[$coordinatorName].xml=$coordinatorDisabled
+ $prepared.taskXmlSha256=('0'*64)
+ try{Check-Status-Task $prepared $coordinatorName;throw 'STATUS_SAVED_HASH_CHANGE_ACCEPTED'}catch{if($_.Exception.Message -ne 'COLD_COORDINATOR_STAGED_CHANGED'){throw}}
+ $prepared.taskXmlSha256=(Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($coordinatorXml)))
+
+ # Real direct-child process capture, under the same strict PowerShell settings
+ # as production. Only constant fixture output is generated; no recovery runs.
+ $refusal=Invoke-Recovery-Native $NodePath @('-e','process.stderr.write(JSON.stringify({error:{code:"WINDOWS_COLD_OBSERVATION_UNAVAILABLE",details:{stage:"socket_query",exceptionType:"System.ArgumentException",errorId:"ROOT",line:123}},usage:"DO_NOT_COPY",instruction:"DO_NOT_COPY"}));process.exitCode=1')
+ if(-not $refusal.started -or -not $refusal.exited -or $refusal.exitCode -ne 1 -or -not $refusal.outputValid -or $refusal.reasonCode -cne 'WINDOWS_COLD_OBSERVATION_UNAVAILABLE'){throw 'NATIVE_STDERR_MASKED_EXIT'}
+ if(($refusal|ConvertTo-Json -Compress).Contains('DO_NOT_COPY')){throw 'NATIVE_RAW_ERROR_EXPOSED'}
+ if($refusal.details.stage -cne 'socket_query' -or $refusal.details.line -ne 123){throw 'NATIVE_HELPER_DETAILS_LOST'}
+ foreach($stage in @('helper_launch','helper_timeout')){if((Recovery-Native-Details ([pscustomobject]@{stage=$stage})).stage -cne $stage){throw 'NATIVE_HELPER_STAGE_LOST'}}
+ if($null -ne (Recovery-Native-Details ([pscustomobject]@{stage='helper_timeout';message='PRIVATE'}))){throw 'NATIVE_HELPER_EXTRA_DETAILS_ACCEPTED'}
+ $warning=Invoke-Recovery-Native $NodePath @('-e','process.stderr.write("warning");process.exitCode=0')
+ if(-not $warning.exited -or $warning.exitCode -ne 0 -or $warning.outputValid){throw 'NATIVE_WARNING_CLASSIFICATION_WRONG'}
+ foreach($bad in @('not JSON','{"error":{"code":"WINDOWS_COLD_OBSERVATION_UNAVAILABLE"}} trailing','{"error":{"code":"secret-value"}}','{"error":{"code":"'+('A'*97)+'"}}')){
+  $fake=[pscustomobject]@{Started=$true;Exited=$true;ExitCode=1;CaptureFailed=$false;Overflow=$false;EncodingInvalid=$false;Stdout='';Stderr=$bad}
+  $invalid=Recovery-Native-Result $fake
+  if($invalid.outputValid -or $invalid.reasonCode -cne 'COLD_COORDINATOR_NATIVE_OUTPUT_INVALID'){throw 'MALFORMED_NATIVE_ERROR_ACCEPTED'}
+ }
+ $unknown=[pscustomobject]@{Started=$true;Exited=$true;ExitCode=1;CaptureFailed=$false;Overflow=$false;EncodingInvalid=$false;Stdout='';Stderr='{"error":{"code":"ARBITRARY_SECRET_SHAPED_CODE"}}'}
+ $unknownSafe=Recovery-Native-Result $unknown
+ if($unknownSafe.outputValid -or $unknownSafe.reasonCode -cne 'COLD_COORDINATOR_NATIVE_ERROR_UNCLASSIFIED' -or ($unknownSafe|ConvertTo-Json -Compress).Contains('ARBITRARY_SECRET')){throw 'UNKNOWN_NATIVE_CODE_EXPOSED'}
+ $huge=[PersonalCommands.ColdRecoveryNativeCapture]::Run($NodePath,@('-e','process.stdout.write("x".repeat(131072));process.stderr.write("y".repeat(131072))'),$base)
+ if(-not $huge.Started -or -not $huge.Exited -or -not $huge.Overflow -or $huge.CaptureFailed -or $huge.Stdout.Length -ne 65536 -or $huge.Stderr.Length -ne 65536){throw 'NATIVE_CAPTURE_NOT_BOUNDED'}
+ $hugeSafe=Recovery-Native-Result $huge
+ if($hugeSafe.outputValid){throw 'NATIVE_OVERFLOW_ACCEPTED'}
+ $roundTrip=@('two words','','ends\','embedded"quote','slashes\\"quote')
+ $argv=[PersonalCommands.ColdRecoveryNativeCapture]::Run($NodePath,(@('-e','process.stdout.write(JSON.stringify(process.argv.slice(1)))','--')+$roundTrip),$base)
+ $observedArgs=ConvertFrom-Json -InputObject $argv.Stdout
+ if($argv.ExitCode -ne 0 -or $observedArgs.Count -ne $roundTrip.Count){throw 'NATIVE_ARGV_COUNT_WRONG'}
+ for($index=0;$index -lt $roundTrip.Count;$index++){if($observedArgs[$index] -cne $roundTrip[$index]){throw 'NATIVE_ARGV_CHANGED'}}
+ try{throw 'DO_NOT_COPY_EXCEPTION_MESSAGE'}catch{$safeDiagnostic=Failure-Diagnostic $_ 'repair-invoke' $refusal}
+ $diagnosticText=$safeDiagnostic|ConvertTo-Json -Compress
+ if($diagnosticText.Length -gt 1024 -or $diagnosticText.Contains('DO_NOT_COPY') -or $safeDiagnostic.stage -cne 'repair-invoke' -or $safeDiagnostic.nativeReasonCode -cne 'WINDOWS_COLD_OBSERVATION_UNAVAILABLE' -or $safeDiagnostic.nativeDetails.stage -cne 'socket_query'){throw 'FAILURE_DIAGNOSTIC_UNSAFE'}
+
+ # Exercise the actual Run catch boundary with a possible surviving child.
+ # An uncertain native outcome must leave restoration to the watchdog.
+ $runTry=@($ast.EndBlock.Statements|Where-Object {
+  $_ -is [Management.Automation.Language.TryStatementAst] -and $_.Body.Extent.Text.Contains('Wait-Quiet $plan.ownerSid')
+ })
+ if($runTry.Count -ne 1 -or $runTry[0].CatchClauses.Count -ne 1){throw 'RUN_CATCH_BOUNDARY_MISSING'}
+ $nativeAssignments=@($runTry[0].Body.Statements|Where-Object {
+  $_ -is [Management.Automation.Language.AssignmentStatementAst] -and $_.Left.Extent.Text -ceq '$nativeOutstanding'
+ })
+ if($nativeAssignments.Count -ne 2){throw 'NATIVE_OUTCOME_BOUNDARY_MISSING'}
+ $outcomeAssignment=[scriptblock]::Create($nativeAssignments[1].Extent.Text)
+ $catchStatements=@($runTry[0].CatchClauses[0].Body.Statements)
+ $withoutExit=@($catchStatements|Where-Object {$_ -isnot [Management.Automation.Language.ExitStatementAst]})
+ $catchText=(@($withoutExit|ForEach-Object {$_.Extent.Text}) -join [Environment]::NewLine)
+ $script:heldReceipt=$null;$script:restoreAttempted=$false
+ function Receipt([string]$Root,[string]$Sid,[string]$Phase,[string]$Reason='',$Diagnostic=$null){$script:heldReceipt=@{phase=$Phase;diagnostic=$Diagnostic}}
+ function Restore-Precommit($Plan,$Saved){$script:restoreAttempted=$true;throw 'UNEXPECTED_RESTORE'}
+ $nativeOutstanding=$true;$committed=$false;$channelChanged=$false;$stopped=$true;$failureStage='repair-invoke'
+ $nativeResult=@{started=$true;exited=$false;exitCode=0;reasonCode='COLD_COORDINATOR_NATIVE_OUTCOME_UNCONFIRMED'}
+ . $outcomeAssignment
+ $root=$base
+ $catchScript=[scriptblock]::Create('try{throw ''COLD_COORDINATOR_NATIVE_OUTCOME_UNCONFIRMED''}catch{'+$catchText+'}')
+ & $catchScript
+ if($script:restoreAttempted -or $script:heldReceipt.phase -cne 'native_outcome_unconfirmed'){throw 'UNCERTAIN_NATIVE_CHILD_ROLLED_BACK'}
+ $nativeResult=@{started=$false;exited=$false;exitCode=0;reasonCode='COLD_COORDINATOR_NATIVE_START_FAILED'}
+ . $outcomeAssignment
+ & $catchScript
+ if($script:restoreAttempted -or $script:heldReceipt.phase -cne 'native_outcome_unconfirmed'){throw 'UNCERTAIN_NATIVE_LAUNCH_ROLLED_BACK'}
+
  if(Target-Ready $null @{state=[pscustomobject]@{selected=[pscustomobject]@{}}} 'device' $manifest.sourceCommit){throw 'ABSENT_STATUS_ACCEPTED'}
  $view=[pscustomobject]@{status='connected';deviceId='device';supervisor=[pscustomobject]@{sourceCommit=$manifest.sourceCommit};control=[pscustomobject]@{sourceCommit=$manifest.sourceCommit}}
  if(-not (Target-Ready $view @{state=[pscustomobject]@{selected=[pscustomobject]@{}}} 'device' $manifest.sourceCommit)){throw 'LIVE_STATUS_REJECTED'}
@@ -196,7 +271,7 @@ $execAction=$definition.Actions.Item(1)
  if($proof.retiredProcesses.Count -ne 3 -or @($proof.retiredProcesses|Where-Object {$_.role -eq 'opaque_owner_actor'}).Count -ne 1){throw 'MESH_ACTOR_PROOF_WRONG'}
  $script:processRows=@([pscustomobject]@{Name='ProcessHost.exe';OwnerSid='S-1-5-21-9-9-9-1002'})
  Wait-Quiet $plan.ownerSid
- Write-Output '{"syntax":true,"prepareTaskConstruction":true,"prepareActionPreserved":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"orphanWatchdog":true,"prelockFailure":true,"foreignUserProcessHost":true,"meshProof":true}'
+ Write-Output '{"syntax":true,"prepareTaskConstruction":true,"prepareActionPreserved":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"orphanWatchdog":true,"prelockFailure":true,"foreignUserProcessHost":true,"meshProof":true,"statusSelfDisable":true,"statusTamperRejected":true,"nativeStderrExit":true,"nativeBoundedDrain":true,"nativeArgumentRoundTrip":true,"nativeMalformedRejected":true,"failureDiagnosticBounded":true,"nativeUncertainHeld":true,"nativeHelperDetails":true}'
 }finally{
  if(Test-Path -LiteralPath $base){Remove-Item -LiteralPath $base -Recurse -Force}
 }
