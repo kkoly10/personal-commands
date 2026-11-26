@@ -176,6 +176,12 @@ function Check-Original-Or-Disabled($Saved){
  if($now.sddl -cne $Saved.sddl){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
  if($now.xml -cne $Saved.xml -or $now.enabled -ne $Saved.enabled){Check-Disabled-Snapshot $Saved}
 }
+function Check-Status-Task($Prepared,[string]$TaskName){
+ # Run disarms its one-use task in finally. Status may observe that exact
+ # Enabled-only transition; execution paths still require the prepared XML.
+ if((Digest-Bytes ([Text.Encoding]::UTF8.GetBytes($Prepared.taskXml))) -cne $Prepared.taskXmlSha256){Deny 'COLD_COORDINATOR_STAGED_CHANGED'}
+ Check-Original-Or-Disabled @{name=$TaskName;xml=$Prepared.taskXml;sddl=$Prepared.taskSddl;enabled=$true}
+}
 function Task-Root($Snapshot,[string]$Script,[string]$ExpectedState){
  $xml=[xml]$Snapshot.xml
  $execute=[string]$xml.Task.Actions.Exec.Command
@@ -222,8 +228,244 @@ function Stage-Root($Plan){
  $base=Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) 'PersonalCommandsColdRecovery'
  return (Join-Path (Join-Path $base $Plan.ownerSid) $Plan.repairId)
 }
-function Receipt([string]$Root,[string]$Sid,[string]$Phase,[string]$Reason=''){
- Put-Json (Join-Path $Root 'receipt.json') ([ordered]@{schemaVersion=1;phase=$Phase;reasonCode=$Reason;at=[DateTime]::UtcNow.ToString('o')}) $Sid
+function Receipt([string]$Root,[string]$Sid,[string]$Phase,[string]$Reason='',$Diagnostic=$null){
+ $body=[ordered]@{schemaVersion=1;phase=$Phase;reasonCode=$Reason;at=[DateTime]::UtcNow.ToString('o')}
+ if($null -ne $Diagnostic){$body.diagnostic=$Diagnostic}
+ Put-Json (Join-Path $Root 'receipt.json') $body $Sid
+}
+function Failure-Diagnostic($Record,[string]$Stage,$Native=$null){
+ $stages=@('initial','wait-idle','check-controls','check-channel','check-tasks','validate-offline-generation','validate-offer','retire-disable','retire-verify','retire-generation','retire-mesh','retire-primary','retire-broker','retire-wait','repair-controls','repair-channel','repair-invoke','repair-classify','complete-target')
+ $safeStage=if($Stage -cin $stages){$Stage}else{'unclassified'}
+ $types=@('System.Management.Automation.RuntimeException','System.Management.Automation.RemoteException','System.Management.Automation.MethodInvocationException','System.Management.Automation.PropertyNotFoundException','System.Management.Automation.ParameterBindingException','System.Management.Automation.ParameterBindingValidationException','System.ComponentModel.Win32Exception','System.UnauthorizedAccessException','System.IO.IOException','System.InvalidOperationException')
+ $type=[string]$Record.Exception.GetType().FullName
+ if($type -cnotin $types){$type='OtherException'}
+ $id=[string]$Record.FullyQualifiedErrorId
+ if($id -cnotmatch '^COLD_COORDINATOR_[A-Z_]{1,96}$' -and $id -cnotin @('NativeCommandError','PropertyNotFoundStrict','InvokeMethodOnNull','MethodNotFound','MethodInvocationException','CommandNotFoundException','ParameterArgumentValidationError','NamedParameterNotFound','PositionalParameterNotFound')){$id='unclassified'}
+ $line=[int]$Record.InvocationInfo.ScriptLineNumber
+ if($line -lt 0 -or $line -gt 100000){$line=0}
+ $result=[ordered]@{stage=$safeStage;exceptionType=$type;errorId=$id;line=$line}
+ if($null -ne $Native){
+  $result.nativeStarted=[bool]$Native.started;$result.nativeExited=[bool]$Native.exited
+  if($Native.exited){$result.nativeExitCode=[int]$Native.exitCode}
+  $code=[string]$Native.reasonCode
+  if($code -cmatch '^[A-Z][A-Z0-9_]{0,95}$'){$result.nativeReasonCode=$code}
+  if($Native -is [Collections.IDictionary] -and $Native.Contains('details')){
+   $details=Recovery-Native-Details $Native['details']
+   if($null -ne $details){$result.nativeDetails=$details}
+  }
+ }
+ return $result
+}
+function Invoke-Recovery-Native([string]$Node,[string[]]$Arguments){
+ # Windows PowerShell 5.1 turns redirected native stderr into NativeCommandError
+ # under ErrorActionPreference=Stop. Use direct pipes and fixed-size byte drains.
+ # Both drains continue after the retention limit, so a long line cannot grow
+ # memory or block the child. The existing Scheduler lifetime remains the bound;
+ # this helper never kills a child to manufacture a cold/quiet boundary.
+ if($null -eq ('PersonalCommands.ColdRecoveryNativeCapture' -as [type])){
+  Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+using System.Threading.Tasks;
+namespace PersonalCommands {
+ public sealed class ColdRecoveryNativeResult {
+  public bool Started, Exited, CaptureFailed, Overflow, EncodingInvalid;
+  public int ExitCode;
+  public string Stdout = "", Stderr = "";
+ }
+ public static class ColdRecoveryNativeCapture {
+  private static readonly List<Process> UnconfirmedProcesses = new List<Process>();
+  private sealed class DrainResult {
+   public string Text = "";
+   public bool Overflow, Failed, EncodingInvalid;
+  }
+  private static DrainResult Drain(Stream stream) {
+   var result = new DrainResult();
+   var retained = new MemoryStream();
+   var chunk = new byte[4096];
+   try {
+    int count;
+    while ((count = stream.Read(chunk, 0, chunk.Length)) != 0) {
+     int keep = Math.Min(count, 65536 - (int)retained.Length);
+     if (keep != count) result.Overflow = true;
+     if (keep != 0) retained.Write(chunk, 0, keep);
+    }
+    try { result.Text = new UTF8Encoding(false, true).GetString(retained.ToArray()); }
+    catch (DecoderFallbackException) { result.EncodingInvalid = true; }
+   } catch (Exception) { result.Failed = true; }
+   finally { retained.Dispose(); }
+   return result;
+  }
+  private static string Quote(string value) {
+   if (value == null) throw new ArgumentNullException("value");
+   var text = new StringBuilder("\"");
+   int slashes = 0;
+   foreach (char character in value) {
+    if (character == '\\') { slashes++; continue; }
+    if (character == '"') { text.Append('\\', slashes * 2 + 1); text.Append('"'); slashes = 0; continue; }
+    text.Append('\\', slashes); slashes = 0; text.Append(character);
+   }
+   text.Append('\\', slashes * 2); text.Append('"');
+   return text.ToString();
+  }
+  public static ColdRecoveryNativeResult Run(string executable, string[] arguments, string directory) {
+   var result = new ColdRecoveryNativeResult();
+   var process = new Process();
+   bool startAttempted = false;
+   try {
+    var escaped = new List<string>();
+    foreach (string argument in arguments) escaped.Add(Quote(argument));
+    process.StartInfo = new ProcessStartInfo(executable, String.Join(" ", escaped.ToArray()));
+    process.StartInfo.WorkingDirectory = directory;
+    process.StartInfo.UseShellExecute = false;
+    process.StartInfo.CreateNoWindow = true;
+    process.StartInfo.RedirectStandardOutput = true;
+    process.StartInfo.RedirectStandardError = true;
+    startAttempted = true;
+    result.Started = process.Start();
+    if (!result.Started) { result.CaptureFailed = true; return result; }
+    var output = Task.Factory.StartNew(() => Drain(process.StandardOutput.BaseStream), TaskCreationOptions.LongRunning);
+    var error = Task.Factory.StartNew(() => Drain(process.StandardError.BaseStream), TaskCreationOptions.LongRunning);
+    process.WaitForExit();
+    result.Exited = true; result.ExitCode = process.ExitCode;
+    Task.WaitAll(output, error);
+    result.Stdout = output.Result.Text; result.Stderr = error.Result.Text;
+    result.Overflow = output.Result.Overflow || error.Result.Overflow;
+    result.EncodingInvalid = output.Result.EncodingInvalid || error.Result.EncodingInvalid;
+    result.CaptureFailed = output.Result.Failed || error.Result.Failed;
+   } catch (Exception) {
+    result.CaptureFailed = true;
+    if (startAttempted) {
+     try { result.Exited = process.HasExited; if (result.Exited) result.ExitCode = process.ExitCode; }
+     catch (Exception) { result.Exited = false; }
+    }
+   } finally {
+    // Do not close a live child's pipes after an uncertain capture failure.
+    // Its exact process remains for the existing independent watchdog to see.
+    if (!startAttempted || result.Exited) process.Dispose();
+    else { lock (UnconfirmedProcesses) UnconfirmedProcesses.Add(process); }
+   }
+   return result;
+  }
+ }
+}
+'@ -ErrorAction Stop
+ }
+ $capture=[PersonalCommands.ColdRecoveryNativeCapture]::Run($Node,$Arguments,(Get-Location).ProviderPath)
+ return (Recovery-Native-Result $capture)
+}
+function Recovery-Native-Result($Capture){
+ $result=[ordered]@{started=[bool]$Capture.Started;exited=[bool]$Capture.Exited;exitCode=[int]$Capture.ExitCode;outputValid=$false;reasonCode='COLD_COORDINATOR_NATIVE_OUTPUT_INVALID'}
+ if(-not $result.started){$result.reasonCode='COLD_COORDINATOR_NATIVE_START_FAILED';return $result}
+ if(-not $result.exited){$result.reasonCode='COLD_COORDINATOR_NATIVE_OUTCOME_UNCONFIRMED';return $result}
+ if($Capture.CaptureFailed -or $Capture.Overflow -or $Capture.EncodingInvalid){return $result}
+ if($result.exitCode -eq 0){
+  # The channel/commit and signed-offer checks are the success authority.
+  # Native output is never copied into a receipt or used as commit proof.
+  if([string]::IsNullOrWhiteSpace($Capture.Stderr)){$result.outputValid=$true;$result.reasonCode=''}
+  return $result
+ }
+ try{
+  $body=ConvertFrom-Json -InputObject ([string]$Capture.Stderr) -ErrorAction Stop
+  if($body -isnot [pscustomobject]){return $result}
+  $errorProperty=$body.PSObject.Properties['error']
+  if($null -eq $errorProperty -or $errorProperty.Value -isnot [pscustomobject]){return $result}
+  $codeProperty=$errorProperty.Value.PSObject.Properties['code']
+  if($null -eq $codeProperty -or $codeProperty.Value -isnot [string] -or $codeProperty.Value -cnotmatch '^[A-Z][A-Z0-9_]{0,95}$'){return $result}
+  # Only reviewed public refusal identifiers may cross into the receipt.
+  # Unknown structured codes remain a refusal, with their value redacted.
+  $knownCodes=@(
+   'CONFIG_INVALID','CONFIG_REQUIRED','CONNECTION_FILE_INVALID',
+   'CONNECTION_STATE_INVALID','DEVICE_ALREADY_CONNECTED_ELSEWHERE','DEVICE_AUTHORITY_BUSY',
+   'DEVICE_AUTHORITY_UNAVAILABLE','FLEET_BOOTSTRAP_INVALID','FLEET_BUNDLED_TRUST_INVALID',
+   'FLEET_CONFIGURATION_INVALID','FLEET_CONNECTION_INVALID','FLEET_EXISTING_BOOTSTRAP_CHANGED',
+   'FLEET_EXISTING_BOOTSTRAP_MISMATCH','FLEET_EXISTING_BOOTSTRAP_MISSING','FLEET_EXISTING_CONFIGURATION_INVALID',
+   'FLEET_EXISTING_CONNECTION_CHANGED','FLEET_EXISTING_CONNECTION_MISMATCH','FLEET_EXISTING_EXACT_DEVICE_REQUIRED',
+   'FLEET_EXISTING_FRESH_INTENT_EXISTS','FLEET_EXISTING_OWNER_CONTROL_ACTIVE','FLEET_EXISTING_PRIOR_SELECTION_EXISTS',
+   'FLEET_EXISTING_ROLLBACK_CONFLICT','FLEET_EXISTING_ROLLBACK_INVALID','FLEET_EXISTING_STATE_CODE_OVERLAP',
+   'FLEET_EXISTING_STATE_INVALID','FLEET_FEED_INCONSISTENT','FLEET_FRESH_BOOTSTRAP_MISMATCH',
+   'FLEET_FRESH_CONFIGURATION_INVALID','FLEET_FRESH_CONNECTION_MISMATCH','FLEET_FRESH_INTENT_INVALID',
+   'FLEET_FRESH_INTENT_MISMATCH','FLEET_FRESH_INTENT_REQUIRED','FLEET_FRESH_OWNER_CONTROL_ACTIVE',
+   'FLEET_FRESH_PACKAGE_STALE','FLEET_FRESH_PRIOR_SELECTION_EXISTS','FLEET_FRESH_RELEASE_PENDING',
+   'FLEET_FRESH_RESUME_REQUIRED','FLEET_FRESH_STATE_CODE_OVERLAP','FLEET_FRESH_STATE_INVALID',
+   'FLEET_FRESH_WORKER_ALREADY_OBSERVED','FLEET_LEGACY_OWNER_MISMATCH','FLEET_LOCAL_STATE_CHANGED',
+   'FLEET_LOCAL_STATE_INVALID','FLEET_NATIVE_PINS_INVALID','FLEET_PUBLICATION_QUALIFICATION_REQUIRED',
+   'FLEET_RUNTIME_ROLE_INVALID','FLEET_SELECTED_STATE_INVALID','FLEET_TRUST_INVALID',
+   'INVALID_CONNECTION_URL','MAINTENANCE_LIFETIME_UNAVAILABLE','OFFLINE_REPAIR_COLD_PROOF_REQUIRED',
+   'OFFLINE_REPAIR_IDENTITY_MISMATCH','OFFLINE_REPAIR_SERVICE_USER_REQUIRED','OFFLINE_REPAIR_USAGE',
+   'OFFLINE_REPAIR_VERIFIED_PACKAGE_REQUIRED','PAIRING_INPUT_INVALID','PAIRING_INVALID_OR_EXPIRED',
+   'PAIRING_OUTCOME_UNKNOWN','RELEASE_ACCOUNT_MISMATCH','RELEASE_ARCHIVE_CHANGED',
+   'RELEASE_ARCHIVE_INVALID','RELEASE_ARCHIVE_PATH_INVALID','RELEASE_ARTIFACT_ALREADY_STAGED',
+   'RELEASE_ARTIFACT_AMBIGUOUS','RELEASE_ARTIFACT_CORRUPT','RELEASE_ARTIFACT_INVALID',
+   'RELEASE_ARTIFACT_ORIGIN_DENIED','RELEASE_ARTIFACT_SIZE_INVALID','RELEASE_BOTH_PLATFORMS_REQUIRED',
+   'RELEASE_BUILD_INPUT_INVALID','RELEASE_BUILD_SOURCE_MISMATCH','RELEASE_CHANNEL_MISMATCH',
+   'RELEASE_COMPATIBILITY_BLOCKED','RELEASE_CONTENT_MISMATCH','RELEASE_DEVICE_MISMATCH',
+   'RELEASE_DOWNGRADE_REJECTED','RELEASE_DOWNLOAD_FAILED','RELEASE_ENTRYPOINT_INVALID',
+   'RELEASE_ENVELOPE_INVALID','RELEASE_EQUIVOCATION_REJECTED','RELEASE_EXECUTABLE_ALREADY_PREPARED',
+   'RELEASE_EXECUTABLE_BUILD_INSIDE_SOURCE','RELEASE_EXECUTABLE_BUILD_INVALID','RELEASE_EXECUTABLE_DIRECTORY_INVALID',
+   'RELEASE_EXECUTABLE_FILE_CHANGED','RELEASE_EXECUTABLE_FILE_INVALID','RELEASE_EXECUTABLE_LINK_DENIED',
+   'RELEASE_EXECUTABLE_MODE_DRIFT','RELEASE_EXECUTABLE_MODE_TABLE_INVALID','RELEASE_EXECUTABLE_NATIVE_INVALID',
+   'RELEASE_EXECUTABLE_PATH_COLLISION','RELEASE_EXECUTABLE_PATH_INVALID','RELEASE_EXECUTABLE_PROFILE_INVALID',
+   'RELEASE_EXECUTABLE_REQUIRED_FILE','RELEASE_EXECUTABLE_SOURCE_MISMATCH','RELEASE_EXECUTABLE_STAGE_BUSY',
+   'RELEASE_EXECUTABLE_STAGE_INVALID','RELEASE_EXECUTABLE_STAGE_LIMIT','RELEASE_EXPIRED',
+   'RELEASE_METADATA_INVALID','RELEASE_NATIVE_PINS_REQUIRED','RELEASE_NATIVE_PIN_INVALID',
+   'RELEASE_NATIVE_PIN_MISMATCH','RELEASE_PLATFORM_UNSUPPORTED','RELEASE_PUBLISHER_FORMAT_UNSUPPORTED',
+   'RELEASE_PUBLISHER_INPUT_CHANGED','RELEASE_PUBLISHER_INPUT_INVALID','RELEASE_RETAINED_DIGEST_MISMATCH',
+   'RELEASE_RETAINED_NOT_STAGABLE','RELEASE_SELECTION_INVALID','RELEASE_SIGNATURE_INVALID',
+   'RELEASE_SIGNER_INVALID','RELEASE_SIGNER_UNTRUSTED','RELEASE_STAGE_DIRECTORY_INVALID',
+   'RELEASE_TRUST_CONFIG_INVALID','RELEASE_UNEXPECTED_CONFIG','RELEASE_VERIFICATION_REQUIRED',
+   'RELEASE_WINDOWS_RECOVERY_SCOPE_INVALID','UPDATE_ACCOUNT_MISMATCH','UPDATE_ARTIFACT_AMBIGUOUS',
+   'UPDATE_ARTIFACT_INVALID','UPDATE_ARTIFACT_ORIGIN_DENIED','UPDATE_COMPATIBILITY_BLOCKED',
+   'UPDATE_DEVICE_MISMATCH','UPDATE_ENVELOPE_INVALID','UPDATE_METADATA_EXPIRED',
+   'UPDATE_METADATA_INVALID','UPDATE_PLATFORM_UNSUPPORTED','UPDATE_SIGNATURE_INVALID',
+   'UPDATE_SIGNER_UNTRUSTED','WINDOWS_COLD_COORDINATOR_OBSERVATION_REQUIRED','WINDOWS_COLD_COORDINATOR_PROOF_MISMATCH',
+   'WINDOWS_COLD_COORDINATOR_PROOF_REQUIRED','WINDOWS_COLD_EXECUTABLE_MISMATCH','WINDOWS_COLD_GLOBAL_PORT_ACTIVE',
+   'WINDOWS_COLD_HELPER_MISMATCH','WINDOWS_COLD_IDENTITY_MISMATCH','WINDOWS_COLD_LAUNCHER_NOT_VERIFIED',
+   'WINDOWS_COLD_OBSERVATION_UNAVAILABLE','WINDOWS_COLD_OLD_GENERATION_ALIVE','WINDOWS_COLD_OWNED_PROCESS_ALIVE',
+   'WINDOWS_COLD_PARENT_NOT_VERIFIED','WINDOWS_COLD_PROFILE_PROCESS_ALIVE','WINDOWS_COLD_PROOF_CODE_MISMATCH',
+   'WINDOWS_COLD_PROOF_REQUIRED','WINDOWS_COLD_TERMINAL_PROCESS_ALIVE','WINDOWS_COLD_WINDOWS_REQUIRED',
+   'WINDOWS_CUSTODY_RECOVERY_FAILED','WINDOWS_FROZEN_CHECKPOINT_CHANGED','WINDOWS_FROZEN_CHECKPOINT_INVALID',
+   'WINDOWS_REPAIR_AUTHORITY_KEY_MISMATCH','WINDOWS_REPAIR_BOOTSTRAP_INVALID','WINDOWS_REPAIR_BROWSER_HISTORY_CAPACITY',
+   'WINDOWS_REPAIR_BROWSER_NOT_CLOSED','WINDOWS_REPAIR_CHANNEL_CHANGED','WINDOWS_REPAIR_CHANNEL_INVALID',
+   'WINDOWS_REPAIR_COMMIT_UNCONFIRMED','WINDOWS_REPAIR_DESKTOP_REQUIRED','WINDOWS_REPAIR_DIRECTORY_INVALID',
+   'WINDOWS_REPAIR_DOCUMENT_UNCONFIRMED','WINDOWS_REPAIR_DOWNLOAD_NOT_TERMINAL','WINDOWS_REPAIR_FILE_CHANGED',
+   'WINDOWS_REPAIR_FILE_INVALID','WINDOWS_REPAIR_FULL_CONTROL_REQUIRED','WINDOWS_REPAIR_HISTORY_CHANGED',
+   'WINDOWS_REPAIR_HISTORY_INVALID','WINDOWS_REPAIR_IDENTITY_MISMATCH','WINDOWS_REPAIR_INPUT_INVALID',
+   'WINDOWS_REPAIR_INTENT_CHANGED','WINDOWS_REPAIR_MAINTENANCE_INVALID','WINDOWS_REPAIR_MAINTENANCE_UNCONFIRMED',
+   'WINDOWS_REPAIR_MESH_REQUEST_UNCONFIRMED','WINDOWS_REPAIR_NATIVE_REQUEST_UNCONFIRMED','WINDOWS_REPAIR_OFFLINE_HISTORY_UNCONFIRMED',
+   'WINDOWS_REPAIR_OPERATION_ACTIVE_OR_UNCONFIRMED','WINDOWS_REPAIR_OWNER_CONTROL_ACTIVE','WINDOWS_REPAIR_PRIOR_SELECTION_INVALID',
+   'WINDOWS_REPAIR_PROFILE_OWNER_ALIVE','WINDOWS_REPAIR_PROFILE_OWNER_UNCONFIRMED','WINDOWS_REPAIR_RECORD_TOO_LARGE',
+   'WINDOWS_REPAIR_ROUTINES_NOT_IDLE','WINDOWS_REPAIR_RPC_UNCONFIRMED','WINDOWS_REPAIR_SOURCE_UNSUPPORTED',
+   'WINDOWS_REPAIR_STARTUP_CHANGED','WINDOWS_REPAIR_STARTUP_INVALID','WINDOWS_REPAIR_STARTUP_TRANSITION_INVALID',
+   'WINDOWS_REPAIR_STATE_CHANGED','WINDOWS_REPAIR_TARGET_INVALID','WINDOWS_REPAIR_TASK_NOT_TERMINAL'
+  )
+  if($codeProperty.Value -cnotin $knownCodes){$result.reasonCode='COLD_COORDINATOR_NATIVE_ERROR_UNCLASSIFIED';return $result}
+  $result.outputValid=$true;$result.reasonCode=$codeProperty.Value
+  if($codeProperty.Value -ceq 'WINDOWS_COLD_OBSERVATION_UNAVAILABLE'){
+   $detailsProperty=$errorProperty.Value.PSObject.Properties['details']
+   if($null -ne $detailsProperty){
+    $details=Recovery-Native-Details $detailsProperty.Value
+    if($null -ne $details){$result.details=$details}
+   }
+  }
+ }catch{}
+ return $result
+}
+function Recovery-Native-Details($Value){
+ if($null -eq $Value -or $Value -isnot [pscustomobject]){return $null}
+ $keys=@($Value.PSObject.Properties.Name|Sort-Object) -join ','
+ if($keys -ceq 'stage' -and $Value.stage -cin @('helper_launch','helper_timeout')){return [pscustomobject]@{stage=[string]$Value.stage}}
+ $stages=@('input_validation','coordinator_proof','kernel_query','owner_query','role_projection','socket_query')
+ $types=@('System.Management.Automation.RuntimeException','System.Management.Automation.MethodInvocationException','System.Management.Automation.ParameterBindingException','System.UnauthorizedAccessException','System.ArgumentException','Microsoft.Management.Infrastructure.CimException','UNCLASSIFIED')
+ $ids=@('INPUT','PARENT','CALLER','PROCESS_LIMIT','OWNER_UNAVAILABLE','CREATION_UNAVAILABLE','CODE_UNAVAILABLE','ROOT','NATIVE_ACTOR_UNCONFIRMED','COORDINATOR_PROOF','COORDINATOR_TASK','UNCLASSIFIED')
+ if($keys -ceq 'errorId,exceptionType,line,stage' -and $Value.stage -cin $stages -and $Value.exceptionType -cin $types -and $Value.errorId -cin $ids -and
+    ($Value.line -is [int] -or $Value.line -is [long]) -and $Value.line -ge 0 -and $Value.line -lt 20000){
+  return [pscustomobject]@{stage=[string]$Value.stage;exceptionType=[string]$Value.exceptionType;errorId=[string]$Value.errorId;line=[int]$Value.line}
+ }
+ return $null
 }
 function Register-Watchdog($Plan,[string]$Root,[string]$RequestHash,[string]$ScriptHash){
  $name='PersonalCommands-ColdRecovery-Watchdog-'+$Plan.repairId
@@ -379,8 +621,12 @@ $prepared=Read-Json (Join-Path $root 'prepared.json') 32768
 if($prepared.repairId -cne $plan.repairId -or $prepared.requestSha256 -cne $RequestSha256 -or $prepared.scriptSha256 -cne $CoordinatorSha256){Deny 'COLD_COORDINATOR_STAGED_CHANGED'}
 Require-FileHash (Join-Path $root 'target-task.xml') $prepared.targetTaskXmlSha256
 $taskName=$prepared.taskName
+if($Action -eq 'Status'){
+ Check-Status-Task $prepared $taskName
+ Read-Json (Join-Path $root 'receipt.json') 8192|ConvertTo-Json -Depth 4 -Compress
+ return
+}
 if($Action -ne 'Watchdog' -and (Digest-Bytes ([Text.Encoding]::UTF8.GetBytes((Snapshot $taskName).xml))) -cne $prepared.taskXmlSha256){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
-if($Action -eq 'Status'){Read-Json (Join-Path $root 'receipt.json') 8192|ConvertTo-Json -Compress;return}
 
 if($Action -eq 'Arm'){
  if(-not (Elevated)){Deny 'COLD_COORDINATOR_ADMIN_REQUIRED'}
@@ -779,23 +1025,31 @@ if($Action -eq 'Watchdog'){
 
 $saved=Read-Json (Join-Path $root 'tasks.json') 1048576
 $committed=$false;$channelChanged=$false;$stopped=$false
+$failureStage='initial';$nativeResult=$null;$nativeOutstanding=$false
 try{
+ $failureStage='wait-idle'
  Wait-Quiet $plan.ownerSid
+ $failureStage='check-controls'
  Controls $plan
+ $failureStage='check-channel'
  $channel=Channel $plan
  if($channel.sha256 -cne $plan.expectedChannelSha256 -or -not (Same $channel.state.selected.input.root $plan.oldRoot)){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
+ $failureStage='check-tasks'
  foreach($task in @($saved.primary,$saved.mesh,$saved.broker)){Check-Snapshot $task}
  if((Snapshot $saved.broker.name).state -ne 'Running'){Deny 'COLD_COORDINATOR_TASK_CHANGED'}
  $node=Join-Path $plan.targetRoot 'runtime\node.exe';$cli=Join-Path $plan.targetRoot 'scripts\recover-windows-custody.mjs'
  $proofFile=Join-Path $root 'cold-process-proof.json'
  $args=@($cli,'--offer',(Join-Path $root 'offer.json'),'--account-id',$plan.accountId,'--installed-root',$plan.targetRoot,'--state-dir',$plan.stateDir,'--connection-state-dir',$plan.connectionStateDir,'--connection-file',(Join-Path $plan.connectionStateDir 'cloud-connection.dpapi'),'--kill-switch-file',$plan.killSwitchFile,'--expected-channel-sha256',$plan.expectedChannelSha256,'--repair-id',$plan.repairId,'--cold-process-proof',$proofFile)
  if($plan.schemaVersion -eq 2){
+  $failureStage='validate-offline-generation'
   $session=Confirm-OfflineGeneration $plan $saved
   $proof=[ordered]@{schemaVersion=2;kind='windows-already-offline-coordinator-proof-v2';ownerSid=$plan.ownerSid;sessionId=$session;repairId=$plan.repairId;deviceId=$plan.deviceId;accountId=$plan.accountId;oldRoot=$plan.oldRoot;trampolineRoot=$saved.trampolineRoot;targetRoot=$plan.targetRoot;channelSha256=$plan.expectedChannelSha256;offerSha256=$plan.offerSha256;requestSha256=$RequestSha256;coordinatorSha256=$CoordinatorSha256}
   Put-Json $proofFile $proof $plan.ownerSid
   $validation=@($cli,'--validate-coordinator-offer')+$args[1..($args.Count-1)]
-  $null=& $node @validation 2>$null
-  if($LASTEXITCODE -ne 0){Deny 'COLD_COORDINATOR_SIGNED_OFFER_REFUSED'}
+  $failureStage='validate-offer'
+  $nativeResult=Invoke-Recovery-Native $node $validation
+  if(-not $nativeResult.started -or -not $nativeResult.exited -or -not $nativeResult.outputValid -or $nativeResult.exitCode -ne 0){Deny 'COLD_COORDINATOR_SIGNED_OFFER_REFUSED'}
+  $nativeResult=$null
   foreach($task in @($saved.primary,$saved.mesh,$saved.broker)){Check-Snapshot $task}
   if((Confirm-OfflineGeneration $plan $saved) -ne $session){Deny 'COLD_COORDINATOR_OWNER_CHANGED'}
  }else{
@@ -806,41 +1060,65 @@ try{
  Receipt $root $plan.ownerSid 'retiring'
  $stopped=$true
  $primaryWasRunning=(Snapshot $saved.primary.name).state -eq 'Running'
+ $failureStage='retire-disable'
  foreach($task in @($saved.mesh,$saved.primary,$saved.broker)){
   if($null -ne $task -and $task.enabled){Disable-ScheduledTask -TaskName $task.name -ErrorAction Stop|Out-Null}
  }
+ $failureStage='retire-verify'
  foreach($task in @($saved.mesh,$saved.primary,$saved.broker)){Check-Disabled-Snapshot $task}
+ $failureStage='retire-generation'
  if($plan.schemaVersion -eq 2 -and (Confirm-OfflineGeneration $plan $saved) -ne $session){Deny 'COLD_COORDINATOR_OWNER_CHANGED'}
+ $failureStage='retire-mesh'
  if($null -ne $saved.mesh -and $saved.mesh.state -eq 'Running'){Stop-Wait $saved.mesh.name}
+ $failureStage='retire-primary'
  if($plan.schemaVersion -eq 1 -or $primaryWasRunning -or (Snapshot $saved.primary.name).state -eq 'Running'){Stop-Wait $saved.primary.name}
+ $failureStage='retire-broker'
  Stop-Wait $saved.broker.name
+ $failureStage='retire-wait'
  if($plan.schemaVersion -eq 1){Wait-Retired $proof}
+ $failureStage='repair-controls'
  Controls $plan
+ $failureStage='repair-channel'
  $channel=Channel $plan
  if($channel.sha256 -cne $plan.expectedChannelSha256){Deny 'COLD_COORDINATOR_CHANNEL_CHANGED'}
  Receipt $root $plan.ownerSid 'repairing'
- $null=& $node @args 2>$null
- $exit=$LASTEXITCODE
+ $failureStage='repair-invoke'
+ # Until direct-child exit is observed, the watchdog owns reconciliation.
+ # An unexpected capture/launch exception must not restore old tasks while a
+ # recovery child could still commit. There is no force-kill fallback here.
+ $nativeOutstanding=$true
+ $nativeResult=Invoke-Recovery-Native $node $args
+ # Process.Start may throw after creating a child but before returning success.
+ # Absence of an observed exit is uncertainty, not evidence no child exists.
+ $nativeOutstanding=-not $nativeResult.exited
+ if($nativeOutstanding){Deny 'COLD_COORDINATOR_NATIVE_OUTCOME_UNCONFIRMED'}
+ $exit=$nativeResult.exitCode
+ $failureStage='repair-classify'
  $channel=Channel $plan
  $channelChanged=$channel.sha256 -cne $plan.expectedChannelSha256
  $classification=Classify-Commit $plan $channel
- if($classification -eq 'precommit'){Deny $(if($exit -eq 0){'COLD_COORDINATOR_COMMIT_UNVERIFIED'}else{'COLD_COORDINATOR_REPAIR_REFUSED'})}
+ if($classification -eq 'precommit'){Deny $(if($nativeResult.started -and $nativeResult.exited -and $nativeResult.outputValid -and $exit -eq 0){'COLD_COORDINATOR_COMMIT_UNVERIFIED'}else{'COLD_COORDINATOR_REPAIR_REFUSED'})}
  if($classification -ne 'committed'){Deny 'COLD_COORDINATOR_CHANNEL_AMBIGUOUS'}
  $committed=$true
+ $failureStage='complete-target'
  Complete-Target $plan $saved $root $prepared
 }catch{
+ $failureRecord=$_
  $reason=if([string]$_.Exception.Message -match '^COLD_COORDINATOR_[A-Z_]+$'){[string]$_.Exception.Message}else{'COLD_COORDINATOR_UNCONFIRMED'}
- if(-not $committed -and -not $channelChanged){
+ $diagnostic=Failure-Diagnostic $failureRecord $failureStage $nativeResult
+ if($nativeOutstanding){
+  Receipt $root $plan.ownerSid 'native_outcome_unconfirmed' $reason $diagnostic
+ }elseif(-not $committed -and -not $channelChanged){
   try{
    if($stopped){
     $restored=Restore-Precommit $plan $saved
-    Receipt $root $plan.ownerSid $(if($restored -eq 'owner_control_active'){'precommit_held'}else{'precommit_restart_dispatched'}) $reason
+    Receipt $root $plan.ownerSid $(if($restored -eq 'owner_control_active'){'precommit_held'}else{'precommit_restart_dispatched'}) $reason $diagnostic
     if($restored -ne 'owner_control_active'){Disable-ScheduledTask -TaskName ('PersonalCommands-ColdRecovery-Watchdog-'+$plan.repairId) -ErrorAction Stop|Out-Null}
-   }else{Receipt $root $plan.ownerSid 'refused' $reason}
+   }else{Receipt $root $plan.ownerSid 'refused' $reason $diagnostic}
   }
-  catch{Receipt $root $plan.ownerSid 'precommit_unconfirmed' $reason}
- }elseif($committed){Receipt $root $plan.ownerSid 'committed_unverified' $reason}
- else{Receipt $root $plan.ownerSid 'channel_ambiguous' $reason}
+  catch{Receipt $root $plan.ownerSid 'precommit_unconfirmed' $reason $diagnostic}
+ }elseif($committed){Receipt $root $plan.ownerSid 'committed_unverified' $reason $diagnostic}
+ else{Receipt $root $plan.ownerSid 'channel_ambiguous' $reason $diagnostic}
  exit 1
 }finally{
  # A task that outlives its purpose must not provide a reusable admin lane.
