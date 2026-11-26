@@ -84,6 +84,75 @@ $execAction=$definition.Actions.Item(1)
     $constructed.arguments -cne $constructionArguments -or
     $constructed.workingDirectory -cne $constructionRoot){throw 'PREPARE_TASK_ACTION_WRONG'}
 
+ # Execute the native proof's actual initial guard, before it reads a protected
+ # transaction or inspects Scheduler tasks. The old UUID expression rejected
+ # ordinary UUIDs while admitting doubled interior hyphens.
+ $proofSource=Join-Path (Split-Path (Split-Path $Source -Parent) -Parent) 'src\platform\windows-offline-coordinator-proof.ps1'
+ $proofTokens=$null;$proofErrors=$null
+ $proofAst=[Management.Automation.Language.Parser]::ParseFile($proofSource,[ref]$proofTokens,[ref]$proofErrors)
+ if($proofErrors.Count){throw 'OFFLINE_PROOF_SYNTAX'}
+ $proofFunctions=@($proofAst.FindAll({param($value)
+  $value -is [Management.Automation.Language.FunctionDefinitionAst] -and $value.Name -ceq 'Confirm-OfflineCoordinatorProof'
+ },$true))
+ if($proofFunctions.Count -ne 1 -or $proofFunctions[0].Parameters.Count -ne 4){throw 'OFFLINE_PROOF_GUARD_MISSING'}
+ $proofStatements=@($proofFunctions[0].Body.EndBlock.Statements)
+ if($proofStatements.Count -lt 5 -or $proofStatements[3] -isnot [Management.Automation.Language.IfStatementAst]){throw 'OFFLINE_PROOF_GUARD_BOUNDARY_CHANGED'}
+ for($index=0;$index -lt 3;$index++){
+  if($proofStatements[$index] -isnot [Management.Automation.Language.AssignmentStatementAst]){throw 'OFFLINE_PROOF_GUARD_BOUNDARY_CHANGED'}
+ }
+ $guardText=(@($proofStatements[0..3]|ForEach-Object {$_.Extent.Text}) -join [Environment]::NewLine)
+ $guardParams=(@($proofFunctions[0].Parameters|ForEach-Object {$_.Extent.Text}) -join ',')
+ $proofGuard=[scriptblock]::Create(('param('+$guardParams+')'+[Environment]::NewLine+$guardText+[Environment]::NewLine+'return $true'))
+ $guardCommands=@($proofGuard.Ast.FindAll({param($value) $value -is [Management.Automation.Language.CommandAst]},$true))
+ $guardMethods=@($proofGuard.Ast.FindAll({param($value) $value -is [Management.Automation.Language.InvokeMemberExpressionAst]},$true))
+ if($guardCommands.Count -ne 0 -or $guardMethods.Count -ne 1 -or
+    $guardMethods[0].Expression.Extent.Text -cne '[Diagnostics.Process]' -or
+    $guardMethods[0].Member.Extent.Text -cne 'GetCurrentProcess' -or
+    ($null -ne $guardMethods[0].Arguments -and $guardMethods[0].Arguments.Count -ne 0)){throw 'OFFLINE_PROOF_FIXTURE_WOULD_INVOKE_UNEXPECTED_OPERATION'}
+ $proofIdentity=[Security.Principal.WindowsIdentity]::GetCurrent()
+ try{
+  $proofSession=[Diagnostics.Process]::GetCurrentProcess().SessionId
+  if($proofSession -lt 1){throw 'OFFLINE_PROOF_FIXTURE_INTERACTIVE_SESSION_REQUIRED'}
+  $selfRow=Get-CimInstance Win32_Process -Filter ('ProcessId = '+$PID) -ErrorAction Stop
+  $callerRow=Get-CimInstance Win32_Process -Filter ('ProcessId = '+$selfRow.ParentProcessId) -ErrorAction Stop
+  $parentRow=Get-CimInstance Win32_Process -Filter ('ProcessId = '+$callerRow.ParentProcessId) -ErrorAction Stop
+  if($null -eq $callerRow -or $null -eq $parentRow -or $callerRow.SessionId -ne $proofSession -or $parentRow.SessionId -ne $proofSession){throw 'OFFLINE_PROOF_FIXTURE_PROCESS_CONTEXT_INVALID'}
+  function New-ProofGuardRequest {
+   return [pscustomobject]@{coordinatorPhase='commit';coordinatorProof=[pscustomobject]@{
+    schemaVersion=2;kind='windows-already-offline-coordinator-proof-v2';ownerSid=$proofIdentity.User.Value;
+    repairId='9523f7aa-2565-4ebc-8179-8dc4ba68ed2e';sessionId=$proofSession
+   }}
+  }
+  foreach($uuid in @('9523f7aa-2565-4ebc-8179-8dc4ba68ed2e','11111111-1111-4111-8111-111111111111')){
+   foreach($phase in @('commit','startup')){
+    $guardRequest=New-ProofGuardRequest;$guardRequest.coordinatorProof.repairId=$uuid;$guardRequest.coordinatorPhase=$phase
+    if(-not (& $proofGuard $guardRequest $proofIdentity $callerRow $parentRow)){throw 'OFFLINE_PROOF_VALID_UUID_REJECTED'}
+   }
+  }
+  # Startup may occur in a later interactive session; commit may not.
+  $guardRequest=New-ProofGuardRequest;$guardRequest.coordinatorPhase='startup';$guardRequest.coordinatorProof.sessionId=$proofSession+1
+  if(-not (& $proofGuard $guardRequest $proofIdentity $callerRow $parentRow)){throw 'OFFLINE_PROOF_STARTUP_SESSION_REJECTED'}
+  $invalidProofCases=@(
+   {param($r,$c,$p) $r.coordinatorProof.repairId='9523f7aa-2565--4ebc--8179-8dc4ba68ed2e'},
+   {param($r,$c,$p) $r.coordinatorProof.repairId='9523f7AA-2565-4ebc-8179-8dc4ba68ed2e'},
+   {param($r,$c,$p) $r.coordinatorProof.repairId='9523f7aa-2565-4ebc-8179-8dc4ba68ed2'},
+   {param($r,$c,$p) $r.coordinatorProof.ownerSid+='-1'},
+   {param($r,$c,$p) $r.coordinatorProof.schemaVersion=1},
+   {param($r,$c,$p) $r.coordinatorProof.kind='foreign-proof'},
+   {param($r,$c,$p) $r.coordinatorPhase='foreign-phase'},
+   {param($r,$c,$p) $r.coordinatorProof.sessionId=0},
+   {param($r,$c,$p) $r.coordinatorProof.sessionId=$proofSession+1},
+   {param($r,$c,$p) $c.SessionId=$proofSession+1},
+   {param($r,$c,$p) $p.SessionId=$proofSession+1}
+  )
+  foreach($change in $invalidProofCases){
+   $guardRequest=New-ProofGuardRequest
+   $guardCaller=[pscustomobject]@{SessionId=$callerRow.SessionId};$guardParent=[pscustomobject]@{SessionId=$parentRow.SessionId}
+   & $change $guardRequest $guardCaller $guardParent
+   try{$null=& $proofGuard $guardRequest $proofIdentity $guardCaller $guardParent;throw 'OFFLINE_PROOF_INVALID_CONTEXT_ACCEPTED'}catch{if($_.Exception.Message -cne 'COORDINATOR_PROOF'){throw}}
+  }
+ }finally{$proofIdentity.Dispose()}
+
  $node=Join-Path $old 'runtime\node.exe';$worker=Join-Path $old 'scripts\start-device.mjs'
  $primaryArgs='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$launch+'" -NodePath "'+$node+'" -WorkerPath "'+$worker+'" -StateDir "'+$state+'"'
  $ns=' xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task"'
@@ -271,7 +340,7 @@ $execAction=$definition.Actions.Item(1)
  if($proof.retiredProcesses.Count -ne 3 -or @($proof.retiredProcesses|Where-Object {$_.role -eq 'opaque_owner_actor'}).Count -ne 1){throw 'MESH_ACTOR_PROOF_WRONG'}
  $script:processRows=@([pscustomobject]@{Name='ProcessHost.exe';OwnerSid='S-1-5-21-9-9-9-1002'})
  Wait-Quiet $plan.ownerSid
- Write-Output '{"syntax":true,"prepareTaskConstruction":true,"prepareActionPreserved":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"orphanWatchdog":true,"prelockFailure":true,"foreignUserProcessHost":true,"meshProof":true,"statusSelfDisable":true,"statusTamperRejected":true,"nativeStderrExit":true,"nativeBoundedDrain":true,"nativeArgumentRoundTrip":true,"nativeMalformedRejected":true,"failureDiagnosticBounded":true,"nativeUncertainHeld":true,"nativeHelperDetails":true}'
+ Write-Output '{"syntax":true,"prepareTaskConstruction":true,"prepareActionPreserved":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"orphanWatchdog":true,"prelockFailure":true,"foreignUserProcessHost":true,"meshProof":true,"statusSelfDisable":true,"statusTamperRejected":true,"nativeStderrExit":true,"nativeBoundedDrain":true,"nativeArgumentRoundTrip":true,"nativeMalformedRejected":true,"failureDiagnosticBounded":true,"nativeUncertainHeld":true,"nativeHelperDetails":true,"nativeProofUuidGuard":true,"nativeProofContextGuard":true}'
 }finally{
  if(Test-Path -LiteralPath $base){Remove-Item -LiteralPath $base -Recurse -Force}
 }

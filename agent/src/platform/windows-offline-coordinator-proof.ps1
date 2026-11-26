@@ -72,7 +72,7 @@ function Assert-RecoveryTargetDefinition($Expected,$Current,[string]$OldSddl){
 function Confirm-OfflineCoordinatorProof($Request,$Identity,$Caller,$Parent){
  $proof=$Request.coordinatorProof;$phase=$Request.coordinatorPhase
  $currentSession=[Diagnostics.Process]::GetCurrentProcess().SessionId
- if($phase -notin @('commit','startup') -or $proof.schemaVersion -ne 2 -or $proof.kind -cne 'windows-already-offline-coordinator-proof-v2' -or $proof.ownerSid -cne $Identity.User.Value -or $proof.repairId -cnotmatch '^[a-f0-9]{8}(?:-[a-f0-9]{4}-){3}[a-f0-9]{12}$' -or $proof.sessionId -lt 1 -or $currentSession -lt 1 -or $Caller.SessionId -ne $currentSession -or $Parent.SessionId -ne $currentSession -or ($phase -eq 'commit' -and $currentSession -ne $proof.sessionId)){throw 'COORDINATOR_PROOF'}
+ if($phase -notin @('commit','startup') -or $proof.schemaVersion -ne 2 -or $proof.kind -cne 'windows-already-offline-coordinator-proof-v2' -or $proof.ownerSid -cne $Identity.User.Value -or $proof.repairId -cnotmatch '^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$' -or $proof.sessionId -lt 1 -or $currentSession -lt 1 -or $Caller.SessionId -ne $currentSession -or $Parent.SessionId -ne $currentSession -or ($phase -eq 'commit' -and $currentSession -ne $proof.sessionId)){throw 'COORDINATOR_PROOF'}
  $programFiles=[Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)
  $base=(Assert-RecoveryStageItem (Join-Path $programFiles 'PersonalCommandsColdRecovery') $true).FullName
  $sidRoot=(Assert-RecoveryStageItem (Join-Path $base $proof.ownerSid) $true).FullName
