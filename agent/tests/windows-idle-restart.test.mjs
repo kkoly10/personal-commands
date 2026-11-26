@@ -58,7 +58,9 @@ async function fixture(t){
  t.after(()=>fs.rm(stateDir,{recursive:true,force:true,maxRetries:5,retryDelay:100}));
  const channel=path.join(stateDir,'release-channel.json'),proof=path.join(stateDir,'runtime-restart-evidence',custodyId+'.json');
  const custody=path.join(stateDir,'runtime-custody',custodyId+'.json'),dispatchStore=path.join(stateDir,'runtime-dispatch');
- await Promise.all([fs.mkdir(path.dirname(custody)),fs.mkdir(path.dirname(proof)),fs.mkdir(dispatchStore)]);
+ // The production reader requires owner-private directories on POSIX hosts.
+ // Keep the Windows fixture portable without weakening that runtime guard.
+ await Promise.all([fs.mkdir(path.dirname(custody),{mode:0o700}),fs.mkdir(path.dirname(proof),{mode:0o700}),fs.mkdir(dispatchStore,{mode:0o700})]);
  await Promise.all([fs.writeFile(channel,JSON.stringify(state)+'\n',{mode:0o600}),fs.writeFile(proof,JSON.stringify(evidence())+'\n',{mode:0o600})]);
  let holds=0,proofs=0,samples=0;
  const input={config:{platform:'win32'},stateDir,state,context:{},assertHeld:()=>{holds++;}};
@@ -80,6 +82,19 @@ test('automatic proof independently samples native absence and strict history tw
  assert.deepEqual(await fs.readFile(f.channel),channel);assert.deepEqual(await fs.readFile(f.proof),birth);
  assert.equal(await fs.readFile(dispatchFile,'utf8'),receipt);
  await assert.rejects(fs.lstat(f.custody),{code:'ENOENT'});
+});
+
+test('automatic proof refuses nonprivate fixture directories on POSIX hosts',{skip:process.platform==='win32'},async t=>{
+ const f=await fixture(t),job='9'.repeat(64)+'.json',receipt=JSON.stringify({state:'completed',resultSha256:'8'.repeat(64)});
+ await fs.writeFile(path.join(f.dispatchStore,job),receipt,{mode:0o600});
+ f.observer.inspectHistory=async()=>({frozenIdempotency:[],dispatch:[{name:job,sha256:sha256(receipt)}]});
+ assert.equal(await proveWindowsIdleRestart(f.input,f.observer),true);
+ for(const directory of [f.input.stateDir,path.dirname(f.proof),path.dirname(f.custody),f.dispatchStore]){
+  await fs.chmod(directory,0o755);
+  try{await assert.rejects(proveWindowsIdleRestart(f.input,f.observer),expected);}
+  finally{await fs.chmod(directory,0o700);}
+  assert.equal(await proveWindowsIdleRestart(f.input,f.observer),true);
+ }
 });
 
 test('reboot, unknown work, opaque native process, and late receipt all fail closed',async t=>{

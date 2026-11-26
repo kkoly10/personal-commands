@@ -20,6 +20,70 @@ try{
  New-Item -ItemType Directory -Path $new,$runtime -Force|Out-Null
  [IO.File]::WriteAllText($launch,'fixture');[IO.File]::WriteAllText($mesh,'fixture')
  $ps=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+
+ # Exercise the actual Prepare construction with the script's original validated
+ # parameters in the same scope. The older function-only tests never ran this
+ # boundary. NewTask and Actions.Create are real COM calls; no task is registered.
+ $prepareBlocks=@($ast.EndBlock.Statements|Where-Object {
+  $_ -is [Management.Automation.Language.IfStatementAst] -and $_.Clauses.Count -eq 1 -and
+  $_.Clauses[0].Item1.Extent.Text -ceq '$Action -eq ''Prepare'''
+ })
+ if($prepareBlocks.Count -ne 1 -or $null -eq $ast.ParamBlock){throw 'PREPARE_CONSTRUCTION_BOUNDARY_MISSING'}
+ $prepareStatements=@($prepareBlocks[0].Clauses[0].Item2.Statements)
+ $constructionStarts=@();$registrationStarts=@()
+ for($index=0;$index -lt $prepareStatements.Count;$index++){
+  $statement=$prepareStatements[$index]
+  $newTask=@($statement.FindAll({param($value)
+   $value -is [Management.Automation.Language.InvokeMemberExpressionAst] -and
+   $value.Member.Extent.Text -ceq 'NewTask'
+  },$true))
+  $register=@($statement.FindAll({param($value)
+   $value -is [Management.Automation.Language.InvokeMemberExpressionAst] -and
+   $value.Member.Extent.Text -ceq 'RegisterTaskDefinition'
+  },$true))
+  if($newTask.Count){$constructionStarts+=@($index)}
+  if($register.Count){$registrationStarts+=@($index)}
+ }
+ if($constructionStarts.Count -ne 1 -or $registrationStarts.Count -ne 1 -or
+    $constructionStarts[0] -ge $registrationStarts[0]){throw 'PREPARE_CONSTRUCTION_BOUNDARY_CHANGED'}
+ $constructionText=(@($prepareStatements[$constructionStarts[0]..($registrationStarts[0]-1)]|ForEach-Object {$_.Extent.Text}) -join [Environment]::NewLine)
+ $constructionPrelude=@'
+$ErrorActionPreference='Stop'
+$service=New-Object -ComObject 'Schedule.Service'
+$service.Connect()
+$plan=$constructionPlan
+$powerShell=$constructionPowerShell
+$args=$constructionArguments
+$root=$constructionRoot
+'@
+ $constructionReadback=@'
+$execAction=$definition.Actions.Item(1)
+[pscustomobject]@{
+ action=[string]$Action
+ count=[int]$definition.Actions.Count
+ path=[string]$execAction.Path
+ arguments=[string]$execAction.Arguments
+ workingDirectory=[string]$execAction.WorkingDirectory
+}
+'@
+ $constructionScript=[scriptblock]::Create(($ast.ParamBlock.Extent.Text,$constructionPrelude,$constructionText,$constructionReadback -join [Environment]::NewLine))
+ # Fail closed if source movement would bring any registration into this fixture.
+ $registrations=@($constructionScript.Ast.FindAll({param($value)
+  $value -is [Management.Automation.Language.InvokeMemberExpressionAst] -and
+  $value.Member.Extent.Text -ceq 'RegisterTaskDefinition'
+ },$true))
+ if($registrations.Count){throw 'PREPARE_FIXTURE_WOULD_REGISTER_TASK'}
+ $constructionPlan=[pscustomobject]@{ownerSid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value}
+ $constructionPowerShell=$ps
+ $constructionRoot=$new
+ $constructionRequest=Join-Path $base 'request.json'
+ $constructionArguments='-NoLogo -NoProfile -NonInteractive -File "'+(Join-Path $new 'coordinator.ps1')+'" -Action Run -RequestPath "'+$constructionRequest+'" -RequestSha256 '+('a'*64)+' -CoordinatorSha256 '+('b'*64)
+ $constructed=& $constructionScript -Action Prepare -RequestPath $constructionRequest -RequestSha256 ('a'*64) -CoordinatorSha256 ('b'*64)
+ if($constructed.action -cne 'Prepare'){throw 'PREPARE_ACTION_PARAMETER_CHANGED'}
+ if($constructed.count -ne 1 -or $constructed.path -cne $constructionPowerShell -or
+    $constructed.arguments -cne $constructionArguments -or
+    $constructed.workingDirectory -cne $constructionRoot){throw 'PREPARE_TASK_ACTION_WRONG'}
+
  $node=Join-Path $old 'runtime\node.exe';$worker=Join-Path $old 'scripts\start-device.mjs'
  $primaryArgs='-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$launch+'" -NodePath "'+$node+'" -WorkerPath "'+$worker+'" -StateDir "'+$state+'"'
  $ns=' xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task"'
@@ -132,7 +196,7 @@ try{
  if($proof.retiredProcesses.Count -ne 3 -or @($proof.retiredProcesses|Where-Object {$_.role -eq 'opaque_owner_actor'}).Count -ne 1){throw 'MESH_ACTOR_PROOF_WRONG'}
  $script:processRows=@([pscustomobject]@{Name='ProcessHost.exe';OwnerSid='S-1-5-21-9-9-9-1002'})
  Wait-Quiet $plan.ownerSid
- Write-Output '{"syntax":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"orphanWatchdog":true,"prelockFailure":true,"foreignUserProcessHost":true,"meshProof":true}'
+ Write-Output '{"syntax":true,"prepareTaskConstruction":true,"prepareActionPreserved":true,"taskNamespace":true,"primaryBinding":true,"meshBinding":true,"exactCommit":true,"mixedRollback":true,"postcommitNoRollback":true,"stopPreserved":true,"sddlPreserved":true,"coordinatorAcl":true,"absentStatus":true,"orphanWatchdog":true,"prelockFailure":true,"foreignUserProcessHost":true,"meshProof":true}'
 }finally{
  if(Test-Path -LiteralPath $base){Remove-Item -LiteralPath $base -Recurse -Force}
 }
