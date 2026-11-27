@@ -805,6 +805,11 @@ function Classify-Commit($Plan,$Observed){
 }
 function Property-Value($Object,[string]$Name){
  if($null -eq $Object){return $null}
+ # Native lifecycle views are dictionaries; JSON channel records are objects.
+ if($Object -is [Collections.IDictionary]){
+  if($Object.Contains($Name)){return $Object[$Name]}
+  return $null
+ }
  $property=$Object.PSObject.Properties[$Name]
  if($null -eq $property){return $null}
  return $property.Value
