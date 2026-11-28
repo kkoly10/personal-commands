@@ -1,6 +1,6 @@
 # Personal Commands — Claude agent entrypoint
 
-Before working in this repository, read AGENTS.md and START_HERE_FOR_CODEX.md. The owner's ADP process and remote-first instructions apply to Claude, Codex, ChatGPT, and all development agents.
+Before working in this repository, read AGENTS.md, START_HERE_FOR_CODEX.md, [the Grand Vision](docs/GRAND-VISION.md), [current development order](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) and [dated evidence handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md). The owner's ADP process and remote-first instructions apply to Claude, Codex, ChatGPT, and all development agents.
 
 Verified owner Full Control is standing authorization for routine remote Mac and Windows operations, including coordinate UI interaction. Do not add undocumented local-only default-off toggles, duplicate per-task approval gates, or require a manual Terminal edit where a supported remote operation belongs.
 

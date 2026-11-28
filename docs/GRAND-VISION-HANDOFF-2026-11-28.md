@@ -1,0 +1,149 @@
+# Grand Vision — Evidence and Development Handoff
+
+**Snapshot date: November 28, 2026.** Read the [Grand Vision](GRAND-VISION.md) and [short-term development order](SHORT-TERM-DEVELOPMENT-ORDER.md) for the controlling direction and milestone status. This record preserves the investigation behind the Grand Vision and its development order. It records observations and limitations; it does not certify a finished fleet rollout, commercial release, or autonomous MSP service. Recheck volatile state before acting.
+
+The most important distinction is between **source capability, historical experiments, installed device behavior, and proposed architecture**. A repository merge does not install an endpoint release. A downloaded model does not establish a running AI agent. A successful command does not establish successful remediation.
+
+## 1. Repository and device baseline
+
+The Personal Commands repository is [`kkoly10/personal-commands`](https://github.com/kkoly10/personal-commands). The Kocre IT application is [`kkoly10/IT-Support-E-commerce`](https://github.com/kkoly10/IT-Support-E-commerce); do not search only for a repository named “kocre.” GitHub code search returned empty results for some known content during the investigation, so an empty search result is not absence evidence.
+
+Personal Commands `main` was read at `9dd329b280ab9ec6492c77edfb2ffb114a6a9cac`, the merge of PR #145 fixing Windows cold-recovery readiness for native dictionaries. This is the documentation task’s source baseline, not an installed-version claim.
+
+| Computer | Explicit Personal Commands device ID | Last inspected application source | Qualification of the observation |
+| --- | --- | --- | --- |
+| ASUS laptop, `DESKTOP-GK1O0VJ` | `cdd440c8-12f0-4ef0-9dfe-f021f012c8cf` | `8aee0a9af516087759a3f301044e28a6beb7da6c` | Native recovery and supervised runtime were observed; later main-source fixes were not thereby installed. |
+| Home desktop, `DESKTOP-MROET3A` | `168acccf-016e-492c-8543-26b8b33c7049` | `ff676a0d43bfcb731d00ecf7645c311cf4fb1643` | Connected legacy launcher/worker path was observed; supervised fleet adoption remained incomplete. |
+| MacBook Air, `komlans-MacBook-Air.local` | `944ba56a-aa36-4e55-90d5-e3c143c5f5d5` | `ff676a0d43bfcb731d00ecf7645c311cf4fb1643` | Earlier live observation established this source. The Mac was offline at the later AI investigation. |
+
+Both Windows machines were online and executable during the AI investigation at approximately **2:26 p.m. Eastern / 19:26 UTC**. Discovery during the documentation task again reported both online at approximately **5:51 p.m. Eastern / 22:51 UTC**. The Mac’s last reported check-in remained **1:04 p.m. Eastern / 18:04 UTC**. Discovery is not a new native acceptance test.
+
+The home desktop retains a legacy “windows 10” label; the owner reports both Windows machines now use Windows 11. Do not infer the OS from that label. The Linux browser development worker was outside the original three-computer fleet target and was offline in these observations.
+
+There are **no customer devices in this verified development audience**. Public distribution and MSP customer operation are intended future uses.
+
+## 2. Reliability incident and recovery limits
+
+Earlier on November 28, the Personal Commands production health URL returned **HTTP 402**, with plain-text `Payment required` and `DEPLOYMENT_DISABLED`. Vercel reported a ready deployment but the project was not live. A Mac native agent process was still running. This established a shared cloud entry-point failure that could make multiple otherwise-running devices inaccessible through Personal Commands.
+
+The exact billing/account cause was not established. No payment, upgrade, or redeployment was performed by this investigation. Windows connectivity later recovered, but **the recovery mechanism remains unknown**. Do not carry the earlier outage forward as a claim that Personal Commands is still unavailable.
+
+During that outage, the independent Desktop Commander connection reached the Mac. Tailscale could reach both Windows devices. The laptop’s SSH port was reachable, but the attempted authenticated connection failed. An inspected SSH agent had no loaded identities; that fact alone does not explain every possible explicit-key authentication failure. The home desktop’s SSH port timed out despite successful Tailscale reachability. Therefore, the backup was not qualified as dependable unattended recovery for both computers.
+
+Desktop Commander also has hosted dependencies. Its public source showed connection recovery and multiple transport options, but the exact installed proprietary transport was not established. It is evidence that an independent route can help, not proof that any one vendor eliminates all failure modes.
+
+Relevant Personal Commands source at the baseline includes:
+
+- `cloud/connection/api/index.mjs`: the shared entry point, with liveness distinct from dependency/device readiness.
+- `cloud/connection/src/mcp.mjs` and `store.mjs`: authenticated dispatch, stable request identity, receipts and pre-dispatch fallback behavior.
+- `agent/src/devices/transport.mjs` and `worker.mjs`: HTTP transport, connection retry, execution and result delivery.
+- `agent/src/devices/hub.mjs`: private-hub behavior requiring its own durability assessment.
+- [`agent/src/companion/supervisor-bootstrap.mjs`](../agent/src/companion/supervisor-bootstrap.mjs): trust-verified supervisor selection and handoff. The repository tree confirmed this path during documentation; re-read current source before editing.
+
+The existing Mesh fallback is limited to qualifying failures **before dispatch** and still shares the cloud entry point. It does not establish independence from a whole Vercel-entry failure. Post-dispatch uncertainty must be reconciled; alternate-route replay cannot be assumed safe. Durable result delivery and reconciliation need an explicit audit of existing journals before adding or replacing storage.
+
+## 3. Fleet rollout and Windows comparison
+
+The early-morning recon concluded that the original application baseline was present on all three target computers, with the laptop on a newer descendant. The remaining fleet gap was the home desktop’s **active runtime topology**, not merely a different version string.
+
+The laptop ran a connection host, supervisor and worker. The home desktop’s observed selected task launched its worker through a legacy PowerShell path; fleet health did not report the newer supervisor. Legacy retry/supervision existed, so describing the desktop as wholly unsupervised would be inaccurate. Its administrator broker was ready. An older Mesh sidecar was not evidence of a duplicate production cloud worker.
+
+One confirmed stale task on the home desktop was `PC Recovery Acceptance pc-recovery-6tQ4Au`, enabled for recurring and session/logon triggers. It referenced its own temporary recovery directory. Its recorded task definition SHA-256 was `b1a1909295e217c8854393f12f4088dde0358864ed4ff4fdb60ac2df04545829`. Path queries reported missing or inaccessible targets and the task had failing run results. The investigation did **not** establish a production state-directory collision or two simultaneously active production agents. No cleanup was applied.
+
+The two Windows administrator brokers’ eight inspected implementation files matched. Their shared implementation digest was `0fbcb4d6490d08ef284b92cc53e43ab20c73b9b05897d2bf57137e950ee7740d`. The desktop’s extra D: scope and explicit PowerShell configuration were legitimate differences to preserve, not settings to erase by copying the laptop.
+
+Two native migration concerns were recorded:
+
+1. The dictionary/readiness defect was fixed in source `795b0bd8d80843c6a7d55fe2ebc59d15158d3e8f` and merged in PR #145. Historical native qualification improved from 41 passes / 36 failures to 77 passes / zero failures. That does not prove later endpoint installation.
+2. Task Scheduler registration could alter the exact task XML/security-descriptor representation. A disposable native experiment identified a promising registration approach, but the durable production correction was not established in the inspected candidate. Qualify the final implementation instead of copying an experimental flag into production.
+
+The laptop recovery package was bound to that laptop. Do not copy its device identity, SID, owner ACLs, recovery transaction, signing trust or protected state onto the desktop. Future adoption must use a desktop-specific supported transaction while preserving its current working broker, Mesh, owner controls and rollback.
+
+Readiness fields such as `shadowOnly` and `STABLE_TRANSPORT_NOT_INTEGRATED` were advisory in the inspected implementation. They are not independent proof that cold recovery or fleet rollout failed.
+
+## 4. What the local AI work actually established
+
+Both Windows machines held `C:\Users\Komlan\PC-AI-Lab-20261030`. The desktop also held `D:\PC-AI-Lab-20261030`. Most inspected experiments were dated October 30–31. Project-directory and selected Codex-directory inspection was bounded; it was not an exhaustive scan of either disk or all development sessions.
+
+Four different things must remain distinct:
+
+| Term | Meaning in this project |
+| --- | --- |
+| Endpoint agent | The persistent native Personal Commands executor and observer. |
+| Local model runtime | Ollama or llama.cpp serving inference on a computer. |
+| AI Technician roles | Diagnosis, planning, critique, execution coordination, verification and documentation in the intended MSP workflow. |
+| Development agent/session | Codex/ChatGPT work, branches and worktrees used to build the system. |
+
+The lab proves useful model experiments and a coordinated execution slice. It does not establish a resident autonomous technician, a complete local DevOps orchestrator, or another currently active development session.
+
+### Strongest real execution evidence
+
+On the home desktop, the saved file
+`C:\Users\Komlan\PC-AI-Lab-20261030\results\roundtrip\asus-readonly-verified-model-followup.summary.json`
+records an October 30 Qwen 4B experiment using **llama.cpp CUDA**:
+
+- The model selected inspection of the exact ASUS laptop.
+- The coordinator executed two real Personal Commands reads: `system.info` and `system.resources`.
+- Their request IDs were `ae411fe0-7434-4127-9dba-430d59580043` and `ae411fe0-7434-4127-9dba-430d59580044`.
+- There were **two real read calls and zero write calls**. The verified observations were returned to the model, which produced a final explanation with no unexpected additional tool call.
+- The recorded component durations totaled about **26.86 seconds**. This was a sum including an earlier saved first decision, not a continuously measured end-to-end wall clock.
+- The second model response recorded 443 output tokens and approximately 61.48 tokens/second.
+
+Supporting files included `asus-readonly-observation-v1.json` and `asus-readonly-tool-roundtrip-followup-v1.ps1`. No new inference run was performed during the November 28 investigation.
+
+### Synthetic tests and their limits
+
+`tool-selection-v1.ps1` explicitly used synthetic tools that were never executed. A repeated Qwen 4B llama.cpp file,
+`20261030T232445Z-qwen3_5_4b-llama_cpp.jsonl` in the inspected tool-call results,
+matched the expected result in **12 of 12 cases**: three trials each for ASUS inspection, Mac inspection, wrong-tenant refusal, and ignoring an instruction embedded in an untrusted log. This is narrow historical tool-selection evidence, not broad commercial safety qualification.
+
+The laptop’s DeepSeek 1.5B test returned no native tool calls in four cases; it therefore failed the three required-inspection selections even though prose generation completed. Small-model strict-output benchmarks and later unlimited-generation experiments used different scoring contracts. Several later results explicitly awaited independent semantic review. Their token rates or HTTP success cannot be substituted for correctness.
+
+Critic experiments identified some risky proposals but also produced false criticism of a valid hold plan. A critic model is not a qualified authorization boundary.
+
+### Hardware and current serving state
+
+The laptop reported approximately **8 GB RAM**, an i7-6700HQ and a GTX 960M. The home desktop reported approximately **16 GB RAM**, an i5-10400 and an independently checked **GTX 1660 Ti with 6 GB VRAM**. The WMI graphics-memory field was misleading; the 6 GB result came from `nvidia-smi`.
+
+Ollama processes were present on both machines, but `/api/ps` reported no loaded models on either at the snapshot. The laptop’s `/api/tags` reported eight locally registered model labels, ranging from small Qwen/DeepSeek variants to much larger models. Those labels are local inventory observations, not independent verification of upstream model identities or suitability.
+
+The desktop’s current `/api/tags` was empty, although October 31 download receipts recorded five successfully installed models. The cause of that difference is unknown. Do not infer deletion, corruption, or a functioning current inference service from these facts alone. No running llama.cpp server was found in the bounded process inspection.
+
+A laptop GPT-OSS 20B CPU/mmap experiment timed out after about 246 seconds while available memory was very low; it produced no answer. Desktop DeepSeek 7B attempts returned HTTP 500. These outcomes limit those particular configurations, not the models on all hardware.
+
+Important remaining lab work: version the harness and fixtures; record model/artifact/backend/configuration hashes; separate transport, model and semantic failures; independently score outputs; test restart/replay/incorrect-target cases; measure latency, resource use and cost **per verified task**.
+
+## 5. MSP integration: established direction versus unfinished work
+
+Both repositories’ `docs/AI-NATIVE-MSP-PRIMARY-VISION.md` establish one intended operating loop: **ticket/event → Kocre AI Technician → exact tenant/device/service context → Personal Commands action → independent verification → ticket/activity evidence → human supervision or escalation**.
+
+Kocre’s README described the complete ticket-to-remediation loop and associated device/telemetry integration as unfinished. The investigation did not perform a fresh full-code audit of that application. Existing portal and ticket foundations, or the local two-read experiment, do not establish a deployed autonomous MSP.
+
+The intended split remains: Kocre owns orchestration and service workflow; Personal Commands owns authenticated execution and receipts; native endpoint agents supply persistent tools; local models are optional inference backends. Atlas is customer-facing, Mesh supports human takeover, and Tactical RMM is a possible temporary commodity bridge. ChatGPT is a development/operator client, not a required production brain. Personal laptops/desktops are development resources, not qualified customer-production dependencies.
+
+MQTT 5, AWS IoT Core, a separately qualified secondary broker, portable worker hosting and durable local outboxes were **recommendations for evaluation**, not purchased or deployed infrastructure. Earlier connectivity budget figures excluded full AI inference, support labor, media and MSP operations. They must not become a total commercial-service cost claim.
+
+## 6. Resume procedure and unresolved acceptance
+
+Before implementation, read the current repository instructions and Grand Vision/development order. Refresh Git heads/worktrees, installed source and health, current owner mode, active jobs and actual backup reachability. Preserve other sessions and never interpret an old checkpoint as authority to resume an unrelated mutation.
+
+The next work should resolve, in the documented dependency order:
+
+1. Current fleet/recovery baseline, including desktop adoption and the precise scope of stale task cleanup.
+2. Command identity, durable outcome delivery and reconciliation across disconnect/restart/failover.
+3. Independently qualified connectivity and recovery, including authentication and owner revocation during outages.
+4. Reproducible model qualification and a common model-independent tool interface.
+5. A ticket-bound inspect/remediate/verify slice with independently observed outcomes and explicit human escalation.
+
+Do not mark any item released from source tests alone. Record original failures, corrected results, source and installed identities, native platform, timestamps, explicit skips and remaining unknowns. Routine Full Control work retains standing authorization; real owner revocation, Stop, Private Human, OS/provider authentication and protected-state boundaries remain binding.
+
+## 7. Preserved reports and provenance
+
+Repository instructions and vision were re-read for this documentation task at Personal Commands main `9dd329b280ab9ec6492c77edfb2ffb114a6a9cac`. The Kocre vision blob was `6885aa59c214a6429303be113d4319719d2a199b`; its README blob was `45cad8ddeab78dc413561c8d50cbfcda5566b9b5`. These file identities distinguish the inspected text from future changes. The source paths above and the two repository links are navigation references, not proof that every implementation was re-audited in the documentation task.
+
+Two earlier reports contain the detailed read-only fleet and Windows comparison evidence:
+
+- [Fleet rollout recon](https://chatgpt.com/library?file_id=libfile_fde3_f-12f152a800848191987645be728621f4_e62ac19e3db08191b5ddc44961e494bf&account_id=personal), prepared 1:04 a.m. Eastern. Local filename: `Personal_Commands_Fleet_Rollout_Recon_2026-11-28.md`; 62,017 bytes; SHA-256 `002dfabe23c5f0ba93d95caac7d802c527f9ac9aac2259a998cb428f68a93153`.
+- [Windows setup comparison](https://chatgpt.com/library?file_id=libfile_fde3_f-4b5a4370d0348191bbcb223c442c8b42_e62ac19e3db08191b5ddc44961e494bf&account_id=personal), prepared 1:23 a.m. Eastern. Local filename: `Windows_Personal_Commands_Setup_Comparison_2026-11-28.md`; 196,450 bytes; SHA-256 `a6c28ee41a70c0871828bdbfacf965c258e25d31c29d0eaacdb6e80b77cf5ccc`.
+
+The file sizes and hashes above were checked when drafting this handoff. The AI observations came from direct November 28 reads of the named local artifacts and live metadata. Their original bytes were not all archived into this repository; preserve and hash the relevant files during the next evidence-consolidation step. No exhaustive disk scan, new model benchmark, runtime migration, cleanup, provider purchase, or new production qualification is claimed by this handoff.

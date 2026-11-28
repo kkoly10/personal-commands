@@ -6902,5 +6902,35 @@
     "installed": false,
     "sharedReleasePublished": false,
     "fullControlAndHistoryPreservationRequired": true
+  },
+  "grandVision20261128": {
+    "asOf": "2026-11-28",
+    "scopeRecord": "SCOPE-083",
+    "status": "DOCUMENTED_DIRECTION_AND_PLAN_ONLY",
+    "vision": "docs/GRAND-VISION.md",
+    "developmentOrder": "docs/SHORT-TERM-DEVELOPMENT-ORDER.md",
+    "handoff": "docs/GRAND-VISION-HANDOFF-2026-11-28.md",
+    "documentationVerification": "docs/evidence/2026-11-28/grand-vision/verification.json",
+    "nextTask": "PC-REL-001 / R0: refresh source, installed fleet and recovery baseline before selecting the first lifecycle correction.",
+    "programs": [
+      {
+        "id": "PC-REL-001",
+        "purpose": "Fleet lifecycle, durable outcomes and qualified independent connectivity",
+        "status": "OPEN"
+      },
+      {
+        "id": "PC-AI-001",
+        "purpose": "Reproducible local AI qualification and model-independent technician adapter",
+        "status": "HISTORICAL_EXPERIMENTS_INTEGRATION_OPEN"
+      },
+      {
+        "id": "PC-MSP-001",
+        "purpose": "Verified Kocre ticket/event service loop and commercial qualification",
+        "status": "OPEN"
+      }
+    ],
+    "preservation": "Existing feature implementation/release states, invariants and historical evidence are unchanged. Commercial destination does not imply current customers or completed qualification.",
+    "runtimeChanged": false,
+    "newInstalledRelease": false
   }
 }

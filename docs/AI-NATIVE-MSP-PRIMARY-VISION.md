@@ -1,6 +1,6 @@
 # Personal Commands — AI-Native MSP Primary Technical Vision
 
-This is the **primary technical direction** for Personal Commands.
+This is the **primary MSP operating-loop direction** for Personal Commands. The [Grand Vision](GRAND-VISION.md) is the current synthesis covering the public platform, reliability, local AI and commercial architecture. Use the [short-term development order](SHORT-TERM-DEVELOPMENT-ORDER.md) for immediate dependencies and the [dated handoff](GRAND-VISION-HANDOFF-2026-11-28.md) for observed implementation state. This document's full closed-loop target remains intact.
 
 Personal Commands is the endpoint and control-plane substrate for Kocre IT's human-supervised, AI-native MSP. Its original personal remote-computing purpose remains valuable and must keep working, but new architecture should converge on the Kocre AI Technician rather than treating ChatGPT or any other chat client as the permanent brain.
 
@@ -34,7 +34,7 @@ The endpoint must eventually support secure organization/device enrollment, pers
 
 ## Core engineering priority
 
-New work should preferentially close these gaps:
+These are the retained capability gaps. Their immediate implementation order is governed by the linked short-term plan: establish the fleet/recovery baseline and durable execution before relying on new transport or AI orchestration. New work should preferentially close these gaps:
 
 1. Multi-tenant organization/site/user/device/workload identity.
 2. Secure commercial endpoint enrollment and lifecycle.

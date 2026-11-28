@@ -1,5 +1,7 @@
 # Personal Commands
 
+> **Grand Vision and current development order (November 28):** [Grand Vision](docs/GRAND-VISION.md) · [short-term milestones and next task](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) · [evidence and agent handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md). Personal Commands is the intended public execution platform and the foundation for Kocre's AI MSP; local AI supplies optional, qualified inference. Reliability and fleet recovery are the immediate prerequisites. These documents preserve historical evidence without claiming the future system is already deployed.
+
 > **Primary technical vision:** [AI-Native MSP Primary Technical Vision](docs/AI-NATIVE-MSP-PRIMARY-VISION.md). This supersedes older product-direction assumptions when they conflict, while preserving their evidence and verified requirements.
 
 ## Development status — owner confirmed October 26, 2026
@@ -87,7 +89,7 @@ These levels describe the **current verified direction**, not marketing claims. 
 
 ### AI-native MSP execution roadmap
 
-Prioritize this sequence over adding unrelated one-off commands:
+The capability sequence below remains the MSP architecture map. The [short-term development order](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) controls immediate dependencies: refresh the fleet baseline, qualify lifecycle/recovery, make outcomes durable, qualify independent connectivity, then integrate qualified AI and the service loop. Prioritize that work over unrelated one-off commands:
 
 1. **Fleet model:** client → site → user → device → cloud workload → service entitlement.
 2. **Continuous telemetry:** heartbeat, CPU/RAM, disk, update/patch state, security state, services, applications, backup state and cloud health.
@@ -138,6 +140,10 @@ Open `http://127.0.0.1:4319/app/`. The live developer server reads the existing 
 Run applicable builds, tests and native acceptance **locally on Windows and Mac**. The owner explicitly requires local verification; never depend on or wait for GitHub-hosted CI to establish readiness. Record the source, platform, actual results and explicit skips. Existing workflow files and historical CI records do not replace local evidence.
 
 ## Continue here
+
+- [Grand Vision: public platform, reliability, local AI and Kocre MSP](docs/GRAND-VISION.md)
+- [Short-term development order and milestone acceptance](docs/SHORT-TERM-DEVELOPMENT-ORDER.md)
+- [November 28 evidence and continuation handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md)
 
 - [Start here](START_HERE_FOR_CODEX.md)
 - [ACTIVE: Command-functionality roadmap](docs/COMMAND-QUALITY-MASTER-ROADMAP-2026-10-16.md)

@@ -3,6 +3,17 @@
 **Mandatory design invariant:** [README.md — Core operating contract: Full Control means full task authority](README.md). This overrides historical proposals below to add developer, administrator, tool, target-category, destructive-action, or cloud-side per-task approval gates. Do not invent software blockers or interpret a missing capability as missing consent. Verified owner Full Control is standing task authorization across Mac and Windows; the cloud simply relays the selected device's requests. Implement missing native capabilities and enrolled Windows administrator execution instead of creating exceptions. Preserve genuine owner Stop/Restricted/Private Human, authentication, OS elevation, sensitive data protection, audit and exact-effect verification. A source change is not a deployed release.
 
 ---
+# Current continuation — November 28, 2026
+
+Read [the Grand Vision](docs/GRAND-VISION.md), [short-term development order](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) and [dated evidence handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md) before selecting work. These synthesize the owner's public Personal Commands destination, Kocre AI Technician, local model experiments, reliability initiative and commercial cost assumptions.
+
+**Next concrete task: PC-REL-001 / R0 — refresh the actual owner-fleet and recovery baseline, then select the earliest incomplete prerequisite.** The ordered work is native lifecycle/fleet recovery → durable operation/result contract → qualified independent transport → model-independent AI adapter → verified ticket/event service loop → commercial qualification. Lab evidence consolidation can proceed in parallel. Do not replace existing journals or revive an old recovery package without current evidence.
+
+The handoff distinguishes verified reads, historical tests, installed sources and proposed architecture. The earlier provider outage later cleared for both Windows devices; the cause remains unknown. Desktop fleet adoption and AI service readiness are not declared complete. Read the actual current state before acting.
+
+The older checkpoint paragraphs below retain historical instructions, permissions, tests and observations. Their words “current” and “latest,” and references to a then-current task, describe their original date; they do not override this continuation order, establish today's installed state or authorize unrelated actions. Preserve source/requirement evidence and the Full Control contract above.
+
+---
 # Primary direction — read before all historical checkpoints
 
 > **Personal Commands is the endpoint/control-plane substrate for Kocre IT's human-supervised, AI-native MSP.** Read [docs/AI-NATIVE-MSP-PRIMARY-VISION.md](docs/AI-NATIVE-MSP-PRIMARY-VISION.md) before choosing work.

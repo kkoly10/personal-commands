@@ -1562,6 +1562,47 @@
       "acceptance": "Use the exact signed offer and installed tree with existing identity and owner controls. An independent current-user task and bounded watchdog preserve recovery if the connected worker is stopped or the handoff crashes. Qualify success, rollback, lost acknowledgement, changed task, owner controls and power-loss behavior in a disposable native Windows environment before enabling, publishing or adopting a live device.",
       "report": "docs/WINDOWS-COLD-FLEET-ADOPTION-2026-11-15.md",
       "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-083",
+      "title": "Grand Vision and ordered reliability, local AI and Kocre MSP continuation",
+      "origin": "Owner request on November 28, 2026 to document the complete vision and establish short-term development order for another agent.",
+      "reason": "Reliability/fleet investigations, commercial direction and local AI experiments need one discoverable, evidence-qualified repository handoff and explicit dependencies.",
+      "workstreams": [
+        "CONN-01",
+        "CONN-02",
+        "CONN-03",
+        "JOBS-01",
+        "JOBS-02",
+        "MULTI-01",
+        "MULTI-03",
+        "MULTI-04",
+        "AUTH-03",
+        "AUTH-07",
+        "SEC-01",
+        "AUTO-01",
+        "AUTO-03",
+        "REMOTE-04",
+        "REMOTE-06",
+        "COMM-02",
+        "COMM-03",
+        "COMM-04",
+        "QA-01",
+        "QA-02",
+        "FS-3"
+      ],
+      "displaces": [],
+      "status": "DOCUMENTED_PLAN_RUNTIME_MILESTONES_OPEN",
+      "acceptance": "Canonical vision, ordered milestones, source/installed/historical/proposal distinctions and exact next task are linked from agent entry points; original requirements/statuses are preserved; documentary integrity and links are verified locally. No runtime, fleet, AI service or commercial gate is closed by this documentation.",
+      "report": "docs/GRAND-VISION.md",
+      "developmentOrder": "docs/SHORT-TERM-DEVELOPMENT-ORDER.md",
+      "handoff": "docs/GRAND-VISION-HANDOFF-2026-11-28.md",
+      "programs": [
+        "PC-REL-001",
+        "PC-AI-001",
+        "PC-MSP-001"
+      ],
+      "installedOnOwnerComputers": false
     }
   ]
 }

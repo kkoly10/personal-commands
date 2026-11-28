@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Grand vision and current development order — November 28, 2026
+
+Before choosing work, read [docs/GRAND-VISION.md](docs/GRAND-VISION.md), [docs/SHORT-TERM-DEVELOPMENT-ORDER.md](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) and the [dated evidence handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md). They connect the public Personal Commands platform, Kocre AI Technician, local AI qualification and reliability work. Follow the earliest incomplete prerequisite after refreshing live state; the recorded next task is PC-REL-001 / R0. Preserve historical requirements and evidence. A plan, benchmark, source merge or publication is not installed or commercial acceptance. Keep the handoff current with exact source, tests, rollout state and next action.
+
 ## Standing owner Full Control — no local-only task blockers (2026-11-09)
 
 Personal Commands is the owner's remotely operated endpoint agent. The cloud is a relay, not a separate permission authority.
