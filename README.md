@@ -1,6 +1,6 @@
 # Personal Commands
 
-> **Grand Vision and current development order (November 28):** [Grand Vision](docs/GRAND-VISION.md) · [short-term milestones and next task](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) · [evidence and agent handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md). Personal Commands is the intended public execution platform and the foundation for Kocre's AI MSP; local AI supplies optional, qualified inference. Reliability and fleet recovery are the immediate prerequisites. These documents preserve historical evidence without claiming the future system is already deployed.
+> **Grand Vision and current development order (November 28):** [Grand Vision](docs/GRAND-VISION.md) · [short-term milestones and next task](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) · [evidence and agent handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md). Personal Commands is the intended public execution platform and the foundation for Kocre's AI MSP; local AI supplies optional, qualified inference. The immediate outcomes are dependable owner operation, one complete AI Technician job, and a qualified first commercial offering. Independent AI/backend work can proceed with a qualified target while remaining fleet work is tracked. These documents preserve historical evidence without claiming the future system is already deployed.
 
 > **Primary technical vision:** [AI-Native MSP Primary Technical Vision](docs/AI-NATIVE-MSP-PRIMARY-VISION.md). This supersedes older product-direction assumptions when they conflict, while preserving their evidence and verified requirements.
 
@@ -143,6 +143,7 @@ Run applicable builds, tests and native acceptance **locally on Windows and Mac*
 
 - [Grand Vision: public platform, reliability, local AI and Kocre MSP](docs/GRAND-VISION.md)
 - [Short-term development order and milestone acceptance](docs/SHORT-TERM-DEVELOPMENT-ORDER.md)
+- [Product-development research and selected simplifications](docs/PRODUCT-DEVELOPMENT-LESSONS-2026-11-28.md)
 - [November 28 evidence and continuation handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md)
 
 - [Start here](START_HERE_FOR_CODEX.md)

@@ -1,157 +1,102 @@
 # Personal Commands — Short-Term Development Order
 
-**Established November 28, 2026.** This is the execution order for the [Grand Vision](GRAND-VISION.md). These are engineering milestones toward one human-supervised closed-loop MSP, not separate products or autonomy tiers. This documentation change completes no runtime milestone and authorizes no provider purchase by itself.
+**Owner-approved simplification, November 28, 2026.** This replaces the earlier ten-milestone dependency chain while preserving the [Grand Vision](GRAND-VISION.md), original requirements and [dated evidence](GRAND-VISION-HANDOFF-2026-11-28.md). The owner explicitly asked us to reduce unnecessary development and testing. Long-term possibilities are not automatic prerequisites for the next useful result.
 
-## 1. Start here: the next concrete task
+## Next action
 
-**Next task: PC-REL-001 / R0 — refresh and freeze the actual owner-fleet/recovery baseline.** Read [AGENTS.md](../AGENTS.md), [START_HERE_FOR_CODEX.md](../START_HERE_FOR_CODEX.md), the Grand Vision and the [November 28 evidence handoff](GRAND-VISION-HANDOFF-2026-11-28.md). Then inspect current Git heads/worktrees, explicit-device health, installed sources, supervisor topology, owner controls and usable recovery access. Record the delta from the handoff before choosing a migration candidate.
+**Finish the concrete owner-fleet lifecycle repair, beginning with a short check of the target, current source and recovery access.** Use the existing handoff; refresh only facts that affect this repair. Verify whether the home desktop still needs supervised fleet adoption and whether the recorded native task-registration issue remains. Reproduce the current defect before changing it. Do not repeat the whole reconnaissance or require resolution of every historical unknown.
 
-Do not begin by copying the laptop's installed state to the desktop, reviving an old recovery script, downloading a larger model, or assuming an earlier cloud outage is still active. Historical recovery packages, protected identities and older session instructions are not current rollout authority. Continue already-authorized ordinary investigation without asking the owner to repeat permission.
+Keep independent AI/backend work moving on an available qualified target while the fleet repair proceeds. Offline or busy devices retain explicit pending rollout status; their unavailability is not a reason to block unrelated development.
 
-### Recommended first three change sets
+## Three immediate outcomes
 
-| Change set | Concrete work | Exit evidence |
+### 1. Make the existing owner setup dependable
+
+Reuse the installed broker, Mesh roles, owner controls, journals and signed update process. Correct the demonstrated lifecycle/adoption defect, improve the relevant error reporting, and prove a usable authenticated recovery method before a change that could strand the target.
+
+A narrow result-delivery investigation belongs here when needed: reuse existing request IDs, fingerprints, journals and receipts; determine what happens to a completed result after a lost acknowledgment; repair the missing path without re-executing the action. Existing source already implements substantial durability and replay protection. A new database or general job system requires evidence that the existing mechanisms are insufficient.
+
+**Done:** the repaired behavior and its relevant restart/handoff/rollback paths work on applicable native targets. Publish through the qualified shared fleet channel and read back intended installations. Preserve newer platform repairs. Deferred devices remain pending until actual acceptance; source merge and publication alone do not complete rollout.
+
+Start with the [cold adoption design](WINDOWS-COLD-FLEET-ADOPTION-2026-11-15.md), [coordinator runbook](WINDOWS-COLD-COORDINATOR-RUNBOOK-2026-11-15.md), [dictionary repair](GK-COLD-READINESS-DICTIONARY-2026-11-27.md) and [publishing contract](SHARED-FLEET-RELEASE-PUBLISHING.md) only where they affect the current defect.
+
+### 2. Complete one real AI Technician job
+
+Use one model configuration, the existing Kocre organization/ticket records, Personal Commands' current tool schemas, and one supported runbook. The first complete loop is:
+
+> Real ticket/event → verified organization/device/service context → fresh observations → model/runbook decision → authorized Personal Commands action → independent outcome check → ticket result or escalation.
+
+The minimum dependencies are a usable qualified target, safe handling of the actions used, one working model integration, and verified service context. Automatic multi-provider failover, a second model backend, full fleet convergence, every old benchmark and a complete site/cloud-workload hierarchy are not prerequisites.
+
+Use the historical local Qwen 4B read-only experiment as a candidate starting point; reproduce the needed behavior before relying on it. Preserve the relevant script, model/backend configuration and results. Other model experiments can remain archived. A thin adapter validates arguments, uses exact identity and stable operation IDs, and returns observations. Logical roles can be functions in one worker. No separate agent framework or model router is required.
+
+Kocre's application is `kkoly10/IT-Support-E-commerce`. Reuse and verify its actual records instead of rebuilding the tenant model. Keep device ownership and service permission deterministic. A first workflow may cover one device/runbook while still supporting the single intended full autonomous service loop under human supervision. Give each remediation condition one execution owner; local agents, Kocre workflows and scheduled automation must not independently apply the same fix.
+
+**Done:** one real hosted workflow completes, including independently observed remediation and ticket writeback, and the relevant duplicate/interruption/wrong-target/failed-verification cases behave correctly. A controlled service-recovery fixture is a possible first runbook after its native action is qualified. Component simulations help development but do not establish live integration. Production operation must not require ChatGPT, a portal tab or a personal development computer as its permanent host.
+
+### 3. Qualify the first commercial offering
+
+Public Personal Commands and Kocre AI MSP have separate release decisions. Personal Commands does not need to wait for Kocre's complete technician. Kocre additionally needs its verified service loop and service operations.
+
+Qualify the capabilities and scale actually offered: ownership and tenant isolation, enrollment/revocation, appropriate installer/update trust, data handling, meaningful recovery, support, and operating cost. Preserve explicit limits. Larger fleets, additional runbooks and stronger availability commitments receive further qualification when they become part of the offer.
+
+**Done:** the specific offering has real acceptance evidence, an operational owner, a recovery/support procedure and measured economics. No test-count quota, second cloud provider, every-model comparison or speculative scale target is a launch condition by itself.
+
+## Disposition of the original milestone IDs
+
+These IDs remain useful for historical references; they no longer form a ten-step mandatory chain. No runtime milestone is marked completed by this planning correction.
+
+| Prior ID | Current treatment | Stopping point or trigger |
 | --- | --- | --- |
-| 1. Fresh baseline and incident map | Record current source/installed versions, device-specific lifecycle and recovery status; reconcile cloud restoration and SSH unknowns; preserve existing worktrees and receipts. | Dated baseline, exact unresolved blockers, current target identity and a supported recovery path before a disruptive lifecycle change. |
-| 2. Native lifecycle corrections and qualified owner rollout | Reproduce the remaining Windows adoption/task-registration issues against current source; retain the dictionary repair; qualify corrected migration/recovery and the common release on applicable native systems. | Source-bound native tests, recovery/rollback evidence, signed shared release records and actual per-device installed readback; offline/busy devices explicitly pending. |
-| 3. Operation delivery contract and smallest durability fix | Trace existing journals, receipts, worker result send and retention; specify stable operation identity/outcome reconciliation; close the smallest reproduced result-loss gap. | Original failing case, corrected lost-ack/restart behavior, no blind duplicate effect, independently read result/postcondition, compatible behavior with installed versions. |
+| R0 — baseline | Short preflight within the next repair. | Exact target, relevant source/change and recovery method are known. |
+| R1 — native lifecycle/fleet | Keep the concrete repair and signed owner-fleet delivery. | Affected behavior is verified; pending devices remain honestly pending. |
+| R2 — durability | Reuse existing contracts and fix a reproduced delivery/reconciliation gap. | Relevant lost-reply/restart case reconciles without blind duplicate effects. Broader storage/scheduling work needs its own demonstrated requirement. |
+| R3 — alternate transport | Defer automatic multi-provider architecture. Prove an existing recovery route now. | Reopen for measured availability/network limitations or an explicit service commitment. It is not a default public-release prerequisite. |
+| R4 — diagnostics/fault tests | Include useful status and change-specific checks in each delivery. | Relevant failures are understandable and recoverable; scale tests follow an actual capacity requirement. |
+| A0 — local AI evidence | Preserve and reproduce one suitable configuration. | Another developer can reproduce the needed task outcome; not every downloaded model must be qualified. |
+| A1 — model adapter | Thin integration for one backend using existing tool contracts. | Selected model calls the supported tools and consumes real results. A second backend is optional. |
+| M0 — service context | Bind the first real ticket to permitted organization/device/service records. | Correct context succeeds; unauthorized or mismatched context is rejected outside the model. Full future hierarchy is not required first. |
+| M1 — full service loop | Bring forward as outcome 2, alongside independent fleet repairs. | Real action, independent verification and ticket writeback, including relevant failure handling. |
+| M2 — commercial review | Qualify the offered scope, separately for PC and Kocre. | Offered capabilities and actual capacity have evidence and support. No automatic dependency on R3. |
 
-If fresh evidence changes the first blocker, document why and reorder only the affected dependency. An agent should not mechanically apply this dated plan to a different live state.
+Program references PC-REL-001, PC-AI-001 and PC-MSP-001 remain organizational labels. SCOPE-083 records the original synthesis; SCOPE-084 records this owner-approved simplification. Original feature IDs and closure evidence remain intact.
 
-## 2. Program map and status
+## Testing proportional to the change
 
-The identifiers below are repository planning IDs, not claims that external issues, services or releases already exist. Existing roadmap workstreams remain open unless their own closure evidence changes.
+Use the owner's complete ADP: **Understand → Challenge → Research → Challenge → Plan → Challenge → Implement → Challenge → Test → Challenge → Correct → Retest → Release review.** Scale the effort in each step to the change. Challenge unnecessary work as well as defects.
 
-| Program / milestone | Status at documentation | Depends on | Main deliverable | Existing workstream mapping |
-| --- | --- | --- | --- | --- |
-| PC-REL-001 / R0 | NEXT — historical baseline available; refresh required | None | Source, installed fleet and recovery baseline | CONN-01, CONN-02, QA-02 |
-| PC-REL-001 / R1 | OPEN — implementation and historical qualification exist; fleet convergence incomplete | R0 | Qualified lifecycle, adoption, recovery and common signed owner release | CONN-02, COMM-02, AUTH-07, FS-3, QA-02 |
-| PC-REL-001 / R2 | OPEN — existing journals/receipts to audit and extend | R0; integration on R1 baseline | Durable operation and result contract | JOBS-01, JOBS-02, MULTI-03, MULTI-04, AUTH-07 |
-| PC-REL-001 / R3 | PROPOSED — provider choices unqualified | R2 before automated alternate-route effects; R1 for native rollout | Transport ADR and independent-route canary | CONN-03, REMOTE-06, MULTI-01, COMM-02 |
-| PC-REL-001 / R4 | OPEN — observability and fault qualification | R1–R3; instrumentation begins at R0 | Measured fault matrix, recovery and release evidence | QA-01, QA-02, CONN-01, JOBS-02 |
-| PC-AI-001 / A0 | HISTORICAL EXPERIMENTS — not consolidated | R0 source/evidence inventory | Versioned harness, preserved artifacts and reproducible qualification | QA-01, QA-02, SEC-01 |
-| PC-AI-001 / A1 | PROPOSED — real read-only slice exists | A0 + R2 contract; controlled read-only work can precede R3 | Model-independent typed technician adapter | MULTI-01, JOBS-01, JOBS-02, AUTO-01 |
-| PC-MSP-001 / M0 | DIRECTION ESTABLISHED — end-to-end implementation unverified | R2 contract; may design alongside A0 | Exact tenant/site/user/device/workload/entitlement context and event schema | MULTI-01, AUTH-03, COMM-03, AUTO-03 |
-| PC-MSP-001 / M1 | OPEN — full loop unfinished | R1, R2, A1, M0; qualify R3/R4 before public operations | One hosted ticket/event-to-verified-remediation loop | AUTO-03, JOBS-01, REMOTE-04, QA-02 |
-| PC-MSP-001 / M2 | DEFERRED UNTIL EVIDENCE — commercial review | R4 + shared commercial gates; M1 additionally for Kocre MSP | Separate Personal Commands and MSP release decisions | COMM-02, COMM-03, COMM-04, QA-01 |
+Before adding or repeating a test, name the failure, contract or offered behavior it protects. Reuse an existing check when it already covers that risk. Prefer observable outcomes to exact wording or implementation-shaped assertions. Useful existing tests are retained; simplifying the plan is not permission to delete coverage indiscriminately.
 
-The scope record for this synthesis is **SCOPE-083**. PC-REL-001 and PC-AI-001 name the initiatives discussed with the owner; PC-MSP-001 names their Kocre integration track. These organize work already mapped to the retained ledger; they do not replace its feature IDs.
+| Change | Sufficient initial verification | Expand when |
+| --- | --- | --- |
+| Documentation or wording | Review content/links and run required documentary integrity checks. No new runtime suite. | The edit changes a runtime contract or hides a real requirement. |
+| Small pure function or mapping | Existing relevant checks and a focused case for the changed behavior. | Shared consumers or meaningful edge cases are affected. |
+| One native lifecycle correction | Reproduce the defect; verify the fix and affected handoff/recovery/control paths on the applicable OS. | Shared runtime or another platform is affected, or release gates require it. |
+| Identity, privilege, journal or replay change | Relevant regression suite, meaningful negative/fault cases and applicable native acceptance. | Changed boundaries, state migration or contrary evidence widen the risk. |
+| Model prompt, adapter or runbook | Saved representative task cases, valid/invalid tool behavior and actual outcome verification where effects occur. | New tasks, observed regressions or output variability require additional cases/trials. |
+| Installed release | Existing required release checks, an appropriate initial device, then verified delivery to intended compatible devices. | Platform differences or observed faults require broader checks. |
+| Scale or automatic failover | Workload-specific capacity/fault evidence. | The scale/availability feature is actually proposed for release or a measured limitation requires it. |
 
-## 3. R0 — establish current ground truth
+Stop when the intended outcome, relevant regressions and required gates are satisfied. Further testing needs a concrete remaining risk, new contradictory evidence or an applicable release requirement. No arbitrary number of tests, benchmark tasks or repeated review rounds is a success metric. A small diagnostic sample is not a reliability percentage or proof of commercial safety.
 
-Record the exact source commit and dirty-file hashes for the chosen worktree, the current default branch, other worktrees and any concurrent work that could conflict. Inspect, using explicit device IDs, each available machine's actual health/policy, installed source/tree/release identity, running supervisor/worker and relevant startup configuration. Keep generic package version separate from source identity.
+Run applicable tests locally on Windows/Mac as required by repository policy; do not depend on hosted GitHub CI. Preserve required native and release checks. This refinement replaces blanket whole-suite testing for every small code change; broad suites remain appropriate for broad changes and relevant release candidates. Run `node agent/scripts/check-roadmap.mjs` before committing roadmap changes, and follow the standing repository requirement before other commits.
 
-Recheck the production service and the independent recovery route. Classify the failing layer: provider availability, ingress, authentication, tenant store, dispatch, device connectivity, native execution, result delivery or postcondition. Do not infer a whole-fleet failure from one stale client catalog, or payment delinquency from HTTP 402 alone.
+For every patch, record only what helps continuation: the intended effect, changed source, meaningful checks/results, real remaining uncertainty, installed/publication state when relevant, and the next action. Read deeper historical material when it affects the work, not as an automatic full-history exercise.
 
-For the home desktop, determine whether the legacy direct-worker path and `PC Recovery Acceptance pc-recovery-6tQ4Au` still exist. Preserve its exact current task definition and prior evidence before any targeted retirement. The earlier failing temporary task was not proven to conflict with production state; do not delete other tasks, brokers, Mesh or runtime directories by name similarity.
+## Frontier-model comparison without another platform
 
-**Done when:** the repository has a dated baseline with explicit targets, current observations, missing/offline platforms, known active work, recovery readiness, unresolved causes and the selected first implementation task. A successful ping is not an authenticated recovery test. No device-unavailable state is silently treated as a pass.
+The development assistant can already help inspect local-model outputs, propose an independent answer to a saved case and explain divergences. That is useful qualitative feedback. It is not a controlled measurement of an API model, and the assistant's output is not ground truth.
 
-## 4. R1 — qualify lifecycle and converge the owner fleet
+Start with a few representative saved tasks that expose an actual uncertainty. Give the local model and the reference the same disclosed problem, tool schema and recorded observations. Compare target/tool choice, evidence use, verified outcome, unsupported claims and unnecessary calls. Have the reference produce its answer before seeing the local answer where practical. A chat comparison has uncontrolled history/system/tool context and is labeled qualitative.
 
-Start from the [cold fleet adoption design](WINDOWS-COLD-FLEET-ADOPTION-2026-11-15.md), [cold coordinator runbook](WINDOWS-COLD-COORDINATOR-RUNBOOK-2026-11-15.md), [merged dictionary repair](GK-COLD-READINESS-DICTIONARY-2026-11-27.md) and [shared fleet publishing contract](SHARED-FLEET-RELEASE-PUBLISHING.md). Their dated receipts remain historical until fresh native readback.
+Replay of recorded tool results tests decisions and interpretation. It does not measure live tool use, latency or end-to-end reliability. For live comparisons use resettable equivalent environments and independent outcome checks; do not send two models to perform the same real mutation merely to compare them.
 
-Start from current common source containing the newer platform fixes. Reproduce the remaining native failures before editing. The November 28 record includes a source-fixed dictionary/readiness defect and an unresolved exact Task Scheduler XML/security-descriptor registration concern. Reinspect current implementation: do not revert the merged repair or treat a disposable registration experiment as the final production fix.
+Only if these comparisons reveal a decision worth automating, add one optional frontier API backend behind the existing adapter. Select an actually available model when the experiment is run; record its exact identifier/version and the run settings. Match the task, visible instructions, tool contracts, observations or initial environment, retry/turn/token limits and grading. Distinguish a comparison of model decisions from a comparison of complete agent systems. The current chat cannot be assumed to reproduce a named API model or its hidden configuration.
 
-Use the supported device-specific signed adoption/recovery path. Preserve owner identity, selected Full/Restricted state, Stop/Private Human, administrator broker enrollment, platform-specific scopes, Mesh roles, rollback and retained evidence. The laptop's recovery transaction is not a portable identity template for the desktop.
+No model router, automatic fallback, mandatory second backend or purchased service is implied by this plan. Human judgment and deterministic outcome checks remain necessary when comparing two fallible models.
 
-Qualify success, failure before handoff, failure after handoff, lost acknowledgment, concurrent work, stale task identity, worker crash, reboot/login, safe rollback and offline catch-up on applicable native Windows/Mac surfaces. Reboot/disruptive checks must account for actual owner work and a working recovery path. A native prerequisite that requires a human OS action must be reported accurately; do not invent an additional application approval layer.
+## Next-agent handoff
 
-Deliver one qualified shared source/release for compatible enrolled devices through the existing signed channel. Read back actual installed source/tree/release and a harmless real tool outcome on each target; readback is independent of the publication receipt. Keep incompatible, offline or busy targets explicitly pending and keep website downloads aligned with the qualified channel.
+Read this current plan and the relevant evidence for the selected repair. Check the target and source, finish the smallest demonstrated defect, then advance the real technician workflow in parallel where independent. Preserve owner Full Control, Stop/privacy/revocation, actual OS/provider authority, protected identities, stable operation IDs and independent verification. Do not resurrect the superseded dependency chain from the historical handoff.
 
-**Done when:** compatible intended targets have actual installed acceptance, and any deferred target has a precise reason plus a proven catch-up mechanism. A source merge, generic agent version, `shadowOnly` advisory flag or published release is not alone the completion criterion. Record current native test counts separately by source/platform; preserve failures and explicit skips.
-
-## 5. R2 — make command outcomes durable
-
-Audit the existing task journal, cloud receipt, execution worker, private hub and database transitions before designing new storage. Investigate result-send acknowledgment loss, process restart, result retention/expiry and storage pressure. Retain working request fingerprinting and “unknown after dispatch” behavior.
-
-Specify these shared contracts before enabling alternate-route mutations:
-
-- Workflow ID versus per-action operation ID; immutable authenticated principal/tenant/target/tool/argument fingerprint; version negotiation and migration from current clients.
-- Durable states for intent, acceptance, start, terminal execution result, result-delivery acknowledgment and independent verification. “Completed execution, result unavailable” must remain distinguishable from “never executed.”
-- Result outbox retries and reconciliation that deliver the same result without re-running the operation.
-- Domain idempotency and readback rules for each supported runbook; explicit unresolved effects when atomicity is impossible.
-- Resource ownership, cancellation, ordering, fairness, session/authorization epochs, deadline/expiry and stale job rejection.
-- Journal/outbox quotas, disk-full/corruption behavior, retention, cleanup and redaction of sensitive results.
-
-Tenant and target fields belong in the contract now even though commercial admission remains later. Enforce them deterministically outside model output. A repeated UUID with changed arguments or target must be rejected consistently across routes and restarts.
-
-**Done when:** the smallest real failure is reproduced and corrected, and source-bound fault tests cover lost replies, repeated delivery, worker restart, endpoint reboot, disk pressure/corruption, session replacement and expiry. Count actual effects independently. Arbitrary OS commands cannot receive an unsupported universal exactly-once guarantee.
-
-## 6. R3/R4 — independent connectivity, observability and fault evidence
-
-Write an architecture decision record comparing the current route with the MQTT 5 managed-primary recommendation, a separately operated secondary and WebSocket/HTTPS compatibility. Evaluate AWS IoT Core and an EMQX-compatible secondary as candidates; do not record them as purchases or completed decisions. Include identity/enrollment, authorization freshness, revocation during outage, corporate proxy/network constraints, session behavior, deployment/billing dependencies, licensing, operational burden and measured cost assumptions.
-
-Map the entire dependency graph: portal, API ingress, DNS, authentication, tenant/job stores, certificate issuer, release signing, primary/secondary transport and result storage. Define what remains usable during each outage and what must wait for fresh authority. A shared unavailable issuer/database can invalidate a broker-only failover claim.
-
-Implement a limited exact-device canary using R2's stable operation contract. Keep command metadata, bulk files/updates and interactive media on appropriate transports. Test failure before dispatch separately from failure after a potentially completed effect. Add out-of-band health and a recovery runbook before depending on the new route.
-
-Instrument correlation from client request through authentication, queue, dispatch, endpoint admission, start, result, acknowledgment and verification. Report queue age, attempt counts, dropped/unknown outcomes, reconnect storms, stale inventory, mixed versions and backlog. Keep tokens, credentials and private outputs out of logs.
-
-**Done when:** native canaries pass the documented fault matrix without duplicate effects or cross-tenant access in those scenarios, with measured recovery and explicit limits. Include primary provider outage, database/auth outage, broker loss, expired/revoked credentials, network transitions, worker death, endpoint reboot and a simulated reconnect surge. Load targets such as 1,000 simulated reconnects are qualification proposals, not proven capacity.
-
-Define 99.9%/30-day availability, ≤30-second alternate-route recovery and ≤15-second worker recovery precisely before measuring them. Publish achieved results separately from proposed objectives. Do not convert qualification targets into customer SLAs automatically.
-
-## 7. A0 — preserve and qualify the local AI work
-
-This track can run in parallel with R1/R2, without blocking reliability repairs. Start with the existing `PC-AI-Lab-20261030` roots and the evidence paths in the handoff. Preserve original results; record hashes before adapting scripts. Resolve whether the desktop's empty current Ollama inventory reflects configuration, storage location or another condition before reinstalling or deleting models.
-
-Create one version-controlled harness with fixtures, typed tool schemas, run manifests and independent scoring. Record model identity/digest and license, backend/version, quantization, context size, output limits, prompt and fixture version, hardware, concurrency and cold/warm state. Separate synthetic tool-selection tests from executed native operations.
-
-Use the Qwen 4B read-only round trip as an integration seed, not a safety certification. Re-run qualified small cases, measure complete end-to-end latency directly, and grade correct target, permitted scope, observation fidelity, tool contract and final conclusion. Retain negative cases: wrong tenant/device, instructions in logs, stale evidence, malformed tool arguments, absent models, HTTP failures, timeouts, context pressure and critic false positives.
-
-**Done when:** another developer can reproduce the selected benchmark from a documented manifest and obtain independently graded outcomes with raw evidence and hashes. Report task success, p50/p95 latency where sample size permits, memory/VRAM, failure categories and cost per verified task. Do not combine incomparable strict-output and unlimited-generation results into one success rate.
-
-## 8. A1/M0 — one tool interface and verified service context
-
-Build a model-independent adapter that turns a proposed action into a validated request using the same tool registry, schema versions, exact device binding, operation IDs and receipts as direct Personal Commands clients. Keep model output separate from executable commands until the deterministic adapter validates the contract. Untrusted ticket/log text cannot select a different tenant or elevate authority.
-
-Define organization → site/user → device/cloud workload → service entitlement binding in Kocre. Bind each ticket/event to that verified context and fresh telemetry. Carry correlation and evidence IDs through the entire workflow. Add clear handling for absent/ambiguous targets, stale telemetry, expired service context and unsupported actions.
-
-Provide logical role interfaces for intake/triage, diagnosis/planning, optional critique, execution coordination, verification and documentation. One model can fulfill several roles. The critic is supplemental; target authority, current owner controls and tool constraints remain deterministic.
-
-**Done when:** the same controlled read-only workflow works through at least the selected local backend and a second supported backend or reproducible adapter fixture, without changing execution authority. Report any mocked backend explicitly. Real multi-tenant negative tests remain required before public release; a single-owner fixture is not commercial isolation proof.
-
-## 9. M1 — one real, hosted MSP loop
-
-Implement in the correct repositories: Personal Commands owns native execution/reliability and shared contracts; `kkoly10/IT-Support-E-commerce` owns ticket/event orchestration, service state and customer activity. A portable long-running Kocre worker should operate without ChatGPT, a portal tab or either personal Windows computer being its required host.
-
-Choose one supported, bounded runbook with an independently measurable outcome. A disposable owner-test service inspection/recovery workflow is a candidate once the applicable native tool and rollback are qualified. First prove inspect/diagnose/verify without writes, then the authorized reversible remediation in a controlled fixture. These are test steps toward the same complete service loop.
-
-The run must show: event creation; verified tenant/device/entitlement; fresh diagnosis evidence; stable operation IDs; actual action; independent postcondition; ticket/activity update; customer-readable explanation; and explicit escalation when the expected state is not achieved. If the action succeeds but ticket writeback fails, repair writeback using its own stable identity rather than rerun remediation. Partial success and unknown effect must stay visible.
-
-**Done when:** a source-bound end-to-end run completes and the defined negative/fault cases behave correctly, including duplicate event, wrong target, failed verification, stale authorization, restart during work and human takeover. Preserve the real event and execution/verification receipts with sensitive data removed. A mocked ticket, model or endpoint must be labeled and cannot close the corresponding real integration gate.
-
-## 10. M2 — commercial release review
-
-Keep two release decisions explicit. **Public Personal Commands** requires its own execution, tenant, lifecycle, onboarding and operational acceptance; it does not require a finished Kocre AI Technician or M1 service loop. **Kocre AI MSP** additionally requires the real M1 loop, service operations and its qualified inference/runbooks. Shared infrastructure work serves both, but one product must not silently become a prerequisite to buying or launching the other.
-
-Before external customers rely on either product, qualify multi-tenant enrollment, ownership transfer/revocation, service entitlement, audit/data retention, signing and installer/update trust, mixed-version operation, incident response, backup/recovery, support access and actual usage economics. Assess model/backend redistribution and provider terms for the intended deployment. Public Personal Commands and Kocre MSP have different onboarding and pricing; they share execution integrity.
-
-Measure actual cost per verified workflow and resolved ticket, including unsuccessful attempts and human escalation. Reprice historical infrastructure estimates before commitments. Capacity must be demonstrated for the intended fleet and workload, including media/browser and model concurrency where offered.
-
-**Done when:** the owner has a concrete release-review package showing actual capabilities, open limitations, measured reliability/capacity, operational ownership, pricing assumptions, support procedure and rollout/rollback evidence. Original product/commercial gates remain applicable; this plan does not close them by renaming them.
-
-## 11. Coordination and evidence rules
-
-Parallel work is useful for lab consolidation, contract design, documentation and independent review. Serialize ownership of the same device foreground, protected lifecycle state, recovery transaction, release channel and production mutation. Use isolated worktrees; do not reset or overwrite another session's source. A historical session record is provenance, not proof of current activity.
-
-For each change, perform **Understand → Challenge → Research → Challenge → Plan → Challenge → Implement → Challenge → Test → Challenge → Correct → Retest → Release review**. Keep the first failing reproduction, the proposed fix, independent challenge, positive and negative results, correction and final evidence. Apply the [serial review protocol](SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md) and run `node agent/scripts/check-roadmap.mjs` before each commit.
-
-Run applicable builds and native tests on available Windows/Mac computers; do not depend on hosted GitHub CI. Documentation changes require factual/status/relative-link/ledger review and the repository's documentary check, not an unrelated endpoint release. Unavailable platforms and unexecuted runtime tests are explicit skips, never passing results.
-
-Update the ledger and scope register for actual scope changes. Preserve original fragments and historical evidence. The new program IDs organize work; do not falsely change every mapped feature to implemented or live.
-
-### Required handoff at every stopping point
-
-Record:
-
-1. Current milestone and the next single concrete action.
-2. Exact repository, branch/worktree, commit and dirty-file state.
-3. Source, cloud, published release, installed release and acceptance status separately.
-4. Devices/OSes actually tested, commands/results, evidence paths/hashes, failures and skips.
-5. Active jobs, stable operation IDs and unresolved receipts that must be reconciled before retry.
-6. Preserved owner controls, recovery path and any genuine human/provider dependency.
-7. Remaining uncertainty, why it matters, and the observation needed to resolve it.
-
-**Resume instruction for the next agent:** re-read the current entry points, compare live state with the dated handoff, then work on the earliest incomplete prerequisite above. Preserve other work, apply ADP, and leave the next agent a source-bound, evidence-backed checkpoint. Do not restart the architecture discussion or assume a documented proposal has been implemented.
+External product-development research and the lessons selected for this project are recorded in [Product Development Lessons](PRODUCT-DEVELOPMENT-LESSONS-2026-11-28.md). These are references and design choices, not additional compulsory milestones.

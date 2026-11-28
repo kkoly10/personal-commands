@@ -1,6 +1,10 @@
 # Serial adversarial review protocol
 
-Required loop: **recommend -> adversarial pass -> implement -> adversarial pass again -> fix -> verify**. Documentation changes follow the same loop; product defects remain OPEN until their code fixes and acceptance evidence exist. Passing old tests is not closure.
+Required loop: **Understand → Challenge → Research → Challenge → Plan → Challenge → Implement → Challenge → Test → Challenge → Correct → Retest → Release review**. Documentation changes follow the same loop; product defects remain OPEN until their code fixes and acceptance evidence exist. Passing old tests is not closure.
+
+## Proportional effort — owner clarification November 28, 2026
+
+Use the complete ADP with effort proportional to the change. The rounds below describe review dimensions; they are not a demand to run every unrelated scenario on every patch. Reuse existing tests, preserve required release/authorization checks, and name the concrete risk before adding or repeating a test. Stop when the intended behavior, relevant regressions and required gates are satisfied. Broad suites and extended fault/scale campaigns are justified by broad changes, offered capacity or unresolved evidence. See the [current development order](SHORT-TERM-DEVELOPMENT-ORDER.md#testing-proportional-to-the-change). Test count is not a measure of product completion.
 
 ## Round 1 — Establish authority and ground truth
 
@@ -28,7 +32,7 @@ Classify CODE_DEFECT, INTEGRATION_GAP and GUARANTEE_LIMITATION separately. Unkno
 
 ## Round 7 — Fix, re-attack and verify
 
-For code: add a failing regression, make the smallest safe fix, rerun negative/positive cases and full candidate suite, then perform the applicable live test. For roadmap changes: validate every preserved source fragment, IDs, links, scope additions and status/evidence. Record source version, command, exit code, exclusions, mocks, live target, cleanup and residual risk.
+For code: reproduce the defect using an existing relevant test where possible, or add a focused regression when it protects meaningful behavior. Make the smallest correct fix, rerun the affected positive/negative cases and applicable regression checks, then perform the live test required for the claimed behavior. Run broader suites for broad/shared changes and relevant release candidates; do not repeat a full unrelated suite merely because a small file changed. For roadmap changes: validate every preserved source fragment, IDs, links, scope additions and status/evidence. Record source version, command, exit code, exclusions, mocks, live target, cleanup and residual risk.
 
 ## Completion rule
 

@@ -34,7 +34,7 @@ The endpoint must eventually support secure organization/device enrollment, pers
 
 ## Core engineering priority
 
-These are the retained capability gaps. Their immediate implementation order is governed by the linked short-term plan: establish the fleet/recovery baseline and durable execution before relying on new transport or AI orchestration. New work should preferentially close these gaps:
+These are the retained capability gaps. Their immediate implementation order is governed by the linked short-term plan: use a short relevant target/source/recovery check and the existing safe operation contracts, then complete the first qualified AI workflow alongside independent fleet repairs. Automatic alternate transport remains conditional on a demonstrated need. New work should preferentially close these gaps:
 
 1. Multi-tenant organization/site/user/device/workload identity.
 2. Secure commercial endpoint enrollment and lifecycle.
@@ -53,9 +53,9 @@ Adding isolated commands is secondary unless the command closes a real gap in th
 
 ## Reliability doctrine
 
-Build for the full closed loop immediately and test it relentlessly. Never weaken the target architecture merely to create a simpler “stage.”
+Build one complete useful instance of the full closed loop. Preserve the target architecture while keeping implementation and testing proportional to the actual change. Reuse existing organization/ticket records, one model backend and supported tools; additional providers, model roles or infrastructure need demonstrated value. The [current development order](SHORT-TERM-DEVELOPMENT-ORDER.md) controls sequencing and stopping criteria.
 
-Qualification must attack:
+Qualification must cover the applicable consequential failures below. Use focused existing cases and real workflow evidence; this list does not require every scenario to be rerun for an unrelated edit:
 
 - wrong tenant/device selection;
 - stale telemetry;

@@ -1603,6 +1603,48 @@
         "PC-MSP-001"
       ],
       "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-084",
+      "title": "Simplify the Grand Vision delivery order and make testing proportional",
+      "origin": "Owner request on November 28, 2026 to apply the milestone critique, research commercial product-development patterns, reduce unnecessary tests and assess an optional frontier-model comparison.",
+      "reason": "The original ten-milestone dependency chain made deferred transport/model infrastructure prerequisites for useful work and encouraged excessive qualification. Replace that order with three concrete outcomes while preserving real authority, execution, fleet and release requirements.",
+      "workstreams": [
+        "CONN-01",
+        "CONN-02",
+        "CONN-03",
+        "JOBS-01",
+        "JOBS-02",
+        "MULTI-01",
+        "MULTI-03",
+        "MULTI-04",
+        "AUTH-03",
+        "AUTH-07",
+        "SEC-01",
+        "AUTO-01",
+        "AUTO-03",
+        "REMOTE-04",
+        "REMOTE-06",
+        "COMM-02",
+        "COMM-03",
+        "COMM-04",
+        "QA-01",
+        "QA-02",
+        "FS-3"
+      ],
+      "displaces": [],
+      "status": "DOCUMENTED_SIMPLIFICATION_RUNTIME_MILESTONES_OPEN",
+      "acceptance": "Current plan, vision, agent entry points and serial-review guidance agree on three outcomes, proportional testing, deferred automatic multi-provider failover and optional second-model support. Official-source research distinguishes evidence from project inference. Original requirements and prior scope records remain intact; documentary integrity is verified. No runtime, fleet, model benchmark or commercial acceptance is implied.",
+      "report": "docs/PRODUCT-DEVELOPMENT-LESSONS-2026-11-28.md",
+      "developmentOrder": "docs/SHORT-TERM-DEVELOPMENT-ORDER.md",
+      "vision": "docs/GRAND-VISION.md",
+      "priorScopeRecord": "SCOPE-083",
+      "programs": [
+        "PC-REL-001",
+        "PC-AI-001",
+        "PC-MSP-001"
+      ],
+      "installedOnOwnerComputers": false
     }
   ]
 }

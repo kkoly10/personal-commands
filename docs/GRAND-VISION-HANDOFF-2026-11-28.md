@@ -127,7 +127,9 @@ MQTT 5, AWS IoT Core, a separately qualified secondary broker, portable worker h
 
 Before implementation, read the current repository instructions and Grand Vision/development order. Refresh Git heads/worktrees, installed source and health, current owner mode, active jobs and actual backup reachability. Preserve other sessions and never interpret an old checkpoint as authority to resume an unrelated mutation.
 
-The next work should resolve, in the documented dependency order:
+**Historical sequence below:** this was the initial planning order. The owner subsequently approved the three-outcome simplification in [the current development order](SHORT-TERM-DEVELOPMENT-ORDER.md), recorded as SCOPE-084. In particular, automatic independent transport is deferred and independent AI/backend work can proceed on a qualified target. Preserve the observations here without restoring the superseded dependency chain.
+
+The initial plan identified:
 
 1. Current fleet/recovery baseline, including desktop adoption and the precise scope of stale task cleanup.
 2. Command identity, durable outcome delivery and reconciliation across disconnect/restart/failover.

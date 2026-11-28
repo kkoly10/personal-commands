@@ -6911,7 +6911,7 @@
     "developmentOrder": "docs/SHORT-TERM-DEVELOPMENT-ORDER.md",
     "handoff": "docs/GRAND-VISION-HANDOFF-2026-11-28.md",
     "documentationVerification": "docs/evidence/2026-11-28/grand-vision/verification.json",
-    "nextTask": "PC-REL-001 / R0: refresh source, installed fleet and recovery baseline before selecting the first lifecycle correction.",
+    "nextTask": "Finish the concrete owner-fleet lifecycle/adoption repair after a short relevant target/source/recovery preflight; independent AI/backend work may proceed on a qualified target.",
     "programs": [
       {
         "id": "PC-REL-001",
@@ -6931,6 +6931,24 @@
     ],
     "preservation": "Existing feature implementation/release states, invariants and historical evidence are unchanged. Commercial destination does not imply current customers or completed qualification.",
     "runtimeChanged": false,
-    "newInstalledRelease": false
+    "newInstalledRelease": false,
+    "simplification": {
+      "asOf": "2026-11-28",
+      "scopeRecord": "SCOPE-084",
+      "research": "docs/PRODUCT-DEVELOPMENT-LESSONS-2026-11-28.md",
+      "outcomes": [
+        "Dependable existing owner setup",
+        "One complete real AI Technician job",
+        "Qualified first commercial offering"
+      ],
+      "deferred": [
+        "Automatic multi-provider transport/failover",
+        "Storage replacement without a demonstrated gap",
+        "Mandatory second model backend or automatic model router",
+        "Speculative scale targets as initial launch gates"
+      ],
+      "testing": "Full ADP with effort proportional to changed behavior, consequential failure and applicable release gates; stop optional expansion once those pass.",
+      "frontierComparison": "Use the development assistant qualitatively; add an optional controlled API baseline only for a concrete quality/cost decision."
+    }
   }
 }

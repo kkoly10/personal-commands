@@ -1,6 +1,6 @@
 # Personal Commands — Grand Vision
 
-**Owner direction recorded November 28, 2026. Status: adopted product direction and development plan; implementation and commercial qualification remain incomplete.**
+**Owner direction recorded and simplified November 28, 2026. Status: adopted product direction and development plan; implementation and commercial qualification remain incomplete.**
 
 Personal Commands will become a reliable, publicly available computer-execution platform and the shared execution foundation for **Kocre IT's human-supervised AI MSP**. Kocre's AI Technician will use it to turn tickets and telemetry into verified work. The local AI work supplies qualified inference options for that technician and other clients; the endpoint runtime remains useful and reliable without an LLM.
 
@@ -32,7 +32,7 @@ Routine work must be able to start from an event without the owner opening a cha
 flowchart TD
     Events["Tickets and telemetry"] --> Technician["Kocre AI Technician"]
     Atlas["Atlas and service portal"] --> Events
-    Technician <--> Models["Qualified model router"]
+    Technician <--> Models["Selected model backend"]
     Models --> Local["Controlled local inference"]
     Models --> Hosted["Hosted model providers"]
     Technician --> PC["Personal Commands"]
@@ -45,7 +45,7 @@ flowchart TD
     Human --> PC
 ```
 
-This is the target relationship between components, not a diagram of a fully deployed service. Provider/cloud actions also need exact workload identity, receipts and independent verification through their appropriate integrations.
+This is the target relationship between components, not a diagram of a fully deployed service. Start with one qualified model backend; local and hosted inference are alternatives, and automatic model routing is deferred. Provider/cloud actions also need exact workload identity, receipts and independent verification through their appropriate integrations.
 
 ## 3. Responsibilities and the meaning of “agent”
 
@@ -54,7 +54,7 @@ This is the target relationship between components, not a diagram of a fully dep
 | Kocre AI Technician | Bind events to verified service context; gather evidence; diagnose; select runbooks; coordinate tools; verify; record or escalate. | A persistent backend worker, not a browser tab or a technician's personal laptop. |
 | Personal Commands service | Authenticate principals and devices; route exact requests; carry telemetry, status and receipts; support enrollment and fleet lifecycle. | Relay and identity infrastructure; does not invent a second per-command authorization matrix over verified owner Full Control. |
 | Native endpoint agent | Apply current owner/tenant authority and native OS controls; execute tools; maintain lifecycle, journal and result delivery; expose truthful health. | Connectivity, startup, Stop/privacy and recovery cannot depend on LLM availability. |
-| Model runtime/router | Run qualified models and select a backend using task requirements, data constraints, quality, latency and measured cost. | Model text proposes work; it cannot grant ownership, scope, credentials or OS privilege. |
+| Model runtime/adapter | Run one qualified backend through a thin interface. Add backend selection only when measured quality, data constraints or operating cost justify it. | Model text proposes work; it cannot grant ownership, scope, credentials or OS privilege. |
 | Atlas | Customer-facing intake, explanations and access to permitted service information. | No unrestricted endpoint authority merely because a customer can chat with it. |
 | Mesh | Interactive remote KVM and human takeover. | Preserve one deliberate ownership/session model and existing owner controls. |
 | Tactical RMM | Possible temporary monitoring, inventory, patch and alert bridge. | Avoid duplicate Mesh ownership and a second permanent orchestration brain. |
@@ -62,7 +62,7 @@ This is the target relationship between components, not a diagram of a fully dep
 
 “Agent” can mean four different things: **native endpoint software**, **a model-serving process**, **a logical AI Technician role**, or **a development session/worktree**. Always name which one. An Ollama process, a benchmark folder or another worktree is not evidence of an autonomous technician or a currently active development session.
 
-Logical technician roles may include triage, diagnosis, planning, critique, execution coordination, verification and documentation. These roles need clear inputs and outputs; they do not require seven separate models or seven always-running services. Start with the smallest implementation that preserves the complete loop and its evidence.
+Logical technician roles may include triage, diagnosis, planning, critique, execution coordination, verification and documentation. These roles need clear inputs and outputs; they do not require seven separate models or seven always-running services. Start with the smallest implementation that preserves the complete loop and its evidence. Give each remediation condition one execution owner: an AI workflow, local agent and scheduled automation must not independently apply the same fix. Other components may supply observations or explanations without becoming another execution owner.
 
 ## 4. Reliability is part of the product
 
@@ -73,7 +73,7 @@ The reliability initiative is **PC-REL-001**. It must provide:
 - A qualified native startup, supervisor, worker, update, rollback and recovery path on supported platforms.
 - Stable operation identity and durable execution/result records across disconnects, process restarts and endpoint reboots.
 - Truthful distinctions between not started, running, completed, failed and outcome unknown; receipt delivery and postcondition verification are separate facts.
-- Independent recovery and a qualified alternate transport whose critical dependencies are understood.
+- Qualified recovery using existing routes whose critical dependencies and authenticated access are understood. Automatic alternate-provider transport is a conditional later capability, not an initial launch prerequisite.
 - Readiness that separates service liveness, dependencies, endpoint reachability, tool availability and actual execution acceptance.
 - Source-bound fleet releases with explicit per-device installed readback, safe busy-device deferral and offline catch-up.
 - Incident visibility and support procedures that identify the failing layer without requiring the failed primary route to diagnose itself.
@@ -84,7 +84,7 @@ Use one **workflow ID** for a ticket/runbook and a distinct stable **operation I
 
 Audit and extend existing Personal Commands journals and receipts before introducing replacement storage. The target is a durable local intent/execution record, a durable result outbox, acknowledgments and reconciliation. A database transaction cannot atomically include every arbitrary OS or third-party effect: a crash after an effect but before its receipt can leave a genuinely unknown outcome.
 
-Therefore, broker delivery guarantees do not prove exactly-once effects. Use domain idempotency where supported and independent readback where possible. Reconcile an uncertain mutation before another effect; do not fail over and re-run it just because a response was lost. State expiry, retention, disk pressure, storage corruption, cancellation, conflicting operations and session replacement all require explicit contracts and tests.
+Therefore, broker delivery guarantees do not prove exactly-once effects. Use domain idempotency where supported and independent readback where possible. Reconcile an uncertain mutation before another effect; do not fail over and re-run it just because a response was lost. State expiry, retention, disk pressure, storage corruption, cancellation, conflicting operations and session replacement need defined behavior where relevant. Test the affected contract and consequential failures; do not build a universal fault matrix for every small change.
 
 ### Authority across every route
 
@@ -92,26 +92,26 @@ Verified owner Full Control remains standing task authorization for ordinary wor
 
 Current owner revocation, Stop, Private Human, native OS permissions, provider MFA/CAPTCHA, credential protection and protected update/state boundaries remain authoritative. Local model inference, Mesh, SSH, a second broker and recovery tooling cannot bypass them. A policy denial must not be relabeled a transport outage.
 
-The alternate-route design must resolve authorization freshness when the primary control service is unavailable. Define bounded credential validity, revocation propagation, trust/session epochs, device-local controls and what cannot proceed without fresh authority. Do not claim both indefinite disconnected execution and immediate centrally initiated revocation without an explicit, tested mechanism.
+If automatic alternate transport is later introduced, its design must resolve authorization freshness when the primary control service is unavailable. Define bounded credential validity, revocation propagation, trust/session epochs, device-local controls and what cannot proceed without fresh authority. Do not claim both indefinite disconnected execution and immediate centrally initiated revocation without an explicit, tested mechanism.
 
 ## 5. Commercial infrastructure direction and unresolved choices
 
-The current implementation uses a Vercel-hosted connection service and Supabase-backed coordination. The recommended commercial direction separates the portal from persistent endpoint transport and long-running technician jobs. **No new provider was provisioned or qualified by the planning work.**
+The current implementation uses a Vercel-hosted connection service and Supabase-backed coordination. Keep and qualify the existing stack for the next useful workflow. Persistent endpoint transport and long-running technician jobs may later need different hosting; a measured requirement must drive that change. The options below preserve earlier research without turning every option into near-term work. **No new provider was provisioned or qualified by the planning work.**
 
-| Area | Recommended evaluation path | Decision still required |
+| Area | Current default or deferred option | Trigger or remaining decision |
 | --- | --- | --- |
-| Persistent command transport | Evaluate MQTT 5 with AWS IoT Core as the primary managed candidate; evaluate an independently operated compatible secondary such as EMQX. | ADR covering endpoint identity, sessions, reconnect, corporate networks, costs, licensing, service limits and operability. |
-| Compatibility route | Retain/evaluate an authenticated WebSocket or HTTPS route behind the same operation contract. | Supported network/proxy environments and failover semantics; no separate replay authority. |
+| Persistent command transport | Keep the current path. MQTT 5, AWS IoT Core and EMQX remain deferred options. | Evaluate when observed outages, network requirements, service commitments or measured cost/capacity justify migration. No automatic multi-provider requirement for the first offering. |
+| Compatibility and recovery | Qualify existing authenticated command, Mesh and appropriate SSH recovery routes. | Prove exact-target access and supported recovery. Add another protocol only for an actual network or availability gap; preserve replay authority. |
 | Portal | Vercel can remain appropriate for web experience. | Portal availability must not be the only route to every execution/recovery function. |
 | Technician/event workers | Portable long-running workers; DigitalOcean is the existing preferred hosting direction in Kocre's vision. | Capacity, process supervision, queue ownership, persistence, secrets and disaster recovery. |
 | Tenant/service state | PostgreSQL/Supabase remains a candidate and existing foundation. | Independent dependency and recovery design; a shared unavailable database can defeat two otherwise healthy brokers. |
-| Local durability | Reuse and strengthen journals; evaluate SQLite where it fits the accepted contract. | Crash semantics, migrations, atomicity, corruption recovery and compatible installed releases. |
+| Local durability | Reuse existing journals and receipts; fix a demonstrated gap. SQLite is an option, not an assigned migration. | Show which required persistence or recovery behavior existing mechanisms cannot provide before replacing storage. |
 | Large artifacts and media | HTTPS/object storage/CDN for files and signed updates; purpose-built media/KVM transport. | Retention, egress, privacy and capacity; do not route bulk video through the command broker. |
 | Internal event fabric | Consider NATS/JetStream only when backend needs justify it. | Defer extra infrastructure until a measured requirement exists. |
 
-An independence review must cover **ingress, DNS, authentication, enrollment, certificates, tenant state, job state, release signing, result storage and billing/account failure domains**. Two brokers behind the same unavailable API or credential issuer are not independent recovery. A self-hosted secondary also introduces patching, backup, monitoring and on-call work; it is not free just because software license cost is zero.
+Before claiming automatic provider independence, review **ingress, DNS, authentication, enrollment, certificates, tenant state, job state, release signing, result storage and billing/account failure domains**. Two brokers behind the same unavailable API or credential issuer are not independent recovery. A self-hosted secondary also introduces patching, backup, monitoring and on-call work; it is not free just because software license cost is zero.
 
-Desktop Commander is a useful comparative design and an existing independent operator route. Its public transport/recovery code and the observed successful Mac access help identify failure domains. Its hosted dependencies and the unverified proprietary installed path prevent treating it as an availability guarantee. Keep the product's execution contract portable across providers.
+Desktop Commander is a useful comparative design and an existing operator route. Its public documentation, separate local-agent code and observed successful Mac access help identify failure domains. Its remote repository contains documentation/manifests, while the hosted service is proprietary; its hosted dependencies and unqualified installed recovery behavior prevent treating it as an availability guarantee. See the [product-development research](PRODUCT-DEVELOPMENT-LESSONS-2026-11-28.md). Keep the product's execution contract portable across providers.
 
 ## 6. Where the local AI work fits
 
@@ -119,7 +119,9 @@ The **PC-AI-001** initiative turns the existing Windows experiments into reprodu
 
 The investigation found historical harnesses on both Windows computers, a Qwen 4B llama.cpp CUDA experiment that coordinated **two real read-only Personal Commands calls**, and a separate **12/12 synthetic tool-selection** result. Other configurations had tool-selection failures, HTTP 500 responses, timeouts or semantic review still pending. At the later snapshot neither Ollama server had a loaded model; the desktop's current model inventory was empty despite historical successful downloads. See the handoff for exact paths and limits.
 
-The next step is to version the harness, preserve and hash evidence, pin backend/configuration/model identity, and independently score outputs. Evaluate schema fidelity, correct target selection, untrusted-input resistance, evidence use, verification quality, latency, memory/VRAM and cost per verified task. A fast fluent answer or a successful model download is not a qualified technician.
+The next step is one reproducible useful configuration: version the relevant harness, preserve its evidence, pin its backend/model settings and verify actual task outcomes. Requalify a promising existing configuration rather than rerunning every historical download. Use the first real workflow and observed failures to select checks for tool use, targeting, evidence, verification and practical resource needs. A successful model download or fluent answer does not establish qualification.
+
+The current development assistant can provide qualitative comparison now. A repeatable frontier API baseline is optional when it answers a concrete quality, cost or fallback question. Neither a second backend nor a model router is a prerequisite. Compare equivalent disclosed tasks and actual outcomes; do not treat agreement with a frontier model as ground truth. The [development order](SHORT-TERM-DEVELOPMENT-ORDER.md#frontier-model-comparison-without-another-platform) defines the small manual-first approach.
 
 Use model-independent typed tools and normalized results. Models may change without changing device authority or operation identity. Model critics can provide an additional check but cannot replace deterministic identity, scope, policy, replay protection or independent outcome verification.
 
@@ -147,22 +149,21 @@ Reprice all providers and signing requirements from primary sources before a pur
 
 Measure **cost per successfully resolved ticket**: infrastructure allocation + inference + retrieval/verification + retries + partner charges + human escalation/support. Track resolution quality and recurrence alongside cost; cheap incorrect answers can be more expensive than a stronger model. Public Personal Commands pricing and Kocre's service catalog are separate decisions.
 
-Candidate reliability targets are **99.9% control-plane availability over a defined 30-day window**, qualified alternate-route recovery within **30 seconds**, and worker recovery within **15 seconds** in explicitly defined eligible scenarios. These are proposed engineering targets, not achieved metrics or customer SLAs. Define the measurement location, denominator and exclusions first. Distinguish platform outage from an offline/asleep/unreachable endpoint; report both instead of hiding either. Zero duplicate effects and zero cross-tenant access are requirements in the defined qualification suite, not universal proofs.
+Earlier candidate targets were **99.9% control-plane availability over a defined 30-day window**, qualified alternate-route recovery within **30 seconds**, and worker recovery within **15 seconds** in explicitly defined eligible scenarios. These remain deferred planning candidates, not achieved metrics, customer SLAs or mandatory initial release gates. Adopt a target only when the offered service and measured operating need justify it. Define the measurement location, denominator and exclusions first. Distinguish platform outage from an offline/asleep/unreachable endpoint; report both instead of hiding either. Zero duplicate effects and zero cross-tenant access are requirements in the defined qualification suite, not universal proofs.
 
-Public release needs evidence for tenant isolation, enrollment/revocation, signing and updates, restart/recovery, load and mixed versions, incident operations, usable customer onboarding, licensing/data handling, and sustainable support. Personal Commands can reach its own public release when those product gates pass; it does not depend on completion of Kocre's AI Technician. Kocre MSP release additionally requires the verified service loop and service operations. A source merge, cloud deployment, release publication, endpoint installation and endpoint acceptance are five different records.
+Public release needs evidence for tenant isolation, enrollment/revocation, signing and updates, restart/recovery, applicable load and mixed-version behavior, incident operations, usable customer onboarding, licensing/data handling, and sustainable support. Qualify the actual offered scope; hypothetical 1,000-device load or an unused second provider is not automatically a launch gate. Personal Commands can reach its own public release when those product gates pass; it does not depend on completion of Kocre's AI Technician. Kocre MSP release additionally requires the verified service loop and service operations. A source merge, cloud deployment, release publication, endpoint installation and endpoint acceptance are five different records.
 
 ## 8. Development priority and ownership
 
-The controlling short-term sequence is:
+The controlling short-term order is three useful outcomes:
 
-1. Refresh ground truth and qualify owner-fleet lifecycle/recovery.
-2. Formalize operation identity, durable outcomes and reconciliation.
-3. Qualify an independent transport/control-service design and a limited canary.
-4. Package local AI evidence and implement a common model-independent adapter.
-5. Deliver one genuine ticket/event → action → independent verification → writeback loop.
-6. Qualify the complete service for public and multi-tenant operation before broader distribution.
+1. Make the current owner setup dependable: finish the actual lifecycle/adoption repair, qualify existing recovery, and repair only demonstrated execution/result gaps.
+2. Complete one real AI Technician job using existing organization/ticket records, one qualified model backend, Personal Commands and independent verification/writeback.
+3. Qualify the first offered commercial scope, with distinct Personal Commands and MSP release evidence.
 
-Lab evidence consolidation and interface design may run alongside reliability work. Production AI execution and automatic mutation failover depend on their underlying contracts; larger model downloads and unrelated new commands are not the critical path.
+Independent AI/backend work can proceed with a qualified target while fleet rollout obligations remain explicitly pending. Reuse existing journals, Mesh and native recovery. Defer automatic multi-provider failover, storage migrations, mandatory second-model support and speculative scale infrastructure until a measured need justifies them. The owner-fleet signed-release/readback obligation remains intact; a useful first workflow does not falsely close fleet qualification.
+
+Use the full ADP with proportional effort. Each extra abstraction or test must resolve a concrete requirement, changed behavior or consequential failure. Stop optional expansion when the agreed outcome, relevant regressions and applicable release gates pass. Research lessons are recorded in [Product Development Lessons](PRODUCT-DEVELOPMENT-LESSONS-2026-11-28.md).
 
 Personal Commands owns execution, endpoint lifecycle, transport and shared tool contracts. Kocre owns ticket/event orchestration, service context, customer records and technician operations. Put the experimental model harness under version control and decide its durable repository placement based on those responsibilities; do not silently scatter another untracked copy across desktops.
 
