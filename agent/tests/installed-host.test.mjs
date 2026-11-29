@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fork} from 'node:child_process';
-import {generateKeyPairSync,randomUUID} from 'node:crypto';
+import {generateKeyPairSync,randomUUID,randomBytes,createHmac,createHash} from 'node:crypto';
 import {StableInstalledHost} from '../src/companion/installed-host.mjs';
 import {DeviceAuthority} from '../src/device-authority.mjs';
 import {currentRuntimeChild} from '../src/devices/runtime-bridge.mjs';
@@ -13,6 +13,7 @@ import {tempConfig} from './helpers.mjs';
 import {createMeshRecoveryLoopback,meshRecoveryProof} from '../src/devices/mesh-recovery-loopback.mjs';
 import net from 'node:net';
 import {createInstalledCloudShutdown} from '../src/companion/installed-entry.mjs';
+import {ensureWindowsAttachCredential,createWindowsAttachServer,windowsAttachRequest,createWindowsAttachLifecycle} from '../src/companion/windows-local-attach.mjs';
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 async function fixture(t,overrides={},nativePause=false){
@@ -214,4 +215,80 @@ test('normal installed shutdown drains a job claimed by an already-issued cloud 
  const shutdown=createInstalledCloudShutdown({host:h}),stopping=shutdown();assert.equal(shutdown(),stopping);assert.equal(h.controller.worker.pollingPaused,true);assert.equal(h.controller.worker.stopped,false);
  resolvePoll({job:{id:randomUUID(),principal:'d'.repeat(64),deadline:Date.now()+15000,tool:'filesystem.write',args:{path:target,content:'one exact claimed effect',operationId:'claimed-before-stop'}}});
  await once;assert.equal((await stopping).closed,true);assert.equal(receipts,1);assert.equal(await fs.readFile(target,'utf8'),'one exact claimed effect');
+});
+
+
+test('local attach uses exact signed requests, real host effects, revocation and a separate protected enrollment',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const provision={stateDir:f.config.stateDir,deviceId:f.connection.deviceId,registry:h.clientRegistry,assertHeld:()=>h.controller.authority.assertHeld()};
+ // Windows uses the real CurrentUser DPAPI helper. Other platforms exercise
+ // the transport/registry contract with an explicitly synthetic codec.
+ if(process.platform!=='win32')Object.assign(provision,{seal:async s=>Buffer.from(s).toString('base64'),unseal:async s=>Buffer.from(s,'base64').toString('utf8')});
+ const credential=await ensureWindowsAttachCredential(provision);
+ assert.notEqual(credential.token,f.connection.token);
+ assert.equal(h.clientRegistry.authenticate(credential.token).clientId,'windows-local-attach');
+ assert.deepEqual(await ensureWindowsAttachCredential(provision),credential);
+ const credentialPath=path.join(f.config.stateDir,'local-attach.dpapi'),saved=await fs.readFile(credentialPath);
+ if(process.platform==='win32')assert.equal(saved.includes(Buffer.from(credential.token)),false);
+ const server=createWindowsAttachServer({runtime:h.runtimeFacade,credential,port:0}),port=await server.start(),endpoint='http://127.0.0.1:'+port+'/mcp';
+ t.after(()=>server.close());
+ assert.equal(server.server.address().address,'127.0.0.1');
+ let next=0;
+ const rpc=async(method,params={})=>{
+  const {body}=await windowsAttachRequest(endpoint,credential,JSON.stringify({jsonrpc:'2.0',id:++next,method,params}));
+  const parsed=JSON.parse(body.includes('data:')?body.split('\n').findLast(l=>l.startsWith('data:')).slice(5):body);
+  assert(!parsed.error,JSON.stringify(parsed.error));return parsed.result;
+ };
+ await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'owned-fixture',version:'1'}});
+ await windowsAttachRequest(endpoint,credential,JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'}));
+ const call=(name,args={})=>rpc('tools/call',{name,arguments:args});
+ const health=await call('system.health');assert.equal(JSON.parse(health.content[0].text).ok,true);
+ const target=path.join(f.config.__root,'local-attach-effect.txt'),write={jsonrpc:'2.0',id:50,method:'tools/call',params:{name:'filesystem.write',arguments:{path:target,content:'one local effect',operationId:'owned-local-attach-effect'}}};
+ const raw=JSON.stringify(write);
+ const clientNonce=randomBytes(32).toString('hex');
+ const hello=await fetch(endpoint.replace('/mcp','/attach/challenge'),{headers:{'x-pc-attach-client':clientNonce},redirect:'error'});
+ assert.equal(hello.status,200);const challenge=await hello.json();
+ const signature=createHmac('sha256',credential.token).update(JSON.stringify(['pc-local-request-v1',credential.deviceId,challenge.challenge,createHash('sha256').update(raw).digest('hex')])).digest('hex');
+ const headers={'content-type':'application/json',accept:'application/json, text/event-stream','x-pc-attach-challenge':challenge.challenge,'x-pc-attach-proof':signature};
+ const bare=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+f.connection.token},body:raw,redirect:'error'});
+ assert.equal(bare.status,401);await bare.text();
+ const good=await fetch(endpoint,{method:'POST',headers,body:raw,redirect:'error'});assert.equal(good.status,200);await good.text();
+ assert.equal(await fs.readFile(target,'utf8'),'one local effect');
+ const replay=await fetch(endpoint,{method:'POST',headers,body:raw,redirect:'error'});assert.equal(replay.status,401);await replay.text();
+ // The same signed proof cannot authorize altered request bytes.
+ const nextHello=await fetch(endpoint.replace('/mcp','/attach/challenge'),{headers:{'x-pc-attach-client':clientNonce},redirect:'error'});
+ const fresh=await nextHello.json(),freshSignature=createHmac('sha256',credential.token).update(JSON.stringify(['pc-local-request-v1',credential.deviceId,fresh.challenge,createHash('sha256').update(raw).digest('hex')])).digest('hex');
+ const altered=await fetch(endpoint,{method:'POST',headers:{...headers,'x-pc-attach-challenge':fresh.challenge,'x-pc-attach-proof':freshSignature},body:JSON.stringify({...write,params:{...write.params,arguments:{...write.params.arguments,content:'not authorized'}}}),redirect:'error'});
+ assert.equal(altered.status,401);await altered.text();assert.equal(await fs.readFile(target,'utf8'),'one local effect');
+ const pause=server.prepare();assert.equal(pause.decision,'quiesced');
+ await assert.rejects(windowsAttachRequest(endpoint,credential,raw),{code:'MCP_LOOPBACK_HTTP_503'});
+ pause.resume();
+ await fs.writeFile(f.config.killSwitchFile,'owned fixture stop',{mode:0o600});
+ const blocked=await call('filesystem.write',{path:target,content:'must not write',operationId:'owned-local-attach-stopped'});
+ assert.equal(blocked.isError,true);assert.equal(await fs.readFile(target,'utf8'),'one local effect');
+ await fs.unlink(f.config.killSwitchFile);
+ h.clientRegistry.revoke('windows-local-attach');
+ await assert.rejects(windowsAttachRequest(endpoint,credential,raw),{code:'MCP_LOOPBACK_HTTP_401'});
+ await assert.rejects(ensureWindowsAttachCredential(provision),{code:'LOCAL_ATTACH_ENROLLMENT_UNAVAILABLE'});
+ assert.deepEqual(await fs.readFile(credentialPath),saved);
+ assert.equal(h.clientRegistry.read().clients.find(x=>x.clientId==='windows-local-attach').revoked,true);
+ await server.close();
+ const closed=await h.close();if(!closed.closed)await h.retireOrphanedSupervisor();
+});
+
+
+test('optional Windows local attachment can fail to bind without stopping the existing host',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const occupied=net.createServer();
+ await new Promise(resolve=>occupied.listen(0,'127.0.0.1',resolve));
+ t.after(()=>new Promise(resolve=>occupied.close(resolve)));
+ const reports=[],credential={version:1,deviceId:f.connection.deviceId,clientId:'windows-local-attach',token:randomBytes(32).toString('base64url')};
+ const lifecycle=createWindowsAttachLifecycle({host:h,port:occupied.address().port,ensure:async()=>credential,report:async v=>reports.push(v)});
+ await lifecycle.start();
+ assert.equal(reports.at(-1).code,'EADDRINUSE');assert.equal(reports.at(-1).listening,false);
+ assert.equal(lifecycle.pauseForHandoff().decision,'quiesced');
+ const client=await h.connectClient(f.config.localMcpToken),health=await client.call('system.health',{});
+ assert.equal(health.ok,true);assert.equal(h.controller.worker.stopped,false);
+ await lifecycle.close();assert.equal(reports.at(-1).code,'STOPPED');
+ assert.equal((await h.close()).closed,true);
 });

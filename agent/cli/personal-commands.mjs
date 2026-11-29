@@ -21,8 +21,8 @@ const help=`Personal Commands companion (development distribution)
   personal-commands connect <connection.pcdevice>  Pair using your setup file
   personal-commands remote [connection.pcdevice]   Run your paired computer
   personal-commands local                        Serve standalone local MCP over stdio
-  personal-commands attach                       Attach to the running Mac HTTP MCP service
-  personal-commands attach-config                Print Mac local attach mcpServers JSON
+  personal-commands attach                       Attach to the running native HTTP MCP service
+  personal-commands attach-config                Print local attach mcpServers JSON
   personal-commands client-config                Print local mcpServers JSON
   personal-commands status                       Read cached local status
   personal-commands doctor                       Check this package and state
@@ -60,9 +60,15 @@ try{
   else if(action==='recover-install')print(await recoverDevelopmentInstallation({destination:args[0]}));
   else if(action==='client-config')print({mcpServers:{'personal-commands':packaged?(process.platform==='win32'?{command:path.join(root,'runtime/node.exe'),args:[fileURLToPath(import.meta.url),'local']}:{command:path.join(root,'personal-commands'),args:['local']}):{command:process.execPath,args:[fileURLToPath(import.meta.url),'local']}}});
   else if(action==='attach'||action==='attach-config'){
-   if(process.platform!=='darwin')throw Object.assign(Error(),{code:'MCP_ATTACH_MAC_REQUIRED'});
-   if(action==='attach-config')print({mcpServers:{'personal-commands':packaged?{command:path.join(root,'personal-commands'),args:['attach']}:{command:process.execPath,args:[fileURLToPath(import.meta.url),'attach']}}});
-   else await (await import('../scripts/mcp-loopback-proxy.mjs')).runLoopbackProxy();
+   if(!['darwin','win32'].includes(process.platform))throw Object.assign(Error(),{code:'MCP_ATTACH_PLATFORM_UNAVAILABLE'});
+   if(action==='attach-config')print({mcpServers:{'personal-commands':packaged?(process.platform==='win32'?{command:path.join(root,'runtime/node.exe'),args:[fileURLToPath(import.meta.url),'attach']}:{command:path.join(root,'personal-commands'),args:['attach']}):{command:process.execPath,args:[fileURLToPath(import.meta.url),'attach']}}});
+   else{
+    const {runLoopbackProxy}=await import('../scripts/mcp-loopback-proxy.mjs');
+    if(process.platform==='win32'){
+     const {windowsAttachStateDir,readWindowsAttachCredential,windowsAttachRequest}=await import('../src/companion/windows-local-attach.mjs');
+     await runLoopbackProxy({endpoint:'http://127.0.0.1:8790/mcp',readToken:async()=>{const value=await readWindowsAttachCredential(windowsAttachStateDir());if(!value)throw Object.assign(Error(),{code:'LOCAL_ATTACH_NOT_PROVISIONED'});return value;},request:windowsAttachRequest});
+    }else await runLoopbackProxy();
+   }
   }
   else if(action==='doctor')print({package:verification,connection:await connectionStatus(dir),osPermissions:'not_probed',runtimeHealth:'not_probed',packageInstallsBackgroundService:false,existingBackgroundService:'not_probed'});
   else if(action==='status')print(await connectionStatus(dir));
