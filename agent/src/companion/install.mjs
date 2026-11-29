@@ -17,8 +17,10 @@ const launcher=`#!/bin/sh
 set -eu
 pc_install_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 pc_selected_root=$(CDPATH= cd -- "$pc_install_root/current" && pwd -P)
-if [ "\${1-}" = client-config ]; then
-  exec "$pc_selected_root/runtime/node" -e 'console.log(JSON.stringify({mcpServers:{"personal-commands":{command:process.argv[1],args:["local"]}}},null,2))' "$pc_install_root/personal-commands"
+if [ "$#" -eq 1 ] && { [ "$1" = client-config ] || [ "$1" = attach-config ]; }; then
+  pc_client_mode=local
+  if [ "$1" = attach-config ]; then pc_client_mode=attach; fi
+  exec "$pc_selected_root/runtime/node" -e 'console.log(JSON.stringify({mcpServers:{"personal-commands":{command:process.argv[1],args:[process.argv[2]]}}},null,2))' "$pc_install_root/personal-commands" "$pc_client_mode"
 fi
 exec "$pc_selected_root/personal-commands" "$@"
 `;

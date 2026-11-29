@@ -20,7 +20,9 @@ const help=`Personal Commands companion (development distribution)
 
   personal-commands connect <connection.pcdevice>  Pair using your setup file
   personal-commands remote [connection.pcdevice]   Run your paired computer
-  personal-commands local                        Serve local MCP over stdio
+  personal-commands local                        Serve standalone local MCP over stdio
+  personal-commands attach                       Attach to the running Mac HTTP MCP service
+  personal-commands attach-config                Print Mac local attach mcpServers JSON
   personal-commands client-config                Print local mcpServers JSON
   personal-commands status                       Read cached local status
   personal-commands doctor                       Check this package and state
@@ -48,7 +50,7 @@ try{
  else{
   const installActions=['install-local','install-status','rollback-local','recover-install'];
   const validArgs=installActions.includes(action)?args.length===(action==='install-local'?2:1):['connect','remote'].includes(action)?args.length<=1&&(action!=='connect'||Boolean(args[0])):args.length===0;
-  if(!['connect','remote','local','client-config','status','doctor',...installActions].includes(action)||!validArgs)throw Object.assign(Error(),{code:'USAGE',usage:help});
+  if(!['connect','remote','local','attach','attach-config','client-config','status','doctor',...installActions].includes(action)||!validArgs)throw Object.assign(Error(),{code:'USAGE',usage:help});
   const packaged=await fs.access(path.join(root,'COMPANION.json')).then(()=>true,()=>false);
   const verification=packaged?await verifyCompanion(root):{distribution:'source',publisherAuthenticated:false};
   if(packaged)process.env.PATH=path.join(root,'runtime')+path.delimiter+(process.env.PATH??'');
@@ -57,6 +59,11 @@ try{
   else if(action==='rollback-local')print(await rollbackDevelopmentCompanion({destination:args[0]}));
   else if(action==='recover-install')print(await recoverDevelopmentInstallation({destination:args[0]}));
   else if(action==='client-config')print({mcpServers:{'personal-commands':packaged?(process.platform==='win32'?{command:path.join(root,'runtime/node.exe'),args:[fileURLToPath(import.meta.url),'local']}:{command:path.join(root,'personal-commands'),args:['local']}):{command:process.execPath,args:[fileURLToPath(import.meta.url),'local']}}});
+  else if(action==='attach'||action==='attach-config'){
+   if(process.platform!=='darwin')throw Object.assign(Error(),{code:'MCP_ATTACH_MAC_REQUIRED'});
+   if(action==='attach-config')print({mcpServers:{'personal-commands':packaged?{command:path.join(root,'personal-commands'),args:['attach']}:{command:process.execPath,args:[fileURLToPath(import.meta.url),'attach']}}});
+   else await (await import('../scripts/mcp-loopback-proxy.mjs')).runLoopbackProxy();
+  }
   else if(action==='doctor')print({package:verification,connection:await connectionStatus(dir),osPermissions:'not_probed',runtimeHealth:'not_probed',packageInstallsBackgroundService:false,existingBackgroundService:'not_probed'});
   else if(action==='status')print(await connectionStatus(dir));
   else{
