@@ -10,7 +10,7 @@ import {loadDotEnv} from '../src/env.mjs';
 import {canonical,sha256} from '../src/updates/prototype-manifest.mjs';
 import {signReleaseOffer,verifyReleaseOffer} from '../src/updates/release-offer.mjs';
 import {parseMacRepairArgs} from '../scripts/mac-repair-offline-fleet.mjs';
-import {prepareMacLaunchAgent,verifyMacColdBoundary,repairMacOfflineFleet,rollbackMacOfflineFleet,validateMacOfflineRepairStartup,verifyMacRollbackCliPackage,inspectMacRollbackHold,macColdRepairDeviceId,macColdRepairPreviousSource,macColdRepairSeq13Source} from '../src/companion/mac-offline-fleet-repair.mjs';
+import {prepareMacLaunchAgent,verifyMacColdBoundary,readMacPinnedEnvironment,repairMacOfflineFleet,rollbackMacOfflineFleet,validateMacOfflineRepairStartup,verifyMacRollbackCliPackage,inspectMacRollbackHold,macColdRepairDeviceId,macColdRepairPreviousSource,macColdRepairSeq13Source} from '../src/companion/mac-offline-fleet-repair.mjs';
 import {selectSupervisorRelease} from '../src/companion/supervisor-handoff.mjs';
 import {FleetUpdater} from '../src/companion/fleet-updater.mjs';
 
@@ -36,6 +36,8 @@ test('Mac repair CLI accepts one exact local intent and rejects ambiguous inputs
  const common=['--mode','commit','--state-dir','/tmp/state','--connection-state-dir','/tmp/cloud','--old-launcher-root','/tmp/old','--expected-channel-sha256','a'.repeat(64),'--repair-id','11111111-1111-4111-8111-111111111111'];
  const valid=[...common,'--offer','/tmp/offer','--installed-root','/tmp/release','--expected-plist-sha256','b'.repeat(64),'--old-pids','42,43'];
  assert.equal(parseMacRepairArgs(valid)['--old-pids'],'42,43');
+ assert.equal(parseMacRepairArgs([...valid,'--env-file','/tmp/original/.env'])['--env-file'],'/tmp/original/.env');
+ assert.throws(()=>parseMacRepairArgs([...valid,'--env-file','relative/.env']),{code:'MAC_REPAIR_USAGE'});
  assert.throws(()=>parseMacRepairArgs([...valid,'--offer','/tmp/other']),{code:'MAC_REPAIR_USAGE'});
  assert.throws(()=>parseMacRepairArgs([...common,'--offer','/tmp/offer']),{code:'MAC_REPAIR_USAGE'});
  assert.equal(parseMacRepairArgs([...common.slice(0,1),'rollback',...common.slice(2)])['--mode'],'rollback');
@@ -72,8 +74,10 @@ test('Mac cold service proof and atomic plist candidate preserve all unrelated s
 });
 test('successive Mac cold plist keeps the original environment path across both boundaries',mac,async t=>{
  const f=await fixture(t),oldPids=[99999991],envFile=path.join(f.old,'.env');
+ assert.equal(await readMacPinnedEnvironment({home:f.root}),envFile);
  const ff=await prepareMacLaunchAgent({home:f.root,oldSha256:sha256(f.raw),newRoot:f.selected,expectedOldRoot:f.old});
  await fs.writeFile(f.file,ff.bytes,{mode:0o600});
+ assert.equal(await readMacPinnedEnvironment({home:f.root}),envFile);
  const oldBoundary=await verifyMacColdBoundary({oldRoot:f.selected,oldLauncherRoot:f.selected,targetRoot:f.target,expectedEnvFile:envFile,oldPids,home:f.root,run:f.run});
  assert.equal(oldBoundary.plistSha256,ff.sha256);
  await assert.rejects(verifyMacColdBoundary({oldRoot:f.selected,oldLauncherRoot:f.selected,targetRoot:f.target,expectedEnvFile:path.join(f.selected,'.env'),oldPids,home:f.root,run:f.run}),{code:'MAC_REPAIR_ENV_FILE_CHANGED'});
@@ -114,6 +118,36 @@ test('ff seq13 operator selection chains to seq14 without changing inherited env
  const altered={...priorRecord,targetPlistSha256:'f'.repeat(64)};await fs.writeFile(recordFile,wire(altered),{mode:0o600});
  await assert.rejects(repairMacOfflineFleet(options),{code:'MAC_REPAIR_PRIOR_OPERATOR_INVALID'});
  await fs.writeFile(recordFile,wire(priorRecord),{mode:0o600});
+ // A later crash has consumed the prior operator marker into real custody.
+ // The rejected sequence 14 remains the high-water mark. Do not invent its
+ // clean receipt or require the former seq13 marker to still be selected.
+ const consumed={...stateBefore,highestSequence:14,highestDigest:targetDigest,selected:{input:ffSelected.input,digest:ffDigest,custodyId:randomUUID()}};
+ const seq15=sign(manifest('f'.repeat(40),15));
+ const consumedOptions={...options,envelope:seq15,expectedChannelSha256:sha256(wire(consumed)),repairId:randomUUID(),envFile:path.join(f.old,'.env')};
+ await fs.writeFile(path.join(state,'release-channel.json'),wire(consumed),{mode:0o600});
+ const holdHistory=async()=>{throw Object.assign(Error('owned uncertain operation'),{code:'MAC_REPAIR_RPC_UNCONFIRMED'});};
+ await assert.rejects(repairMacOfflineFleet({...consumedOptions,inspectHistory:holdHistory}),{code:'MAC_REPAIR_RPC_UNCONFIRMED'});
+ assert.equal(await fs.readFile(path.join(state,'release-channel.json'),'utf8'),wire(consumed));
+ assert.deepEqual(await fs.readFile(f.file),ffPlist.bytes);
+ await fs.writeFile(recordFile,wire({...priorRecord,targetPlistSha256:'f'.repeat(64)}),{mode:0o600});
+ await assert.rejects(repairMacOfflineFleet(consumedOptions),{code:'MAC_REPAIR_PRIOR_OPERATOR_INVALID'});
+ await fs.writeFile(recordFile,wire(priorRecord),{mode:0o600});
+ await assert.rejects(repairMacOfflineFleet({...consumedOptions,envFile:path.join(f.selected,'.env')}),{code:'MAC_REPAIR_ENV_FILE_CHANGED'});
+ await assert.rejects(repairMacOfflineFleet({...consumedOptions,envelope:targetOffer}),{code:'MAC_REPAIR_TARGET_INVALID'});
+ const repairedConsumed=await repairMacOfflineFleet(consumedOptions);
+ assert.equal(repairedConsumed.highestSequence,15);
+ const consumedSelected=JSON.parse(await fs.readFile(path.join(state,'release-channel.json')));
+ assert.equal(await validateMacOfflineRepairStartup({config,connection,stateDir:state,releaseTrust:trust,state:consumedSelected,verifyTree:options.verifyTree,verifyBoundary,inspectHistory:options.inspectHistory}),true);
+ const rolledConsumed=await rollbackMacOfflineFleet({config,stateDir:state,repairId:consumedOptions.repairId,expectedChannelSha256:sha256(await fs.readFile(path.join(state,'release-channel.json'))),releaseTrust:trust,readConnection:options.readConnection,home:f.root,verifyTree:options.verifyTree,verifyBoundary,inspectHistory:options.inspectHistory,authorityFactory:options.authorityFactory});
+ assert.equal(rolledConsumed.highestSequence,15);
+ const rolledState=JSON.parse(await fs.readFile(path.join(state,'release-channel.json')));
+ assert.equal(rolledState.selected.digest,ffDigest);
+ assert.equal(await validateMacOfflineRepairStartup({config,connection,stateDir:state,releaseTrust:trust,state:rolledState,verifyTree:options.verifyTree,verifyBoundary,inspectHistory:options.inspectHistory}),true);
+ // Restore only the disposable fixture to run the original unconsumed path.
+ await fs.unlink(path.join(state,'operator-cold-repairs-mac',consumedOptions.repairId+'.json'));
+ await fs.unlink(path.join(state,'operator-cold-repairs-mac','active-hold.json'));
+ await fs.writeFile(f.file,ffPlist.bytes,{mode:0o600});
+ await fs.writeFile(path.join(state,'release-channel.json'),wire(stateBefore),{mode:0o600});
  const first=await repairMacOfflineFleet(options);assert.equal(first.highestSequence,14);assert.equal(first.releaseDigest,targetDigest);
  const newPlist=JSON.parse((await execFile('/usr/bin/plutil',['-convert','json','-o','-',f.file])).stdout);
  assert.equal(newPlist.EnvironmentVariables.PERSONAL_COMMANDS_ENV_FILE,path.join(f.old,'.env'));
