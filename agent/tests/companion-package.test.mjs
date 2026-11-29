@@ -37,13 +37,14 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
  await t.test('launcher and doctor work from another directory with only system shell tools',async()=>{
   assert.match(execFileSync(launch,['--help'],{cwd:owned,env,encoding:'utf8'}),/connect <connection.pcdevice>/);
   const client=JSON.parse(execFileSync(launch,['client-config'],{cwd:owned,env,encoding:'utf8'}));assert.equal(client.mcpServers['personal-commands'].command,await fs.realpath(launch));assert.deepEqual(client.mcpServers['personal-commands'].args,['local']);
+  const attach=JSON.parse(execFileSync(launch,['attach-config'],{cwd:owned,env,encoding:'utf8'}));assert.equal(attach.mcpServers['personal-commands'].command,await fs.realpath(launch));assert.deepEqual(attach.mcpServers['personal-commands'].args,['attach']);
   const doctor=JSON.parse(execFileSync(launch,['doctor'],{cwd:owned,env,encoding:'utf8'}));assert.equal(doctor.package.treeDigest,built.treeDigest);assert.equal(doctor.runtimeHealth,'not_probed');assert.equal(doctor.packageInstallsBackgroundService,false);assert.equal(doctor.existingBackgroundService,'not_probed');
  });
  await t.test('package omits credentials, QA, source checkout and unnecessary setup scripts',async()=>{
   const inventory=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));assert.ok(!inventory.files.some(f=>/(^|\/)__pycache__(\/|$)|\.py[co]$/i.test(f.path)));
   const release=JSON.parse(await fs.readFile(path.join(root,'RELEASE.json'),'utf8'));
   assert(release.files.every(f=>!/(^|\/)(\.env|\.git|tests|validation-artifacts|owner\.json|device\.json|connection\.pcdevice)(\/|$)/.test(f.path)));
-  assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs','scripts/mac-cold-fleet-adoption.mjs','scripts/mac-repair-offline-fleet.mjs','scripts/repair-offline-fleet.mjs']);
+  assert.deepEqual(release.files.filter(f=>f.path.startsWith('scripts/')).map(f=>f.path),['scripts/adopt-existing-fleet.mjs','scripts/mac-cold-fleet-adoption.mjs','scripts/mac-repair-offline-fleet.mjs','scripts/mcp-client.mjs','scripts/mcp-loopback-proxy.mjs','scripts/repair-offline-fleet.mjs']);
   assert.deepEqual(await fs.readFile(path.join(root,'scripts/mac-cold-fleet-adoption.mjs')),await fs.readFile(new URL('../scripts/mac-cold-fleet-adoption.mjs',import.meta.url)));
   assert.deepEqual(await fs.readFile(path.join(root,'scripts/mac-repair-offline-fleet.mjs')),await fs.readFile(new URL('../scripts/mac-repair-offline-fleet.mjs',import.meta.url)));
   const repairModule=pathToFileURL(path.join(root,'scripts/mac-repair-offline-fleet.mjs')).href;
@@ -115,6 +116,7 @@ test('actual relocatable Mac package needs no recipient Node/npm/Git/Swift and p
   const destination=path.join(owned,'Managed installation café 🧪'),installed=await installDevelopmentCompanion({source:root,destination});
   assert.equal(installed.current.treeDigest,built.treeDigest);assert.equal(installed.startupProbe.startup,'imports_and_help');assert.equal(installed.startupProbe.runtimeHealth,'not_probed');
   const launch=installed.stableCommand,client=JSON.parse(execFileSync(launch,['client-config'],{cwd:owned,env,encoding:'utf8'}));assert.equal(client.mcpServers['personal-commands'].command,launch);
+  const attached=JSON.parse(execFileSync(launch,['attach-config'],{cwd:owned,env,encoding:'utf8'}));assert.equal(attached.mcpServers['personal-commands'].command,launch);assert.deepEqual(attached.mcpServers['personal-commands'].args,['attach']);
   const state=path.join(owned,'shared-runtime-state'),fixtureHome=path.join(owned,'synthetic-user-home'),file=path.join(owned,'real-mcp-outcome.txt');await fs.mkdir(state);await fs.mkdir(fixtureHome);await fs.writeFile(file,'start\n');
   // A synthetic user's HOME isolates the existing per-user executor mutex.
   // Do not weaken it or interrupt the real user's installed running service.

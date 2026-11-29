@@ -3,7 +3,7 @@ let nextId=1;
 export async function rpc(method,params={},auth=true) {
  const headers={'content-type':'application/json',accept:'application/json, text/event-stream'};
  if(auth)headers.authorization=`Bearer ${keychainToken('komlan-computer-agent-mcp',os.userInfo().username)}`;
- const response=await fetch('http://127.0.0.1:8790/mcp',{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:nextId++,method,params})});
+ const response=await fetch('http://127.0.0.1:8790/mcp',{method:'POST',redirect:'error',signal:AbortSignal.timeout(180000),headers,body:JSON.stringify({jsonrpc:'2.0',id:nextId++,method,params})});
  const text=await response.text();if(!response.ok)throw Object.assign(new Error(`MCP HTTP ${response.status}`),{status:response.status});
  const payload=JSON.parse(text.includes('data:')?text.split('\n').findLast(line=>line.startsWith('data:')).slice(5):text);
  if(payload.error)throw new Error(payload.error.message);return payload.result;
