@@ -10,7 +10,7 @@ import {loadDotEnv} from '../src/env.mjs';
 import {canonical,sha256} from '../src/updates/prototype-manifest.mjs';
 import {signReleaseOffer,verifyReleaseOffer} from '../src/updates/release-offer.mjs';
 import {parseMacRepairArgs} from '../scripts/mac-repair-offline-fleet.mjs';
-import {prepareMacLaunchAgent,verifyMacColdBoundary,readMacPinnedEnvironment,repairMacOfflineFleet,rollbackMacOfflineFleet,validateMacOfflineRepairStartup,verifyMacRollbackCliPackage,inspectMacRollbackHold,macColdRepairDeviceId,macColdRepairPreviousSource,macColdRepairSeq13Source} from '../src/companion/mac-offline-fleet-repair.mjs';
+import {prepareMacLaunchAgent,verifyMacColdBoundary,readMacPinnedEnvironment,inspectMacHistoricalUnknown,macUnknownRecoveryId,readMacHistoricalUnknownRecovery,repairMacOfflineFleet,rollbackMacOfflineFleet,validateMacOfflineRepairStartup,verifyMacRollbackCliPackage,inspectMacRollbackHold,macColdRepairDeviceId,macColdRepairPreviousSource,macColdRepairSeq13Source} from '../src/companion/mac-offline-fleet-repair.mjs';
 import {selectSupervisorRelease} from '../src/companion/supervisor-handoff.mjs';
 import {FleetUpdater} from '../src/companion/fleet-updater.mjs';
 
@@ -143,9 +143,55 @@ test('ff seq13 operator selection chains to seq14 without changing inherited env
  const rolledState=JSON.parse(await fs.readFile(path.join(state,'release-channel.json')));
  assert.equal(rolledState.selected.digest,ffDigest);
  assert.equal(await validateMacOfflineRepairStartup({config,connection,stateDir:state,releaseTrust:trust,state:rolledState,verifyTree:options.verifyTree,verifyBoundary,inspectHistory:options.inspectHistory}),true);
- // Restore only the disposable fixture to run the original unconsumed path.
+ // Qualify the exact historical-unknown disposition in a fresh disposable
+ // channel, using the same signed consumed-predecessor recovery procedure.
  await fs.unlink(path.join(state,'operator-cold-repairs-mac',consumedOptions.repairId+'.json'));
  await fs.unlink(path.join(state,'operator-cold-repairs-mac','active-hold.json'));
+ await fs.writeFile(f.file,ffPlist.bytes,{mode:0o600});
+ await fs.writeFile(path.join(state,'release-channel.json'),wire(consumed),{mode:0o600});
+ const dispatchDir=path.join(state,'runtime-dispatch');await fs.mkdir(dispatchDir,{mode:0o700});
+ const unknownName='a'.repeat(64)+'.json',unknownPath=path.join(dispatchDir,unknownName);
+ const unknownBytes=JSON.stringify({version:1,jobSha256:'a'.repeat(64),dispatchSha256:'b'.repeat(64),generation:1,state:'unknown'});
+ await fs.writeFile(unknownPath,unknownBytes,{mode:0o600});
+ const unknownRows=await inspectMacHistoricalUnknown(state);
+ assert.deepEqual(unknownRows,[{name:unknownName,sha256:sha256(unknownBytes)}]);
+ const recoveryOffer=sign({...manifest('f'.repeat(40),15),releaseId:macUnknownRecoveryId(unknownRows)});
+ const recoveryHistory={...history,dispatch:unknownRows};
+ const scopedHistory=async(_c,_s,{historicalUnknown}={})=>{
+  assert.deepEqual(historicalUnknown,unknownRows);
+  assert.equal(await fs.readFile(unknownPath,'utf8'),unknownBytes);
+  return recoveryHistory;
+ };
+ const recoveryOptions={...consumedOptions,repairId:randomUUID(),envelope:recoveryOffer,inspectHistory:scopedHistory};
+ const wrongScope=sign({...manifest('f'.repeat(40),15),releaseId:macUnknownRecoveryId([{name:unknownName,sha256:'c'.repeat(64)}])});
+ await assert.rejects(repairMacOfflineFleet({...recoveryOptions,envelope:wrongScope}),{code:'MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID'});
+ assert.equal(await fs.readFile(path.join(state,'release-channel.json'),'utf8'),wire(consumed));
+ assert.equal((await repairMacOfflineFleet(recoveryOptions)).highestSequence,15);
+ const admitted=JSON.parse(await fs.readFile(path.join(state,'release-channel.json')));
+ const recoveryStartup={config,connection,stateDir:state,releaseTrust:trust,state:admitted,verifyTree:options.verifyTree,verifyBoundary,inspectHistory:scopedHistory};
+ const readDisposition=next=>readMacHistoricalUnknownRecovery({config,connection,stateDir:state,releaseTrust:trust,state:next});
+ assert.equal(await validateMacOfflineRepairStartup(recoveryStartup),true);
+ assert.deepEqual(await readDisposition(admitted),unknownRows);
+ assert.deepEqual(await readDisposition(consumed),[],'uncommitted record must not admit history');
+ const consumedRecovery={...admitted,selected:{input:admitted.selected.input,digest:admitted.selected.digest,custodyId:randomUUID()}};
+ assert.deepEqual(await readDisposition(consumedRecovery),unknownRows);
+ const laterOffer=sign(manifest('d'.repeat(40),16)),laterDigest=offerDigest(laterOffer);
+ const later={...consumedRecovery,highestSequence:16,highestDigest:laterDigest,selected:{input:{root:f.target,envelope:laterOffer},digest:laterDigest,custodyId:randomUUID()}};
+ assert.deepEqual(await readDisposition(later),unknownRows);
+ const recoveryRecord=path.join(state,'operator-cold-repairs-mac',recoveryOptions.repairId+'.json');
+ const savedRecovery=JSON.parse(await fs.readFile(recoveryRecord));
+ const {checksum:ignored,...recoveryBody}=savedRecovery;
+ await fs.writeFile(recoveryRecord,wire({...recoveryBody,historicalUnknown:[{name:unknownName,sha256:'d'.repeat(64)}]}),{mode:0o600});
+ await assert.rejects(readDisposition(admitted),{code:'MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID'});
+ await fs.writeFile(recoveryRecord,wire(recoveryBody),{mode:0o600});
+ assert.equal((await rollbackMacOfflineFleet({config,stateDir:state,repairId:recoveryOptions.repairId,expectedChannelSha256:sha256(await fs.readFile(path.join(state,'release-channel.json'))),releaseTrust:trust,readConnection:options.readConnection,home:f.root,verifyTree:options.verifyTree,verifyBoundary,inspectHistory:scopedHistory,authorityFactory:options.authorityFactory})).highestSequence,15);
+ const recoveryRolled=JSON.parse(await fs.readFile(path.join(state,'release-channel.json')));
+ assert.deepEqual(await readDisposition(recoveryRolled),unknownRows);
+ assert.equal(await fs.readFile(unknownPath,'utf8'),unknownBytes);
+ await fs.unlink(unknownPath);
+ await fs.unlink(recoveryRecord);
+ await fs.unlink(path.join(state,'operator-cold-repairs-mac','active-hold.json'));
+ // Restore only the disposable fixture to run the original unconsumed path.
  await fs.writeFile(f.file,ffPlist.bytes,{mode:0o600});
  await fs.writeFile(path.join(state,'release-channel.json'),wire(stateBefore),{mode:0o600});
  const first=await repairMacOfflineFleet(options);assert.equal(first.highestSequence,14);assert.equal(first.releaseDigest,targetDigest);

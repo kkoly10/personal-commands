@@ -51,7 +51,7 @@ async function bytes(file,{optional=false,max=16*1024*1024,uid=process.getuid?.(
 }
 async function json(file,options){const raw=await bytes(file,options);if(raw===null)return null;try{return JSON.parse(raw);}catch{fail('MAC_REPAIR_FILE_INVALID');}}
 async function names(dir){try{const st=await fs.lstat(dir);if(!st.isDirectory()||st.isSymbolicLink()||!ownerModeMatches(st))fail('MAC_REPAIR_DIRECTORY_INVALID');return (await fs.readdir(dir)).sort();}catch(e){if(e.code==='ENOENT')return [];throw e;}}
-async function snapshotFiles(dir,check,{required=false}={}){if(required){const st=await fs.lstat(dir);if(!st.isDirectory()||st.isSymbolicLink()||!ownerModeMatches(st))fail('MAC_REPAIR_DIRECTORY_INVALID');}const out=[];for(const name of await names(dir)){if(!/^[a-f0-9-]{8,80}(?:\.json\.hold)?\.json$/.test(name))fail('MAC_REPAIR_HISTORY_INVALID');const raw=await bytes(path.join(dir,name),{max:2*1024*1024});let value;try{value=JSON.parse(raw);}catch{fail('MAC_REPAIR_HISTORY_INVALID');}check(value,name);out.push({name,sha256:sha256(raw)});}return out;}
+async function snapshotFiles(dir,check,{required=false}={}){if(required){const st=await fs.lstat(dir);if(!st.isDirectory()||st.isSymbolicLink()||!ownerModeMatches(st))fail('MAC_REPAIR_DIRECTORY_INVALID');}const out=[];for(const name of await names(dir)){if(!/^[a-f0-9-]{8,80}(?:\.json\.hold)?\.json$/.test(name))fail('MAC_REPAIR_HISTORY_INVALID');const raw=await bytes(path.join(dir,name),{max:2*1024*1024});let value;try{value=JSON.parse(raw);}catch{fail('MAC_REPAIR_HISTORY_INVALID');}const row={name,sha256:sha256(raw)};check(value,name,row.sha256);out.push(row);}return out;}
 function role(config){if(config?.platform!=='darwin'||config.runtimeRole!=='desktop'||config.deviceAuthorityKey!=='personal-commands:darwin:'+os.homedir()||!path.isAbsolute(config.stateDir??'')||!path.isAbsolute(config.killSwitchFile??''))fail('MAC_REPAIR_DESKTOP_REQUIRED');}
 function channel(raw,{allowStrandedStage=false}={}){
  const {checksum,...body}=raw??{};
@@ -69,7 +69,51 @@ function verifiedStrandedStage(state,connection,trust,old){
 function connectionIdentity(c){if(!uuid(c?.deviceId)||typeof c.url!=='string'||typeof c.token!=='string'||c.token.length<24)fail('MAC_REPAIR_IDENTITY_INVALID');return digest({deviceId:c.deviceId,url:c.url,tokenHash:sha256(c.token)});}
 function inside(root,file){return file===root||file.startsWith(root+path.sep);}
 
-export async function inspectMacColdHistory(config,stateDir,{historical=inspectColdMacHistoricalReadiness}={}){
+// A signed, exact-device recovery can preserve old, irrecoverably unknown
+// dispatches as historical tombstones. This does not claim effect completion,
+// permit replay, or establish current runtime custody.
+export const macUnknownRecoveryPrefix='targeted-v1-mac-unknown-';
+function validateUnknownRows(rows){
+ if(!Array.isArray(rows)||rows.length>64||rows.some((r,i)=>!exact(r,['name','sha256'])||
+    !/^[a-f0-9]{64}\.json$/.test(r.name)||!hex(r.sha256)||i>0&&rows[i-1].name>=r.name))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+ return rows;
+}
+function validDispatch(r,n){
+ return r.version===1&&r.jobSha256+'.json'===n&&hex(r.jobSha256)&&hex(r.dispatchSha256)&&Number.isSafeInteger(r.generation)&&r.generation>=1&&
+  (r.resultSha256===undefined||hex(r.resultSha256))&&Object.keys(r).every(k=>['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k));
+}
+export async function inspectMacHistoricalUnknown(stateDir){
+ const unknown=[];
+ await snapshotFiles(path.join(stateDir,'runtime-dispatch'),(r,n,sha)=>{
+  if(!validDispatch(r,n))fail('MAC_REPAIR_RPC_UNCONFIRMED');
+  if(r.state==='completed')return;
+  if(r.state!=='unknown'||r.resultSha256!==undefined)fail('MAC_REPAIR_RPC_UNCONFIRMED');
+  unknown.push({name:n,sha256:sha});
+ },{required:true});
+ return validateUnknownRows(unknown);
+}
+export function macUnknownRecoveryId(rows){
+ validateUnknownRows(rows);
+ if(!rows.length)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+ return macUnknownRecoveryPrefix+digest(rows);
+}
+function checkUnknownDisposition(target,rows,deviceId){
+ validateUnknownRows(rows);
+ const scoped=target.manifest.releaseId.startsWith(macUnknownRecoveryPrefix);
+ if(!scoped&&rows.length===0)return rows;
+ if(!scoped||!rows.length||deviceId!==macColdRepairDeviceId||target.manifest.channel!=='owner-development'||
+    target.manifest.deviceIds.length!==1||target.manifest.deviceIds[0]!==deviceId||
+    target.manifest.artifacts.length!==1||target.artifact.platform!=='darwin'||
+    target.manifest.releaseId!==macUnknownRecoveryId(rows))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+ return rows;
+}
+function recordUnknownDisposition(record,target,connection){
+ const rows=checkUnknownDisposition(target,record.historicalUnknown??[],connection.deviceId);
+ if(rows.some(row=>!record.history?.dispatch?.some(r=>r.name===row.name&&r.sha256===row.sha256)))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+ return rows;
+}
+
+export async function inspectMacColdHistory(config,stateDir,{historical=inspectColdMacHistoricalReadiness,historicalUnknown=[]}={}){
  role(config);
  if(!(await readLocalControl(config.stateDir)).enabled)fail('MAC_REPAIR_FULL_CONTROL_REQUIRED');
  const controlFiles=[config.killSwitchFile,...[config.stateDir,stateDir].flatMap(root=>['KILL_SWITCH','PRIVATE_HUMAN','CONNECTION_PAUSED','PRIVATE_REMOTE.json','full-control.json','owner-settings.json','clients.json','clients.json.initialized'].map(name=>path.join(root,name)))];
@@ -84,7 +128,16 @@ export async function inspectMacColdHistory(config,stateDir,{historical=inspectC
  }
  const frozen=await historical({stateDir:config.stateDir,idempotencyFile:config.idempotencyFile??path.join(config.stateDir,'idempotency.jsonl')});
  if(!frozen.safe||!hex(frozen.fingerprint))fail('MAC_REPAIR_HISTORICAL_OPERATION_UNCONFIRMED');
- const dispatch=await snapshotFiles(path.join(stateDir,'runtime-dispatch'),(r,n)=>{if(r.version!==1||r.jobSha256+'.json'!==n||!hex(r.jobSha256)||!hex(r.dispatchSha256)||!Number.isSafeInteger(r.generation)||r.generation<1||r.state!=='completed'||r.resultSha256!==undefined&&!hex(r.resultSha256)||Object.keys(r).some(k=>!['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k)))fail('MAC_REPAIR_RPC_UNCONFIRMED');},{required:true});
+ const allowed=new Map(validateUnknownRows(historicalUnknown).map(r=>[r.name,r.sha256])),seen=new Set();
+ const dispatch=await snapshotFiles(path.join(stateDir,'runtime-dispatch'),(r,n,sha)=>{
+  if(!validDispatch(r,n))fail('MAC_REPAIR_RPC_UNCONFIRMED');
+  if(allowed.has(n)){
+   if(r.state!=='unknown'||r.resultSha256!==undefined||allowed.get(n)!==sha)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+   seen.add(n);return;
+  }
+  if(r.state!=='completed')fail('MAC_REPAIR_RPC_UNCONFIRMED');
+ },{required:true});
+ if(seen.size!==allowed.size)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
  const custody=await snapshotFiles(path.join(stateDir,'runtime-custody'),(r,n)=>{
   if(n.endsWith('.hold.json')){
    if(r.version!==1||r.custodyId+'.json.hold.json'!==n||!uuid(r.custodyId)||!hex(r.releaseDigest)||!Array.isArray(r.processes)||r.processes.length>32)fail('MAC_REPAIR_CUSTODY_INVALID');
@@ -302,15 +355,18 @@ export async function repairMacOfflineFleet({config,stateDir,installedRoot,oldLa
   if(!plistRoot)fail('MAC_REPAIR_SERVICE_CHANGED');
   const boundary=await verifyBoundary({oldRoot:prior.selected.input.root,oldLauncherRoot,targetRoot:installedRoot,expectedEnvFile,managedStateDir:config.stateDir,oldPids,home,plistRoot});
   if(boundary.plistSha256!==sha256(currentPlist))fail('MAC_REPAIR_SERVICE_CHANGED');
-  const history=await inspectHistory(config,stateDir),identity=connectionIdentity(connection);
+  const historicalUnknown=target.manifest.releaseId.startsWith(macUnknownRecoveryPrefix)?
+   checkUnknownDisposition(target,await inspectMacHistoricalUnknown(stateDir),connection.deviceId):[];
+  if(historicalUnknown.length&&!consumedMacRepairPredecessor(prior,old))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  const history=await inspectHistory(config,stateDir,{historicalUnknown}),identity=connectionIdentity(connection);
   const selection={input:{root:installedRoot,envelope:target.envelope},digest:target.digest,operatorRepairId:repairId};
   const next={...prior,highestSequence:target.manifest.sequence,highestDigest:target.digest,selected:selection,transition:null};
-  const body={schemaVersion:1,kind:'mac-operator-cold-fleet-repair-v1',repairId,accountId:prior.accountId,deviceId:prior.deviceId,channel:prior.channel,previousChannel:original.toString('base64'),previousChannelSha256:expectedChannelSha256,previousPlist:(existing?existing.previousPlist:currentPlist.toString('base64')),previousPlistSha256:expectedPlistSha256,targetPlistSha256:prepared.sha256,oldSourceCommit:old.manifest.sourceCommit,oldSelected:prior.selected,oldLauncherRoot,expectedEnvFile,target:selection,currentStateDigest:digest(next),connectionIdentity:identity,history,oldPids,workingDirectory:oldLauncherRoot,phase:'target',cleanRuntimeCustodyClaimed:false};
+  const body={schemaVersion:1,kind:'mac-operator-cold-fleet-repair-v1',repairId,accountId:prior.accountId,deviceId:prior.deviceId,channel:prior.channel,previousChannel:original.toString('base64'),previousChannelSha256:expectedChannelSha256,previousPlist:(existing?existing.previousPlist:currentPlist.toString('base64')),previousPlistSha256:expectedPlistSha256,targetPlistSha256:prepared.sha256,oldSourceCommit:old.manifest.sourceCommit,oldSelected:prior.selected,oldLauncherRoot,expectedEnvFile,target:selection,currentStateDigest:digest(next),connectionIdentity:identity,history,...(historicalUnknown.length?{historicalUnknown}:{}),oldPids,workingDirectory:oldLauncherRoot,phase:'target',cleanRuntimeCustodyClaimed:false};
   await ensureRecordDir(stateDir,{create:true});
   if(existing){const {checksum,...saved}=existing;if(checksum!==digest(saved)||digest(saved)!==digest(body))fail('MAC_REPAIR_INTENT_CHANGED');}
   else await createRecord(recordFile(stateDir,repairId),body);
   const repeat=await verifyBoundary({oldRoot:prior.selected.input.root,oldLauncherRoot,targetRoot:installedRoot,expectedEnvFile,managedStateDir:config.stateDir,oldPids,home,plistRoot});
-  if(repeat.plistSha256!==sha256(currentPlist)||digest(await inspectHistory(config,stateDir))!==digest(history)||connectionIdentity(await readConnection())!==identity||sha256(await bytes(channelFile,{max:262144}))!==expectedChannelSha256)fail('MAC_REPAIR_STATE_CHANGED');
+  if(repeat.plistSha256!==sha256(currentPlist)||digest(await inspectHistory(config,stateDir,{historicalUnknown}))!==digest(history)||connectionIdentity(await readConnection())!==identity||sha256(await bytes(channelFile,{max:262144}))!==expectedChannelSha256)fail('MAC_REPAIR_STATE_CHANGED');
   authority.assertHeld();if(plistRoot==='old'){await atomicPrivateWrite(plistFile(home),prepared.bytes);await syncDirectory(path.dirname(plistFile(home)));}
   if(sha256(await bytes(plistFile(home),{max:65536}))!==prepared.sha256)fail('MAC_REPAIR_SERVICE_CHANGED');
   try{await atomicPrivateWrite(channelFile,wire(next));await syncDirectory(stateDir);}catch(error){
@@ -344,7 +400,9 @@ export async function validateMacOfflineRepairStartup({config,connection,stateDi
   await verifyTree(selected.input.root,oldOffer,{nativePins:bootstrap.nativePins});
  }
  const boundary=await verifyBoundary({oldRoot:old.selected.input.root,oldLauncherRoot:record.oldLauncherRoot,targetRoot:record.target.input.root,expectedEnvFile,managedStateDir:config.stateDir,oldPids:record.oldPids,startup:true});if(boundary.workingDirectory!==record.target.input.root||boundary.plistSha256!==record.targetPlistSha256)fail('MAC_REPAIR_SERVICE_CHANGED');
- const history=await inspectHistory(config,stateDir);
+ const historicalUnknown=recordUnknownDisposition(record,target,connection);
+ if(historicalUnknown.length&&!consumedMacRepairPredecessor(old,oldOffer))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+ const history=await inspectHistory(config,stateDir,{historicalUnknown});
  if(cleanTransitionCustody){
   if(!uuid(cleanTransitionCustody.custodyId)||!hex(cleanTransitionCustody.digest)||!Array.isArray(history.custody)||!Array.isArray(record.history.custody))fail('MAC_REPAIR_HISTORY_CHANGED');
   const {custody:currentCustody,...currentHistory}=history,{custody:oldCustody,...oldHistory}=record.history;
@@ -358,6 +416,52 @@ export async function validateMacOfflineRepairStartup({config,connection,stateDi
   if(parsed.version!==1||parsed.clean!==true||parsed.custodyId!==cleanTransitionCustody.custodyId||parsed.releaseDigest!==cleanTransitionCustody.digest)fail('MAC_REPAIR_HISTORY_CHANGED');
  }else if(digest(history)!==digest(record.history))fail('MAC_REPAIR_HISTORY_CHANGED');
  return returnSupervisorInput&&record.phase==='rolled_back'?{input:structuredClone(record.target.input),digest:record.target.digest}:true;
+}
+
+// Re-verify the signed historical disposition on every normal startup.
+// This is only the replay tombstone inventory; callers must separately prove
+// current custody (or validate an unconsumed cold repair marker).
+export async function readMacHistoricalUnknownRecovery({config,stateDir,connection,releaseTrust,state}){
+ if(config.platform!=='darwin'||connection.deviceId!==macColdRepairDeviceId)return [];
+ role(config);
+ try{await ensureRecordDir(stateDir);}catch(error){if(error.code==='ENOENT')return [];throw error;}
+ const entries=(await names(recordDir(stateDir))).filter(name=>name.endsWith('.json')&&uuid(name.slice(0,-5)));
+ if(entries.length>64)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+ if(!state.selected)return [];
+ const selected=verifyRetainedReleaseOffer(state.selected.input.envelope,context(connection,releaseTrust,state),state.selected.digest);
+ let retained=[];
+ for(const name of entries){
+  const record=await json(path.join(recordDir(stateDir),name),{max:1024*1024});
+  if(!Object.hasOwn(record,'historicalUnknown'))continue;
+  const {checksum,...body}=record;
+  if(checksum!==digest(body)||record.kind!=='mac-operator-cold-fleet-repair-v1'||record.schemaVersion!==1||
+     record.repairId+'.json'!==name||record.deviceId!==connection.deviceId||record.accountId!==state.accountId||record.channel!==state.channel||
+     record.connectionIdentity!==connectionIdentity(connection)||record.cleanRuntimeCustodyClaimed!==false||
+     !['target','rolled_back'].includes(record.phase)||record.target?.operatorRepairId!==record.repairId)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  const target=verifyRetainedReleaseOffer(record.target.input.envelope,context(connection,releaseTrust,state),record.target.digest);
+  const oldBytes=Buffer.from(record.previousChannel??'','base64');
+  if(sha256(oldBytes)!==record.previousChannelSha256||sha256(Buffer.from(record.previousPlist??'','base64'))!==record.previousPlistSha256)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  const old=channel(JSON.parse(oldBytes),{allowStrandedStage:true});
+  const predecessor=verifyRetainedReleaseOffer(old.selected.input.envelope,context(connection,releaseTrust,old),old.selected.digest);
+  if(old.deviceId!==state.deviceId||old.accountId!==state.accountId||old.channel!==state.channel||digest(old.selected)!==digest(record.oldSelected)||
+     predecessor.manifest.sourceCommit!==record.oldSourceCommit||!consumedMacRepairPredecessor(old,predecessor)||
+     target.manifest.sequence<=old.highestSequence||target.manifest.sourceCommit===predecessor.manifest.sourceCommit)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  const recordedSelection=record.phase==='target'?record.target:record.rollbackSelection;
+  if(!recordedSelection||recordedSelection.operatorRepairId!==record.repairId||
+     record.phase==='rolled_back'&&(recordedSelection.digest!==old.selected.digest||digest(recordedSelection.input)!==digest(old.selected.input))||
+     digest({...old,highestSequence:target.manifest.sequence,highestDigest:target.digest,selected:recordedSelection,transition:null})!==record.currentStateDigest)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  const rows=recordUnknownDisposition(record,target,connection);
+  if(!rows.length)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  // An intent written before the channel commit is not an admitted recovery.
+  if(target.manifest.sequence>state.highestSequence||
+     target.manifest.sequence===state.highestSequence&&target.digest!==state.highestDigest)continue;
+  if(selected.manifest.sequence<target.manifest.sequence&&!(record.phase==='rolled_back'&&
+     state.selected.digest===recordedSelection.digest&&digest(state.selected.input)===digest(recordedSelection.input)))continue;
+  if(selected.manifest.sequence===target.manifest.sequence&&selected.digest!==target.digest)continue;
+  if(retained.length&&digest(retained)!==digest(rows))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  retained=rows;
+ }
+ return retained;
 }
 
 // Rollback is invoked by the retained signed target package even when the
@@ -452,7 +556,10 @@ export async function rollbackMacOfflineFleet({config,stateDir,repairId,expected
   const retained=verifyRetainedReleaseOffer(old.selected.input.envelope,context(connection,releaseTrust,state),old.selected.digest);verifiedStrandedStage(old,connection,releaseTrust,retained);
   const bootstrap=await loadInstalledHostConfig({...config,deviceConnectionStateDir:stateDir},{readConnection:async()=>connection});await verifyTree(old.selected.input.root,retained,{nativePins:bootstrap.nativePins});
   const boundary=await verifyBoundary({oldRoot:old.selected.input.root,oldLauncherRoot:record.oldLauncherRoot,targetRoot:record.target.input.root,expectedEnvFile:record.expectedEnvFile??path.join(record.oldLauncherRoot,'.env'),managedStateDir:config.stateDir,oldPids:record.oldPids,home,plistRoot:'target'});
-  if(boundary.plistSha256!==record.targetPlistSha256||digest(await inspectHistory(config,stateDir))!==digest(record.history))fail('MAC_REPAIR_ROLLBACK_UNSAFE');
+  const target=verifyRetainedReleaseOffer(record.target.input.envelope,context(connection,releaseTrust,state),record.target.digest);
+  const historicalUnknown=recordUnknownDisposition(record,target,connection);
+  if(historicalUnknown.length&&!consumedMacRepairPredecessor(old,retained))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
+  if(boundary.plistSha256!==record.targetPlistSha256||digest(await inspectHistory(config,stateDir,{historicalUnknown}))!==digest(record.history))fail('MAC_REPAIR_ROLLBACK_UNSAFE');
   const selection={input:old.selected.input,digest:old.selected.digest,operatorRepairId:repairId};
   const next={...state,selected:selection,transition:null};
   const updated={...body,phase:'rolled_back',rollbackSelection:selection,currentStateDigest:digest(next)};

@@ -19,19 +19,33 @@ export function runtimeChildEnvironment(environment=process.env){return Object.f
 // The existing DeviceWorker remains the sole cloud transport and session owner.
 export class RuntimeBridge {
   #stages=new WeakMap();
+  #historicalUnknownJobs=new Set();
+  get historicalUnknownCount(){return this.#historicalUnknownJobs.size;}
   constructor({config,deviceToken,stateDir,verifyRelease,spawnChild=fork,controlTimeoutMs=10000,readinessTimeoutMs=30000,onRuntimeActivated=async()=>{},assertHostAuthority=()=>{},beforeRuntimeEnable=async()=>{},hosted=null,authorityCustody=null,custodyDirectory=null}){
     if(typeof verifyRelease!=='function'||typeof onRuntimeActivated!=='function'||typeof assertHostAuthority!=='function'||typeof beforeRuntimeEnable!=='function'||typeof stateDir!=='string'||!path.isAbsolute(stateDir)||typeof deviceToken!=='string'||deviceToken.length<24||!Number.isSafeInteger(controlTimeoutMs)||controlTimeoutMs<1||controlTimeoutMs>60000||!Number.isSafeInteger(readinessTimeoutMs)||readinessTimeoutMs<1||readinessTimeoutMs>60000)throw fail('RUNTIME_BRIDGE_CONFIGURATION_INVALID');
     this.config=config;this.deviceToken=deviceToken;this.stateDir=stateDir;this.verifyRelease=verifyRelease;this.spawnChild=spawnChild;this.controlTimeoutMs=controlTimeoutMs;this.readinessTimeoutMs=readinessTimeoutMs;this.onRuntimeActivated=onRuntimeActivated;this.assertHostAuthority=assertHostAuthority;this.beforeRuntimeEnable=beforeRuntimeEnable;this.hosted=hosted;this.authorityCustody=authorityCustody;this.custodyDirectory=custodyDirectory;
     this.generation=0;this.active=null;this.ownedPeers=new Set();this.verifiedRuntimeRoots=new Set();this.pendingJobs=new Set();this.awaitingDelivery=new Map();this.unknownJobs=new Set();this.deliveryUnknownJobs=new Set();this.transition=null;this.unavailable=false;
   }
-  async init(){
+  async init({historicalUnknown=[]}={}){
+    // Supplied only by the installed controller after signature, device and
+    // historical repair validation. Keep exact unknown rows in the journal;
+    // no result receipt or clean retirement is manufactured.
+    if(!Array.isArray(historicalUnknown)||historicalUnknown.length>64||
+      historicalUnknown.some((r,i)=>!r||Object.keys(r).sort().join(',')!=='name,sha256'||
+        !/^[a-f0-9]{64}\.json$/.test(r.name??'')||!hash.test(r.sha256??'')||i>0&&historicalUnknown[i-1].name>=r.name))throw fail('RUNTIME_HISTORICAL_UNKNOWN_INVALID');
+    if(historicalUnknown.length&&(!this.hosted||this.config.platform!=='darwin'))throw fail('RUNTIME_HISTORICAL_UNKNOWN_INVALID');
+    const historical=new Map(historicalUnknown.map(r=>[r.name,r.sha256]));
     await fs.mkdir(this.stateDir,{recursive:true,mode:0o700});
     await this.#assertStore();
     const entries=await fs.opendir(this.stateDir);
     for await(const entry of entries){
       const name=entry.name;
       if(!/^[a-f0-9]{64}\.json$/.test(name))throw fail('RUNTIME_DISPATCH_STORE_INVALID');
-      const row=await this.#readIntent(name,{checkStore:false});
+      const {row,sha256}=await this.#readIntent(name,{checkStore:false});
+      if(historical.has(name)){
+        if(row.state!=='unknown'||row.resultSha256!==undefined||historical.get(name)!==sha256)throw fail('RUNTIME_HISTORICAL_UNKNOWN_INVALID');
+        this.#historicalUnknownJobs.add(row.jobSha256);historical.delete(name);continue;
+      }
       // A saved result proves the runtime call finished. A lost cloud delivery
       // acknowledgement still needs its replay tombstone, but no longer needs
       // to hold the runtime generation or strand the installed host on reboot.
@@ -43,6 +57,7 @@ export class RuntimeBridge {
         else{this.unknownOverflow=true;this.unavailable=true;}
       }
     }
+    if(historical.size)throw fail('RUNTIME_HISTORICAL_UNKNOWN_INVALID');
     this.controlEpoch=0;this.controlFaulted=false;
     try{this.controlWatcher=watchState(this.config.stateDir,{persistent:false},(_event,name)=>{if(name==null||['PRIVATE_HUMAN','PRIVATE_REMOTE.json','CONNECTION_PAUSED','full-control.json',path.basename(this.config.killSwitchFile)].includes(String(name)))this.controlEpoch++;});this.controlWatcher.on('error',()=>{this.controlFaulted=true;this.controlEpoch++;});}catch{this.controlFaulted=true;}
     return this;
@@ -58,9 +73,9 @@ export class RuntimeBridge {
       if(!before.isFile()||before.isSymbolicLink()||before.size>2048||!ownerModeMatches(before))throw Error();
       handle=await fs.open(file,constants.O_RDONLY|(constants.O_NOFOLLOW??0));const after=await handle.stat();
       if(after.ino!==before.ino||after.dev!==before.dev||!after.isFile()||after.size>2048)throw Error();
-      const row=JSON.parse(await handle.readFile('utf8'));
+      const raw=await handle.readFile();const row=JSON.parse(raw);
       if(row.version!==1||row.jobSha256+'.json'!==name||!hash.test(row.dispatchSha256??'')||!Number.isSafeInteger(row.generation)||row.generation<1||!['intent','awaiting_delivery','completed','unknown'].includes(row.state)||Object.keys(row).some(k=>!['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k))||row.resultSha256!==undefined&&!hash.test(row.resultSha256))throw Error();
-      return row;
+      return {row,sha256:sha(raw)};
     }catch{throw fail('RUNTIME_DISPATCH_STORE_INVALID');}finally{await handle?.close();}
   }
   async #writeIntent(row,{reserve=false}={}){
@@ -242,7 +257,7 @@ export class RuntimeBridge {
     const peer=this.active,jobSha256=sha(requestId),row={version:1,jobSha256,dispatchSha256:sha(jsonStable({tool,args,requestId,deadline,principal,...(invocation.adminJob?{adminJob:invocation.adminJob}:{})})),generation:peer.generation,state:'intent'};
     // Reserve synchronously from the caller's perspective before any fs await;
     // replacement therefore cannot overtake a just-admitted dispatch.
-    if(this.pendingJobs.has(jobSha256))throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');
+    if(this.#historicalUnknownJobs.has(jobSha256)||this.pendingJobs.has(jobSha256))throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');
     this.pendingJobs.add(jobSha256);
     try{
       try{await this.#writeIntent(row,{reserve:true});}catch(error){if(error.code==='EEXIST')throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');throw error;}
@@ -306,7 +321,7 @@ export class RuntimeBridge {
     if(typeof requestId!=='string'||!requestId||requestId.length>200||!Number.isSafeInteger(deadline)||Date.now()>=deadline)throw fail('RUNTIME_HOST_OPERATION_INVALID');
     if(signal?.aborted)throw fail('ACTION_CANCELLED');
     const peer=this.active,jobSha256=sha('host:'+requestId),row={version:1,jobSha256,dispatchSha256:sha(jsonStable({operation,identity,requestId,deadline})),generation:peer.generation,state:'intent'};
-    if(this.pendingJobs.has(jobSha256))throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');
+    if(this.#historicalUnknownJobs.has(jobSha256)||this.pendingJobs.has(jobSha256))throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');
     this.pendingJobs.add(jobSha256);
     try{
       try{await this.#writeIntent(row,{reserve:true});}catch(error){if(error.code==='EEXIST')throw fail('RUNTIME_JOB_ALREADY_DISPATCHED');throw error;}

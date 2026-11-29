@@ -13,7 +13,7 @@ import {supervisorChildContext} from './supervisor-handoff.mjs';
 import {createSupervisorStatusPublisher} from './supervisor-status.mjs';
 import {validateOfflineRepairStartup} from './offline-fleet-repair.mjs';
 import {validateWindowsOfflineRepairStartup} from './windows-offline-fleet-repair.mjs';
-import {validateMacOfflineRepairStartup} from './mac-offline-fleet-repair.mjs';
+import {validateMacOfflineRepairStartup,readMacHistoricalUnknownRecovery} from './mac-offline-fleet-repair.mjs';
 import {captureWindowsIdleRestartEvidence,proveWindowsIdleRestart} from './windows-idle-restart.mjs';
 import {watchWindowsRestartControls} from './windows-restart-controls.mjs';
 
@@ -141,7 +141,9 @@ export class UpdatingCloudCompanion {
    this.state={...this.state,transition:null};
   }
   if(this.state.selected){const retained=verifyRetainedReleaseOffer(this.state.selected.input?.envelope,this.context(),this.state.selected.digest);if(retained.manifest.sequence>this.state.highestSequence)fail('UPDATE_CHANNEL_STATE_INVALID');this.restoringDigest=this.state.selected.digest;}
-  await this.bridge.init();if(this.hosted&&(this.bridge.unknownJobs.size||recoveredWindowsIdle&&(this.bridge.deliveryUnknownJobs.size||this.bridge.unknownOverflow||this.bridge.deliveryUnknownOverflow))){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}await this.persist();this.initialized=true;
+  const historicalUnknown=this.hosted&&this.config.platform==='darwin'?
+   await readMacHistoricalUnknownRecovery({config:this.config,stateDir:this.stateDir,connection:this.connection,releaseTrust:this.releaseTrust,state:this.state}):[];
+  await this.bridge.init({historicalUnknown});if(this.hosted&&(this.bridge.unknownJobs.size||recoveredWindowsIdle&&(this.bridge.deliveryUnknownJobs.size||this.bridge.unknownOverflow||this.bridge.deliveryUnknownOverflow))){this.stateFault=true;fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');}await this.persist();this.initialized=true;
   try{
    const input=this.state.selected?.input??initialInput;if(!input)fail('UPDATE_INITIAL_RELEASE_REQUIRED');
    const handle=await this.#stage(input,{restoring:Boolean(this.restoringDigest)});
@@ -187,7 +189,7 @@ export class UpdatingCloudCompanion {
  }
  activateStaged(handle){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#activate(handle));}
  applyRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(async()=>{const handle=await this.#stage(input);return handle?this.#activate(handle):{decision:'already_active',releaseDigest:this.state.selected?.digest};});}
- status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending)};}
+ status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,historicalUnknownCount:this.bridge.historicalUnknownCount,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending)};}
  run(){this.authority.assertHeld();if(!this.initialized||this.closing||this.stateFault||this.orphaned||!this.bridge.activeRuntimeMetadata())fail('UPDATE_CHANNEL_UNAVAILABLE');return this.worker.run();}
  close({resumeOnDefer=true,shutdownOnly=false}={}){if(this.closed)return Promise.resolve({closed:true});if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;let release;this.closeFence=new Promise(resolve=>{release=resolve;});this.worker.pausePolling();return this.work(async()=>{try{
   if(this.initializationSettled)await this.initializationSettled;
