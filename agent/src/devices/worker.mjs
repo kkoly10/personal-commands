@@ -24,11 +24,14 @@ export function cloudResult(result){
 }
 
 export class DeviceWorker {
-  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null,statusPublisher=null}){
+  constructor({config,runtime,request=hubRequest,stateDir,heartbeat=null,announce=null,isStopped=()=>false,clientIdForPrincipal=p=>'hub-'+p,maxConcurrent=4,statusMetadata=null,statusPublisher=null,resultOutbox=null,resultIdentity=null,resultRecoveryAllowed=null}){
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
     if(statusPublisher!==null&&typeof statusPublisher!=='function')throw Object.assign(Error('DEVICE_STATUS_PUBLISHER_INVALID'),{code:'DEVICE_STATUS_PUBLISHER_INVALID'});
     this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;this.statusPublisher=statusPublisher;
     this.pollingPaused=false;this.inFlightPolls=0;this.inFlightAnnouncements=0;this.pollingWaiters=new Set();
+    this.resultOutbox=resultOutbox;this.resultIdentity=resultIdentity;this.resultRecoveryAllowed=resultRecoveryAllowed;
+    this.inFlightResultRecoveries=0;this.resultRecoveryDue=0;this.rejectedResultRecoveries=new Set();
+    this.resultOutboxStatus={capture:'not_attempted',recovery:'not_attempted',retained:0,invalid:0,recovered:0};
   }
   status(status,extra={}){
     // Telemetry is not command execution. A Windows reader/virus scanner can
@@ -73,7 +76,9 @@ export class DeviceWorker {
     }finally{this.inFlightPolls--;}
   }
   async execute(job){
-    let result;let beating=false;const timer=this.heartbeat?setInterval(async()=>{if(beating)return;beating=true;try{await this.heartbeat(this.session);await this.status('working');}catch(e){if(terminalReasons.has(e.code))this.stop(e.code);}finally{beating=false;}},10000):null;
+    let result;let originalIdentity=null,identityObserved=false;
+    if(this.resultOutbox)try{originalIdentity=this.resultIdentity?.(job.principal)??null;identityObserved=true;}catch{}
+    let beating=false;const timer=this.heartbeat?setInterval(async()=>{if(beating)return;beating=true;try{await this.heartbeat(this.session);await this.status('working');}catch(e){if(terminalReasons.has(e.code))this.stop(e.code);}finally{beating=false;}},10000):null;
     try{
     if(this.stopped||this.isStopped())result={error:{code:'DEVICE_WORKER_STOPPED',outcome:'not_started'}};
     else if(Date.now()>=job.deadline)result={error:{code:'DEVICE_COMMAND_EXPIRED',outcome:'not_started'}};
@@ -92,6 +97,7 @@ export class DeviceWorker {
           adminTicket:job.adminTicket,adminArgsCanonical:job.adminArgsCanonical}}:{})}));
     }catch(e){result={...(['RUNTIME_CHILD_OUTCOME_UNKNOWN','RUNTIME_JOB_ALREADY_DISPATCHED'].includes(e.code)?{effectOutcome:'unknown',retrySafe:false}:{}),error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message),...publicPolicyErrorDetails(e),
       ...(e.code==='WINDOWS_NATIVE_FAILED'&&typeof e.details?.nativeType==='string'&&/^[A-Za-z][A-Za-z0-9]{0,79}$/.test(e.details.nativeType)?{nativeType:e.details.nativeType}:{})}};}
+    let storedResult=null,acknowledgement=false;
     // A result upload cannot execute the native action again. Capture its
     // exact already-produced body once; permit one bounded retransmission in
     // the same live session. Older hubs may refuse a duplicate as stale;
@@ -99,8 +105,12 @@ export class DeviceWorker {
     try{
       const config=this.config,deviceId=config.deviceId,url=config.url,token=config.token,session=this.session;
       const route=`/devices/${deviceId}/result`,body=JSON.stringify({id:job.id,session,result:cloudResult(result)});
+      if(this.resultOutbox)try{
+       const evidence=this.runtime.deviceResultEvidence?.(job.id),identity=this.resultIdentity?.(job.principal);
+       if(evidence&&identity&&identityObserved&&(originalIdentity?JSON.stringify(originalIdentity)===JSON.stringify(identity):identity.generation===1)){storedResult=await this.resultOutbox.put({body,deadline:job.deadline,evidence,identity,principal:job.principal});this.resultOutboxStatus.capture='stored';}
+      }catch{this.resultOutboxStatus.capture='storage_unavailable';}
       const eligible=()=>!this.stopped&&!this.isStopped()&&this.config===config&&config.deviceId===deviceId&&config.url===url&&config.token===token&&this.session===session&&Date.now()<job.deadline;
-      try{await this.request(config,route,{body:JSON.parse(body)});}
+      try{const receipt=await this.request(config,route,{body:JSON.parse(body)});acknowledgement=receipt?.accepted===true;}
       catch(error){
         if(!transientDeliveryFailures.has(error?.code)||!eligible())throw error;
         await delay(100);
@@ -108,10 +118,48 @@ export class DeviceWorker {
         const timeoutMs=Math.max(1,Math.min(25000,job.deadline-Date.now()));
         const receipt=await this.request(config,route,{body:JSON.parse(body),timeoutMs});
         if(receipt?.accepted!==true)throw Object.assign(Error('Result acknowledgement unconfirmed.'),{code:'DEVICE_RESULT_ACK_UNCONFIRMED'});
+        acknowledgement=true;
       }
     }catch(error){await this.runtime.noteDeviceJobDelivery?.(job.id,{confirmed:false});throw error;}
-    await this.runtime.noteDeviceJobDelivery?.(job.id,{confirmed:true});
+    await this.runtime.noteDeviceJobDelivery?.(job.id,{confirmed:!storedResult||acknowledgement});
+    if(storedResult&&acknowledgement)try{await this.resultOutbox.acknowledge(storedResult);this.resultOutboxStatus.capture='acknowledged';}catch{this.resultOutboxStatus.capture='cleanup_pending';}
     }finally{clearInterval(timer);}
+  }
+  // Recovery sends only exact previously produced result packets. The cloud
+  // keeps its original session/deadline checks and may refuse stale delivery.
+  // No native action, submit, poll or client enrollment is performed here.
+  async recoverPendingResults({beforeAnnounce=false}={}){
+    if(!this.resultOutbox||this.stopped||this.isStopped()||this.pollingPaused||this.activeJobs.size||this.inFlightResultRecoveries||!beforeAnnounce&&Date.now()<this.resultRecoveryDue)return;
+    this.inFlightResultRecoveries++;
+    this.resultRecoveryDue=Date.now()+30000;
+    try{
+     const scanned=await this.resultOutbox.scan(),status=this.resultOutboxStatus;
+     status.retained=scanned.entries.length;status.invalid=scanned.invalid;status.recovery='observed';
+     const until=Date.now()+5000;
+     for(const entry of scanned.entries){
+      if(Date.now()>=until||this.stopped||this.isStopped()||this.pollingPaused)break;
+      if(this.rejectedResultRecoveries.has(entry.name))continue;
+      if(!beforeAnnounce&&entry.body.session!==this.session)continue;
+      if(!await this.resultRecoveryAllowed?.(entry.record))continue;
+      try{await this.runtime.inspectRecoveredResult(entry.body.id,entry.record.evidence);}
+      catch{status.recovery='journal_mismatch';this.rejectedResultRecoveries.add(entry.name);continue;}
+      if(!await this.resultRecoveryAllowed?.(entry.record))continue;
+      if(Date.now()>=until||this.stopped||this.isStopped()||this.pollingPaused)break;
+      if(this.config.deviceId!==entry.record.deviceId||new URL(this.config.url).origin!==this.resultOutbox.origin)continue;
+      try{
+       const receipt=await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:JSON.parse(entry.record.body),timeoutMs:Math.max(1,until-Date.now())});
+       if(receipt?.accepted!==true){status.recovery='ack_unconfirmed';continue;}
+       await this.runtime.noteRecoveredResult(entry.body.id,entry.record.evidence);
+       await this.resultOutbox.acknowledge(entry);status.recovered++;status.retained--;status.recovery='reconciled';
+      }catch(error){
+       status.recovery=error?.code==='DEVICE_RESULT_STALE'?'stale_preserved':'delivery_unconfirmed';
+       if(error?.code==='DEVICE_RESULT_STALE'){this.rejectedResultRecoveries.add(entry.name);continue;}
+       if(terminalReasons.has(error?.code)){this.stop(error.code);break;}
+       break; // Do not multiply an unavailable cloud dependency.
+      }
+     }
+    }catch{this.resultOutboxStatus.recovery='storage_unavailable';}
+    finally{this.inFlightResultRecoveries--;}
   }
   async run(){
     await this.status(this.announced?'connected':'connecting');
@@ -123,6 +171,7 @@ export class DeviceWorker {
       if(this.announce&&!this.announced){this.inFlightAnnouncements++;try{await this.announce(this.session);this.announced=true;}finally{this.inFlightAnnouncements--;}}
       if(this.stopped||this.isStopped())break;
       if(this.activeJobs.size>=this.maxConcurrent){await Promise.race(this.activeJobs.values());continue;}
+      await this.recoverPendingResults();if(this.stopped||this.isStopped()||this.pollingPaused)continue;
       // The existing AgentRuntime arbitrates conflicting resources. Dispatch
       // independent work concurrently instead of making health wait for a shell.
       await this.once({background:true});
@@ -138,6 +187,6 @@ export class DeviceWorker {
   }
   pausePolling(){this.pollingPaused=true;return this.drainState();}
   resumePolling(){this.pollingPaused=false;for(const resolve of this.pollingWaiters)resolve();this.pollingWaiters.clear();}
-  drainState(){return {paused:this.pollingPaused,inFlightPolls:this.inFlightPolls,inFlightAnnouncements:this.inFlightAnnouncements,activeJobs:this.activeJobs.size,drained:this.inFlightPolls===0&&this.inFlightAnnouncements===0&&this.activeJobs.size===0};}
+  drainState(){return {paused:this.pollingPaused,inFlightPolls:this.inFlightPolls,inFlightAnnouncements:this.inFlightAnnouncements,activeJobs:this.activeJobs.size,inFlightResultRecoveries:this.inFlightResultRecoveries,drained:this.inFlightPolls===0&&this.inFlightAnnouncements===0&&this.inFlightResultRecoveries===0&&this.activeJobs.size===0};}
   stop(reason){if(terminalReasons.has(reason))this.terminalReason??=reason;this.stopped=true;this.resumePolling();}
 }

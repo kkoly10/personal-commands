@@ -292,3 +292,48 @@ test('optional Windows local attachment can fail to bind without stopping the ex
  await lifecycle.close();assert.equal(reports.at(-1).code,'STOPPED');
  assert.equal((await h.close()).closed,true);
 });
+
+test('durable encrypted result outbox reconciles an accepted result before new session announcement, without repeating effects or reviving revoked clients',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const worker=h.controller.worker,priorSession=worker.session,request=worker.request,packets=[];
+ const good=randomUUID(),revoked=randomUUID(),allowedPrincipal='d'.repeat(64),revokedPrincipal='c'.repeat(64);
+ const target=path.join(f.config.__root,'durable-outbox-owned.txt'),other=path.join(f.config.__root,'revoked-outbox-owned.txt');
+ worker.request=async(connection,url,options)=>{
+  if(url.endsWith('/result')){packets.push(structuredClone(options.body));throw Object.assign(Error('owned lost result response'),{code:'CONNECTION_DATABASE_TIMEOUT'});}
+  return request(connection,url,options);
+ };
+ for(const [id,principal,file,content] of [[good,allowedPrincipal,target,'durable owned effect'],[revoked,revokedPrincipal,other,'revoked owned effect']]){
+  await assert.rejects(worker.execute({id,principal,deadline:Date.now()+15000,tool:'filesystem.write',args:{path:file,content,operationId:id}}),{code:'CONNECTION_DATABASE_TIMEOUT'});
+ }
+ assert.equal(packets.length,4);
+ assert.deepEqual(packets[0],packets[1]);assert.deepEqual(packets[2],packets[3]);
+ assert.equal(await fs.readFile(target,'utf8'),'durable owned effect');assert.equal(await fs.readFile(other,'utf8'),'revoked owned effect');
+ const before=await h.controller.resultOutbox.scan();assert.equal(before.entries.length,2);assert.equal(before.invalid,0);
+ for(const entry of before.entries){
+  assert.equal(entry.body.session,priorSession);assert.deepEqual(entry.body,packets.find(p=>p.id===entry.body.id));
+  const wire=await fs.readFile(path.join(h.controller.resultOutbox.directory,entry.name),'utf8');
+  assert.ok(!wire.includes(f.connection.token));assert.ok(!wire.includes('owned effect'));assert.ok(!wire.includes(priorSession));
+ }
+ h.clientRegistry.revoke('hub-'+revokedPrincipal);
+ assert.equal((await h.close()).closed,true);
+ const restarted=f.make(),observed=[];
+ const deliver=async(_connection,url,options)=>{
+  if(url.endsWith('/result')){observed.push({result:structuredClone(options.body)});return {accepted:true,existing:true};}
+  if(url.endsWith('/announce'))observed.push({announce:options.body.session});
+  return {ok:true};
+ };
+ restarted.controller.request=deliver;restarted.controller.worker.request=deliver;
+ await restarted.init();
+ try{
+  assert.notEqual(restarted.status().session,priorSession);
+  assert.deepEqual(observed[0],{result:packets[0]});assert.equal(observed[1].announce,restarted.status().session);assert.equal(observed.filter(x=>x.result).length,1);
+  assert.equal(restarted.status().resultOutbox.recovered,1);
+  const after=await restarted.controller.resultOutbox.scan();assert.deepEqual(after.entries.map(e=>e.body.id),[revoked]);
+  const journal=id=>path.join(restarted.controller.bridge.stateDir,sha256(id)+'.json');
+  assert.equal(JSON.parse(await fs.readFile(journal(good),'utf8')).state,'completed');
+  assert.equal(JSON.parse(await fs.readFile(journal(revoked),'utf8')).state,'unknown');
+  assert.equal(restarted.controller.bridge.deliveryUnknownJobs.size,1);
+  assert.equal(await fs.readFile(target,'utf8'),'durable owned effect');assert.equal(await fs.readFile(other,'utf8'),'revoked owned effect');
+  assert.equal((await restarted.close()).closed,true);
+ }finally{restarted.controller.bridge.controlWatcher?.close();await restarted.controller.authority.release();}
+});

@@ -300,6 +300,22 @@ export class RuntimeBridge {
     return this.#refreshMetadata().finally(()=>{this.transition=null;release();});
   }
   async #refreshMetadata(){if(!this.active||this.active.dead)throw fail('RUNTIME_BRIDGE_UNAVAILABLE');const peer=this.active,metadata=await this.#rpc(peer,'metadata');if(this.active!==peer||!Array.isArray(metadata?.tools)||metadata.tools.length>1000)throw fail('RUNTIME_METADATA_CHANGED');peer.metadata=metadata;return {metadataPublication:await this.#publishActiveMetadata(),metadata:this.activeRuntimeMetadata()};}
+  deviceResultEvidence(requestId){
+    this.assertHostAuthority();const row=this.awaitingDelivery.get(sha(requestId));
+    return row?{generation:row.generation,dispatchSha256:row.dispatchSha256,resultSha256:row.resultSha256}:null;
+  }
+  async inspectRecoveredResult(requestId,evidence){
+    this.assertHostAuthority();const key=sha(requestId);
+    if(this.pendingJobs.has(key)||this.awaitingDelivery.has(key)||this.#historicalUnknownJobs.has(key))throw fail('RUNTIME_RESULT_RECOVERY_UNAVAILABLE');
+    const {row}=await this.#readIntent(key+'.json');
+    if(!['completed','awaiting_delivery','unknown'].includes(row.state)||!row.resultSha256||row.generation!==evidence?.generation||row.dispatchSha256!==evidence?.dispatchSha256||row.resultSha256!==evidence?.resultSha256)throw fail('RUNTIME_RESULT_RECOVERY_MISMATCH');
+    this.assertHostAuthority();return row;
+  }
+  async noteRecoveredResult(requestId,evidence){
+    const row=await this.inspectRecoveredResult(requestId,evidence);
+    if(row.state!=='completed')await this.#writeIntent({...row,state:'completed'});
+    this.assertHostAuthority();this.deliveryUnknownJobs.delete(row.jobSha256);
+  }
   async noteDeviceJobDelivery(requestId,{confirmed}={}){
     const key=sha(requestId),row=this.awaitingDelivery.get(key);if(!row)return;
     try{

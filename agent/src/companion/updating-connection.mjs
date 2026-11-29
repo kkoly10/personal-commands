@@ -16,6 +16,10 @@ import {validateWindowsOfflineRepairStartup} from './windows-offline-fleet-repai
 import {validateMacOfflineRepairStartup,readMacHistoricalUnknownRecovery} from './mac-offline-fleet-repair.mjs';
 import {captureWindowsIdleRestartEvidence,proveWindowsIdleRestart} from './windows-idle-restart.mjs';
 import {watchWindowsRestartControls} from './windows-restart-controls.mjs';
+import {DeviceResultOutbox} from '../devices/result-outbox.mjs';
+import {ClientRegistry} from '../client-registry.mjs';
+import {killSwitchActive} from '../policy.mjs';
+import {PrivacyState} from '../privacy-state.mjs';
 
 const fail=code=>{throw updateError(code);};
 // Explicit opt-in composition. Enrollment, installed startup and publisher trust
@@ -26,6 +30,26 @@ export class UpdatingCloudCompanion {
   this.config={...config,protectedRoots:[...new Set([...(config.protectedRoots??[]),stateDir])]};this.connection=connection;this.stateDir=stateDir;this.releaseTrust=releaseTrust;this.request=request;
   this.stateFile=path.join(stateDir,'release-channel.json');this.custodyDirectory=path.join(stateDir,'runtime-custody');this.hosted=hosted;this.state=null;this.stages=new Map();this.byDigest=new Map();this.serial=Promise.resolve();this.initialized=false;this.closed=false;this.closing=false;this.stateFault=false;this.activationFence=null;
   this.authority=new DeviceAuthority(hosted?this.config:{stateDir});
+  this.resultOutbox=hosted?new DeviceResultOutbox({stateDir,connection,assertHeld:()=>this.authority.assertHeld()}):null;
+  const localClients=hosted?new ClientRegistry(this.config):null;
+  const resultPrivacy=new PrivacyState(this.config);
+  const resultIdentity=principal=>{
+   if(!/^[a-f0-9]{64}$/.test(principal??''))return null;
+   const id=hosted?.legacyOwnerPrincipal===principal?'legacy-mcp':'hub-'+principal;
+   const row=localClients?.read().clients.find(p=>p.clientId===id&&!p.revoked&&p.kind==='ai');
+   return row?{clientId:row.clientId,kind:row.kind,generation:row.generation,digest:row.digest}:null;
+  };
+  const resultRecoveryAllowed=async record=>{
+   try{
+    this.authority.assertHeld();if(this.closed||this.closing||this.orphaned||this.stateFault||await killSwitchActive(this.config))return false;
+    if(resultPrivacy.refresh().privateHuman)return false;
+    for(const dir of new Set([this.config.stateDir,this.stateDir])){
+     try{await fs.lstat(path.join(dir,'CONNECTION_PAUSED'));return false;}catch(error){if(error.code!=='ENOENT')return false;}
+    }
+    const current=resultIdentity(record.principal);if(!current||JSON.stringify(current)!==JSON.stringify(record.identity))return false;
+    this.authority.assertHeld();return !this.closed&&!this.closing&&!this.orphaned&&!this.stateFault;
+   }catch{return false;}
+  };
   const verifier=verifyTree??createReleaseTreeVerifier(()=>this.context());
   const restartTrampoline={input:bootstrapTrampolineRelease,verify:async input=>{
    this.authority.assertHeld();
@@ -61,11 +85,17 @@ export class UpdatingCloudCompanion {
    if(!metadata?.tools?.length)fail('UPDATE_RUNTIME_CATALOG_INVALID');
    await onRuntimeActivated(metadata);
    this.worker.announced=false;
-   await this.request(this.connection,`/devices/${this.connection.deviceId}/announce`,{body:{hostname:this.config.hostname,capabilities:metadata.tools.map(t=>t.name),tools:metadata.tools,session:this.worker.session}});this.authority.assertHeld();this.worker.announced=true;
+   if(!this.worker.firstAnnouncementConfirmed){
+    await this.worker.recoverPendingResults({beforeAnnounce:true});
+    if(this.worker.stopped)fail(this.worker.terminalReason??'DEVICE_WORKER_STOPPED');
+   }
+   await this.request(this.connection,`/devices/${this.connection.deviceId}/announce`,{body:{hostname:this.config.hostname,capabilities:metadata.tools.map(t=>t.name),tools:metadata.tools,session:this.worker.session}});this.authority.assertHeld();this.worker.announced=true;this.worker.firstAnnouncementConfirmed=true;
   }});
-  const runtime={call:async(...args)=>{if(this.activationFence)await this.activationFence;this.authority.assertHeld();if(this.stateFault)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');return this.bridge.call(...args);},noteDeviceJobDelivery:(...args)=>{this.authority.assertHeld();return this.bridge.noteDeviceJobDelivery(...args);}};
+  const runtime={call:async(...args)=>{if(this.activationFence)await this.activationFence;this.authority.assertHeld();if(this.stateFault)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');return this.bridge.call(...args);},noteDeviceJobDelivery:(...args)=>{this.authority.assertHeld();return this.bridge.noteDeviceJobDelivery(...args);},
+   deviceResultEvidence:id=>this.bridge.deviceResultEvidence(id),inspectRecoveredResult:(...args)=>this.bridge.inspectRecoveredResult(...args),
+   noteRecoveredResult:(...args)=>this.bridge.noteRecoveredResult(...args)};
   const context=supervisorChildContext();this.statusPublisher=hosted&&this.config.platform==='win32'&&context?.kind==='cloud'?createSupervisorStatusPublisher(context):null;
-  this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,statusPublisher:this.statusPublisher,isStopped:()=>this.closed,statusMetadata:async()=>{
+  this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,statusPublisher:this.statusPublisher,resultOutbox:this.resultOutbox,resultIdentity,resultRecoveryAllowed,isStopped:()=>this.closed,statusMetadata:async()=>{
    try{return {control:await this.bridge.controlStatus()};}
    catch{return {control:{configuredMode:'unknown',effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE',sourceCommit:null}};}
   },heartbeat:session=>request(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}}),announce:async()=>{
@@ -189,7 +219,7 @@ export class UpdatingCloudCompanion {
  }
  activateStaged(handle){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#activate(handle));}
  applyRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(async()=>{const handle=await this.#stage(input);return handle?this.#activate(handle):{decision:'already_active',releaseDigest:this.state.selected?.digest};});}
- status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,historicalUnknownCount:this.bridge.historicalUnknownCount,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending)};}
+ status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,historicalUnknownCount:this.bridge.historicalUnknownCount,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending),resultOutbox:{...this.worker.resultOutboxStatus}};}
  run(){this.authority.assertHeld();if(!this.initialized||this.closing||this.stateFault||this.orphaned||!this.bridge.activeRuntimeMetadata())fail('UPDATE_CHANNEL_UNAVAILABLE');return this.worker.run();}
  close({resumeOnDefer=true,shutdownOnly=false}={}){if(this.closed)return Promise.resolve({closed:true});if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;let release;this.closeFence=new Promise(resolve=>{release=resolve;});this.worker.pausePolling();return this.work(async()=>{try{
   if(this.initializationSettled)await this.initializationSettled;
