@@ -8,6 +8,7 @@ import {publicOutput,publicTransportOutput} from '../output-boundary.mjs';
 import {jsonStable} from '../utils.mjs';
 
 const terminalReasons=new Set(['DEVICE_AUTHENTICATION_REQUIRED','DEVICE_UNKNOWN_OR_REVOKED','DEVICE_SESSION_SUPERSEDED']);
+const transientDeliveryFailures=new Set(['DEVICE_NETWORK_TIMEOUT','CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE','ECONNRESET','ETIMEDOUT','EPIPE','ENETUNREACH','EHOSTUNREACH','EAI_AGAIN','ECONNREFUSED']);
 export function terminalWorkerExitCode(reason){return reason==='DEVICE_SESSION_SUPERSEDED'?78:terminalReasons.has(reason)?77:0;}
 
 export function cloudResult(result){
@@ -91,9 +92,23 @@ export class DeviceWorker {
           adminTicket:job.adminTicket,adminArgsCanonical:job.adminArgsCanonical}}:{})}));
     }catch(e){result={...(['RUNTIME_CHILD_OUTCOME_UNKNOWN','RUNTIME_JOB_ALREADY_DISPATCHED'].includes(e.code)?{effectOutcome:'unknown',retrySafe:false}:{}),error:{code:e.code??'DEVICE_EXECUTION_FAILED',message:publicOutput(e.message),...publicPolicyErrorDetails(e),
       ...(e.code==='WINDOWS_NATIVE_FAILED'&&typeof e.details?.nativeType==='string'&&/^[A-Za-z][A-Za-z0-9]{0,79}$/.test(e.details.nativeType)?{nativeType:e.details.nativeType}:{})}};}
-    // One attempt only. A lost acknowledgement is uncertain, never redelivery.
+    // A result upload cannot execute the native action again. Capture its
+    // exact already-produced body once; permit one bounded retransmission in
+    // the same live session. Older hubs may refuse a duplicate as stale;
+    // that is still delivery uncertainty, never a success receipt.
     try{
-      await this.request(this.config,`/devices/${this.config.deviceId}/result`,{body:{id:job.id,session:this.session,result:cloudResult(result)}});
+      const config=this.config,deviceId=config.deviceId,url=config.url,token=config.token,session=this.session;
+      const route=`/devices/${deviceId}/result`,body=JSON.stringify({id:job.id,session,result:cloudResult(result)});
+      const eligible=()=>!this.stopped&&!this.isStopped()&&this.config===config&&config.deviceId===deviceId&&config.url===url&&config.token===token&&this.session===session&&Date.now()<job.deadline;
+      try{await this.request(config,route,{body:JSON.parse(body)});}
+      catch(error){
+        if(!transientDeliveryFailures.has(error?.code)||!eligible())throw error;
+        await delay(100);
+        if(!eligible())throw error;
+        const timeoutMs=Math.max(1,Math.min(25000,job.deadline-Date.now()));
+        const receipt=await this.request(config,route,{body:JSON.parse(body),timeoutMs});
+        if(receipt?.accepted!==true)throw Object.assign(Error('Result acknowledgement unconfirmed.'),{code:'DEVICE_RESULT_ACK_UNCONFIRMED'});
+      }
     }catch(error){await this.runtime.noteDeviceJobDelivery?.(job.id,{confirmed:false});throw error;}
     await this.runtime.noteDeviceJobDelivery?.(job.id,{confirmed:true});
     }finally{clearInterval(timer);}

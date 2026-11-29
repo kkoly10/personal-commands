@@ -37,13 +37,42 @@ test('a stop arriving during a poll prevents new runtime execution',async t=>{
  worker=new DeviceWorker({config:{deviceId:'owned-fixture'},stateDir:config.stateDir,runtime:{call:async()=>{calls++;return {}; }},request:async(_c,route,opts)=>{if(route.includes('/poll')){worker.stop();return {job:{id:'owned',tool:'filesystem.write',args:{},principal,deadline:Date.now()+10000}};}posted=opts.body;return {accepted:true};}});
  await worker.once();assert.equal(calls,0);assert.equal(posted.result.error.outcome,'not_started');
 });
+test('lost result response retries the identical delivery, not the native command',async t=>{
+ const config=await tempConfig();t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));
+ const target=path.join(config.__root,'owned-delivery-effect.txt'),bodies=[],notes=[];
+ let effects=0,worker;
+ worker=new DeviceWorker({config:{deviceId:'owned',url:'https://owned.invalid'},stateDir:config.stateDir,
+  runtime:{call:async()=>{effects++;await fs.writeFile(target,'single effect',{flag:'wx'});return {ok:true};},
+   noteDeviceJobDelivery:async(id,value)=>notes.push({id,...value})},
+  request:async(_c,route,opts)=>{
+   assert.equal(route,'/devices/owned/result');bodies.push(structuredClone(opts.body));
+   if(bodies.length===1){opts.body.result={ok:false};throw Object.assign(Error('owned lost response'),{code:'ECONNRESET'});}
+   return {accepted:true,existing:true};
+  }});
+ await worker.execute({id:'owned-result',tool:'filesystem.write',args:{},principal,deadline:Date.now()+10000});
+ assert.equal(effects,1);assert.equal(bodies.length,2);assert.deepEqual(bodies[0],bodies[1]);
+ assert.deepEqual(notes,[{id:'owned-result',confirmed:true}]);assert.equal(await fs.readFile(target,'utf8'),'single effect');
+});
+
+test('result redelivery never retries a revoked, stale, stopped or changed session',async t=>{
+ const config=await tempConfig();t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));
+ for(const [code,change] of [['DEVICE_UNKNOWN_OR_REVOKED',()=>{}],['DEVICE_RESULT_STALE',()=>{}],['ECONNRESET',w=>w.stop()],['ECONNRESET',w=>{w.session='replacement';}]]){
+  let uploads=0,calls=0,notes=[],worker;
+  worker=new DeviceWorker({config:{deviceId:'owned',url:'https://owned.invalid'},stateDir:config.stateDir,
+   runtime:{call:async()=>{calls++;return {ok:true};},noteDeviceJobDelivery:async(id,value)=>notes.push(value)},
+   request:async()=>{uploads++;change(worker);throw Object.assign(Error('owned result failure'),{code});}});
+  await assert.rejects(worker.execute({id:'owned',tool:'system.info',args:{},principal,deadline:Date.now()+10000}),{code});
+  assert.equal(uploads,1);assert.equal(calls,1);assert.deepEqual(notes,[{confirmed:false}]);
+ }
+});
+
 test('a lost result ACK is retained as uncertain, never repeats an effect, and does not starve another command',async t=>{
  const config=await tempConfig();t.after(()=>fs.rm(config.__root,{recursive:true,force:true}));const file=path.join(config.__root,'owned-write.txt');let effects=0,posts=0,worker;
  const jobs=[{id:'effect',tool:'filesystem.write',args:{},principal,deadline:Date.now()+10000},{id:'health',tool:'system.health',args:{},principal,deadline:Date.now()+10000}];
  worker=new DeviceWorker({config:{deviceId:'owned'},stateDir:config.stateDir,runtime:{call:async(tool)=>{if(tool==='filesystem.write'){effects++;await fs.writeFile(file,'one real effect',{flag:'wx'});}return {ok:true};}},request:async(_c,route,opts)=>{
-  if(route.includes('/poll')){if(jobs.length)return {job:jobs.shift()};await delay(5);if(posts===2)worker.stop();return {job:null};}
+  if(route.includes('/poll')){if(jobs.length)return {job:jobs.shift()};await delay(5);if(posts===3)worker.stop();return {job:null};}
   posts++;if(opts.body.id==='effect')throw Object.assign(Error('ACK lost'),{code:'DEVICE_NETWORK_TIMEOUT'});return {accepted:true};
  }});
- await worker.run();assert.equal(effects,1);assert.equal(posts,2);assert.equal(await fs.readFile(file,'utf8'),'one real effect');
+ await worker.run();assert.equal(effects,1);assert.equal(posts,3);assert.equal(await fs.readFile(file,'utf8'),'one real effect');
  const status=JSON.parse(await fs.readFile(path.join(config.stateDir,'connection-status.json')));assert.equal(status.lastDeliveryFailure.requestId,'effect');assert.equal(status.lastDeliveryFailure.outcome,'delivery_unconfirmed');
 });

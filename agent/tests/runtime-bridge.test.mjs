@@ -192,7 +192,7 @@ test('parent cloud result delivery remains busy through ACK; a lost upload ACK r
   await assert.rejects(bridge.call('filesystem.write',{path:target,content:'REPLAY'},metadata(job.id)),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});
   const restart=await new RuntimeBridge({config,deviceToken,stateDir:bridge.stateDir,verifyRelease:bridge.verifyRelease,hosted:{}}).init();t.after(()=>restart.controlWatcher?.close());
   assert.equal(restart.unknownJobs.size,0);assert.equal(restart.deliveryUnknownJobs.size,1);
-  assert.equal((await bridge.activateVerifiedRelease(candidate)).decision,'activated');assert.notEqual(bridge.childPid,pid);assert.equal(uploads,1);
+  assert.equal((await bridge.activateVerifiedRelease(candidate)).decision,'activated');assert.notEqual(bridge.childPid,pid);assert.equal(uploads,2);
   await assert.rejects(bridge.call('filesystem.write',{path:target,content:'REPLAY AFTER UPDATE'},metadata(job.id)),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});
   assert.equal(await fs.readFile(target,'utf8'),'single cloud fixture effect');
   assert.equal(JSON.parse(await fs.readFile(path.join(bridge.stateDir,digest(job.id)+'.json'),'utf8')).state,'unknown');
