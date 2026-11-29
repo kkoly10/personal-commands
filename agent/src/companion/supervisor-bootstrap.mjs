@@ -6,6 +6,7 @@ import {supervisorChildContext,selectSupervisorRelease,verifySupervisorHandoff} 
 import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
 import {SupervisorStatusProjection} from './supervisor-status.mjs';
 import {watchWindowsDeviceDrain} from './windows-device-drain.mjs';
+import {holdMacHttpRecovery} from './mac-http-recovery-hold.mjs';
 
 const fail=code=>{throw updateError(code);};
 const hex=/^[a-f0-9]{64}$/;
@@ -89,6 +90,14 @@ export async function runSupervisorBootstrap({config,bootstrap,kind,spawnChild=f
    if([77,78].includes(outcome.code))return {handled:true,exitCode:outcome.code,reason:'SUPERVISOR_PROCESS_TERMINAL',handoffs:count};
    if(windowsCloud&&outcome.code===recoveryRequiredExit)return {handled:true,exitCode:recoveryRequiredExit,reason:'UPDATE_CHANNEL_RECOVERY_REQUIRED',handoffs:count,
     ...(releaseChannelSha256&&{releaseChannelSha256,drainRequestBasename:drain.requestBasename})};
+  }
+  // The native Mac LaunchAgent uses KeepAlive. Repeatedly starting the
+  // same unqualified executor cannot repair missing custody. Keep only
+  // the verified monitor alive for this exact recovery-required exit.
+  // Neither an ordinary crash nor an unclean handoff authorizes a runtime.
+  if(config.platform==='darwin'&&kind==='http'&&!stopping&&!outcome.signal&&outcome.code===recoveryRequiredExit){
+   await holdMacHttpRecovery({stateDir:bootstrap.stateDir,selection});
+   return {handled:true,exitCode:0,reason:'UPDATE_CHANNEL_RECOVERY_REQUIRED',handoffs:count};
   }
   if(drain){await drain.check();if(draining)return {...drained(),exitCode:outcome.code===0?0:1};}
   if(!intent||stopping)return {handled:true,exitCode:[77,78].includes(outcome.code)?outcome.code:outcome.code===0?0:1,reason:outcome.signal?'SUPERVISOR_PROCESS_SIGNAL':outcome.code===0?null:'SUPERVISOR_PROCESS_FAILED',handoffs:count};
