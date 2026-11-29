@@ -79,11 +79,14 @@ export async function connectionStatus(dir){
  let pairing='not_attempted';try{await fs.lstat(path.join(dir,'pairing-attempt.json'));pairing='outcome_unknown';}catch(e){if(e.code!=='ENOENT')pairing='unavailable';}
  let observation;try{observation=await readJson(path.join(dir,'connection-status.json'));}catch{}
  const at=Date.parse(observation?.updatedAt),ageMs=Date.now()-at;
- let workerProcessAlive=false;
- if(Number.isInteger(observation?.processId)&&observation.processId>0)try{process.kill(observation.processId,0);workerProcessAlive=true;}catch{}
+ let observedProcessAlive=false;
+ if(Number.isInteger(observation?.processId)&&observation.processId>0)try{process.kill(observation.processId,0);observedProcessAlive=true;}catch{}
+ const recoveryHold=observation?.status==='recovery_required'&&observation?.reasonCode==='UPDATE_CHANNEL_RECOVERY_REQUIRED';
+ const workerProcessAlive=!recoveryHold&&observedProcessAlive;
  return {configured:Boolean(connection),...(connection?{deviceId:connection.deviceId,service:connection.url}:{}),pairing:connection?'saved':pairing,reachability:'not_probed',
   cachedObservation:typeof observation?.status==='string'?observation.status:null,observationAgeMs:Number.isFinite(ageMs)?Math.max(0,ageMs):null,
-  observationStale:!Number.isFinite(ageMs)||ageMs<0||ageMs>45000,workerProcessAlive,processIdentityVerified:false};
+  observationStale:!Number.isFinite(ageMs)||ageMs<0||ageMs>45000,workerProcessAlive,processIdentityVerified:false,
+  ...(recoveryHold?{recoveryMonitorProcessAlive:observedProcessAlive,cachedReasonCode:'UPDATE_CHANNEL_RECOVERY_REQUIRED'}:{})};
 }
 export async function createCloudCompanion({config,connection,stateDir,request=hubRequest}){
  await stateDirectory(stateDir);

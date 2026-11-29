@@ -22,6 +22,16 @@ if(kind==='cloud'){
    if(process.connected)process.disconnect();
   }
  }else throw Object.assign(Error('Cloud desktop startup requires Mac or Windows.'),{code:'SUPERVISOR_CLOUD_PLATFORM_UNSUPPORTED'});
-}else if(kind==='http')await import('../../apps/mcp-http/src/index.mjs');
+}else if(kind==='http'){
+ try{await import('../../apps/mcp-http/src/index.mjs');}
+ catch(error){
+  if(process.platform!=='darwin'||error?.code!=='UPDATE_CHANNEL_RECOVERY_REQUIRED')throw error;
+  // Startup refused before admitting a runtime. Send only its exact
+  // terminal classification to the verified native monitor.
+  process.exitCode=79;
+  unwatchParent();
+  if(process.connected)process.disconnect();
+ }
+}
 else if(kind==='stdio')await import('../../apps/mcp-stdio/src/index.mjs');
 else if(kind==='browser')process.exitCode=(await (await import('./browser-installed-entry.mjs')).startInstalledBrowserService()).exitCode;
