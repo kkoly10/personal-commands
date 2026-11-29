@@ -29,7 +29,7 @@ export function createClientHttpHandler(runtime){
   })();creating.set(key,pending);
   try{return await pending;}finally{if(creating.get(key)===pending)creating.delete(key);}
  }
- const handle=async(req,res)=>{
+ const handle=async(req,res,parsedBody)=>{
   const send=(status,value)=>{res.writeHead(status,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify(publicOutput(value)));};
   if(closed)return send(503,{error:{code:'MCP_HTTP_CLOSED'}});
   const token=req.headers.authorization?.match(/^Bearer ([^\s]+)$/)?.[1];
@@ -45,7 +45,7 @@ export function createClientHttpHandler(runtime){
     // The native human credential has a narrow deterministic command route;
     // it can never be supplied to an AI MCP session to inherit human authority.
     if(principal.kind==='human')return send(403,{error:{code:'HUMAN_ROUTE_REQUIRED'}});
-    return await entry.nodeHandler(req,res);
+    return await entry.nodeHandler(req,res,parsedBody);
    }
    if(pathname==='/personal/status'&&req.method==='GET'){
     if(principal.kind!=='human')return send(403,{error:{code:'HUMAN_REQUIRED'}});

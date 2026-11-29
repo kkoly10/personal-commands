@@ -33,6 +33,10 @@ export class ClientRegistry {
  write(value){const tmp=this.file+'.tmp-'+randomUUID();try{const fd=fs.openSync(tmp,'wx',0o600);try{fs.writeFileSync(fd,JSON.stringify(value));fs.fsyncSync(fd);}finally{fs.closeSync(fd);}fs.renameSync(tmp,this.file);syncDirectorySync(path.dirname(this.file));}finally{try{fs.unlinkSync(tmp);}catch{}}}
  _update(fn){const lock=this.file+'.lock';try{fs.mkdirSync(lock,{mode:0o700});}catch{throw new PolicyError('Client enrollment is busy.','CLIENT_REGISTRY_BUSY');}try{const r=this.read();fn(r);this.write(r);return this.read();}finally{fs.rmdirSync(lock);}}
  enroll({clientId,kind,digest}){if(!/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,79}$/.test(clientId)||!['human','ai','automation'].includes(kind)||!/^[a-f0-9]{64}$/.test(digest))throw denied();return this._update(r=>{const old=r.clients.find(x=>x.clientId===clientId);if(old?.digest===digest&&old.kind===kind&&!old.revoked)return;r.clients=r.clients.filter(x=>x.clientId!==clientId);r.clients.push({clientId,kind,digest,generation:(old?.generation??0)+1,revoked:false});if(r.clients.filter(p=>p.digest===digest).length!==1||r.clients.length>100)throw denied();});}
+ enrollNew({clientId,kind,digest}){
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,79}$/.test(clientId)||!['human','ai','automation'].includes(kind)||!/^[a-f0-9]{64}$/.test(digest))throw denied();
+  return this._update(r=>{if(r.clients.some(p=>p.clientId===clientId||p.digest===digest)||r.clients.length>=100)throw denied();r.clients.push({clientId,kind,digest,generation:1,revoked:false});});
+ }
  revoke(clientId){return this._update(r=>{const p=r.clients.find(x=>x.clientId===clientId);if(!p)throw denied();p.revoked=true;p.generation++;});}
  authenticate(token){
   if(typeof token!=='string'||token.length<24||token.length>512)throw denied();

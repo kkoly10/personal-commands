@@ -8,6 +8,7 @@ import {createMeshRecoveryLifecycle} from '../devices/mesh-recovery-lifecycle.mj
 import {terminalWorkerExitCode} from '../devices/worker.mjs';
 import {attachSupervisorHost,setSupervisorIngressHooks,supervisorChildContext} from './supervisor-handoff.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
+import {createWindowsAttachLifecycle} from './windows-local-attach.mjs';
 
 // Signal shutdown uses the same noninterrupting retirement as monitor loss.
 // Stop future claims immediately, but let a poll already issued register and
@@ -43,12 +44,23 @@ export async function runInstalledCloudHost(config,bootstrap){
   report:state=>fs.writeFile(path.join(bootstrap.stateDir,'mesh-recovery-status.json'),JSON.stringify(state),{mode:0o600}),
   isStopped:()=>worker.stopped,onTerminal:code=>worker.stop(code)
  }):null;
- setSupervisorIngressHooks(host,{prepare:()=>recovery?.pauseForHandoff()??{decision:'quiesced',resume:()=>{}},close:async()=>{await recovery?.close();}});
- const shutdown=createInstalledCloudShutdown({host,recovery});
+ const local=(config.platform??process.platform)==='win32'?createWindowsAttachLifecycle({host,report:value=>fs.writeFile(path.join(bootstrap.stateDir,'local-attach-status.json'),JSON.stringify(value),{mode:0o600})}):null;
+ const ingress={
+  pauseForHandoff(){
+   const a=local?.pauseForHandoff()??{decision:'quiesced',resume:()=>{}};
+   if(a.decision!=='quiesced')return a;
+   const b=recovery?.pauseForHandoff()??{decision:'quiesced',resume:()=>{}};
+   if(b.decision!=='quiesced'){a.resume();return b;}
+   return {decision:'quiesced',resume:()=>{b.resume();a.resume();}};
+  },
+  close:async()=>{await local?.close();await recovery?.close();}
+ };
+ setSupervisorIngressHooks(host,{prepare:()=>ingress.pauseForHandoff(),close:()=>ingress.close()});
+ const shutdown=createInstalledCloudShutdown({host,recovery:ingress});
  const stop=()=>{void shutdown().catch(()=>{});};
  for(const signal of ['SIGTERM','SIGINT'])process.on(signal,stop);
  try{
-  await recovery?.start();await assertParent();await recovery?.announced();await assertParent();await startFleetUpdater(host,bootstrap);await assertParent();
+  void local?.start();await recovery?.start();await assertParent();await recovery?.announced();await assertParent();await startFleetUpdater(host,bootstrap);await assertParent();
   await host.run();return {exitCode:terminalWorkerExitCode(worker.terminalReason),status:host.status()};
  }finally{
   for(const signal of ['SIGTERM','SIGINT'])process.off(signal,stop);

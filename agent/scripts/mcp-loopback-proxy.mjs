@@ -45,14 +45,15 @@ const errorResponse=(id,code,message)=>({jsonrpc:'2.0',...(id!==undefined?{id}:{
 
 export async function runLoopbackProxy({endpoint=process.env.PERSONAL_COMMANDS_MCP_URL??'http://127.0.0.1:8790/mcp',
  readToken=()=>keychainToken('komlan-computer-agent-mcp',os.userInfo().username),
- input=process.stdin,output=process.stdout}={}){
+ request=localMcpRequest,input=process.stdin,output=process.stdout}={}){
  const url=loopbackMcpEndpoint(endpoint); // validate before reading the credential
- const token=readToken();
+ const token=await readToken();
+ const requestTransport=request;
  const emit=message=>output.write(JSON.stringify(message)+'\n');
  async function forward(raw){
   let request;try{request=JSON.parse(raw);}catch{emit(errorResponse(undefined,-32700,'Invalid JSON received by loopback MCP proxy.'));return;}
   try{
-   const {body,contentType}=await localMcpRequest(url,token,raw);
+   const {body,contentType}=await requestTransport(url,token,raw);
    if(!body.trim())return;
    const payloads=contentType.includes('text/event-stream')||/^data:/m.test(body)?
     body.split(/\r?\n/).filter(line=>line.startsWith('data:')).map(line=>line.slice(5).trim()).filter(data=>data&&data!=='[DONE]'):[body.trim()];
