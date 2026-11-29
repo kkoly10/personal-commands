@@ -86,6 +86,20 @@ test('cold adoption stages a watchdog before stopping the old task and retains e
  assert.match(watch,/Assert-NoSelection/);
  assert.match(watch,/FLEET_COLD_WATCH_ORPHAN_UNVERIFIED/);
  assert.match(adopt,/FLEET_COLD_RUNNER_CHANGED/);
+ assert.match(adopt,/GetRunningTasks\(0\)/);
+ assert.match(adopt,/EnginePID/);
+ assert.match(adopt,/Assert-ScheduledCaller/);
+});
+
+test('an admin-registered Limited adoption task proves its own scheduler engine despite an exited system ancestor',{skip:process.platform!=='win32'||process.env.PC_FLEET_CALLER_SCHEDULER_NATIVE!=='1',timeout:60000},()=>{
+ const powershell=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
+ const script=path.join(agent,'tests/fixtures/windows-fleet-caller-scheduler.ps1');
+ const result=JSON.parse(execFileSync(powershell,['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',script],{windowsHide:true,encoding:'utf8',timeout:55000}));
+ assert.equal(result.phase,'passed');assert.equal(result.childElevated,false);
+ assert.equal(result.checks.missingSystemAncestorAccepted,true);
+ assert.equal(result.checks.workerAncestorRejected,true);
+ assert.equal(result.checks.workerMarkerRejected,true);
+ assert.equal(result.checks.spoofedTaskRejected,true);
 });
 
 test('Windows parses all three cold adoption PowerShell scripts without executing a live task',{skip:process.platform!=='win32'},()=>{

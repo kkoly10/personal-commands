@@ -25,7 +25,21 @@ test('silent legacy handoff stages an independent watchdog before dispatch and v
  assert.match(watchdog,/pending_setup/);assert.match(watchdog,/pending_installer/);
  assert.match(watchdog,/record\.newTaskDefinitionSha256/);
  assert.match(watchdog,/previousSessionId/);assert.match(watchdog,/deferLimitMinutes=23\*60/);
+ assert.match(script,/Protect-Watchdog-Task \$watchName \$ownerSid \$runLevel/);
+ assert.match(script,/SetSecurityDescriptor\(\$descriptor,16\)/);
+ assert.match(script,/0x1201bf/);assert.match(script,/DiscretionaryAclProtected/);
+ assert.match(watchdog,/INSTALLER_WATCH_DISARM_UNVERIFIED/);
+ assert.match(watchdog,/phase='disarm_pending'/);
  assert.match(installer,/Write-InstallRecord 'start_attempted';Start-ScheduledTask/);
+});
+
+test('an elevated registrar grants its exact Limited watchdog permission to self-disarm',{skip:process.platform!=='win32'||process.env.PC_INSTALLER_WATCHDOG_ACL_NATIVE!=='1',timeout:60000},()=>{
+ const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
+ const fixture=fileURLToPath(new URL('./fixtures/windows-installer-watchdog-acl.ps1',import.meta.url));
+ const handoff=fileURLToPath(new URL('../native/windows/installer-handoff.ps1',import.meta.url));
+ const watchdog=fileURLToPath(new URL('../native/windows/installer-watchdog.ps1',import.meta.url));
+ const result=JSON.parse(execFileSync(ps,['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',fixture,'-Handoff',handoff,'-Watchdog',watchdog],{encoding:'utf8',windowsHide:true,timeout:55000}));
+ assert.equal(result.phase,'passed');assert.equal(result.taskDisabled,true);assert.equal(result.childElevated,false);
 });
 
 test('self-installer selection and receipt verification reject contradictory acknowledgements',async()=>{
