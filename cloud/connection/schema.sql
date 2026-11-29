@@ -30,6 +30,8 @@ alter table pc_connection.requests add column if not exists admin_ticket text;
 alter table pc_connection.requests add column if not exists admin_ticket_sha256 text;
 alter table pc_connection.requests add column if not exists admin_args_canonical text;
 alter table pc_connection.requests add column if not exists admin_args_sha256 text;
+-- Completion evidence survives result acknowledgement without retaining output.
+alter table pc_connection.requests add column if not exists result_sha256 text;
 
 -- This narrow RPC has no authority over the rental application. The cloud
 -- service supplies its own existing transport credential, never a project-wide
@@ -167,7 +169,16 @@ begin
     -- exact request before taking the completion decision's timestamp.
     select * into j from pc_connection.requests where id=(p_body->>'id')::uuid and device_id=did for update;
     clock_now:=clock_timestamp();
-    update pc_connection.requests set state='completed',result=p_body->'result',args='{}',admin_ticket=null,admin_args_canonical=null
+    if not found or not (p_body ? 'result') or p_body->>'session' is null then raise exception 'DEVICE_RESULT_STALE';end if;
+    if d.session is distinct from p_body->>'session' then raise exception 'DEVICE_RESULT_STALE';end if;
+    -- A duplicate completion is acknowledgement only, not a second write.
+    -- Never restore cleared result bytes or resurrect an expired/unknown job.
+    if j.state='completed' and j.session=p_body->>'session' and
+       j.result_sha256=encode(sha256(convert_to((p_body->'result')::text,'UTF8')),'hex') then
+      return jsonb_build_object('accepted',true,'existing',true);
+    end if;
+    update pc_connection.requests set state='completed',result=p_body->'result',
+      result_sha256=encode(sha256(convert_to((p_body->'result')::text,'UTF8')),'hex'),args='{}',admin_ticket=null,admin_args_canonical=null
       where id=(p_body->>'id')::uuid and device_id=did and state='dispatched' and session=p_body->>'session' and deadline>=clock_now;
     if not found then raise exception 'DEVICE_RESULT_STALE';end if;
     return jsonb_build_object('accepted',true);

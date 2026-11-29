@@ -58,7 +58,17 @@ export class ConnectionStore {
   }while(Date.now()<until);
   return null;
  }
- complete(deviceId,token,body){return this.rpc('complete',{...body,deviceId,tokenHash:digest(token)});}
+ async complete(deviceId,token,body){
+  // Only result delivery is repeatable, never submit or poll. Keep the
+  // identical device, session, request and result for one bounded DB retry.
+  const completion=structuredClone({...body,deviceId,tokenHash:digest(token)});
+  try{return await this.rpc('complete',completion);}
+  catch(error){
+   if(!['CONNECTION_DATABASE_TIMEOUT','CONNECTION_DATABASE_UNAVAILABLE'].includes(error?.code))throw error;
+   await this.wait(100);
+   return this.rpc('complete',completion);
+  }
+ }
  async call({deviceId,tool,args={},principal,requestId}){
   if(typeof principal!=='string'||!/^[a-f0-9]{64}$/.test(principal)||typeof tool!=='string'||tool.length>100||!args||typeof args!=='object'||Array.isArray(args))throw fail('DEVICE_INPUT_INVALID');
   assertNoUnmanagedMeshInstall(tool,args);
