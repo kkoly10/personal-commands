@@ -60,7 +60,14 @@ export async function runInstalledCloudHost(config,bootstrap){
  const stop=()=>{void shutdown().catch(()=>{});};
  for(const signal of ['SIGTERM','SIGINT'])process.on(signal,stop);
  try{
-  void local?.start();await recovery?.start();await assertParent();await recovery?.announced();await assertParent();await startFleetUpdater(host,bootstrap);await assertParent();
+  void local?.start();void recovery?.start();
+  if(recovery){
+   // The optional recovery provider depends on an announced session, never
+   // the reverse. Keep its provisioning off the primary worker's startup path.
+   const announce=worker.announce;let recoveryAnnounced=false;
+   worker.announce=async session=>{const result=await announce(session);if(worker.firstAnnouncementConfirmed&&!recoveryAnnounced){recoveryAnnounced=true;void recovery.announced().catch(()=>{});}return result;};
+  }
+  await assertParent();await startFleetUpdater(host,bootstrap);await assertParent();
   await host.run();return {exitCode:terminalWorkerExitCode(worker.terminalReason),status:host.status()};
  }finally{
   for(const signal of ['SIGTERM','SIGINT'])process.off(signal,stop);

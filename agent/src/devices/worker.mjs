@@ -28,7 +28,7 @@ export class DeviceWorker {
     if(!Number.isInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)throw Object.assign(Error('DEVICE_CONCURRENCY_INVALID'),{code:'DEVICE_CONCURRENCY_INVALID'});
     if(statusPublisher!==null&&typeof statusPublisher!=='function')throw Object.assign(Error('DEVICE_STATUS_PUBLISHER_INVALID'),{code:'DEVICE_STATUS_PUBLISHER_INVALID'});
     this.config=config;this.runtime=runtime;this.request=request;this.stateDir=stateDir;this.session=randomUUID();this.stopped=false;this.failures=0;this.heartbeat=heartbeat;this.announce=announce;this.isStopped=isStopped;this.clientIdForPrincipal=clientIdForPrincipal;this.maxConcurrent=maxConcurrent;this.activeJobs=new Map();this.statusWrites=Promise.resolve();this.failedStatusWrites=0;this.statusMetadata=statusMetadata;this.statusPublisher=statusPublisher;
-    this.pollingPaused=false;this.inFlightPolls=0;this.inFlightAnnouncements=0;this.pollingWaiters=new Set();
+    this.announcementRevision=0;this.pollingPaused=false;this.inFlightPolls=0;this.inFlightAnnouncements=0;this.pollingWaiters=new Set();
     this.resultOutbox=resultOutbox;this.resultIdentity=resultIdentity;this.resultRecoveryAllowed=resultRecoveryAllowed;
     this.inFlightResultRecoveries=0;this.resultRecoveryDue=0;this.rejectedResultRecoveries=new Set();
     this.resultOutboxStatus={capture:'not_attempted',recovery:'not_attempted',retained:0,invalid:0,recovered:0};
@@ -168,10 +168,10 @@ export class DeviceWorker {
       // command. A temporary TLS/network failure must not crash bootstrap or
       // permit polling before identity/catalog publication is acknowledged.
       if(this.pollingPaused){await new Promise(resolve=>this.pollingWaiters.add(resolve));continue;}
-      if(this.announce&&!this.announced){this.inFlightAnnouncements++;try{await this.announce(this.session);this.announced=true;}finally{this.inFlightAnnouncements--;}}
+      if(this.announce&&!this.announced){const revision=this.announcementRevision;this.inFlightAnnouncements++;try{const confirmed=await this.announce(this.session);if(confirmed!==false&&revision===this.announcementRevision)this.announced=true;}finally{this.inFlightAnnouncements--;}if(!this.announced)continue;}
       if(this.stopped||this.isStopped())break;
       if(this.activeJobs.size>=this.maxConcurrent){await Promise.race(this.activeJobs.values());continue;}
-      await this.recoverPendingResults();if(this.stopped||this.isStopped()||this.pollingPaused)continue;
+      await this.recoverPendingResults();if(this.stopped||this.isStopped()||this.pollingPaused||this.announce&&!this.announced)continue;
       // The existing AgentRuntime arbitrates conflicting resources. Dispatch
       // independent work concurrently instead of making health wait for a shell.
       await this.once({background:true});
@@ -185,6 +185,7 @@ export class DeviceWorker {
     if(this.terminalReason)await this.status('reconnecting');
     await this.statusWrites;
   }
+  invalidateAnnouncement(){this.announcementRevision++;this.announced=false;}
   pausePolling(){this.pollingPaused=true;return this.drainState();}
   resumePolling(){this.pollingPaused=false;for(const resolve of this.pollingWaiters)resolve();this.pollingWaiters.clear();}
   drainState(){return {paused:this.pollingPaused,inFlightPolls:this.inFlightPolls,inFlightAnnouncements:this.inFlightAnnouncements,activeJobs:this.activeJobs.size,inFlightResultRecoveries:this.inFlightResultRecoveries,drained:this.inFlightPolls===0&&this.inFlightAnnouncements===0&&this.inFlightResultRecoveries===0&&this.activeJobs.size===0};}

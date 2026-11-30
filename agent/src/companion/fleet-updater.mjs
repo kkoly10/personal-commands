@@ -91,8 +91,10 @@ export class FleetUpdater {
  async #tick(){
   if(!this.initialized||this.closed)fail('FLEET_UNAVAILABLE');
   try{
+   const available=()=>{const current=this.controller.status();if(current.recoveryRequired)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');return current;};
+   if(available().metadataPublicationPending)return {decision:'defer',reason:'UPDATE_CATALOG_PUBLICATION_PENDING'};
    await this.flushReport();
-   const current=this.controller.status();if(current.recoveryRequired)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');
+   const current=available();if(current.metadataPublicationPending)return {decision:'defer',reason:'UPDATE_CATALOG_PUBLICATION_PENDING'};
    const query=new URLSearchParams({session:current.session,channel:this.releaseTrust.channel,arch:process.arch,protocolVersion:'1',stateVersion:'1'});
    const feed=await this.request(this.connection,`/devices/${this.connection.deviceId}/release?${query}`,{timeoutMs:15000});
    if(!feed?.assigned){this.state.desiredDigest=hex.test(feed?.digest??'')?feed.digest:null;await this.report('pending',typeof feed?.reason==='string'&&/^[A-Z][A-Z0-9_]{0,79}$/.test(feed.reason)?feed.reason:null);return {decision:'unassigned'};}

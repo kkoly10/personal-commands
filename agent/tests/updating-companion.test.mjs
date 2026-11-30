@@ -33,8 +33,9 @@ async function fixture(t,{failAnnouncement=false,onAnnouncement=async()=>{},chil
 test('opt-in companion uses one real DeviceWorker session across signed release activation and actual child effects',async t=>{
  const f=await fixture(t),c=f.companion;await c.init(f.offer(1));assert.equal(c.initialResult.decision,'activated');
  const session=c.worker.session,firstPid=c.bridge.childPid,target=path.join(f.config.__root,'one-effect.txt');
+ assert.equal(f.announcements.length,0);await c.worker.announce(session);
  f.jobs.push({id:randomUUID(),principal,deadline:Date.now()+30000,tool:'filesystem.write',args:{path:target,content:'owned first effect',operationId:'first-companion-write'}});await c.worker.once();
- assert.equal(await fs.readFile(target,'utf8'),'owned first effect');assert.equal((await c.applyRelease(f.offer(2))).decision,'activated');assert.notEqual(c.bridge.childPid,firstPid);assert.equal(c.worker.session,session);
+ assert.equal(await fs.readFile(target,'utf8'),'owned first effect');assert.equal((await c.applyRelease(f.offer(2))).decision,'activated');assert.notEqual(c.bridge.childPid,firstPid);assert.equal(c.worker.session,session);assert.equal(c.worker.announced,false);await c.worker.announce(session);
  f.jobs.push({id:randomUUID(),principal,deadline:Date.now()+30000,tool:'filesystem.read',args:{path:target}});await c.worker.once();
  assert.equal(f.results.length,2);assert(f.results.every(r=>r.session===session&&!r.result.error));assert.equal(f.announcements.length,2);assert(f.announcements.every(r=>r.session===session));
  assert.equal(c.status().sourceCommit,'2'.repeat(40));assert.equal(c.status().desiredSequence,2);assert.equal(c.status().actualReleaseDigest,c.status().selectedReleaseDigest);
@@ -50,7 +51,7 @@ test('same signed release is idempotent and foreign audience/downgrade never rep
 });
 test('catalog publication retries only metadata in the same session and does not discard a healthy active child',async t=>{
  const f=await fixture(t,{failAnnouncement:true}),c=f.companion;await c.init(f.offer(1));assert.equal(c.status().metadataPublicationPending,true);assert.equal(c.worker.announced,false);const pid=c.bridge.childPid,session=c.worker.session;
- await c.worker.announce(session);assert.equal(c.worker.announced,true);assert.equal(c.status().metadataPublicationPending,false);assert.equal(c.bridge.childPid,pid);assert.equal(c.worker.session,session);
+ await assert.rejects(c.worker.announce(session),{code:'FIXTURE_NETWORK_FAILURE'});assert.equal(c.worker.announced,false);assert.equal(c.status().metadataPublicationPending,true);await c.worker.announce(session);assert.equal(c.worker.announced,true);assert.equal(c.status().metadataPublicationPending,false);assert.equal(c.bridge.childPid,pid);assert.equal(c.worker.session,session);
  assert.equal(f.announcements.length,1);assert.equal((await c.close()).closed,true);
 });
 test('parent authority prevents duplicate controllers and initialization cannot race a new release',async t=>{
@@ -87,19 +88,19 @@ test('lost parent controller authority refuses actual effects and release activa
  assert.equal(c.bridge.childPid,pid);assert.equal(c.status().sourceCommit,'1'.repeat(40));assert.equal(f.children.length,1);
 });
 
-test('scheduled actual routine effects follow durable selection even while publication waits and final acknowledgment cleanup fails',async t=>{
+test('scheduled actual routine effects follow durable selection while final transition cleanup is delayed and fails',async t=>{
  const wrapperConfig=await tempConfig(),wrapper=path.join(wrapperConfig.__root,'isolated-fetch-child.mjs');
  // Only the external fetch response is synthetic. The actual child runtime,
  // authenticated routine scheduler, download manager and file effect execute.
  // Both generations use it, so no fallback can contact an external URL.
  await fs.writeFile(wrapper,`globalThis.fetch=async()=>new Response('owned scheduled routine bytes',{status:200});await import(${JSON.stringify(pathToFileURL(currentRuntimeChild).href)});`);
- let entered,release;const atAnnouncement=new Promise(resolve=>{entered=resolve;}),publication=new Promise(resolve=>{release=resolve;});
- const f=await fixture(t,{childPath:wrapper,onAnnouncement:async count=>{if(count===2){entered();await publication;}}}),c=f.companion;
+ let entered,release;const atFinalCommit=new Promise(resolve=>{entered=resolve;}),publication=new Promise(resolve=>{release=resolve;});
+ const f=await fixture(t,{childPath:wrapper}),c=f.companion;
  t.after(async()=>{release();await fs.rm(wrapperConfig.__root,{recursive:true,force:true});});
  await c.init(f.offer(1));const session=c.worker.session,target=path.join(f.config.__root,'scheduled-after-durable-selection.txt');
  f.jobs.push({id:randomUUID(),principal,deadline:Date.now()+10000,tool:'routine.save',args:{operationId:'durable-selection-owned-routine',name:'disposable scheduled routine',workflow:'download.https',input:{url:'https://fixture.example.test/owned',destination:target},trigger:{type:'once',at:new Date(Date.now()+3000).toISOString()}}});await c.worker.once();assert.ok(!f.results.at(-1).result.error);
- const persist=c.persist.bind(c);c.persist=async(next=c.state)=>{if(next.selected?.digest===c.bridge.activeRuntimeMetadata()?.releaseDigest&&c.bridge.activeRuntimeMetadata()?.release?.sourceCommit==='2'.repeat(40)&&next.transition===null)throw Object.assign(Error('disposable final cleanup failure'),{code:'ENOSPC'});return persist(next);};
- const applying=c.applyRelease(f.offer(2));const completion=applying.then(value=>({value}),error=>({error}));await atAnnouncement;
+ const persist=c.persist.bind(c);c.persist=async(next=c.state)=>{if(next.selected?.digest===c.bridge.activeRuntimeMetadata()?.releaseDigest&&c.bridge.activeRuntimeMetadata()?.release?.sourceCommit==='2'.repeat(40)&&next.transition===null){entered();await publication;throw Object.assign(Error('disposable final cleanup failure'),{code:'ENOSPC'});}return persist(next);};
+ const applying=c.applyRelease(f.offer(2));const completion=applying.then(value=>({value}),error=>({error}));await atFinalCommit;
  const deadline=Date.now()+6500;while(Date.now()<deadline&&!await fs.stat(target).then(()=>true,()=>false))await new Promise(resolve=>setTimeout(resolve,25));
  assert.equal(await fs.readFile(target,'utf8'),'owned scheduled routine bytes');assert.equal(Boolean(c.activationFence),true);
  const durable=JSON.parse(await fs.readFile(c.stateFile,'utf8')),selected=JSON.parse(Buffer.from(durable.selected.input.envelope.payload,'base64'));
