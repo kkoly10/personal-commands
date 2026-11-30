@@ -77,3 +77,17 @@ test('tampered local poller journal fails closed before a feed request',async t=
  const file=path.join(f.storageDir,'poller.json'),data=JSON.parse(await fs.readFile(file,'utf8'));data.counter=50;await fs.writeFile(file,JSON.stringify(data));
  await assert.rejects(new FleetUpdater(f.options).init(),{code:'FLEET_JOURNAL_INVALID'});assert.equal(f.events.length,0);
 });
+
+test('host-owned updater retries transient startup storage failure without resetting the committed reporting journal',async t=>{
+ const f=await fixture(t);let updater=await new FleetUpdater(f.options).init();await updater.close();
+ const file=path.join(f.storageDir,'poller.json'),prior=await fs.readFile(file);
+ let release,entered;const pause=new Promise(r=>release=r),waiting=new Promise(r=>entered=r);let waits=0;
+ updater=new FleetUpdater({...f.options,wait:async(_ms,_value,{signal})=>{if(++waits===1){entered();await pause;}else{updater.requestStop();}}});
+ t.after(async()=>{release();await updater.close().catch(()=>{});});
+ const rename=fs.rename.bind(fs);let injected=0;
+ const fault=t.mock.method(fs,'rename',async(from,to)=>{if(to===file&&injected===0){injected++;throw Object.assign(Error('owned fixture transient I/O failure'),{code:'EIO'});}return rename(from,to);});
+ const running=updater.run();
+ try{await waiting;assert.equal(injected,1);assert.equal(updater.status().initialized,false);assert.equal(updater.status().phase,'blocked');assert.equal(updater.status().reasonCode,'EIO');assert.deepEqual(await fs.readFile(file),prior);assert.equal(f.events.length,0);}finally{fault.mock.restore();release();}
+ await running;assert.equal(updater.status().initialized,true);assert.equal(updater.status().phase,'active');assert.equal(updater.status().reasonCode,null);assert.equal(f.events.filter(x=>x==='activate').length,1);
+ await updater.close();
+});

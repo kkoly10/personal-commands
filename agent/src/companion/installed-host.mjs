@@ -90,7 +90,7 @@ export class StableInstalledHost {
  }
  get meshRuntime(){return {agent:this.runtimeFacade,call:()=>fail('MESH_VERIFIED_ROUTE_REQUIRED'),dispatchVerifiedMesh:request=>this.dispatchVerifiedMesh(request)};}
  run(){return this.controller.run();}
- status(){return {...this.controller.status(),catalogGeneration:this.catalogGeneration,supervisorSourceCommit:this.config.supervisorSourceCommit??null,supervisorReleaseDigest:this.config.supervisorReleaseDigest??null,supervisorTreeDigest:this.config.supervisorTreeDigest??null};}
+ status(){return {...this.controller.status(),fleetUpdate:this.fleetUpdater?.status?.()??null,catalogGeneration:this.catalogGeneration,supervisorSourceCommit:this.config.supervisorSourceCommit??null,supervisorReleaseDigest:this.config.supervisorReleaseDigest??null,supervisorTreeDigest:this.config.supervisorTreeDigest??null};}
  async closeForHandoff(){const result=await this.controller.close();if(result.closed)this.closed=true;return result;}
  async close(){const result=await this.closeForHandoff();if(result.closed)await this.fleetUpdater?.close();return result;}
  retireOrphanedSupervisor(){
