@@ -416,3 +416,27 @@ test('an old catalog ACK cannot authorize polling after the verified runtime cha
  release();await running;assert.equal(attempts,2);assert.equal(polls,1);assert.deepEqual(sessions,[worker.session,worker.session]);assert.equal(h.status().metadataPublicationPending,false);
  assert.equal((await h.close()).closed,true);
 });
+
+test('retained hosted restart accepts its own torn temporary dispatch publication without replay or evidence loss',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const client=await h.connectClient(f.config.localMcpToken),requestId=randomUUID(),target=path.join(f.config.__root,'owned-before-crash-residue.txt'),operation={action:'call',tool:'filesystem.write',args:{path:target,content:'one original effect',operationId:'owned-original-residue-effect'}};
+ await h.dispatch(operation,client.identity,{requestId});
+ assert.equal(await fs.readFile(target,'utf8'),'one original effect');
+ const name=sha256('host:'+requestId)+'.json',canonical=path.join(h.controller.bridge.stateDir,name),temp=canonical+'.'+randomUUID()+'.tmp',before=await fs.readFile(canonical);
+ assert.equal(JSON.parse(before).state,'completed');
+ assert.equal((await h.close()).closed,true);
+ const residue=before.subarray(0,20);await fs.writeFile(temp,residue,{mode:0o600});
+ const restarted=f.make();await restarted.init();
+ try{
+  assert.equal(restarted.status().dispatchResidueCount,1);
+  assert.equal(restarted.controller.bridge.unknownJobs.size,0);
+  const next=await restarted.connectClient(f.config.localMcpToken);
+  await assert.rejects(restarted.dispatch(operation,next.identity,{requestId}),{code:'RUNTIME_JOB_ALREADY_DISPATCHED'});
+  const independent=path.join(f.config.__root,'owned-after-crash-residue.txt');
+  await next.call('filesystem.write',{path:independent,content:'independent new effect',operationId:'owned-independent-residue-effect'});
+  assert.equal(await fs.readFile(independent,'utf8'),'independent new effect');
+  assert.equal(await fs.readFile(target,'utf8'),'one original effect');
+  assert.deepEqual(await fs.readFile(canonical),before);assert.deepEqual(await fs.readFile(temp),residue);
+  assert.equal((await restarted.close()).closed,true);
+ }finally{restarted.controller.bridge.controlWatcher?.close();await restarted.controller.authority.release();}
+});

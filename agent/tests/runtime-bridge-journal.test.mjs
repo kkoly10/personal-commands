@@ -90,3 +90,33 @@ test('Mac recovery retains exact replay fence while an independent new native co
  assert.equal(bridge.historicalUnknownCount,2);
  assert.equal((await bridge.retire()).decision,'retired');
 });
+
+test('interrupted dispatch replacement retains committed replay fence, reports residue and never promotes temporary result',async t=>{
+ const {randomUUID}=await import('node:crypto');
+ const {snapshotDispatchJournal}=await import('../src/devices/dispatch-journal.mjs');
+ const config=await tempConfig(),stateDir=path.join(config.__root,'dispatch');await fs.mkdir(stateDir,{mode:0o700});
+ const name=createHash('sha256').update('owned-replay-fence').digest('hex')+'.json',file=path.join(stateDir,name),temporary=file+'.'+randomUUID()+'.tmp';
+ const row={version:1,jobSha256:name.slice(0,-5),dispatchSha256:'a'.repeat(64),generation:1,state:'intent'};
+ const original=JSON.stringify(row),candidate=JSON.stringify({...row,state:'completed',resultSha256:'b'.repeat(64)});
+ await fs.writeFile(file,original,{mode:0o600});await fs.writeFile(temporary,candidate,{mode:0o600});
+ const bridge=new RuntimeBridge({config,stateDir,deviceToken:'owned-journal-fixture-token-123456789',verifyRelease:async()=>({childPath:currentRuntimeChild,releaseDigest:'c'.repeat(64)})});
+ t.after(async()=>{bridge.controlWatcher?.close();await fs.rm(config.__root,{recursive:true,force:true});});
+ await bridge.init();
+ assert.equal(bridge.dispatchResidueCount,1);assert.equal(bridge.unknownJobs.has(row.jobSha256),true);
+ assert.equal(bridge.deliveryUnknownJobs.size,0);assert.equal((await bridge.retire()).decision,'defer');
+ const observed=await snapshotDispatchJournal(stateDir,r=>assert.equal(r.state,'intent'));
+ assert.deepEqual(observed.dispatch,[{name,sha256:createHash('sha256').update(original).digest('hex'),bytes:Buffer.byteLength(original)}]);
+ assert.equal(observed.dispatchResidues.length,1);assert.equal(observed.dispatchResidues[0].canonicalSha256,observed.dispatch[0].sha256);
+ assert.equal(await fs.readFile(file,'utf8'),original);assert.equal(await fs.readFile(temporary,'utf8'),candidate);
+ // An orphan cannot be ignored: its committed reservation/replay fence is missing.
+ await fs.unlink(file);
+ await assert.rejects(snapshotDispatchJournal(stateDir,()=>{}),{code:'RUNTIME_DISPATCH_STORE_INVALID'});
+ await fs.writeFile(file,'{"torn', {mode:0o600});
+ await assert.rejects(snapshotDispatchJournal(stateDir,()=>{}),{code:'RUNTIME_DISPATCH_STORE_INVALID'});
+ await fs.writeFile(file,original,{mode:0o600});
+ const invalid=path.join(stateDir,'unrecognized.tmp');await fs.writeFile(invalid,'',{mode:0o600});
+ await assert.rejects(snapshotDispatchJournal(stateDir,()=>{}),{code:'RUNTIME_DISPATCH_STORE_INVALID'});
+ await fs.unlink(invalid);
+ await fs.unlink(temporary);await fs.link(file,temporary);
+ await assert.rejects(snapshotDispatchJournal(stateDir,()=>{}),{code:'RUNTIME_DISPATCH_STORE_INVALID'});
+});

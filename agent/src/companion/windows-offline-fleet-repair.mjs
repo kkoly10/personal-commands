@@ -4,6 +4,7 @@ import {constants} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {DeviceAuthority} from '../device-authority.mjs';
+import {snapshotDispatchJournal} from '../devices/dispatch-journal.mjs';
 import {verifyReleaseOffer,verifyRetainedReleaseOffer,isWindowsRecoveryReleaseId} from '../updates/release-offer.mjs';
 import {verifyExecutableReleaseTree} from '../updates/executable-release.mjs';
 import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
@@ -60,7 +61,7 @@ export async function inspectWindowsRepairHistory(config,stateDir,{observeMainte
  const bootstrapSha256=sha256(await bytes(path.join(config.stateDir,'fleet-updater','bootstrap.json'),{max:262144}));
  for(const name of ['native-requests','process-launch'])if((await names(path.join(config.stateDir,name))).length)fail('WINDOWS_REPAIR_NATIVE_REQUEST_UNCONFIRMED');
  const meshRequests=await inventory(path.join(stateDir,'mesh-recovery-requests'),(r,name)=>{if(!/^[a-f0-9]{64}\.json$/.test(name)||r.version!==1||!hex(r.fingerprint)||r.state!=='completed'||!Number.isFinite(Date.parse(r.at)))fail('WINDOWS_REPAIR_MESH_REQUEST_UNCONFIRMED');});
- const dispatch=await inventory(path.join(stateDir,'runtime-dispatch'),(r,name)=>{if(r.version!==1||r.jobSha256+'.json'!==name||!hex(r.jobSha256)||!hex(r.dispatchSha256)||!Number.isSafeInteger(r.generation)||r.generation<1||r.state!=='completed'||r.resultSha256!==undefined&&!hex(r.resultSha256)||Object.keys(r).some(k=>!['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k)))fail('WINDOWS_REPAIR_RPC_UNCONFIRMED');},{optional:false});
+ const dispatchHistory=await snapshotDispatchJournal(path.join(stateDir,'runtime-dispatch'),r=>{if(r.state!=='completed')fail('WINDOWS_REPAIR_RPC_UNCONFIRMED');});
  const custody=await inventory(path.join(stateDir,'runtime-custody'),(_r,name)=>{if(!uuid(name.slice(0,-5))&&!(name.endsWith('.hold.json')&&uuid(name.slice(0,-10))))fail('WINDOWS_REPAIR_HISTORY_INVALID');},{optional:false});
  const browsers=await inventory(path.join(config.stateDir,'managed-browser','receipts'),async(r,name)=>{
   if(!uuid(r.sessionId)||name!==r.sessionId+'.json'||r.state!=='closed'||typeof r.owner!=='string'||!r.owner||!['profileId','openOperationId'].every(k=>typeof r[k]==='string'&&/^[a-zA-Z0-9][\w-]{0,79}$/.test(r[k]))||!['agent','human','paused','transitioning'].includes(r.controller)||!Array.isArray(r.operations)||!Array.isArray(r.downloads)||r.operations.length>2000||r.downloads.length>2000||r.operations.some(o=>!['not_started','observed','unknown'].includes(o?.state))||r.downloads.some(d=>!['unknown','completed','canceled','size_limit'].includes(d?.state)))fail('WINDOWS_REPAIR_BROWSER_NOT_CLOSED');
@@ -74,7 +75,7 @@ export async function inspectWindowsRepairHistory(config,stateDir,{observeMainte
  const downloads=await inventory(path.join(config.stateDir,'downloads'),(r,name)=>{if(r.id+'.json'!==name||!uuid(r.id)||!['completed','failed','cancelled'].includes(r.status))fail('WINDOWS_REPAIR_DOWNLOAD_NOT_TERMINAL');});
  const documents=[];for(const id of await names(path.join(config.stateDir,'documents'))){if(!hex(id))fail('WINDOWS_REPAIR_DOCUMENT_UNCONFIRMED');const dir=path.join(config.stateDir,'documents',id),confirmed=await json(path.join(dir,'confirmed.json')),{artifact:a}=confirmed??{};const command=await bytes(path.join(dir,'command.json'),{max:8*1024*1024});if(sha256(command)!==confirmed.commandSha256||a?.version!==1||a.reconciled!==true||!hex(a.sha256)||!hex(a.inputSha256)||typeof a.path!=='string'||!Array.isArray(a.files)||a.files.length<1||a.files.length>32||a.files.some(f=>typeof f?.name!=='string'||!hex(f.sha256)||!Number.isSafeInteger(f.size)||f.size<0))fail('WINDOWS_REPAIR_DOCUMENT_UNCONFIRMED');documents.push({id,commandSha256:sha256(command),confirmedSha256:sha256(await bytes(path.join(dir,'confirmed.json')))});}
  const routines=await bytes(path.join(config.stateDir,'routines.json'),{optional:true});if(routines!==null){const r=JSON.parse(routines);if(r.version!==1||!Array.isArray(r.routines)||!Array.isArray(r.runs)||r.runs.some(v=>!['completed','failed'].includes(v.status)))fail('WINDOWS_REPAIR_ROUTINES_NOT_IDLE');}
- return {controls,dpapiSha256,dpapiFiles,bootstrapSha256,meshRequests,meshLedgerSha256:meshLedger===null?null:sha256(meshLedger),dispatch,custody,browsers,tasks,maintenance,maintenanceStates,downloads,documents,idempotencySha256:idempotency===null?null:sha256(idempotency),frozenIdempotency,routinesSha256:routines===null?null:sha256(routines)};
+ return {controls,dpapiSha256,dpapiFiles,bootstrapSha256,meshRequests,meshLedgerSha256:meshLedger===null?null:sha256(meshLedger),...dispatchHistory,custody,browsers,tasks,maintenance,maintenanceStates,downloads,documents,idempotencySha256:idempotency===null?null:sha256(idempotency),frozenIdempotency,routinesSha256:routines===null?null:sha256(routines)};
 }
 
 export function repairWindowsOfflineFleet(options){return changeWindowsOfflineFleet(options,false);}

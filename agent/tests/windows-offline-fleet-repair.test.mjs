@@ -215,3 +215,20 @@ test('durable frozen checkpoint makes only exact historical rows idle across app
  await fs.writeFile(checkpointFile,JSON.stringify({...checkpoint,rows:[]})+'\n');
  ready=await runtime.updateReadinessSnapshot();assert.ok(ready.unavailable.includes('idempotencyJournal'));assert.equal(ready.resourceState,'unknown');
 });
+
+test('Windows cold repair binds retained temporary dispatch evidence without treating it as a result',async t=>{
+ const f=await fixture(t),job='f'.repeat(64),name=job+'.json';
+ const raw=JSON.stringify({version:1,jobSha256:job,dispatchSha256:'e'.repeat(64),generation:1,state:'completed',resultSha256:'d'.repeat(64)});
+ const file=await write(f.state,'runtime-dispatch/'+name,raw);
+ const residue=file+'.'+randomUUID()+'.tmp';await fs.writeFile(residue,'{"interrupted',{mode:0o600});
+ const history=await inspect(f.config,f.state);
+ assert.deepEqual(history.dispatch,[{name,sha256:sha256(raw),bytes:Buffer.byteLength(raw)}]);
+ assert.equal(history.dispatchResidues.length,1);
+ assert.equal(history.dispatchResidues[0].canonicalSha256,history.dispatch[0].sha256);
+ const repaired=await repair(f.options);assert.equal(repaired.cleanRuntimeCustodyClaimed,false);
+ assert.equal(await validate(f.startup(await f.readState())),true);
+ assert.equal(await fs.readFile(file,'utf8'),raw);assert.equal(await fs.readFile(residue,'utf8'),'{"interrupted');
+ // The extra evidence is actually bound into the signed repair's observation.
+ await fs.appendFile(residue,'changed');
+ await assert.rejects(validate(f.startup(await f.readState())));
+});

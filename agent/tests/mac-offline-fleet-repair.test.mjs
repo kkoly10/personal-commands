@@ -327,3 +327,27 @@ test('signed Mac cold repair accepts only an abandoned staged transition before 
  const record=JSON.parse(await fs.readFile(path.join(state,'operator-cold-repairs-mac',options.repairId+'.json')));
  assert.equal(JSON.parse(Buffer.from(record.previousChannel,'base64')).transition.phase,'staged','the original stranded state remains in the immutable repair record');
 });
+
+test('Mac cold history keeps interrupted publication evidence separate from exact unknown dispositions',mac,async t=>{
+ const {inspectMacColdHistory}=await import('../src/companion/mac-offline-fleet-repair.mjs');
+ const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'pc-mac-dispatch-history-')),stateDir=path.join(root,'connection'),runtime=path.join(root,'runtime');
+ t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ for(const directory of [runtime,stateDir,path.join(stateDir,'runtime-dispatch'),path.join(stateDir,'runtime-custody')])await fs.mkdir(directory,{mode:0o700});
+ const config={platform:'darwin',runtimeRole:'desktop',deviceAuthorityKey:'personal-commands:darwin:'+os.homedir(),stateDir:runtime,killSwitchFile:path.join(runtime,'KILL_SWITCH')};
+ // Synthetic local consent in this disposable profile only.
+ await fs.writeFile(path.join(runtime,'full-control.json'),JSON.stringify({version:1,mode:'full',noticeVersion:1,confirmedOnDevice:true,updatedAt:new Date().toISOString()}),{mode:0o600});
+ const rows=[];
+ for(const job of ['f'.repeat(64),'a'.repeat(64)]){
+  const name=job+'.json',raw=JSON.stringify({version:1,jobSha256:job,dispatchSha256:'e'.repeat(64),generation:1,state:'unknown'}),file=path.join(stateDir,'runtime-dispatch',name);
+  await fs.writeFile(file,raw,{mode:0o600});await fs.writeFile(file+'.'+randomUUID()+'.tmp','{"partial',{mode:0o600});
+  rows.push({name,sha256:sha256(raw)});
+ }
+ rows.sort((a,b)=>a.name.localeCompare(b.name));
+ assert.deepEqual(await inspectMacHistoricalUnknown(stateDir),rows);
+ const historical=async()=>({safe:true,fingerprint:'d'.repeat(64)});
+ await assert.rejects(inspectMacColdHistory(config,stateDir,{historical}),{code:'MAC_REPAIR_RPC_UNCONFIRMED'});
+ const history=await inspectMacColdHistory(config,stateDir,{historical,historicalUnknown:rows});
+ assert.deepEqual(history.dispatch,rows);
+ assert.equal(history.dispatchResidues.length,2);
+ assert.equal((await fs.readdir(path.join(stateDir,'runtime-dispatch'))).length,4);
+});
