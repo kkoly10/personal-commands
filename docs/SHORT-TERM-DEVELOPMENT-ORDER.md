@@ -6,6 +6,8 @@
 
 **Finish the concrete owner-fleet lifecycle repair, beginning with a short check of the target, current source and recovery access.** Use the existing handoff; refresh only facts that affect this repair. Verify whether the home desktop still needs supervised fleet adoption and whether the recorded native task-registration issue remains. Reproduce the current defect before changing it. Do not repeat the whole reconnaissance or require resolution of every historical unknown.
 
+**November 29 product-first correction:** the actual GK reboot incident and [architecture availability audit](ARCHITECTURE-AVAILABILITY-AUDIT-2026-11-29.md) supersede treating repeated operator cold repair as an acceptable lifecycle outcome. Resolve the shared startup/restart design first, without requiring old unrelated operations to become successful or replayable. Isolate optional reporting/update/retired transport failure; verify the installed native restart and independent command paths. Apply the [revised ADP](SERIAL-ADVERSARIAL-REVIEW-PROTOCOL.md#product-first-adp--owner-correction-november-29-2026). Lower-priority capability expansion must not be represented as completion of reliability.
+
 Keep independent AI/backend work moving on an available qualified target while the fleet repair proceeds. Offline or busy devices retain explicit pending rollout status; their unavailability is not a reason to block unrelated development.
 
 ## Three immediate outcomes

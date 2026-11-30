@@ -2,6 +2,30 @@
 
 Required loop: **Understand → Challenge → Research → Challenge → Plan → Challenge → Implement → Challenge → Test → Challenge → Correct → Retest → Release review**. Documentation changes follow the same loop; product defects remain OPEN until their code fixes and acceptance evidence exist. Passing old tests is not closure.
 
+## Product-first ADP — owner correction November 29, 2026
+
+The revised rule applies across products, not just Personal Commands. Keep the full serial loop and proportional effort. At each step challenge the purpose and architecture, not merely the last patch. The November 29 restart incident demonstrated why a passing test can validate the wrong requirement: the automatic Windows proof explicitly rejected reboot, and prospective witness creation failures were swallowed while the installed agent reported healthy. Ordinary reboot recovery is a product acceptance criterion, not an optional feature.
+
+| Stage | Required review |
+| --- | --- |
+| Understand | State the actual user outcome, non-negotiable requirements, and boundaries. |
+| Challenge | Find contradictions, single points of failure, hidden preconditions, and unnecessary complexity. |
+| Research | Compare established implementations and authoritative platform contracts; reuse proven solutions. |
+| Challenge | Ask whether simpler existing approaches meet the same requirements better. |
+| Plan | Choose the simplest sufficient architecture and define observable real-world acceptance. |
+| Challenge | Simulate ordinary interruptions, partial failures, invalid dependencies, recovery, and appropriate scale. |
+| Implement | Preserve essential authorization and integrity; do not add avoidable coupling or permanent unrelated blockers. |
+| Challenge | Review the architecture and failure domains independently of the implementation just written. |
+| Test | Exercise realistic outcomes and relevant negative/fault cases; prove the actual actor, target, transport and effect. |
+| Challenge | Check the test oracle against the product requirement. Passing a test with a contradictory expectation does not count as success. |
+| Correct | Repair the cause, not just the symptom. Simplify before adding another layer. |
+| Retest | Reproduce the actual scenario that failed and verify the resulting user outcome independently. |
+| Release review | Distinguish source, fixture, native, signed delivery, live installed and commercial evidence; state residual risks and blockers. |
+
+Non-negotiable review questions: What happens during ordinary restart, interrupted work, dependency loss, corrupt optional state, expired authorization, exhausted resources and failed deployment where those conditions matter? Does a fault in one component block unrelated safe work? Is the fallback genuinely independent? Is an advertised capability actually available to its intended user? These questions are design challenges, not a mandate for an exhaustive test matrix on every change.
+
+For runtime products, define healthy/degraded/unavailable states and the failure scope. A missing completion receipt is not proof of a successful effect, but should not become permanent device-wide unavailability when fresh exclusive authority and appropriate resource-level reconciliation can be established. Never turn old unknown effects into successful receipts, retry them blindly, or bypass Stop, Private, revocation, native or release verification. Keep the protocol, scope, test effort, and release burden proportional.
+
 ## Proportional effort — owner clarification November 28, 2026
 
 Use the complete ADP with effort proportional to the change. The rounds below describe review dimensions; they are not a demand to run every unrelated scenario on every patch. Reuse existing tests, preserve required release/authorization checks, and name the concrete risk before adding or repeating a test. Stop when the intended behavior, relevant regressions and required gates are satisfied. Broad suites and extended fault/scale campaigns are justified by broad changes, offered capacity or unresolved evidence. See the [current development order](SHORT-TERM-DEVELOPMENT-ORDER.md#testing-proportional-to-the-change). Test count is not a measure of product completion.
