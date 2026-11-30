@@ -134,3 +134,15 @@ test('the native boundary cannot be replaced by an arbitrary empty cgroup or roo
  await assert.rejects(verifyLinuxColdBoundary({oldRoot:'/old',targetRoot:'/new',cgroup:'/tmp/not-a-service',retiredProcesses:[]} ),{code:'OFFLINE_REPAIR_COLD_PROOF_REQUIRED'});
  assert.throws(()=>parseOfflineRepairArgs(['--force','true']),{code:'OFFLINE_REPAIR_USAGE'});
 });
+
+test('Linux cold history records exact interrupted dispatch bytes without changing the legacy no-residue format',async t=>{
+ const f=await fixture(t),name='c'.repeat(64)+'.json',raw=JSON.stringify({version:1,jobSha256:name.slice(0,-5),dispatchSha256:'d'.repeat(64),generation:1,state:'completed',resultSha256:'e'.repeat(64)});
+ const file=await write(f.state,'runtime-dispatch/'+name,raw),before=await inspectOfflineRepairHistory(f.config,f.state);
+ assert.equal(before.dispatchResidues,undefined);
+ const residue=file+'.'+randomUUID()+'.tmp';await fs.writeFile(residue,'',{mode:0o600});
+ const after=await inspectOfflineRepairHistory(f.config,f.state);
+ assert.deepEqual(after.dispatch,before.dispatch);
+ assert.equal(after.dispatchResidues.length,1);assert.equal(after.dispatchResidues[0].bytes,0);
+ assert.equal(await fs.readFile(file,'utf8'),raw);
+ assert.equal((await fs.stat(residue)).size,0);
+});

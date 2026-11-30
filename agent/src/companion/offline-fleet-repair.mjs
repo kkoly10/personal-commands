@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import {constants} from 'node:fs';
 import path from 'node:path';
 import {DeviceAuthority} from '../device-authority.mjs';
+import {snapshotDispatchJournal} from '../devices/dispatch-journal.mjs';
 import {verifyReleaseOffer,verifyRetainedReleaseOffer} from '../updates/release-offer.mjs';
 import {verifyExecutableReleaseTree} from '../updates/executable-release.mjs';
 import {canonical,sha256,updateError} from '../updates/prototype-manifest.mjs';
@@ -48,7 +49,7 @@ export async function inspectOfflineRepairHistory(config,stateDir){
   if(file===config.killSwitchFile&&value!==null)fail('OFFLINE_REPAIR_OWNER_CONTROL_ACTIVE');
   if(path.basename(file)==='PRIVATE_REMOTE.json'&&value!==null){let r;try{r=JSON.parse(value);}catch{fail('OFFLINE_REPAIR_OWNER_CONTROL_ACTIVE');}if(r.version!==1||r.active!==false||!Number.isSafeInteger(r.epoch)||r.epoch<0)fail('OFFLINE_REPAIR_OWNER_CONTROL_ACTIVE');}
  }
- const dispatch=await inventory(path.join(stateDir,'runtime-dispatch'),(r,name)=>{if(r.version!==1||r.jobSha256+'.json'!==name||!hex(r.dispatchSha256)||!Number.isSafeInteger(r.generation)||r.generation<1||r.state!=='completed'||r.resultSha256!==undefined&&!hex(r.resultSha256)||Object.keys(r).some(k=>!['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k)))fail('OFFLINE_REPAIR_RPC_UNCONFIRMED');},{optional:false});
+ const dispatchHistory=await snapshotDispatchJournal(path.join(stateDir,'runtime-dispatch'),r=>{if(r.state!=='completed')fail('OFFLINE_REPAIR_RPC_UNCONFIRMED');});
  const browsers=await inventory(path.join(config.stateDir,'managed-browser','receipts'),async(r,name)=>{
   if(!uuid(r.sessionId)||r.sessionId+'.json'!==name||r.state!=='closed'||typeof r.owner!=='string'||!r.owner||!['profileId','openOperationId'].every(k=>typeof r[k]==='string'&&/^[a-zA-Z0-9][\w-]{0,79}$/.test(r[k]))||!['agent','human','paused','transitioning'].includes(r.controller)||!Array.isArray(r.operations)||!Array.isArray(r.downloads)||r.operations.length>2000||r.downloads.length>2000||r.operations.some(o=>!['not_started','observed','unknown'].includes(o?.state))||r.downloads.some(d=>!['unknown','completed','canceled','size_limit'].includes(d?.state)))fail('OFFLINE_REPAIR_BROWSER_NOT_CLOSED');
   const directory=path.join(config.stateDir,'managed-browser',sha256(r.owner+'\0'+r.profileId)),profile=path.join(directory,'profile');
@@ -62,7 +63,7 @@ export async function inspectOfflineRepairHistory(config,stateDir){
  const routines=await bytes(path.join(config.stateDir,'routines.json'),{optional:true});
  if(routines){let r;try{r=JSON.parse(routines);}catch{fail('OFFLINE_REPAIR_ROUTINES_INVALID');}if(r.version!==1||!Array.isArray(r.routines)||r.routines.some(v=>v.deleted!==true)||!Array.isArray(r.runs)||r.runs.some(v=>!['completed','failed'].includes(v.status)))fail('OFFLINE_REPAIR_ROUTINES_NOT_IDLE');}
  for(const name of ['documents','downloads','searches','tasks','maintenance','admin']){const folder=path.join(config.stateDir,name);try{await ownedDirectory(folder);if((await fs.readdir(folder)).length)fail('OFFLINE_REPAIR_UNSUPPORTED_HISTORY');}catch(e){if(e.code!=='ENOENT')throw e;}}
- return {controls,dispatch,browsers,custody,idempotencySha256:idempotency===null?null:sha256(idempotency),routinesSha256:routines===null?null:sha256(routines)};
+ return {controls,...dispatchHistory,browsers,custody,idempotencySha256:idempotency===null?null:sha256(idempotency),routinesSha256:routines===null?null:sha256(routines)};
 }
 // This default verifier observes the actual Linux process table/cgroup. An
 // injected verifier is used only by source tests, never selected by CLI input.

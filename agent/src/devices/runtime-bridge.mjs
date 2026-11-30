@@ -1,12 +1,12 @@
 import fs from 'node:fs/promises';
-import {constants} from 'node:fs';
 import {watch as watchState} from 'node:fs';
 import path from 'node:path';
 import {fork} from 'node:child_process';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {jsonStable} from '../utils.mjs';
-import {ownerModeMatches,syncDirectory} from '../state-file-platform.mjs';
+import {syncDirectory} from '../state-file-platform.mjs';
+import {assertDispatchDirectory,readDispatchRecord,scanDispatchJournal} from './dispatch-journal.mjs';
 
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const fail=code=>Object.assign(Error(code),{code});
@@ -36,12 +36,11 @@ export class RuntimeBridge {
     if(historicalUnknown.length&&(!this.hosted||this.config.platform!=='darwin'))throw fail('RUNTIME_HISTORICAL_UNKNOWN_INVALID');
     const historical=new Map(historicalUnknown.map(r=>[r.name,r.sha256]));
     await fs.mkdir(this.stateDir,{recursive:true,mode:0o700});
-    await this.#assertStore();
-    const entries=await fs.opendir(this.stateDir);
-    for await(const entry of entries){
-      const name=entry.name;
-      if(!/^[a-f0-9]{64}\.json$/.test(name))throw fail('RUNTIME_DISPATCH_STORE_INVALID');
-      const {row,sha256}=await this.#readIntent(name,{checkStore:false});
+    this.assertHostAuthority();
+    this.dispatchResidueCount=0;
+    for await(const entry of scanDispatchJournal(this.stateDir)){
+      if(entry.kind==='residue'){this.dispatchResidueCount++;continue;}
+      const {name,row,sha256}=entry;
       if(historical.has(name)){
         if(row.state!=='unknown'||row.resultSha256!==undefined||historical.get(name)!==sha256)throw fail('RUNTIME_HISTORICAL_UNKNOWN_INVALID');
         this.#historicalUnknownJobs.add(row.jobSha256);historical.delete(name);continue;
@@ -57,27 +56,14 @@ export class RuntimeBridge {
         else{this.unknownOverflow=true;this.unavailable=true;}
       }
     }
+    this.assertHostAuthority();
     if(historical.size)throw fail('RUNTIME_HISTORICAL_UNKNOWN_INVALID');
     this.controlEpoch=0;this.controlFaulted=false;
     try{this.controlWatcher=watchState(this.config.stateDir,{persistent:false},(_event,name)=>{if(name==null||['PRIVATE_HUMAN','PRIVATE_REMOTE.json','CONNECTION_PAUSED','full-control.json',path.basename(this.config.killSwitchFile)].includes(String(name)))this.controlEpoch++;});this.controlWatcher.on('error',()=>{this.controlFaulted=true;this.controlEpoch++;});}catch{this.controlFaulted=true;}
     return this;
   }
-  async #assertStore(){
-    let directory=path.resolve(this.stateDir);
-    for(;;){const stat=await fs.lstat(directory);if(!stat.isDirectory()||stat.isSymbolicLink()||directory===path.resolve(this.stateDir)&&!ownerModeMatches(stat))throw fail('RUNTIME_DISPATCH_STORE_INVALID');const parent=path.dirname(directory);if(parent===directory)break;directory=parent;}
-  }
-  async #readIntent(name,{checkStore=true}={}){
-    if(checkStore)await this.#assertStore();
-    const file=path.join(this.stateDir,name),before=await fs.lstat(file);let handle;
-    try{
-      if(!before.isFile()||before.isSymbolicLink()||before.size>2048||!ownerModeMatches(before))throw Error();
-      handle=await fs.open(file,constants.O_RDONLY|(constants.O_NOFOLLOW??0));const after=await handle.stat();
-      if(after.ino!==before.ino||after.dev!==before.dev||!after.isFile()||after.size>2048)throw Error();
-      const raw=await handle.readFile();const row=JSON.parse(raw);
-      if(row.version!==1||row.jobSha256+'.json'!==name||!hash.test(row.dispatchSha256??'')||!Number.isSafeInteger(row.generation)||row.generation<1||!['intent','awaiting_delivery','completed','unknown'].includes(row.state)||Object.keys(row).some(k=>!['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k))||row.resultSha256!==undefined&&!hash.test(row.resultSha256))throw Error();
-      return {row,sha256:sha(raw)};
-    }catch{throw fail('RUNTIME_DISPATCH_STORE_INVALID');}finally{await handle?.close();}
-  }
+  async #assertStore(){return assertDispatchDirectory(this.stateDir);}
+  async #readIntent(name,{checkStore=true}={}){return readDispatchRecord(this.stateDir,name,{checkStore});}
   async #writeIntent(row,{reserve=false}={}){
     await this.#assertStore();
     const file=path.join(this.stateDir,row.jobSha256+'.json'),temporary=reserve?file:file+'.'+randomUUID()+'.tmp';let handle;

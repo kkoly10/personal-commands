@@ -8,6 +8,7 @@ import {randomUUID} from 'node:crypto';
 import {execFile as execFileCallback} from 'node:child_process';
 import {promisify} from 'node:util';
 import {DeviceAuthority} from '../device-authority.mjs';
+import {snapshotDispatchJournal} from '../devices/dispatch-journal.mjs';
 import {readLocalControl} from '../authorization/local-consent.mjs';
 import {verifyReleaseOffer,verifyRetainedReleaseOffer} from '../updates/release-offer.mjs';
 import {verifyExecutableReleaseTree} from '../updates/executable-release.mjs';
@@ -78,19 +79,14 @@ function validateUnknownRows(rows){
     !/^[a-f0-9]{64}\.json$/.test(r.name)||!hex(r.sha256)||i>0&&rows[i-1].name>=r.name))fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
  return rows;
 }
-function validDispatch(r,n){
- return r.version===1&&r.jobSha256+'.json'===n&&hex(r.jobSha256)&&hex(r.dispatchSha256)&&Number.isSafeInteger(r.generation)&&r.generation>=1&&
-  (r.resultSha256===undefined||hex(r.resultSha256))&&Object.keys(r).every(k=>['version','jobSha256','dispatchSha256','generation','state','resultSha256'].includes(k));
-}
 export async function inspectMacHistoricalUnknown(stateDir){
  const unknown=[];
- await snapshotFiles(path.join(stateDir,'runtime-dispatch'),(r,n,sha)=>{
-  if(!validDispatch(r,n))fail('MAC_REPAIR_RPC_UNCONFIRMED');
+ await snapshotDispatchJournal(path.join(stateDir,'runtime-dispatch'),(r,n,sha)=>{
   if(r.state==='completed')return;
   if(r.state!=='unknown'||r.resultSha256!==undefined)fail('MAC_REPAIR_RPC_UNCONFIRMED');
   unknown.push({name:n,sha256:sha});
- },{required:true});
- return validateUnknownRows(unknown);
+ },{includeBytes:false});
+ return validateUnknownRows(unknown.sort((a,b)=>a.name.localeCompare(b.name)));
 }
 export function macUnknownRecoveryId(rows){
  validateUnknownRows(rows);
@@ -129,14 +125,13 @@ export async function inspectMacColdHistory(config,stateDir,{historical=inspectC
  const frozen=await historical({stateDir:config.stateDir,idempotencyFile:config.idempotencyFile??path.join(config.stateDir,'idempotency.jsonl')});
  if(!frozen.safe||!hex(frozen.fingerprint))fail('MAC_REPAIR_HISTORICAL_OPERATION_UNCONFIRMED');
  const allowed=new Map(validateUnknownRows(historicalUnknown).map(r=>[r.name,r.sha256])),seen=new Set();
- const dispatch=await snapshotFiles(path.join(stateDir,'runtime-dispatch'),(r,n,sha)=>{
-  if(!validDispatch(r,n))fail('MAC_REPAIR_RPC_UNCONFIRMED');
+ const dispatchHistory=await snapshotDispatchJournal(path.join(stateDir,'runtime-dispatch'),(r,n,sha)=>{
   if(allowed.has(n)){
    if(r.state!=='unknown'||r.resultSha256!==undefined||allowed.get(n)!==sha)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
    seen.add(n);return;
   }
   if(r.state!=='completed')fail('MAC_REPAIR_RPC_UNCONFIRMED');
- },{required:true});
+ },{includeBytes:false});
  if(seen.size!==allowed.size)fail('MAC_REPAIR_UNKNOWN_DISPOSITION_INVALID');
  const custody=await snapshotFiles(path.join(stateDir,'runtime-custody'),(r,n)=>{
   if(n.endsWith('.hold.json')){
@@ -160,7 +155,7 @@ export async function inspectMacColdHistory(config,stateDir,{historical=inspectC
  const routines=await bytes(path.join(config.stateDir,'routines.json'),{optional:true,max:2*1024*1024});
  if(routines){let r;try{r=JSON.parse(routines);}catch{fail('MAC_REPAIR_ROUTINES_INVALID');}if(r.version!==1||!Array.isArray(r.routines)||!Array.isArray(r.runs)||r.runs.some(x=>!['completed','failed'].includes(x.status)))fail('MAC_REPAIR_ROUTINES_NOT_IDLE');}
  for(const folder of ['maintenance','admin','native-requests','process-launch'])if((await names(path.join(config.stateDir,folder))).length)fail('MAC_REPAIR_UNSUPPORTED_ACTIVE_RESOURCE');
- return {controls,frozenFingerprint:frozen.fingerprint,dispatch,custody,browsers,downloads,routinesSha256:routines?sha256(routines):null};
+ return {controls,frozenFingerprint:frozen.fingerprint,...dispatchHistory,custody,browsers,downloads,routinesSha256:routines?sha256(routines):null};
 }
 
 export async function verifyMacColdBoundary({oldRoot,oldLauncherRoot,targetRoot,expectedEnvFile=path.join(oldLauncherRoot??'','.env'),home=os.homedir(),managedStateDir=path.join(home,'.komlan-agent'),oldPids=[],startup=false,plistRoot=startup?'target':'old',run=execFile,uid=process.getuid?.()}={}){
