@@ -83,13 +83,10 @@ export class UpdatingCloudCompanion {
   },onRuntimeActivated:async metadata=>{
    this.authority.assertHeld();
    if(!metadata?.tools?.length)fail('UPDATE_RUNTIME_CATALOG_INVALID');
+   // Activation registers only the local catalog. A cloud outage must not hold
+   // the native transition or activation fence, including initial startup.
+   if(this.catalogRuntimeGeneration!==metadata.generation){this.catalogRuntimeGeneration=metadata.generation;this.worker.invalidateAnnouncement();}
    await onRuntimeActivated(metadata);
-   this.worker.announced=false;
-   if(!this.worker.firstAnnouncementConfirmed){
-    await this.worker.recoverPendingResults({beforeAnnounce:true});
-    if(this.worker.stopped)fail(this.worker.terminalReason??'DEVICE_WORKER_STOPPED');
-   }
-   await this.request(this.connection,`/devices/${this.connection.deviceId}/announce`,{body:{hostname:this.config.hostname,capabilities:metadata.tools.map(t=>t.name),tools:metadata.tools,session:this.worker.session}});this.authority.assertHeld();this.worker.announced=true;this.worker.firstAnnouncementConfirmed=true;
   }});
   const runtime={call:async(...args)=>{if(this.activationFence)await this.activationFence;this.authority.assertHeld();if(this.stateFault)fail('UPDATE_CHANNEL_RECOVERY_REQUIRED');return this.bridge.call(...args);},noteDeviceJobDelivery:(...args)=>{this.authority.assertHeld();return this.bridge.noteDeviceJobDelivery(...args);},
    deviceResultEvidence:id=>this.bridge.deviceResultEvidence(id),inspectRecoveredResult:(...args)=>this.bridge.inspectRecoveredResult(...args),
@@ -98,9 +95,36 @@ export class UpdatingCloudCompanion {
   this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,statusPublisher:this.statusPublisher,resultOutbox:this.resultOutbox,resultIdentity,resultRecoveryAllowed,isStopped:()=>this.closed,statusMetadata:async()=>{
    try{return {control:await this.bridge.controlStatus()};}
    catch{return {control:{configuredMode:'unknown',effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE',sourceCommit:null}};}
-  },heartbeat:session=>request(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}}),announce:async()=>{
-   const result=await this.bridge.refreshActiveRuntimeMetadata();if(result.metadataPublication!=='confirmed')fail('UPDATE_CATALOG_PUBLICATION_PENDING');
-  }});
+  },heartbeat:session=>request(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}}),announce:session=>this.publishCloudCatalog(session)});
+ }
+ async publishCloudCatalog(session){
+  const worker=this.worker;
+  this.authority.assertHeld();
+  if(session!==worker.session||this.closed||this.closing||this.orphaned||this.stateFault||worker.stopped||worker.pollingPaused)fail('UPDATE_CHANNEL_UNAVAILABLE');
+  if(this.activationFence)await this.activationFence;
+  if(this.bridge.transition)await this.bridge.transition;
+  if(this.bridge.metadataPublicationPending){
+   const result=await this.bridge.refreshActiveRuntimeMetadata();
+   if(result.metadataPublication!=='confirmed')fail('UPDATE_CATALOG_PUBLICATION_PENDING');
+  }
+  this.authority.assertHeld();
+  if(this.closed||this.closing||this.orphaned||this.stateFault||worker.stopped||worker.pollingPaused)fail('UPDATE_CHANNEL_UNAVAILABLE');
+  const metadata=this.bridge.activeRuntimeMetadata(),generation=metadata?.generation,revision=worker.announcementRevision;
+  if(!metadata?.tools?.length||this.bridge.active?.dead||this.bridge.unavailable)fail('UPDATE_RUNTIME_CATALOG_INVALID');
+  if(!worker.firstAnnouncementConfirmed){
+   await worker.recoverPendingResults({beforeAnnounce:true});
+   if(worker.stopped)fail(worker.terminalReason??'DEVICE_WORKER_STOPPED');
+  }
+  const current=()=>session===worker.session&&revision===worker.announcementRevision&&this.bridge.activeRuntimeMetadata()?.generation===generation&&!this.bridge.active?.dead&&!this.bridge.unavailable&&!this.bridge.transition&&!this.activationFence&&!this.stateFault&&!this.closed&&!this.closing&&!this.orphaned&&!worker.stopped&&!worker.pollingPaused;
+  this.authority.assertHeld();
+  if(!current())return false;
+  await this.request(this.connection,`/devices/${this.connection.deviceId}/announce`,{body:{hostname:this.config.hostname,capabilities:metadata.tools.map(t=>t.name),tools:metadata.tools,session}});
+  this.authority.assertHeld();
+  // Even an ACK for an older catalog establishes this transport session, but
+  // cannot authorize polling with stale capabilities after local replacement.
+  worker.firstAnnouncementConfirmed=true;
+  if(!current())return false;
+  worker.announced=true;return true;
  }
  async #accept(envelope){
   this.authority.assertHeld();if(!this.initialized||this.closed||this.closing||this.stateFault||this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
@@ -219,7 +243,7 @@ export class UpdatingCloudCompanion {
  }
  activateStaged(handle){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#activate(handle));}
  applyRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(async()=>{const handle=await this.#stage(input);return handle?this.#activate(handle):{decision:'already_active',releaseDigest:this.state.selected?.digest};});}
- status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,historicalUnknownCount:this.bridge.historicalUnknownCount,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending),resultOutbox:{...this.worker.resultOutboxStatus}};}
+ status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,historicalUnknownCount:this.bridge.historicalUnknownCount,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending||!this.worker.announced),resultOutbox:{...this.worker.resultOutboxStatus}};}
  run(){this.authority.assertHeld();if(!this.initialized||this.closing||this.stateFault||this.orphaned||!this.bridge.activeRuntimeMetadata())fail('UPDATE_CHANNEL_UNAVAILABLE');return this.worker.run();}
  close({resumeOnDefer=true,shutdownOnly=false}={}){if(this.closed)return Promise.resolve({closed:true});if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;let release;this.closeFence=new Promise(resolve=>{release=resolve;});this.worker.pausePolling();return this.work(async()=>{try{
   if(this.initializationSettled)await this.initializationSettled;

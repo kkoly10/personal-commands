@@ -91,3 +91,13 @@ test('host-owned updater retries transient startup storage failure without reset
  await running;assert.equal(updater.status().initialized,true);assert.equal(updater.status().phase,'active');assert.equal(updater.status().reasonCode,null);assert.equal(f.events.filter(x=>x==='activate').length,1);
  await updater.close();
 });
+
+test('optional update feed waits for an acknowledged current cloud catalog without affecting the active runtime',async t=>{
+ const f=await fixture(t),original=f.controller.status;
+ let pending=true;
+ f.controller.status=()=>({...original(),metadataPublicationPending:pending});
+ const updater=await new FleetUpdater(f.options).init();t.after(()=>updater.close());
+ assert.deepEqual(await updater.tick(),{decision:'defer',reason:'UPDATE_CATALOG_PUBLICATION_PENDING'});
+ assert.equal(f.events.length,0);assert.equal(f.reports.length,0);
+ pending=false;assert.equal((await updater.tick()).decision,'activated');assert.equal(f.events.filter(x=>x==='activate').length,1);
+});

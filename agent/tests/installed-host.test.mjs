@@ -325,7 +325,8 @@ test('durable encrypted result outbox reconciles an accepted result before new s
  restarted.controller.request=deliver;restarted.controller.worker.request=deliver;
  await restarted.init();
  try{
-  assert.notEqual(restarted.status().session,priorSession);
+  assert.notEqual(restarted.status().session,priorSession);assert.equal(observed.length,0);
+  await restarted.controller.worker.announce(restarted.status().session);
   assert.deepEqual(observed[0],{result:packets[0]});assert.equal(observed[1].announce,restarted.status().session);assert.equal(observed.filter(x=>x.result).length,1);
   assert.equal(restarted.status().resultOutbox.recovered,1);
   const after=await restarted.controller.resultOutbox.scan();assert.deepEqual(after.entries.map(e=>e.body.id),[revoked]);
@@ -367,5 +368,46 @@ test('optional fleet reporting corruption preserves the verified host, real loca
  const status=JSON.parse(await fs.readFile(path.join(h.controller.stateDir,'connection-status.json'),'utf8'));
  assert.equal(status.telemetry.fleetUpdate.phase,'blocked');assert.equal(status.telemetry.fleetUpdate.reasonCode,'FLEET_JOURNAL_INVALID');
  assert.deepEqual(await fs.readFile(journal),bad);assert.deepEqual(await fs.readFile(h.controller.stateFile),before);assert.equal(requested,0);
+ assert.equal((await h.close()).closed,true);
+});
+
+test('local startup and file execution stay available while cloud catalog announcement is stalled and retried',{timeout:20000},async t=>{
+ const f=await fixture(t),h=f.host,controller=h.controller,worker=controller.worker;
+ let entered,release,finished,announcements=0,polls=0;const pending=new Promise(r=>entered=r),hold=new Promise(r=>release=r),remoteDone=new Promise(r=>finished=r);
+ const target=path.join(f.config.__root,'owned-local-offline-startup.txt'),remote=path.join(f.config.__root,'owned-cloud-after-outage.txt');
+ controller.request=worker.request=async(_connection,url,options)=>{
+  if(url.endsWith('/announce')){if(++announcements===1){entered();await hold;throw Object.assign(Error('fixture unavailable relay'),{code:'DEVICE_NETWORK_TIMEOUT'});}return {ok:true};}
+  if(url.includes('/poll?')){assert.equal(worker.announced,true);if(++polls===1)return {job:{id:randomUUID(),principal:'a'.repeat(64),deadline:Date.now()+10000,tool:'filesystem.write',args:{path:remote,content:'remote effect',operationId:'owned-after-network-outage'}}};await remoteDone;worker.stop();return {job:null};}
+  if(url.endsWith('/result')){assert.equal(options.body.result.error,undefined);finished();return {accepted:true};}
+  return {ok:true};
+ };
+ let running;t.after(async()=>{release();finished();worker.stop();await running?.catch(()=>{});});
+ await h.init();assert.equal(announcements,0);assert.equal(h.status().metadataPublicationPending,true);
+ const client=await h.connectClient(f.config.localMcpToken),pid=h.status().workerPid;running=h.run();
+ await pending;
+ await client.call('filesystem.write',{path:target,content:'local effect during outage',operationId:'owned-offline-startup'});
+ assert.equal(await fs.readFile(target,'utf8'),'local effect during outage');assert.equal(worker.announced,false);assert.equal(polls,0);
+ assert.equal(h.status().workerPid,pid);assert.equal(controller.bridge.transition,null);assert.equal(controller.activationFence,null);
+ release();await running;
+ assert.equal(announcements,2);assert.equal(await fs.readFile(remote,'utf8'),'remote effect');assert.equal(h.status().workerPid,pid);
+ assert.equal((await h.close()).closed,true);
+});
+
+test('an old catalog ACK cannot authorize polling after the verified runtime changes during publication',{timeout:20000},async t=>{
+ const f=await fixture(t),h=f.host,controller=h.controller,worker=controller.worker;
+ let entered,release,attempts=0,polls=0;const pending=new Promise(r=>entered=r),hold=new Promise(r=>release=r);
+ const sessions=[];
+ controller.request=worker.request=async(_connection,url,options)=>{
+  if(url.endsWith('/announce')){sessions.push(options.body.session);if(++attempts===1){entered();await hold;}return {ok:true};}
+  if(url.includes('/poll?')){polls++;assert.equal(attempts,2);assert.equal(worker.announced,true);worker.stop();return {job:null};}
+  return {ok:true};
+ };
+ let running;t.after(async()=>{release();worker.stop();await running?.catch(()=>{});});
+ await h.init();const before=h.status().workerPid;running=h.run();await pending;
+ assert.equal((await controller.applyRelease(f.offer(2))).decision,'activated');assert.notEqual(h.status().workerPid,before);
+ const client=await h.connectClient(f.config.localMcpToken),target=path.join(f.config.__root,'owned-new-source-offline.txt');
+ await client.call('filesystem.write',{path:target,content:'new source is available',operationId:'owned-new-source-local'});
+ assert.equal(await fs.readFile(target,'utf8'),'new source is available');assert.equal(polls,0);assert.equal(worker.announced,false);
+ release();await running;assert.equal(attempts,2);assert.equal(polls,1);assert.deepEqual(sessions,[worker.session,worker.session]);assert.equal(h.status().metadataPublicationPending,false);
  assert.equal((await h.close()).closed,true);
 });
