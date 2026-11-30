@@ -196,6 +196,11 @@ test('native Control telemetry freshly observes actual child authorization and h
  const f=await fixture(t,{mode:'full',policyProfile:'personal_trusted_owner',authorizationPolicyEnforced:true,controlBasis:'local_user_consent',supervisorSourceCommit:'f'.repeat(40),supervisorReleaseDigest:'a'.repeat(64),supervisorTreeDigest:'b'.repeat(64),supervisorProcessId:process.pid}),h=f.host;await h.init();
  const readStatus=async()=>{await h.controller.worker.status('connected');return JSON.parse(await fs.readFile(path.join(h.controller.stateDir,'connection-status.json'),'utf8'));};
  const before=await readStatus();assert.deepEqual(before.control,{configuredMode:'full',effectiveMode:'developer',selectionReason:'LOCAL_CONTROL_NOT_SELECTED',sourceCommit:'1'.repeat(40)});
+ if(process.platform==='win32'){
+  const evidence={phase:'unavailable',reasonCode:'WINDOWS_RESTART_EVIDENCE_INELIGIBLE'};
+  assert.deepEqual(h.status().restartEvidence,evidence);assert.deepEqual(before.telemetry.restartEvidence,evidence);
+ }else assert.equal(before.telemetry.restartEvidence,undefined);
+
  // This synthetic preference exists only in the disposable test profile.
  const select=async mode=>fs.writeFile(path.join(f.config.stateDir,'full-control.json'),JSON.stringify({version:1,mode,noticeVersion:1,confirmedOnDevice:true,updatedAt:new Date().toISOString()}),{mode:0o600});
  await select('full');h.controller.config.mode='observe';const full=await readStatus();assert.equal(full.control.configuredMode,'full','telemetry comes from the actual child, not the parent config');assert.equal(full.control.effectiveMode,'full');assert.equal(full.control.selectionReason,'LOCAL_USER_FULL_CONTROL');h.controller.config.mode='full';

@@ -53,7 +53,7 @@ export async function observeWindowsColdProcesses(input){
 // Pure validation is exercised with source tests; production always observes
 // the actual kernel using the fixed helper above. It never accepts CLI-supplied
 // process snapshots, clean-custody assertions or executable exclusions.
-export function verifyWindowsColdSnapshot(snapshot,{config,oldRoot,targetRoot,proof,startup=false,verifiedTrampolineRoot=null,selfPid=process.pid}={}){
+export function verifyWindowsColdSnapshot(snapshot,{config,oldRoot,targetRoot,proof,startup=false,verifiedTrampolineRoot=null,restartScope=null,selfPid=process.pid}={}){
  const coordinator=proof?.kind===coordinatorProofKind;
  let currentSession=proof?.sessionId;
  if(coordinator){
@@ -64,6 +64,18 @@ export function verifyWindowsColdSnapshot(snapshot,{config,oldRoot,targetRoot,pr
   currentSession=observed.sessionId;
  }else validateWindowsColdProof(proof);
  const retired=coordinator?[]:proof.retiredProcesses;
+ // Only the same-release native restart caller supplies this independently
+ // sampled new-boot scope. Signed operator repair keeps its original contract.
+ if(restartScope!==null){
+  const tick=v=>typeof v==='string'&&/^\d{16,20}$/.test(v);
+  if(!startup||coordinator||!same(oldRoot,targetRoot)||restartScope.ownerSid!==proof.ownerSid||
+    !Number.isSafeInteger(restartScope.sessionId)||restartScope.sessionId<1||
+    !Number.isSafeInteger(restartScope.schedulerPid)||restartScope.schedulerPid<1||
+    !tick(restartScope.bootTimeTicks)||!tick(restartScope.schedulerStartTicks)||
+    BigInt(restartScope.schedulerStartTicks)<BigInt(restartScope.bootTimeTicks)||
+    retired.some(row=>BigInt(row.creationTicks)>=BigInt(restartScope.bootTimeTicks)))fail('WINDOWS_COLD_IDENTITY_MISMATCH');
+  currentSession=restartScope.sessionId;
+ }
  for(const r of retired){if(['opaque_owner_actor','trampoline_monitor'].includes(r.role))continue;const expected=['monitor','host','runtime','candidate'].includes(r.role)?path.join(oldRoot,'runtime','node.exe'):null;const system=path.join(process.env.SystemRoot??'C:\\Windows','System32');if(expected?!same(r.executable,expected):!['conhost.exe','OpenConsole.exe','cmd.exe','wscript.exe','cscript.exe','WindowsPowerShell/v1.0/powershell.exe'].some(n=>same(r.executable,path.join(system,n))))fail('WINDOWS_COLD_PROOF_CODE_MISMATCH');}
  // Generic cold repair treats extra roots as exclusions. Same-release startup
  // can bind the caller's separately verified signed task trampoline to v1.
@@ -83,6 +95,12 @@ export function verifyWindowsColdSnapshot(snapshot,{config,oldRoot,targetRoot,pr
   const monitor=byPid.get(own.parentPid),worker=path.join(parentRoot,'scripts','start-device.mjs');if(!monitor||monitor.ownerSid!==proof.ownerSid||monitor.sessionId!==currentSession||!same(monitor.executable,path.join(parentRoot,'runtime','node.exe'))||monitor.commandKind!=='target_monitor'||!same(monitor.entrypoint,worker))fail('WINDOWS_COLD_PARENT_NOT_VERIFIED');allowed.add(monitor.pid);
   const launcher=byPid.get(monitor.parentPid),ps=path.join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe'),script=path.join(parentRoot,'native','windows','launch-device.ps1');
   if(!launcher||launcher.ownerSid!==proof.ownerSid||launcher.sessionId!==currentSession||!same(launcher.executable,ps)||launcher.commandKind!=='target_launcher'||!same(launcher.entrypoint,script))fail('WINDOWS_COLD_LAUNCHER_NOT_VERIFIED');allowed.add(launcher.pid);
+  if(restartScope!==null&&(
+    helperRow.sessionId!==currentSession||launcher.parentPid!==restartScope.schedulerPid||
+    BigInt(launcher.creationTicks)<BigInt(restartScope.schedulerStartTicks)||
+    BigInt(monitor.creationTicks)<BigInt(launcher.creationTicks)||
+    BigInt(own.creationTicks)<BigInt(monitor.creationTicks)||
+    BigInt(helperRow.creationTicks)<BigInt(own.creationTicks)))fail('WINDOWS_COLD_IDENTITY_MISMATCH');
  }
  for(const r of retired)if(byPid.get(r.pid)?.creationTicks===r.creationTicks)fail('WINDOWS_COLD_OLD_GENERATION_ALIVE');
  if(!Number.isSafeInteger(snapshot.meshSocketBlockers)||snapshot.meshSocketBlockers!==0)fail('WINDOWS_COLD_GLOBAL_PORT_ACTIVE');
@@ -90,7 +108,7 @@ export function verifyWindowsColdSnapshot(snapshot,{config,oldRoot,targetRoot,pr
  const coordinatorEvidence=coordinator?{coordinatorMode:'already-offline',coordinatorRepairId:proof.repairId}:{};
  return {kind:'observed-windows-cold-boundary',ownerSid:snapshot.ownerSid,sessionId:own.sessionId,retiredProcesses:retired,observedAt:new Date().toISOString(),oldOwnedProcesses:0,browserProfileProcesses:0,visibleTerminalProcesses:0,globalMeshSocketBlockers:0,cleanRuntimeCustodyClaimed:false,...coordinatorEvidence};
 }
-export async function verifyWindowsColdBoundary({config,oldRoot,targetRoot,proof,startup=false,verifiedTrampolineRoot=null,observe=observeWindowsColdProcesses}={}){
+export async function verifyWindowsColdBoundary({config,oldRoot,targetRoot,proof,startup=false,verifiedTrampolineRoot=null,restartScope=null,observe=observeWindowsColdProcesses}={}){
  if(process.platform!=='win32'||process.arch!=='x64'||process.execArgv.length||Object.entries(process.env).some(([k,v])=>['node_options','node_path'].includes(k.toLowerCase())&&v))fail('WINDOWS_COLD_WINDOWS_REQUIRED');
  const coordinator=proof?.kind===coordinatorProofKind;
  if(coordinator)validateWindowsCoordinatorProof(proof,{oldRoot,targetRoot});else validateWindowsColdProof(proof);
@@ -107,5 +125,5 @@ export async function verifyWindowsColdBoundary({config,oldRoot,targetRoot,proof
  const coordinatorRequest=coordinator?{coordinatorProof:proof,coordinatorPhase:startup?'startup':'commit'}:{};
  const trampolineRequest=verifiedTrampolineRoot===null?{}:{startupTrampolineRoot:verifiedTrampolineRoot};
  const snapshot=await observe({schemaVersion:coordinator?2:1,callerPid:process.pid,oldRoot,targetRoot,additionalCodeRoots:additionalRoots,connectionStateDir:config.deviceConnectionStateDir??path.dirname(config.stateDir),managedRoot:path.join(config.stateDir,'managed-browser'),legacyBrowserRoot:path.join(config.stateDir,'browsers'),visibleTerminalRoot:path.join(config.stateDir,'visible-terminal'),retiredPids:coordinator?[]:proof.retiredProcesses.map(r=>r.pid),...coordinatorRequest,...trampolineRequest});
- return verifyWindowsColdSnapshot(snapshot,{config,oldRoot,targetRoot,proof,startup,verifiedTrampolineRoot});
+ return verifyWindowsColdSnapshot(snapshot,{config,oldRoot,targetRoot,proof,startup,verifiedTrampolineRoot,restartScope});
 }

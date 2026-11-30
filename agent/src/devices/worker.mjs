@@ -44,7 +44,7 @@ export class DeviceWorker {
         try{
           const terminal=this.terminalReason?{status:this.terminalReason==='DEVICE_SESSION_SUPERSEDED'?'replaced':'revoked_or_invalid',reasonCode:this.terminalReason}:{};
           let metadata;try{metadata=await this.statusMetadata?.();}catch{metadata={control:{effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE'}};}
-          const body={...(metadata?.control?{control:metadata.control}:{}),status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{}),...(metadata?.fleetUpdate?{fleetUpdate:metadata.fleetUpdate}:{})}};
+          const body={...(metadata?.control?{control:metadata.control}:{}),status,deviceId:this.config.deviceId,processId:process.pid,updatedAt:new Date().toISOString(),failures:this.failures,activeCommands:this.activeJobs.size,...(this.lastDeliveryFailure?{lastDeliveryFailure:this.lastDeliveryFailure}:{}),...extra,...terminal,telemetry:{failedWrites:this.failedStatusWrites,...(this.lastStatusWriteFailure?{lastWriteFailure:this.lastStatusWriteFailure}:{}),...(metadata?.fleetUpdate?{fleetUpdate:metadata.fleetUpdate}:{}),...(metadata?.restartEvidence?{restartEvidence:metadata.restartEvidence}:{})}};
           if(this.statusPublisher){await this.statusPublisher(body);return {written:true};}
           await fs.writeFile(temporary,JSON.stringify(body),{mode:0o600,flag:'wx'});
           await fs.rename(temporary,target);return {written:true};

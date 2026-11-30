@@ -73,7 +73,12 @@ export class UpdatingCloudCompanion {
     // Witness capture is prospective. Native observation can be unavailable
     // on an ordinary boot without delaying admission beyond its bound or
     // turning an otherwise valid release into a failed update.
-    await captureWindowsIdleRestartEvidence({config:this.config,stateDir:this.stateDir,state:this.state,context:supervisorChildContext(),descriptor,trampoline:restartTrampoline,assertHeld:()=>this.authority.assertHeld()}).catch(()=>{});
+    try{
+     const captured=await captureWindowsIdleRestartEvidence({config:this.config,stateDir:this.stateDir,state:this.state,context:supervisorChildContext(),descriptor,trampoline:restartTrampoline,assertHeld:()=>this.authority.assertHeld()});
+     this.restartEvidence={phase:captured?'captured':'unavailable',reasonCode:captured?null:'WINDOWS_RESTART_EVIDENCE_INELIGIBLE'};
+    }catch(error){
+     this.restartEvidence={phase:'unavailable',reasonCode:/^[A-Z][A-Z0-9_]{0,95}$/.test(error?.code??'')?error.code:'WINDOWS_RESTART_EVIDENCE_UNAVAILABLE'};
+    }
     this.authority.assertHeld();if(this.orphaned)fail('UPDATE_CHANNEL_UNAVAILABLE');
    }
    // Selection is durable before the child's routine poller or RPC admission
@@ -93,8 +98,9 @@ export class UpdatingCloudCompanion {
    noteRecoveredResult:(...args)=>this.bridge.noteRecoveredResult(...args)};
   const context=supervisorChildContext();this.statusPublisher=hosted&&this.config.platform==='win32'&&context?.kind==='cloud'?createSupervisorStatusPublisher(context):null;
   this.worker=new DeviceWorker({config:connection,runtime,stateDir,request,statusPublisher:this.statusPublisher,resultOutbox:this.resultOutbox,resultIdentity,resultRecoveryAllowed,isStopped:()=>this.closed,statusMetadata:async()=>{
-   try{return {control:await this.bridge.controlStatus()};}
-   catch{return {control:{configuredMode:'unknown',effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE',sourceCommit:null}};}
+   const evidence=this.restartEvidence?{restartEvidence:{...this.restartEvidence}}:{};
+   try{return {control:await this.bridge.controlStatus(),...evidence};}
+   catch{return {control:{configuredMode:'unknown',effectiveMode:'unknown',selectionReason:'LOCAL_CONTROL_STATUS_UNAVAILABLE',sourceCommit:null},...evidence};}
   },heartbeat:session=>request(connection,`/devices/${connection.deviceId}/heartbeat`,{body:{session}}),announce:session=>this.publishCloudCatalog(session)});
  }
  async publishCloudCatalog(session){
@@ -243,7 +249,7 @@ export class UpdatingCloudCompanion {
  }
  activateStaged(handle){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(()=>this.#activate(handle));}
  applyRelease(input){if(this.initializing)return Promise.reject(updateError('UPDATE_CHANNEL_INITIALIZING'));return this.work(async()=>{const handle=await this.#stage(input);return handle?this.#activate(handle):{decision:'already_active',releaseDigest:this.state.selected?.digest};});}
- status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,historicalUnknownCount:this.bridge.historicalUnknownCount,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending||!this.worker.announced),resultOutbox:{...this.worker.resultOutboxStatus}};}
+ status(){const actual=this.bridge.activeRuntimeMetadata();return {initialized:this.initialized,closed:this.closed,recoveryRequired:this.stateFault,historicalUnknownCount:this.bridge.historicalUnknownCount,cleanupPending:this.bridge.cleanupPending,desiredSequence:this.state?.highestSequence??0,selectedReleaseDigest:this.state?.selected?.digest??null,actualReleaseDigest:actual?.releaseDigest??null,sourceCommit:actual?.release?.sourceCommit??null,workerPid:actual?.pid??null,session:this.worker.session,staged:this.stages.size,metadataPublicationPending:Boolean(this.bridge.metadataPublicationPending||!this.worker.announced),restartEvidence:this.restartEvidence?{...this.restartEvidence}:null,resultOutbox:{...this.worker.resultOutboxStatus}};}
  run(){this.authority.assertHeld();if(!this.initialized||this.closing||this.stateFault||this.orphaned||!this.bridge.activeRuntimeMetadata())fail('UPDATE_CHANNEL_UNAVAILABLE');return this.worker.run();}
  close({resumeOnDefer=true,shutdownOnly=false}={}){if(this.closed)return Promise.resolve({closed:true});if(this.closing)return Promise.reject(updateError('UPDATE_CHANNEL_CLOSING'));this.closing=true;let release;this.closeFence=new Promise(resolve=>{release=resolve;});this.worker.pausePolling();return this.work(async()=>{try{
   if(this.initializationSettled)await this.initializationSettled;

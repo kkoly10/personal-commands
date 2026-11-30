@@ -41,7 +41,7 @@ export function readWindowsRestartScope(root,stateDir,bootstrapRoot){
 function validateScope(scope){
  if(!exact(scope,['version','ownerSid','sessionId','taskSha256','trampolineRoot','bootTimeTicks','schedulerPid','schedulerStartTicks'])||scope.version!==1||
   typeof scope.ownerSid!=='string'||!/^S-1-5-(?:\d+-){1,13}\d+$/.test(scope.ownerSid)||!Number.isSafeInteger(scope.sessionId)||scope.sessionId<1||
-  !hex(scope.taskSha256)||typeof scope.trampolineRoot!=='string'||!path.win32.isAbsolute(scope.trampolineRoot)||!ticks(scope.bootTimeTicks)||!ticks(scope.schedulerStartTicks)||!Number.isSafeInteger(scope.schedulerPid)||scope.schedulerPid<1)fail();
+  !hex(scope.taskSha256)||typeof scope.trampolineRoot!=='string'||!path.win32.isAbsolute(scope.trampolineRoot)||!ticks(scope.bootTimeTicks)||!ticks(scope.schedulerStartTicks)||!Number.isSafeInteger(scope.schedulerPid)||scope.schedulerPid<1||BigInt(scope.schedulerStartTicks)<BigInt(scope.bootTimeTicks))fail();
  return scope;
 }
 
@@ -163,8 +163,23 @@ async function assertReceiptMissing(stateDir,custodyId){
  fail();
 }
 
+// A boot transition is not clean retirement. Accept a later boot only with
+// the exact prior birth proof, unchanged owner/task/trampoline and a fresh
+// native Scheduler/process observation. Never infer death from elapsed time.
+function restartScopeKind(birth,current){
+ validateScope(current);
+ if(canonical(current)===canonical(birth.scope))return 'same_boot';
+ const prior=birth.scope,boot=BigInt(current.bootTimeTicks);
+ if(current.ownerSid!==prior.ownerSid||current.taskSha256!==prior.taskSha256||
+   !same(current.trampolineRoot,prior.trampolineRoot)||boot<=BigInt(prior.bootTimeTicks)||
+   boot<=BigInt(prior.schedulerStartTicks)||
+   birth.proof.retiredProcesses.some(row=>BigInt(row.creationTicks)>=boot))fail();
+ return 'new_boot';
+}
+
 // Different from a clean-retirement receipt: this proves only a narrowly
-// observed idle predecessor for the exact retained release, in this boot.
+// observed idle predecessor for the exact retained release, with native
+// process absence and unchanged settled journals even after a later boot.
 export async function proveWindowsIdleRestart({config,stateDir,state,context,trampoline,assertHeld},{eligible=eligibleHost,readScope=readWindowsRestartScope,verifyBoundary=verifyWindowsColdBoundary,inspectHistory=inspectWindowsRepairHistory}={}){
  const {input,digest,custodyId}=state.selected??{},root=input?.root;
  if(state.transition!==null||!eligible({config,context,root,digest})||!uuid(custodyId))fail();
@@ -174,26 +189,29 @@ export async function proveWindowsIdleRestart({config,stateDir,state,context,tra
  const original=JSON.parse(channelBytes.toString('utf8'));
  if(sha256(canonical(original))!==sha256(canonical(state)))fail();
  const birth=validateWindowsRestartBirth(JSON.parse(birthBytes.toString('utf8')),state);
- let historyDigest=null;
+ let historyDigest=null,observedScope=null;
  for(let sample=0;sample<2;sample++){
   assertHeld();
   await assertReceiptMissing(stateDir,custodyId);
   const scope=await readScope(root,stateDir,trampoline?.input?.root);
-  if(context.orphaned||canonical(scope)!==canonical(birth.scope)||
+  const kind=restartScopeKind(birth,scope),scopeDigest=sha256(canonical(scope));
+  if(context.orphaned||(observedScope!==null&&observedScope!==scopeDigest)||
     canonical(await verifyWindowsRestartTrampoline(scope,root,trampoline))!==canonical(birth.trampolineRelease))fail();
-  const boundary=await verifyBoundary({config,oldRoot:root,targetRoot:root,proof:birth.proof,startup:true,verifiedTrampolineRoot:birth.trampolineRelease?.root??null,observe:async request=>{
+  observedScope=scopeDigest;
+  const boundary=await verifyBoundary({config,oldRoot:root,targetRoot:root,proof:birth.proof,startup:true,verifiedTrampolineRoot:birth.trampolineRelease?.root??null,
+   ...(kind==='new_boot'?{restartScope:scope}:{}),observe:async request=>{
    const snapshot=await observeWindowsColdProcesses(request);
    const host=snapshot.processes.find(row=>row.pid===process.pid),monitor=snapshot.processes.find(row=>row.pid===host?.parentPid);
    const launcher=snapshot.processes.find(row=>row.pid===monitor?.parentPid);
-   if(!launcher||launcher.parentPid!==birth.scope.schedulerPid||!ticks(launcher.creationTicks)||
-    BigInt(birth.scope.schedulerStartTicks)>BigInt(launcher.creationTicks))fail();
+   if(!launcher||launcher.parentPid!==scope.schedulerPid||!ticks(launcher.creationTicks)||
+    BigInt(scope.schedulerStartTicks)>BigInt(launcher.creationTicks))fail();
    return snapshot;
   }});
   // Do not pass a cold boundary to the history inspector: its operator-only
   // frozen-idempotency path is deliberately unavailable on automatic startup.
   const history=await inspectHistory(config,stateDir);
   await requireSettledDispatch(stateDir,history);
-  if(boundary.ownerSid!==birth.scope.ownerSid||boundary.sessionId!==birth.scope.sessionId||
+  if(boundary.ownerSid!==birth.scope.ownerSid||boundary.sessionId!==scope.sessionId||
    !channelBytes.equals(await readExact(channelFile,262144))||!birthBytes.equals(await readExact(birthFile,16384)))fail();
   const observedHistory=sha256(canonical(history));
   if(historyDigest!==null&&historyDigest!==observedHistory)fail();
