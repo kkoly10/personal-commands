@@ -337,3 +337,35 @@ test('durable encrypted result outbox reconciles an accepted result before new s
   assert.equal((await restarted.close()).closed,true);
  }finally{restarted.controller.bridge.controlWatcher?.close();await restarted.controller.authority.release();}
 });
+
+test('optional fleet reporting corruption preserves the verified host, real local and cloud effects, and reports degraded update state',{timeout:30000},async t=>{
+ const f=await fixture(t),h=f.host;await h.init();
+ const {startFleetUpdater}=await import('../src/companion/fleet-updater.mjs');
+ const storageDir=path.join(f.config.__root,'owned-update-reporting');await fs.mkdir(storageDir,{mode:0o700});
+ const journal=path.join(storageDir,'poller.json'),bad=Buffer.from(JSON.stringify({schemaVersion:1,deviceId:f.connection.deviceId,channel:'owner-development',counter:1,checksum:'0'.repeat(64)}));
+ await fs.writeFile(journal,bad,{mode:0o600});
+ const before=await fs.readFile(h.controller.stateFile),originalPid=h.status().workerPid;
+ let requested=0,signal;
+ const waiting=new Promise(resolve=>{signal=resolve;});
+ const updater=await startFleetUpdater(h,{storageDir,stateDir:f.config.__root,connection:f.connection,releaseTrust:h.controller.releaseTrust,request:async()=>{requested++;throw Error('invalid journal must not reach update feed');},wait:async(_ms,_value,{signal:abort})=>{signal();if(abort.aborted)return;await new Promise(resolve=>abort.addEventListener('abort',resolve,{once:true}));}});
+ t.after(()=>updater.close());
+ await waiting;
+ assert.equal(updater.status().phase,'blocked');assert.equal(updater.status().reasonCode,'FLEET_JOURNAL_INVALID');
+ assert.equal(h.status().fleetUpdate.reasonCode,'FLEET_JOURNAL_INVALID');
+ assert.equal(h.status().workerPid,originalPid);
+ assert.equal(await startFleetUpdater(h,{}),updater);
+ const client=await h.connectClient(f.config.localMcpToken),local=path.join(f.config.__root,'owned-local-while-update-blocked.txt'),remote=path.join(f.config.__root,'owned-cloud-while-update-blocked.txt');
+ await client.call('filesystem.write',{path:local,content:'local effect',operationId:'owned-local-degraded-update'});
+ assert.equal(await fs.readFile(local,'utf8'),'local effect');
+ const worker=h.controller.worker;let posted;
+ worker.request=async(_config,url,opts)=>{
+  if(url.includes('/poll?'))return {job:{id:randomUUID(),principal:'c'.repeat(64),deadline:Date.now()+10000,tool:'filesystem.write',args:{path:remote,content:'cloud effect',operationId:'owned-cloud-degraded-update'}}};
+  if(url.endsWith('/result')){posted=opts.body;return {accepted:true};}
+  return {ok:true};
+ };
+ await worker.once();assert.equal(await fs.readFile(remote,'utf8'),'cloud effect');assert.ok(posted);assert.equal(posted.result.error,undefined);
+ const status=JSON.parse(await fs.readFile(path.join(h.controller.stateDir,'connection-status.json'),'utf8'));
+ assert.equal(status.telemetry.fleetUpdate.phase,'blocked');assert.equal(status.telemetry.fleetUpdate.reasonCode,'FLEET_JOURNAL_INVALID');
+ assert.deepEqual(await fs.readFile(journal),bad);assert.deepEqual(await fs.readFile(h.controller.stateFile),before);assert.equal(requested,0);
+ assert.equal((await h.close()).closed,true);
+});

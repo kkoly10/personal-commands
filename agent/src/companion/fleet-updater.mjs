@@ -14,6 +14,7 @@ import {inspectMacRollbackHold} from './mac-offline-fleet-repair.mjs';
 const fail=code=>{throw updateError(code);};
 const reason=error=>/^[A-Z][A-Z0-9_]{0,95}$/.test(error?.code??'')?error.code:'FLEET_UPDATE_FAILED';
 const hex=/^[a-f0-9]{64}$/;
+const phases=new Set(['pending','staging','staged','activating','deferred_busy','active','blocked','failed']);
 // A single host-owned poller. Cloud transport remains alive during staging and
 // activation; only the controller may admit/swap a runtime at its idle fence.
 export class FleetUpdater {
@@ -30,7 +31,7 @@ export class FleetUpdater {
   const saved=await readPrivateJson(this.file,{optional:true});
   if(saved){const {checksum,...data}=saved;if(checksum!==sha256(canonical(data))||saved.schemaVersion!==1||saved.deviceId!==this.connection.deviceId||saved.channel!==this.releaseTrust.channel||!Number.isSafeInteger(saved.counter)||saved.counter<0)fail('FLEET_JOURNAL_INVALID');}
   this.state=saved??{schemaVersion:1,deviceId:this.connection.deviceId,channel:this.releaseTrust.channel,session:null,counter:0,pendingReport:null,lastReport:null,desiredDigest:null,phase:'pending',reasonCode:null};
-  this.initialized=true;await this.persist();return this;
+  await this.persist();this.initialized=true;return this;
  }
  async persist(){const data={...this.state};delete data.checksum;await atomicPrivateWrite(this.file,JSON.stringify({...data,checksum:sha256(canonical(data))})+'\n');await syncDirectory(this.storageDir);}
  work(fn){const pending=this.serial.then(fn);this.serial=pending.catch(()=>{});return pending;}
@@ -126,16 +127,38 @@ export class FleetUpdater {
    return {decision:blocked?'blocked':'failed',reason:this.lastError};
   }
  }
- run(){if(this.running)return this.running;this.running=(async()=>{while(!this.closed){await this.tick();try{await this.wait(this.pollIntervalMs,undefined,{signal:this.abort.signal});}catch(error){if(!this.closed)throw error;}}})();return this.running;}
- status(){return {initialized:this.initialized,closed:this.closed,phase:this.state?.phase??'pending',desiredDigest:this.state?.desiredDigest??null,reasonCode:this.state?.reasonCode??null,pendingReport:Boolean(this.state?.pendingReport)};}
+ run(){if(this.running)return this.running;this.running=(async()=>{
+  while(!this.closed){
+   if(!this.initialized){
+    // Reporting state is not release authority. A failed init must leave the
+    // verified executor available and must not admit an unverified update.
+    // Retry by rereading the original journal; never reset corrupt history.
+    try{await this.init();this.startupError=null;}
+    catch(error){this.startupError=reason(error);}
+   }
+   if(this.closed)break;
+   if(this.initialized)await this.tick();
+   try{await this.wait(this.pollIntervalMs,undefined,{signal:this.abort.signal});}catch(error){if(!this.closed)throw error;}
+  }
+ })();return this.running;}
+ status(){
+  const failure=this.startupError??this.runError,phase=this.state?.phase,code=failure??this.state?.reasonCode;
+  return {initialized:this.initialized,closed:this.closed,phase:failure?'blocked':phases.has(phase)?phase:'pending',desiredDigest:typeof this.state?.desiredDigest==='string'&&hex.test(this.state.desiredDigest)?this.state.desiredDigest:null,reasonCode:typeof code==='string'&&/^[A-Z][A-Z0-9_]{0,95}$/.test(code)?code:null,pendingReport:Boolean(this.state?.pendingReport)};
+ }
  requestStop(){this.closed=true;this.abort.abort();}
  async close(){this.requestStop();await this.serial;await this.running;return {closed:true};}
 }
 export async function startFleetUpdater(host,bootstrap){
  if(host.fleetUpdater)return host.fleetUpdater;
  const {requestSupervisorHandoff}=await import('./supervisor-handoff.mjs');
- const updater=await new FleetUpdater({...bootstrap,controller:host.controller,getSupervisorStatus:()=>host.status(),onConverged:()=>requestSupervisorHandoff(host),rollbackHold:()=>host.config.platform==='darwin'?inspectMacRollbackHold({config:host.config,connection:bootstrap.connection,stateDir:bootstrap.stateDir,releaseTrust:bootstrap.releaseTrust,state:host.controller.state}):null}).init();host.fleetUpdater=updater;
- // Parent startup owns teardown and observes the promise; never spawn a second
- // cloud worker or silently switch to legacy execution on update failure.
- updater.completion=updater.run();updater.completion.catch(()=>{});return updater;
+ if(host.fleetUpdater)return host.fleetUpdater;
+ if(host.closed||host.controller.orphaned||host.controller.closing||host.controller.worker.stopped)fail('FLEET_HOST_STOPPING');
+ const updater=new FleetUpdater({...bootstrap,controller:host.controller,getSupervisorStatus:()=>host.status(),onConverged:()=>requestSupervisorHandoff(host),rollbackHold:()=>host.config.platform==='darwin'?inspectMacRollbackHold({config:host.config,connection:bootstrap.connection,stateDir:bootstrap.stateDir,releaseTrust:bootstrap.releaseTrust,state:host.controller.state}):null});
+ host.fleetUpdater=updater;
+ const previousMetadata=host.controller.worker.statusMetadata;
+ host.controller.worker.statusMetadata=async()=>({...await previousMetadata?.(),fleetUpdate:updater.status()});
+ // The verified host owns one optional updater. Neither its local reporting
+ // initialization nor a failed report may prevent the host from serving.
+ // Stop/retirement still owns the same updater and awaits its completion.
+ updater.completion=updater.run();updater.completion.catch(error=>{updater.runError=reason(error);});return updater;
 }
