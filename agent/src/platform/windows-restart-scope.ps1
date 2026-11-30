@@ -47,7 +47,8 @@ try{
  if($matched.Length -ne 1){throw 'TASK_BINDING'}
 
  # Bind the OS boot time to the live LocalSystem scheduler generation.
- # A fresh scheduler host or missing observation disables automatic recovery.
+ # A same-boot scheduler change is not a restart proof; a later boot is
+ # independently validated by the retained birth proof and native process scan.
  $os=Get-CimInstance -ClassName Win32_OperatingSystem -Property LastBootUpTime
  $service=Get-CimInstance -ClassName Win32_Service -Filter "Name='Schedule'" -Property ProcessId,StartName,State
  if($os.LastBootUpTime -isnot [DateTime] -or [string]$service.State -cne 'Running' -or [string]$service.StartName -ine 'LocalSystem' -or $service.ProcessId -le 0){throw 'BOOT'}

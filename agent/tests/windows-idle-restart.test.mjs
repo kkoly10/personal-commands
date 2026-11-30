@@ -97,10 +97,12 @@ test('automatic proof refuses nonprivate fixture directories on POSIX hosts',{sk
  }
 });
 
-test('reboot, unknown work, opaque native process, and late receipt all fail closed',async t=>{
+test('ambiguous boot observations, unknown work, opaque native process, and late receipt fail closed',async t=>{
  const f=await fixture(t);
  await assert.rejects(proveWindowsIdleRestart(f.input,{...f.observer,readScope:async()=>({...scope,bootTimeTicks:'638000000000000010'})}),expected);
  assert.equal(f.counts().proofs,0);
+ await assert.rejects(proveWindowsIdleRestart(f.input,{...f.observer,readScope:async()=>({...scope,schedulerPid:200})}),expected);
+ await assert.rejects(proveWindowsIdleRestart(f.input,{...f.observer,readScope:async()=>({...scope,sessionId:2})}),expected);
  await assert.rejects(proveWindowsIdleRestart(f.input,{...f.observer,inspectHistory:async()=>({frozenIdempotency:['unknown result'],dispatch:[]})}),expected);
  await assert.rejects(proveWindowsIdleRestart(f.input,{...f.observer,verifyBoundary:async()=>{throw Error('opaque process');}}),/opaque process/);
  await assert.rejects(proveWindowsIdleRestart(f.input,{...f.observer,inspectHistory:async()=>{
@@ -148,4 +150,45 @@ test('stable selected B reuses only its exact separately verified scheduled A tr
  await assert.rejects(proveWindowsIdleRestart({...input,trampoline:{...input.trampoline,input:{root:'C:\\foreign'}}},bridge),expected);
  const mismatched={...input,trampoline:{...input.trampoline,verify:async()=>({...trampolineRelease,sourceCommit:'f'.repeat(40),runtimeRoot:trampolineRoot,releaseDigest:trampolineRelease.digest})}};
  await assert.rejects(proveWindowsIdleRestart(mismatched,bridge),expected);
+});
+
+test('a later observed boot with unchanged owner and task admits settled history without fabricating retirement',async t=>{
+ const f=await fixture(t),channel=await fs.readFile(f.channel),birth=await fs.readFile(f.proof);
+ const later={...scope,sessionId:3,bootTimeTicks:'638000000100000000',schedulerPid:299,schedulerStartTicks:'638000000100000001'};
+ const verifyBoundary=async args=>{
+  assert.deepEqual(args.proof,evidence().proof);assert.deepEqual(args.restartScope,later);
+  return {ownerSid,sessionId:later.sessionId};
+ };
+ const observer={...f.observer,readScope:async()=>later,verifyBoundary};
+ assert.equal(await proveWindowsIdleRestart(f.input,observer),true);
+ assert.deepEqual(await fs.readFile(f.channel),channel);assert.deepEqual(await fs.readFile(f.proof),birth);
+ await assert.rejects(fs.lstat(f.custody),{code:'ENOENT'});
+ for(const drift of [
+  {...later,ownerSid:'S-1-5-21-9-9-9-1001'},
+  {...later,taskSha256:'b'.repeat(64)},
+  {...later,trampolineRoot:'C:\\foreign'},
+  {...later,bootTimeTicks:'638000000000000010'},
+  {...later,schedulerStartTicks:'638000000000000001'}
+ ])await assert.rejects(proveWindowsIdleRestart(f.input,{...observer,readScope:async()=>drift}),expected);
+ let reads=0;
+ await assert.rejects(proveWindowsIdleRestart(f.input,{...observer,readScope:async()=>++reads===1?later:{...later,schedulerPid:300}}),expected);
+ await assert.rejects(proveWindowsIdleRestart(f.input,{...observer,inspectHistory:async()=>({frozenIdempotency:['unknown'],dispatch:[]})}),expected);
+});
+
+test('new-boot process validation uses the current native session and verifies ancestry, not just boot timestamps',()=>{
+ const before=nativeSnapshot(),proof=makeWindowsRestartBirthProof(before,scope,root,104,103);
+ const later={...scope,sessionId:3,bootTimeTicks:'638000000100000000',schedulerPid:299,schedulerStartTicks:'638000000100000001'};
+ const runtimeState=path.win32.join(root,'state'),connectionState=path.win32.join(runtimeState,'connection');
+ const rows=before.processes.filter(row=>row.pid!==104).map(row=>({...row,pid:row.pid+100,parentPid:row.parentPid===scope.schedulerPid?later.schedulerPid:row.parentPid+100,sessionId:later.sessionId,creationTicks:String(BigInt(later.bootTimeTicks)+BigInt(row.pid)),oldCodeReference:true,targetCodeReference:true,profileReference:false,terminalReference:false}));
+ const snapshot={...before,processes:rows,helperPid:205,connectionStateDir:connectionState,visibleTerminalRoot:path.win32.join(runtimeState,'visible-terminal'),meshSocketBlockers:0};
+ const input={config:{stateDir:runtimeState,deviceConnectionStateDir:connectionState},oldRoot:root,targetRoot:root,proof,startup:true,selfPid:203,restartScope:later};
+ assert.equal(verifyWindowsColdSnapshot(snapshot,input).sessionId,3);
+ assert.throws(()=>verifyWindowsColdSnapshot(snapshot,{...input,restartScope:null}),{code:'WINDOWS_COLD_EXECUTABLE_MISMATCH'});
+ for(const mutate of [
+  x=>x.processes.find(r=>r.pid===201).parentPid=9999,
+  x=>x.processes.find(r=>r.pid===201).creationTicks=scope.bootTimeTicks,
+  x=>x.processes.find(r=>r.pid===205).sessionId=1,
+  x=>x.processes.push({...x.processes[1],pid:104,creationTicks:before.processes[3].creationTicks}),
+  x=>x.processes.push({...x.processes[1],pid:9999,profileReference:true})
+ ]){const changed=structuredClone(snapshot);mutate(changed);assert.throws(()=>verifyWindowsColdSnapshot(changed,input));}
 });
