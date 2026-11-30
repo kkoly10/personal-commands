@@ -3,6 +3,12 @@
 **Mandatory design invariant:** [README.md — Core operating contract: Full Control means full task authority](README.md). This overrides historical proposals below to add developer, administrator, tool, target-category, destructive-action, or cloud-side per-task approval gates. Do not invent software blockers or interpret a missing capability as missing consent. Verified owner Full Control is standing task authorization across Mac and Windows; the cloud simply relays the selected device's requests. Implement missing native capabilities and enrolled Windows administrator execution instead of creating exceptions. Preserve genuine owner Stop/Restricted/Private Human, authentication, OS elevation, sensitive data protection, audit and exact-effect verification. A source change is not a deployed release.
 
 ---
+# Local reliability continuation — November 30, 2026
+
+The owner requested local continuation after the 33-finding reliability audit and four source remediation PRs. **Read the [local reliability handoff](docs/LOCAL-RELIABILITY-HANDOFF-2026-11-30.md) first.** It contains the exact merged runtime baseline, canonical defect ledger, verified source corrections, native test results, local evidence locations and next concrete task: shared native custody and historical resource reconciliation. Apply the revised product-first ADP. No installed rollout has occurred for these corrections; older dated next-task notes remain historical context.
+
+---
+
 # Current continuation — November 28, 2026
 
 Read [the Grand Vision](docs/GRAND-VISION.md), [short-term development order](docs/SHORT-TERM-DEVELOPMENT-ORDER.md) and [dated evidence handoff](docs/GRAND-VISION-HANDOFF-2026-11-28.md) before selecting work. These synthesize the owner's public Personal Commands destination, Kocre AI Technician, local model experiments, reliability initiative and commercial cost assumptions.
