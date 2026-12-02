@@ -1645,6 +1645,25 @@
         "PC-MSP-001"
       ],
       "installedOnOwnerComputers": false
+    },
+    {
+      "id": "SCOPE-085",
+      "title": "Kocre service credential restricted to one approved qualification file",
+      "origin": "Owner request on December 2, 2026 to connect Kocre IT to Personal Commands without transferring owner-wide authority.",
+      "reason": "Kocre needs an app-owned execution bridge. Its first service credential must only observe the selected Mac and restore one operator-approved synthetic configuration file, with exact arguments and isolated receipts.",
+      "workstreams": [
+        "AUTH-03",
+        "AUTH-07",
+        "CONN-01",
+        "JOBS-02",
+        "SEC-01",
+        "QA-01"
+      ],
+      "displaces": [],
+      "status": "SOURCE_AND_NATIVE_TESTED_CLOUD_DEPLOYMENT_PENDING",
+      "acceptance": "A dedicated expiring hashed service grant permits only filtered device discovery, exact-device native capabilities, scoped calls, and same-principal receipts. Wrong device, tool, path, content, operation ID, principal, query expansion and expiry fail before dispatch. Existing owner routes and local Stop controls remain unchanged. Isolated native Mac tests and documentary integrity are required before release; hosted integration and the managed-file fixture remain separate acceptance evidence.",
+      "report": "docs/KOCRE-SCOPED-SERVICE-AUTH-2026-12-02.md",
+      "installedOnOwnerComputers": false
     }
   ]
 }

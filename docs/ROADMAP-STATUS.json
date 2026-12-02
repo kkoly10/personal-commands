@@ -6950,5 +6950,56 @@
       "testing": "Full ADP with effort proportional to changed behavior, consequential failure and applicable release gates; stop optional expansion once those pass.",
       "frontierComparison": "Use the development assistant qualitatively; add an optional controlled API baseline only for a concrete quality/cost decision."
     }
+  },
+  "kocreScopedServiceAuth20261202": {
+    "status": "SOURCE_AND_NATIVE_TESTED_CLOUD_DEPLOYMENT_PENDING",
+    "sourceBase": "84eac9157051fe5e2ec395cdc3abd8f686061935",
+    "scopeRecord": "SCOPE-085",
+    "report": "docs/KOCRE-SCOPED-SERVICE-AUTH-2026-12-02.md",
+    "workstreams": [
+      "AUTH-03",
+      "AUTH-07",
+      "CONN-01",
+      "JOBS-02",
+      "SEC-01",
+      "QA-01"
+    ],
+    "qualification": {
+      "localScopedHttpTests": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0
+      },
+      "existingConnectionStoreTests": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0
+      },
+      "nativeMacHttpTests": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "requestId": "6d89c711-a3ef-4f2b-b403-0ce5955dba63",
+        "evidence": "docs/evidence/2026-12-02/kocre-scoped-auth-native.json"
+      },
+      "documentaryIntegrity": {
+        "mode": "PINNED_GIT_TREE_SPARSE_DOCUMENTARY_VALIDATION",
+        "baselinePassed": true,
+        "candidatePassed": true,
+        "verifiedContentBlobs": 52,
+        "treeEntries": 3811,
+        "metadataExistenceChecks": 196,
+        "evidence": "docs/evidence/2026-12-02/kocre-scoped-auth-documentary.json",
+        "fullOnDiskCheckout": false
+      }
+    },
+    "deployment": "NOT_DEPLOYED",
+    "nativeAgentRuntime": "UNCHANGED",
+    "hostedKocreFixture": "NOT_YET_RUN",
+    "closureClaim": "No original feature or commercial acceptance gate is closed by these source tests."
   }
 }
