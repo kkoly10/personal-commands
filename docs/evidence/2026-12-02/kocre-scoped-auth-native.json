@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "84eac9157051fe5e2ec395cdc3abd8f686061935",
+  "deviceId": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+  "requestId": "6d89c711-a3ef-4f2b-b403-0ce5955dba63",
+  "startedAt": "2026-12-02T23:46:27.915Z",
+  "endedAt": "2026-12-02T23:46:28.265Z",
+  "command": "node --test cloud/connection/tests/service-grants.test.mjs",
+  "cwd": "/Users/komlankouhikocrecyolympe/kocre-qa/scoped-auth",
+  "node": "v26.7.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "sourceFiles": [
+    {
+      "path": "cloud/connection/api/index.mjs",
+      "sha256": "5359d51c47cf7d3baf49205fccf00a9f712b538c2672a6dc6f688c9d3968ae90"
+    },
+    {
+      "path": "cloud/connection/src/service-grants.mjs",
+      "sha256": "9639d7892cb36824ac1b84316228d306ea98a89f8c54df1c8f0971e5ef0bb54e"
+    },
+    {
+      "path": "cloud/connection/src/errors.mjs",
+      "sha256": "046bec7eb61103d053b2292bb10617715feb34a41e69864d59904c454a129c39"
+    },
+    {
+      "path": "cloud/connection/src/mac-browser-selection.mjs",
+      "sha256": "0a3c41b3688ab6544d459f259153cb4f8156cd8552de3f8a1c2477580fe7b7c1"
+    },
+    {
+      "path": "cloud/connection/tests/service-grants.test.mjs",
+      "sha256": "1bbdb2bbeb8a5dbc9bc42f7fb46af9ce571458d3839bd70cce07b50d7595ebdb"
+    }
+  ],
+  "tests": 13,
+  "pass": 13,
+  "fail": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "outputComplete": true,
+  "stdout": "{\"node\":\"v26.7.0\",\"platform\":\"darwin\",\"arch\":\"arm64\",\"files\":[{\"path\":\"cloud/connection/api/index.mjs\",\"sha256\":\"5359d51c47cf7d3baf49205fccf00a9f712b538c2672a6dc6f688c9d3968ae90\"},{\"path\":\"cloud/connection/src/service-grants.mjs\",\"sha256\":\"9639d7892cb36824ac1b84316228d306ea98a89f8c54df1c8f0971e5ef0bb54e\"},{\"path\":\"cloud/connection/src/errors.mjs\",\"sha256\":\"046bec7eb61103d053b2292bb10617715feb34a41e69864d59904c454a129c39\"},{\"path\":\"cloud/connection/src/mac-browser-selection.mjs\",\"sha256\":\"0a3c41b3688ab6544d459f259153cb4f8156cd8552de3f8a1c2477580fe7b7c1\"},{\"path\":\"cloud/connection/tests/service-grants.test.mjs\",\"sha256\":\"1bbdb2bbeb8a5dbc9bc42f7fb46af9ce571458d3839bd70cce07b50d7595ebdb\"}]}\n✔ valid grants select one token principal and reject malformed, ambiguous or unbounded scope (2.936375ms)\n✔ service discovery returns only its exact computer and filters private metadata and other tools (31.770541ms)\n✔ MCP capability discovery returns only approved native schemas without fallback or owner MCP access (10.39875ms)\n✔ the exact bounded restoration dispatches once under the service principal and keeps native receipts (4.451208ms)\n✔ wrong device, tool, path, content, overwrite, extra args, operation ID and principal cannot dispatch (11.823917ms)\n✔ all approved diagnostic tool inputs dispatch with exact arguments and derived identity (4.992917ms)\n✔ service credentials cannot enroll, revoke, use owner MCP, browser, recovery or release administration (8.712667ms)\n✔ MCP method names and query presentation filters never expand service authorization (8.182166ms)\n✔ expired, unknown and malformed service credentials cannot fall through to enrollment (3.111833ms)\n✔ grant expiration is checked again after reading a body and before dispatch (0.28475ms)\n✔ receipt requests cannot choose another device or another principal (3.078083ms)\n✔ native Stop refusals remain refusals and a lost call is never retried by service auth (3.22375ms)\n✔ existing owner, device enrollment and unauthenticated liveness behavior remain intact (5.027ms)\nℹ tests 13\nℹ suites 0\nℹ pass 13\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 181.67625",
+  "scope": "Isolated native Mac localhost HTTP tests with synthetic credentials and mock transport. No hosted endpoint or managed fixture mutation; installed agent unchanged."
+}

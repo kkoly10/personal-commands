@@ -14,6 +14,7 @@ import {MeshRpcTransport,createMeshRpcService} from '../src/mesh-recovery-rpc.mj
 import {reconciledRemoteControlConfig} from '../src/remote-control.mjs';
 import {FleetReleases,releaseConfigFromEnv} from '../src/fleet-releases.mjs';
 import {prepareCloudFleetRelease} from '../src/release-sign-prepare.mjs';
+import {isServiceCredential,authenticateServiceGrant,handleServiceRequest,ServiceScopeError,serviceScopeFailure} from '../src/service-grants.mjs';
 const hash=x=>createHash('sha256').update(String(x)).digest();
 let store,mcp,hubMcp,browserMcp,webHubStore,workspaceAuth,meshRecovery,fleetReleases;
 function fleet(){return fleetReleases??=new FleetReleases({store,accountId:createHash('sha256').update(process.env.PC_OWNER_TOKEN).digest('hex'),...releaseConfigFromEnv()});}
@@ -49,6 +50,14 @@ export default async function handler(req,res){
  const send=(status,value)=>{if(res.headersSent||res.destroyed)return;const data=JSON.stringify(value);if(Buffer.byteLength(data)>4*1024*1024){res.writeHead(413,{'content-type':'application/json'});res.end(JSON.stringify({error:{code:'CONNECTION_OUTPUT_TOO_LARGE'}}));return;}res.writeHead(status,{'content-type':'application/json','cache-control':'no-store'});res.end(data);};
  const pathname=new URL(req.url,'https://connection.invalid').pathname;
  try{
+  const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
+  const owner=!!token&&!!process.env.PC_OWNER_TOKEN&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
+  if(!owner&&isServiceCredential(token)){
+   const grant=authenticateServiceGrant(token,process.env.PC_SERVICE_GRANTS_JSON);
+   if(!process.env.PC_DB_TRANSPORT)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
+   store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT,adminTicketPrivateKey:process.env.PC_ADMIN_TICKET_PRIVATE_KEY??null});
+   return await handleServiceRequest(req,{store,grant,readJson:json,send});
+  }
   // Keep public liveness cheap; it must not imply that persistence or devices
   // are reachable. Readiness uses the existing owner credential below.
   if(pathname==='/health')return send(200,{service:'Personal Commands Connection',protocolVersion:1,liveness:'alive',readiness:'not_checked'});
@@ -61,8 +70,6 @@ export default async function handler(req,res){
   if(!process.env.PC_DB_TRANSPORT||!process.env.PC_OWNER_TOKEN)throw Object.assign(Error('Configuration incomplete'),{code:'CONNECTION_NOT_CONFIGURED'});
   store??=new ConnectionStore({url:process.env.PC_SUPABASE_URL,key:process.env.PC_SUPABASE_KEY,transport:process.env.PC_DB_TRANSPORT,adminTicketPrivateKey:process.env.PC_ADMIN_TICKET_PRIVATE_KEY??null});
   if(pathname.startsWith('/app/api/'))return await handleWebApp(req,res,{store,ownerToken:process.env.PC_OWNER_TOKEN,publicUrl:process.env.PC_PUBLIC_URL??'https://personal-commands-connection.vercel.app',webOrigin:process.env.PC_WEB_ORIGIN,origin:'https://'+req.headers.host,auth:authForWeb(),remoteControlConfig:remoteControlConfigForWeb()});
-  const token=req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
-  const owner=!!token&&timingSafeEqual(hash(token),hash(process.env.PC_OWNER_TOKEN));
   if(pathname==='/enroll'&&req.method==='POST')return send(200,await store.enroll(await json(req,600000)));
   const match=pathname.match(/^\/devices\/([a-f0-9-]{36})\/(poll|result|announce|heartbeat|recovery-key|release|release-status)$/);
   if(match){
@@ -147,5 +154,6 @@ export default async function handler(req,res){
    return send(200,await store.call(call));
   }
   send(404,{error:{code:'NOT_FOUND'}});
- }catch(error){const failure=connectionFailure(error);console.error(JSON.stringify({event:'connection_error',code:failure.error.code,route:pathname.replace(/[a-f0-9-]{36}/g,':device')}));send(400,failure);}
+ }catch(error){if(error instanceof ServiceScopeError)return send(error.status,serviceScopeFailure(error));const failure=connectionFailure(error);console.error(JSON.stringify({event:'connection_error',code:failure.error.code,route:pathname.replace(/[a-f0-9-]{36}/g,':device')}));send(400,failure);}
 }
+
