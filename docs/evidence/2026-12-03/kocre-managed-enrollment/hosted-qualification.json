@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "qualification": "hosted_internal_customer_and_isolated_native_macos_runtime",
+  "status": "qualified",
+  "completedAt": "2026-12-03T08:35:43.446Z",
+  "deployments": {
+    "kocre": {
+      "commit": "41b3cbb794bc3a8628880cd83e7032093283cce4",
+      "pullRequest": 51,
+      "deploymentId": "dpl_5YLYLWrGXn6ytoe4BpXKkj6ZjRMa",
+      "canonicalUrl": "https://kocreit.com",
+      "observedState": "READY"
+    },
+    "personalCommands": {
+      "commit": "8be1a6c910e35e6c8ba936896a43eb07eb6bc61b",
+      "pullRequest": 160,
+      "deploymentId": "dpl_95TMiedAKMPFRK6UcxyYL8jCePmp",
+      "canonicalUrl": "https://personal-commands-connection.vercel.app",
+      "observedState": "READY"
+    }
+  },
+  "customerPrepare": {
+    "task": "kocre-automatic-enrollment-20261203",
+    "mode": "prepare",
+    "hosted": true,
+    "base": "https://kocreit.com",
+    "completedAt": "2026-12-03T08:17:08.209Z",
+    "userId": "28c27c2d-1f66-4f82-825a-0e823ef5a039",
+    "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+    "orderId": "c8da0a35-7766-48d9-9af5-3937284db55d",
+    "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+    "computer": {
+      "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+      "deviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba",
+      "status": "requested",
+      "verificationSource": null,
+      "setupPhase": "invited",
+      "connectionState": "pending",
+      "connectionCheckedAt": null,
+      "lastSeenAt": null,
+      "grantState": "none",
+      "grantExpiresAt": null,
+      "supportState": "unavailable",
+      "runbooks": [],
+      "publicInstallerAvailable": false
+    },
+    "pendingAction": null,
+    "connectionFileSaved": true,
+    "checks": [
+      {
+        "name": "normal customer login matches the exact active internal QA account and accepted order",
+        "passed": true
+      },
+      {
+        "name": "connection file downloaded through customer UI with exact tenant and enrollment binding",
+        "passed": true,
+        "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+        "mode": "0600",
+        "expiresAt": "2026-12-04T08:17:06.184Z"
+      },
+      {
+        "name": "one stable QA computer registration is used across retries",
+        "passed": true,
+        "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5"
+      },
+      {
+        "name": "customer view fits the phone viewport",
+        "passed": true,
+        "scroll": 390,
+        "viewport": 390
+      },
+      {
+        "name": "connection secret absent from DOM, browser storage, GET responses, request URLs and browser logs",
+        "passed": true
+      }
+    ],
+    "browserRuntimeErrors": 0,
+    "qualification": "isolated_macos_runtime",
+    "freshWindowsInstallerTested": false,
+    "publicInstallerQualified": false,
+    "endpointCommandDispatched": false,
+    "staffDiagnosticGrantRequested": false,
+    "emailsSent": false,
+    "browserSessionExported": false
+  },
+  "endpointEnrollment": {
+    "mode": "enroll",
+    "qualified": true,
+    "scope": "isolated_source_runtime_enrollment",
+    "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+    "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+    "deviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+    "integrationId": "kocre-production",
+    "platform": "darwin",
+    "liveLostResponseRecovery": true,
+    "requestSha256": "e6b5f5f115fb008be7d7c182195169ef831c51f7c7bae8666eddbed2217c0f18",
+    "receiptSha256": "a01b79c915ad7f1b4f755eb529e4ce46ce428451781ba9d78320cbc4775e58fb",
+    "nextStep": "Authorize health diagnostics for this exact enrollment through the Kocre operator flow, then run probe."
+  },
+  "operatorAuthorization": {
+    "task": "kocre-managed-enrollment-20261203",
+    "mode": "authorize",
+    "result": "confirmed",
+    "actorId": "b15d8d24-3c0e-4044-853d-291cd0c71627",
+    "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+    "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+    "deviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba",
+    "pcDeviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+    "requestId": "dded84f3-2d99-4837-967f-9ade3ce1a4a8",
+    "policyId": "kocre-health-diagnostics-v1",
+    "scopeKind": "operator",
+    "approvedRunbooks": [
+      "health_diagnostics"
+    ],
+    "bindingId": "8d51b927-180d-41dd-9b4b-e240c0593ebe",
+    "confirmedAt": "2026-12-03T08:23:36.445486+00:00",
+    "grantRevision": 1,
+    "grantExpiresAt": "2026-12-04T08:23:36.126Z",
+    "confirmed": true,
+    "readOnlyReplay": false,
+    "capabilityTools": [],
+    "connectionState": "offline",
+    "onlineRuntimeStillRequiredForExecution": true,
+    "capabilityCheck": "awaiting_runtime_probe",
+    "authorizationBasis": "explicit_Komlan_ChatGPT_task",
+    "commercialSupportReady": false,
+    "endpointCommandDispatched": false,
+    "browserApprovalClaimed": false,
+    "completedAt": "2026-12-03T08:23:36.749Z"
+  },
+  "endpointDiagnostics": {
+    "mode": "probe",
+    "qualified": true,
+    "scope": "isolated_source_runtime_diagnostics",
+    "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+    "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+    "deviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+    "integrationId": "kocre-production",
+    "platform": "darwin",
+    "grantRevision": 1,
+    "catalogSha256": "73a474f94fc0d41022d4bada966f68ef932cdab660da18d906f852b46afd48e3",
+    "diagnostics": [
+      {
+        "tool": "system.health",
+        "requestId": "44eba719-3f3c-4d8e-b62d-39332e778758",
+        "resultSha256": "e7cda15a0997d0096d0745e2d0a2f805f786443b4311644779454e396cb7fae2",
+        "receiptSha256": "b9d8f0986d7d991f4d486f21542a436e68a619de4b94e0ddbbdc5ffcac351016",
+        "summary": {
+          "ok": true,
+          "mode": "observe",
+          "ownerTrustActive": false,
+          "processSessions": 0,
+          "localControlSelected": false
+        },
+        "nativeExecutedThisRun": true
+      },
+      {
+        "tool": "system.info",
+        "requestId": "bbbc03c3-3df9-4428-a1ee-8df2651d000f",
+        "resultSha256": "be6158774846280001edea9af69a348c44849283e49323922e9d5b40b6bb5a86",
+        "receiptSha256": "61ad22c14ccba7f4b8d10414913e0af9404df52e89c38d1f2c0a05a3268ee7b0",
+        "summary": {
+          "platformMatches": true,
+          "systemInfoShapeVerified": true
+        },
+        "nativeExecutedThisRun": true
+      }
+    ],
+    "nextStep": "Disconnect this exact enrollment through Kocre; retain the private QA state as evidence."
+  },
+  "customerOnlineVerification": {
+    "task": "kocre-automatic-enrollment-20261203",
+    "mode": "verify",
+    "hosted": true,
+    "base": "https://kocreit.com",
+    "completedAt": "2026-12-03T08:24:21.048Z",
+    "userId": "28c27c2d-1f66-4f82-825a-0e823ef5a039",
+    "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+    "orderId": "c8da0a35-7766-48d9-9af5-3937284db55d",
+    "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+    "computer": {
+      "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+      "deviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba",
+      "status": "verified",
+      "verificationSource": "hub_enrollment",
+      "setupPhase": "verified",
+      "connectionState": "online",
+      "connectionCheckedAt": "2026-12-03T08:24:19.030Z",
+      "lastSeenAt": "2026-12-03T08:24:15.921Z",
+      "grantState": "active",
+      "grantExpiresAt": "2026-12-04T08:23:36.126Z",
+      "supportState": "available",
+      "runbooks": [
+        "health_diagnostics"
+      ],
+      "publicInstallerAvailable": false
+    },
+    "pendingAction": null,
+    "connectionFileSaved": true,
+    "checks": [
+      {
+        "name": "normal customer login matches the exact active internal QA account and accepted order",
+        "passed": true
+      },
+      {
+        "name": "managed runtime identity verified through the tenant-bound hub proof",
+        "passed": true,
+        "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+        "deviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba"
+      },
+      {
+        "name": "the exact verified runtime is currently online",
+        "passed": true
+      },
+      {
+        "name": "identity, finite diagnostic grant and usable support remain separate observations",
+        "passed": true,
+        "grantState": "active",
+        "supportState": "available",
+        "runbooks": [
+          "health_diagnostics"
+        ],
+        "grantRequestedByThisScript": false
+      },
+      {
+        "name": "customer view fits the phone viewport",
+        "passed": true,
+        "scroll": 390,
+        "viewport": 390
+      },
+      {
+        "name": "connection secret absent from DOM, browser storage, GET responses, request URLs and browser logs",
+        "passed": true
+      }
+    ],
+    "browserRuntimeErrors": 0,
+    "qualification": "isolated_macos_runtime",
+    "freshWindowsInstallerTested": false,
+    "publicInstallerQualified": false,
+    "endpointCommandDispatched": false,
+    "staffDiagnosticGrantRequested": false,
+    "emailsSent": false,
+    "browserSessionExported": false
+  },
+  "offlineObservation": {
+    "at": "2026-12-03T08:18:52.062Z",
+    "identityVerified": true,
+    "onlineAssertionPassed": false,
+    "reason": "The bounded enrollment process had exited; the subsequent actual runtime probe and customer verification passed online."
+  },
+  "atlas": {
+    "runtime": {
+      "event": "finished",
+      "version": 1,
+      "scope": "isolated_atlas_diagnostic_delivery",
+      "state": "completed",
+      "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+      "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+      "deviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+      "integrationId": "kocre-production",
+      "kocreDeviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba",
+      "attemptId": "876dc65a-3e9d-46f3-808f-15bc2d5479e8",
+      "startedAt": "2026-12-03T08:30:47.444Z",
+      "finishedAt": "2026-12-03T08:31:30.093Z",
+      "expiresAt": 1796286772444,
+      "runtimeClosed": true,
+      "nativeExecutedThisRun": true,
+      "operations": [
+        {
+          "requestId": "0fcfe303-7678-4083-b62b-3dea045083bd",
+          "tool": "system.health",
+          "argsSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "resultSha256": "58c570b82a6cb0989431a9fcd2c4e827dc7688efe1313dc9f6dac3d58cb8f58b",
+          "acknowledged": true,
+          "verified": true,
+          "summary": {
+            "ok": true,
+            "mode": "observe",
+            "ownerTrustActive": false,
+            "processSessions": 0,
+            "localControlSelected": false
+          }
+        },
+        {
+          "requestId": "76748003-56e8-480d-b0a7-a79f1ec17c59",
+          "tool": "system.info",
+          "argsSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "resultSha256": "04bc224cd6bcc59d3da9f7fffe8eacbc744c1d3144ba048642435fd7fce9f23b",
+          "acknowledged": true,
+          "verified": true,
+          "summary": {
+            "platformMatches": true,
+            "systemInfoShapeVerified": true
+          }
+        }
+      ]
+    },
+    "customer": {
+      "version": 1,
+      "task": "kocre-automatic-enrollment-atlas-20261203",
+      "qualified": true,
+      "mode": "submit",
+      "userId": "28c27c2d-1f66-4f82-825a-0e823ef5a039",
+      "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+      "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+      "deviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba",
+      "pcDeviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+      "bindingId": "8d51b927-180d-41dd-9b4b-e240c0593ebe",
+      "clientMessageId": "aea39981-7fc4-430a-acdb-b18911b2fb5c",
+      "conversationId": "8eb2eb4b-af11-4079-82db-fd78e75fe81e",
+      "acceptedMessageId": "72c38154-8c4b-45f4-b586-06c49a5006c8",
+      "jobId": "639de84f-78d0-4060-ad9c-12db99015b8c",
+      "ticketId": "6a1f7ff0-c553-4c0b-bce4-6d15f8f662e8",
+      "nativeAttemptId": "876dc65a-3e9d-46f3-808f-15bc2d5479e8",
+      "operations": [
+        {
+          "operationId": "41ef27e1-d6ea-4f6b-9fe0-913b1a1db758",
+          "requestId": "0fcfe303-7678-4083-b62b-3dea045083bd",
+          "tool": "system.health",
+          "resultSha256": "58c570b82a6cb0989431a9fcd2c4e827dc7688efe1313dc9f6dac3d58cb8f58b",
+          "receiptSha256": "51f29aeff7b2310e8fa1187dd72f0a7f5397d50691ae83684043527a719ddb08",
+          "nativeDeliveryAcknowledged": true
+        },
+        {
+          "operationId": "b54f7f98-d94b-4038-b199-7a5aaf0e4a1f",
+          "requestId": "76748003-56e8-480d-b0a7-a79f1ec17c59",
+          "tool": "system.info",
+          "resultSha256": "04bc224cd6bcc59d3da9f7fffe8eacbc744c1d3144ba048642435fd7fce9f23b",
+          "receiptSha256": "f0f3ba6b616aa36f25dfe07d6608295d572006ed14ebdcab5dbde4734a1eff63",
+          "nativeDeliveryAcknowledged": true
+        }
+      ],
+      "customerState": "waiting_customer",
+      "ticketState": "waiting_on_client",
+      "resultCode": "HEALTH_OBSERVED",
+      "resolved": false,
+      "ordinaryCustomerUi": true,
+      "submittedThisRun": true,
+      "originalMessageCount": 1,
+      "deviceOperationCount": 2,
+      "mutatingDeviceOperations": 0,
+      "integrationDirectProbe": false,
+      "commercialSupportReady": false,
+      "browserSessionExported": false,
+      "publicInstallerQualified": false,
+      "freshWindowsInstallerTested": false,
+      "mobileFits": true,
+      "privateMaterialInPublicSurfaces": false,
+      "completedAt": "2026-12-03T08:31:32.543Z"
+    }
+  },
+  "revocation": {
+    "customer": {
+      "task": "kocre-automatic-enrollment-20261203",
+      "mode": "disconnect",
+      "hosted": true,
+      "base": "https://kocreit.com",
+      "completedAt": "2026-12-03T08:32:16.540Z",
+      "userId": "28c27c2d-1f66-4f82-825a-0e823ef5a039",
+      "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+      "orderId": "c8da0a35-7766-48d9-9af5-3937284db55d",
+      "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+      "computer": {
+        "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+        "deviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba",
+        "status": "revoked",
+        "verificationSource": null,
+        "setupPhase": "revoked",
+        "connectionState": "pending",
+        "connectionCheckedAt": null,
+        "lastSeenAt": null,
+        "grantState": "revoked",
+        "grantExpiresAt": "2026-12-04T08:23:36.126Z",
+        "supportState": "unavailable",
+        "runbooks": [],
+        "publicInstallerAvailable": false
+      },
+      "pendingAction": null,
+      "connectionFileSaved": true,
+      "checks": [
+        {
+          "name": "normal customer login matches the exact active internal QA account and accepted order",
+          "passed": true
+        },
+        {
+          "name": "customer disconnect blocks local Kocre work",
+          "passed": true,
+          "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5"
+        },
+        {
+          "name": "provider revocation confirmed separately after the local block",
+          "passed": true
+        },
+        {
+          "name": "customer view fits the phone viewport",
+          "passed": true,
+          "scroll": 390,
+          "viewport": 390
+        },
+        {
+          "name": "connection secret absent from DOM, browser storage, GET responses, request URLs and browser logs",
+          "passed": true
+        }
+      ],
+      "browserRuntimeErrors": 0,
+      "qualification": "isolated_macos_runtime",
+      "freshWindowsInstallerTested": false,
+      "publicInstallerQualified": false,
+      "endpointCommandDispatched": false,
+      "staffDiagnosticGrantRequested": false,
+      "emailsSent": false,
+      "browserSessionExported": false
+    },
+    "providerNegativeCheck": {
+      "version": 1,
+      "task": "kocre-managed-enrollment-revocation-20261203",
+      "qualified": true,
+      "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+      "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+      "deviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+      "completedAt": "2026-12-03T08:34:02.952Z",
+      "phase": "revoked",
+      "grantActive": false,
+      "grantRevision": 2,
+      "negativeRequestId": "4d07d988-7ac7-45c7-9fe9-ed3891d3a6ca",
+      "denies": [
+        {
+          "route": "/integrations/capabilities",
+          "code": "INTEGRATION_ENROLLMENT_REVOKED"
+        },
+        {
+          "route": "/integrations/call",
+          "code": "INTEGRATION_ENROLLMENT_REVOKED"
+        }
+      ],
+      "negativeRequestAbsent": true,
+      "retainedHistory": [
+        {
+          "requestId": "44eba719-3f3c-4d8e-b62d-39332e778758",
+          "resultSha256": "e7cda15a0997d0096d0745e2d0a2f805f786443b4311644779454e396cb7fae2",
+          "matched": true
+        },
+        {
+          "requestId": "bbbc03c3-3df9-4428-a1ee-8df2651d000f",
+          "resultSha256": "be6158774846280001edea9af69a348c44849283e49323922e9d5b40b6bb5a86",
+          "matched": true
+        },
+        {
+          "requestId": "0fcfe303-7678-4083-b62b-3dea045083bd",
+          "resultSha256": "58c570b82a6cb0989431a9fcd2c4e827dc7688efe1313dc9f6dac3d58cb8f58b",
+          "matched": true
+        },
+        {
+          "requestId": "76748003-56e8-480d-b0a7-a79f1ec17c59",
+          "resultSha256": "04bc224cd6bcc59d3da9f7fffe8eacbc744c1d3144ba048642435fd7fce9f23b",
+          "matched": true
+        }
+      ],
+      "endpointExecution": false,
+      "runtimeClosed": true
+    }
+  },
+  "finalPreservationReadback": {
+    "version": 1,
+    "completedAt": "2026-12-03T08:35:43.446Z",
+    "pc": {
+      "knownDevices": [
+        {
+          "id": "168acccf-016e-492c-8543-26b8b33c7049",
+          "platform": "win32",
+          "revoked": false
+        },
+        {
+          "id": "944ba56a-aa36-4e55-90d5-e3c143c5f5d5",
+          "platform": "darwin",
+          "revoked": false
+        },
+        {
+          "id": "b970c562-243e-494b-a371-bc4b19c82b3b",
+          "platform": "win32",
+          "revoked": false
+        }
+      ],
+      "managedEnrollment": {
+        "deviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+        "enrollmentId": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+        "grantRevision": 2,
+        "organizationId": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+        "revoked": true
+      },
+      "ownerDispatcherSha256": "07b7e20592ac1ea525abee6aec244242fd0e3a6275c00f3dbc9457f42dbcb6e2",
+      "qaRequestStates": {
+        "completed": 4
+      }
+    },
+    "kocre": {
+      "binding": {
+        "id": "8d51b927-180d-41dd-9b4b-e240c0593ebe",
+        "providerKind": "integration",
+        "revoked": true,
+        "runbooks": [
+          "health_diagnostics"
+        ]
+      },
+      "enrollment": {
+        "deviceId": "da1b2249-060c-46bd-a53f-8ff0a3fa85ba",
+        "id": "9f1111e8-6528-4c67-9540-e0182ae88dc5",
+        "pcDeviceId": "7e3eb599-9aef-4b4c-8a62-efac91835e19",
+        "revoked": true,
+        "status": "revoked"
+      },
+      "organization": {
+        "clientStatus": "active",
+        "id": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+        "internalTest": true,
+        "supportReady": false
+      },
+      "qaCompletedOperations": 2,
+      "qaJobStates": {
+        "waiting_customer": 1
+      }
+    }
+  },
+  "helperValidation": [
+    {
+      "name": "Native Node24 operator qualification guards",
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "logSha256": "445fc1f623dbcd006c67e5bb1b4fafce93293dc31ca49697814097684e1acbe7"
+    },
+    {
+      "name": "Native Node24 customer Atlas qualification guards",
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "logSha256": "44e3732b2f0945efa2d5e6b88cfd28c9a78ccd65d893166c59882457352ffdb9"
+    },
+    {
+      "name": "Native Node24 Atlas server and original runtime qualification fixtures",
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "logSha256": "19218cb856855a43f560d5dc4e7d33b0640a0340f30d1c316f05f384f231d87c"
+    }
+  ],
+  "unchanged": {
+    "existingInstalledRuntimeIdentities": true,
+    "commercialSupportReady": false,
+    "publicCustomerSetupEnabled": false
+  },
+  "freshWindowsInstallerQualified": false,
+  "publicInstallerQualified": false
+}

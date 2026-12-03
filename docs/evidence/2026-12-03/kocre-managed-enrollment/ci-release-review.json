@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "qualification": "Personal Commands CI release review after Kocre managed enrollment",
+  "observedAt": "2026-12-03T08:42:43Z",
+  "repository": "kkoly10/personal-commands",
+  "sourceBaseline": "4c8fe0846e9e402f104846b35afeae16abf5321a",
+  "testedCommit": "8be1a6c910e35e6c8ba936896a43eb07eb6bc61b",
+  "run": {
+    "id": 47064057260,
+    "number": 510,
+    "workflow": "agent-ci",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/kkoly10/personal-commands/actions/runs/47064057260",
+    "evidenceBasis": "GitHub workflow run metadata, job summaries and complete decoded job logs"
+  },
+  "jobs": [
+    {
+      "id": 144106404036,
+      "name": "macOS native tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/kkoly10/personal-commands/actions/runs/47064057260/job/144106404036",
+      "tests": {"total": 2106, "passed": 1822, "failed": 0, "skipped": 284, "cancelled": 0, "todo": 0},
+      "testStepConclusion": "success",
+      "otherPassedSteps": ["npm run roadmap:check", "npm run check", "npm run self-test"],
+      "failedStep": "npm audit --omit=dev --audit-level=high",
+      "failedStepExitCode": 1
+    },
+    {
+      "id": 144106404342,
+      "name": "Portable tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/kkoly10/personal-commands/actions/runs/47064057260/job/144106404342",
+      "tests": {"total": 2097, "passed": 1722, "failed": 1, "skipped": 374, "cancelled": 0, "todo": 0},
+      "failedStep": "npm test",
+      "failedStepExitCode": 1,
+      "subsequentSkippedSteps": ["npm run check", "npm run self-test", "npm audit --omit=dev --audit-level=high"]
+    },
+    {
+      "id": 144106404432,
+      "name": "Cloud device discovery and refresh",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/kkoly10/personal-commands/actions/runs/47064057260/job/144106404432",
+      "tests": {"total": 511, "passed": 485, "failed": 0, "skipped": 26, "cancelled": 0, "todo": 0}
+    }
+  ],
+  "baselineIdentity": {
+    "method": "Fetch each file from GitHub at both exact commit refs and compare Git blob SHA-1; verify the imported baseline and reviewed candidate bytes and SHA-256 locally.",
+    "allFiveGitBlobsIdentical": true,
+    "sourceUrlTemplate": "https://github.com/kkoly10/personal-commands/blob/{commit}/{path}",
+    "files": [
+      {
+        "path": "agent/package.json",
+        "baselineGitBlobSha1": "65c51e1efc5a913b1ee27642e548a0c8a41112e2",
+        "testedGitBlobSha1": "65c51e1efc5a913b1ee27642e548a0c8a41112e2",
+        "bothSha256": "97d6934e0faba9da03380dc016bb8c6fef9685280f3f2d90a5b0768d318153f2"
+      },
+      {
+        "path": "agent/package-lock.json",
+        "baselineGitBlobSha1": "629e5c074c8f481718f7362256483920028f5146",
+        "testedGitBlobSha1": "629e5c074c8f481718f7362256483920028f5146",
+        "bothSha256": "db4d539204df137af4b94932fce989f0365f96ab036365db354e1b23c1a70c25"
+      },
+      {
+        "path": "agent/src/browser/chromium.mjs",
+        "baselineGitBlobSha1": "b228fcaae56a4e0138f37f88246abd78d73f553f",
+        "testedGitBlobSha1": "b228fcaae56a4e0138f37f88246abd78d73f553f",
+        "bothSha256": "8b9fa6bddbd675907d652476a9657ecb06042ee9ccf485a7aa4d1565db7fd1c3"
+      },
+      {
+        "path": "agent/src/browser/sessions.mjs",
+        "baselineGitBlobSha1": "3c12bbf796b20e5e35e65f125d3d6853f6cbc2f8",
+        "testedGitBlobSha1": "3c12bbf796b20e5e35e65f125d3d6853f6cbc2f8",
+        "bothSha256": "dae3a219b8c120ca1bc9ab1337b97836ee824e4319bd002054b3d137b3b2703d"
+      },
+      {
+        "path": "agent/tests/managed-browser-recovery.test.mjs",
+        "baselineGitBlobSha1": "90341f1fac89383c477213d8f11eeb8250973c74",
+        "testedGitBlobSha1": "90341f1fac89383c477213d8f11eeb8250973c74",
+        "bothSha256": "2eaa40455fc78046117cab89345b5be1f53263d281cb204a8d806cc9eddc5355"
+      }
+    ],
+    "attribution": "The reported dependency versions and failing browser fixture/implementation are unchanged baseline obligations. These observations do not establish an enrollment-source regression, waive the failed release gate, or prove the precise cause of the browser failure."
+  },
+  "portableFailure": {
+    "testPath": "agent/tests/managed-browser-recovery.test.mjs",
+    "testDefinitionLine": 47,
+    "testName": "hard manager crash preserves the exact browser, unknown effects and human ownership",
+    "errorType": "AgentError",
+    "errorMessage": "BROWSER PROFILE ABSENCE UNVERIFIED.",
+    "errorCode": "BROWSER_PROFILE_ABSENCE_UNVERIFIED",
+    "stack": ["agent/src/browser/chromium.mjs:192:32", "openExactEndpoint agent/src/browser/chromium.mjs:125:11", "launchChromium agent/src/browser/chromium.mjs:191:18", "agent/src/browser/sessions.mjs:133:45"],
+    "hypothesis": {
+      "classification": "source-supported hypothesis; unconfirmed by Linux reproduction",
+      "linuxReproduced": false,
+      "description": "After deliberately killing its verified browser PID, the fixture waits only for the session socket to become disconnected before recovering. The launcher can observe that PID alive while choosing the resume branch, then absent at its pre-handshake identity check. Socket disconnection does not establish process exit.",
+      "smallestCandidateCorrection": "In this fixture only, boundedly wait for both socket disconnection and processGone() for the exact PID just killed, assert those conditions, then recover. Preserve production fail-closed identity checks and all existing ownership assertions.",
+      "correctionApplied": false,
+      "requiredQualification": "Targeted Linux reproduction and bounded repeated execution of the recovery fixture; do not convert the observed failure into an ignored error or a pass without evidence."
+    }
+  },
+  "audit": {
+    "command": "npm audit --omit=dev --audit-level=high",
+    "workingDirectory": "agent",
+    "exitCode": 1,
+    "vulnerablePackages": {"total": 3, "moderate": 1, "high": 2},
+    "packages": [
+      {
+        "name": "tar",
+        "installedVersion": "7.5.22",
+        "direct": true,
+        "dependencyProvenance": "agent/package.json dependencies.tar = 7.5.22; agent/package-lock.json node_modules/tar = 7.5.22",
+        "severity": "high",
+        "auditAffectedRange": "<=8.0.1",
+        "auditRecommendedVersion": "8.1.0",
+        "majorVersionChange": true,
+        "primaryAdvisoryUrls": [
+          "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+          "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+          "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+          "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+          "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+          "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+          "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+          "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+          "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+          "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+          "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+          "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+          "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+          "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+          "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+          "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+          "https://github.com/advisories/GHSA-72fp-85cc-g945",
+          "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+          "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+          "https://github.com/advisories/GHSA-9hmx-4f52-v64x"
+        ],
+        "recommendedReleaseUrl": "https://github.com/isaacs/node-tar/releases/tag/v8.1.0",
+        "affectedProjectSurfaces": ["agent/src/updates/release-archive.mjs (Parser)", "agent/src/companion/package.mjs (create)", "release publisher and archive qualification fixtures"],
+        "requiredQualification": "A separate deliberate major-version update with focused release archive, publisher, executable release, fleet publication and companion package tests, then a fresh audit. Existing enrollment test passes do not qualify this upgrade."
+      },
+      {
+        "name": "ws",
+        "installedVersion": "8.22.0",
+        "direct": true,
+        "dependencyProvenance": "agent/package.json dependencies.ws = 8.22.0; agent/package-lock.json node_modules/ws = 8.22.0",
+        "severity": "high",
+        "auditAffectedRange": "8.0.0 - 8.22.2",
+        "auditRecommendedVersion": "8.23.1",
+        "advisoryFirstPatchedVersionInCurrentMajor": "8.23.0",
+        "primaryAdvisoryUrls": ["https://github.com/advisories/GHSA-37g9-w4hg-h9qr"],
+        "requiredQualification": "Update the exact direct pin and lockfile deliberately; run focused browser media/WebSocket coverage and a fresh audit."
+      },
+      {
+        "name": "hono",
+        "installedVersion": "4.13.13",
+        "direct": false,
+        "dependencyProvenance": "@modelcontextprotocol/node@2.1.2 depends on hono ^4.11.4; resolved node_modules/hono is 4.13.13 and also satisfies @hono/node-server@2.1.6 peer hono ^4 || ^5.0.0-0",
+        "severity": "moderate",
+        "auditAffectedRange": "<=4.13.15",
+        "recommendedMinimumPatchedVersion": "4.13.16",
+        "remediation": "Compatible transitive lockfile update; npm audit reports npm audit fix is available. No blanket forced audit fix was performed.",
+        "primaryAdvisoryUrls": [
+          "https://github.com/advisories/GHSA-4m76-xfj5-7975",
+          "https://github.com/advisories/GHSA-h7mg-cq63-vhpq",
+          "https://github.com/advisories/GHSA-46wx-v44x-9hh2",
+          "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v",
+          "https://github.com/advisories/GHSA-3gg2-335m-rxc6"
+        ]
+      }
+    ],
+    "remediationApplied": false
+  },
+  "releaseDisposition": {
+    "broaderCiGate": "failed",
+    "dependencyQualification": "required",
+    "portableFixtureQualification": "required",
+    "publicInstaller": "gated",
+    "freshWindowsInstallQualification": "open",
+    "signingAndInstallerReleaseQualification": "open",
+    "enrollmentEvidenceDoesNotWaiveTheseGates": true
+  },
+  "reviewEffects": {
+    "onlyEvidenceFileAdded": true,
+    "dependenciesChanged": false,
+    "browserSourceChanged": false,
+    "testFixturesChanged": false,
+    "ciRerunRequested": false,
+    "installedDevicesChanged": false
+  }
+}

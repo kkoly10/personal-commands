@@ -27,15 +27,15 @@ test('qualification inputs pin the customer, origin, platform and dedicated inte
  for(const patch of [{token:'pcs_v1_'+'x'.repeat(43)},{token:'owner-value'},{enrollmentId:randomUUID()},{integrationId:'other'},{ca:'custom-root'}])
   assert.throws(()=>validateIntegration({...config,...patch},manifest),{code:'QA_INTEGRATION_SCOPE_INVALID'});
  assert.throws(()=>parseArguments(['probe','--qa-dir','relative']),{code:'QA_USAGE'});
- assert.throws(()=>parseArguments(['enroll','--qa-dir','/tmp/qa','--connection','/tmp/shared.pcdevice']),{code:'QA_CONNECTION_PATH_INVALID'});
+ assert.throws(()=>parseArguments(['enroll','--qa-dir',path.resolve(os.tmpdir(),'qa'),'--connection',path.resolve(os.tmpdir(),'shared.pcdevice')]),{code:'QA_CONNECTION_PATH_INVALID'});
 });
 
 test('isolated Observe configuration blocks broad authority and diagnostic summaries omit host identity',()=>{
- const config=qualificationConfig('/private/owned-qa','darwin');
+ const qaDir=path.resolve(os.tmpdir(),'pc-qa-config-only'),config=qualificationConfig(qaDir,'darwin');
  assert.equal(config.mode,'observe');assert.equal(config.authorizationPolicyEnforced,true);assert.equal(config.controlBasis,'restricted');
  assert.equal(config.deviceAuthorityKey,undefined);assert.equal(config.allowedExecutables.size,0);
  for(const [key,value] of Object.entries(config))if(key.startsWith('enable')||key.startsWith('allow')&&key!=='allowedRoots'&&key!=='allowedExecutables')assert.equal(value,false,key);
- assert.deepEqual(config.protectedRoots,['/private/owned-qa']);assert.deepEqual(config.allowedRoots,['/private/owned-qa/empty-allowed-root']);
+ assert.deepEqual(config.protectedRoots,[qaDir]);assert.deepEqual(config.allowedRoots,[path.join(qaDir,'empty-allowed-root')]);
  const summary=summarizeResult('system.info',{platform:'darwin',cpus:8,totalMemoryBytes:10000000,hostname:'PRIVATE_HOSTNAME',home:'/PRIVATE/HOME',arch:'arm64',node:'v24'},'darwin');
  assert.deepEqual(summary,{platformMatches:true,systemInfoShapeVerified:true});assert(!JSON.stringify(summary).includes('PRIVATE'));
  assert.throws(()=>summarizeResult('system.health',{ok:true,mode:'full'},'darwin'),{code:'QA_HEALTH_POLICY_MISMATCH'});
@@ -53,7 +53,9 @@ test('missing, changed, expired or revoked operator grants cannot become diagnos
  assert.throws(()=>validateStatus(status,{...manifest,grant:{revision:2,expiresAt:status.grant.expiresAt}}),{code:'QA_GRANT_CHANGED'});
 });
 
-test('a shared, aliased or existing runtime directory fails before any network or runtime import',async t=>{
+test('a shared, aliased or existing runtime directory fails before any network or runtime import',{
+ skip:process.platform==='win32'?'POSIX ownership, mode and symlink fixture; Windows private ACL qualification remains pending.':false
+},async t=>{
  const qaDir=await directory(t),connectionFile=path.join(qaDir,'connection.pcdevice');await write(connectionFile,invitation());
  const options={mode:'enroll',qaDir,connectionFile},dependencies={hubRequest(){assert.fail('network must not run');},AgentRuntime(){assert.fail('runtime must not initialize');}};
  await fs.chmod(connectionFile,0o644);

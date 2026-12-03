@@ -637,7 +637,7 @@
     {
       "id": "SCOPE-035",
       "title": "Finish chat-scope connection recovery and diagnose Windows worker restarts",
-      "origin": "Owner: Fix what is still open then test it, October 22\u201323, 2026",
+      "origin": "Owner: Fix what is still open then test it, October 22–23, 2026",
       "reason": "Repair reproduced status-publication, terminal worker and disconnected-browser cleanup defects while keeping host-owned metadata/display limits explicit.",
       "workstreams": [
         "CONN-01",
@@ -1682,13 +1682,16 @@
         "QA-02"
       ],
       "displaces": [],
-      "status": "SOURCE_NATIVE_FIXTURES_QUALIFIED_HOSTED_RELEASE_OPEN",
+      "status": "HOSTED_INTERNAL_ENROLLMENT_ATLAS_OFFBOARDING_QUALIFIED_PUBLIC_INSTALLER_OPEN",
       "acceptance": "Persist the endpoint identity and private secret before protocol-2 consume; recover only the exact saved attempt after a lost reply, including after invitation expiry; refuse wrong tenant, changed request and existing-owner replacement. Verify exact-device health-only calls and receipts, revision-bound grants, permanent revocation and queued cancellation while honestly retaining dispatched uncertainty. Preserve protocol 1, owner Full/Restricted, Stop/Private, native permissions, credentials and signed update ownership. Require exact-source/native evidence and a real hosted setup/diagnostic/offboarding flow; keep public installer signing, fresh Windows installation, restart/update/uninstall and existing fleet reliability gates open until separately observed.",
       "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
       "sourceBase": "4c8fe0846e9e402f104846b35afeae16abf5321a",
       "evidence": [
         "docs/evidence/2026-12-03/kocre-managed-enrollment/windows-parser-qualification.json",
-        "docs/evidence/2026-12-03/kocre-managed-enrollment/native-qualification.json"
+        "docs/evidence/2026-12-03/kocre-managed-enrollment/native-qualification.json",
+        "docs/evidence/2026-12-03/kocre-managed-enrollment/database-release.json",
+        "docs/evidence/2026-12-03/kocre-managed-enrollment/hosted-qualification.json",
+        "docs/evidence/2026-12-03/kocre-managed-enrollment/ci-release-review.json"
       ],
       "relatedScopeRecords": [
         "SCOPE-083",
@@ -1701,7 +1704,12 @@
       "installedOnOwnerComputers": false,
       "publicCustomerInstaller": "OPEN_NOT_QUALIFIED",
       "freshWindowsTrial": "OPEN_NOT_RUN",
-      "preservation": "Adds a bounded integration slice to the current three-outcome plan. Existing static-service qualification and all original roadmap, native lifecycle, fleet and commercial obligations remain unchanged."
+      "preservation": "Adds a bounded integration slice to the current three-outcome plan. Existing static-service qualification and all original roadmap, native lifecycle, fleet and commercial obligations remain unchanged.",
+      "publishedSource": "8be1a6c910e35e6c8ba936896a43eb07eb6bc61b",
+      "hostedQualification": "PASSED_INTERNAL_CUSTOMER_ENROLLMENT_DIRECT_DIAGNOSTICS_ATLAS_AND_OFFBOARDING",
+      "hostedCompletedAt": "2026-12-03T08:35:43.446Z",
+      "hostedEvidenceSha256": "dd6fc83ef69265abec01d985c53f455975907dce400a7403557da0a5de472e24",
+      "broaderCiQualification": "NOT_GREEN_BASELINE_FAILURES_ATTRIBUTED_NO_ENROLLMENT_REGRESSION_IDENTIFIED"
     }
   ]
 }

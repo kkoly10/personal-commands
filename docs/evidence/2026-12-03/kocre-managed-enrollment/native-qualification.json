@@ -36,6 +36,55 @@
       "fail": 0,
       "skipped": 0,
       "logSha256": "25ee7dfbd0b971687d1b3a2388c4e1814a3371891b5c9a64cb75b7ff97fec2cc"
+    },
+    {
+      "name": "Native Node 24 bounded Atlas server and updated isolated-probe qualification fixtures",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "runtime": "Node 24 on native Mac",
+      "sourceBase": "8be1a6c910e35e6c8ba936896a43eb07eb6bc61b",
+      "qualification": "followup_source_fixture_not_hosted_Atlas_acceptance",
+      "logSha256": "19218cb856855a43f560d5dc4e7d33b0640a0340f30d1c316f05f384f231d87c",
+      "files": [
+        {
+          "path": "cloud/connection/scripts/serve-kocre-managed-diagnostics.mjs",
+          "sha256": "5f959ed80679490f021113ce83f1f9d3e06d49e0c1ea6aea627526cfe4bf8128"
+        },
+        {
+          "path": "cloud/connection/tests/atlas-diagnostic-server.test.mjs",
+          "sha256": "a01ace568bd530cdcc4c6eafc9469ce7b5b7a3938d6de117b8629a6811eeca17"
+        },
+        {
+          "path": "cloud/connection/scripts/qualify-kocre-managed-runtime.mjs",
+          "sha256": "0e358efda3f26110932d772f559b0be88530df05a378e7ca844b7e5b9a9a176d"
+        },
+        {
+          "path": "cloud/connection/tests/managed-runtime-qualification.test.mjs",
+          "sha256": "47ca5c06045a20e70467a8413d6a136c166c5be33693d39d8b1a02fb3ce2bcb4"
+        }
+      ]
+    },
+    {
+      "name": "Native Kocre Atlas customer UI and receipt qualification fixture",
+      "repository": "kkoly10/IT-Support-E-commerce",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "qualification": "native_customer_ui_and_receipt_fixture_hosted_outcome_recorded_separately",
+      "logSha256": "44e3732b2f0945efa2d5e6b88cfd28c9a78ccd65d893166c59882457352ffdb9",
+      "files": [
+        {
+          "path": "techdesk-pro/scripts/qualify-automatic-enrollment-atlas.mjs",
+          "sha256": "ec29e9751a48bcf163ad8bad18270270015072eaa1aa2670998cd0e1b4384508"
+        },
+        {
+          "path": "techdesk-pro/tests/automatic-enrollment-atlas-qualification.test.mjs",
+          "sha256": "0bc85a78a3e4d6c4ef0368e8d336edaa5fb8381d6e4ad8a8dd0580efcc65257d"
+        }
+      ]
     }
   ],
   "nsis": {
@@ -57,9 +106,79 @@
   "existingInstalledEndpointsChanged": false,
   "freshWindowsQualified": false,
   "publicInstallerQualified": false,
-  "hostedTrial": "pending",
+  "hostedTrial": "qualified_internal_customer_enrollment_direct_diagnostics_atlas_and_offboarding",
   "roadmapCheck": {
     "passed": true,
     "logSha256": "df925d3d03e213fba1b86ceca93e88151d32f5759ca0073ae6a92a430dc39075"
+  },
+  "publishedSource": "8be1a6c910e35e6c8ba936896a43eb07eb6bc61b",
+  "hostedTrialEvidence": "hosted-qualification.json",
+  "hostedCompletedAt": "2026-12-03T08:35:43.446Z",
+  "hostedEvidenceSha256": "dd6fc83ef69265abec01d985c53f455975907dce400a7403557da0a5de472e24",
+  "additionalHelperValidationEvidence": "hosted-qualification.json: helperValidation",
+  "broaderCiQualification": {
+    "status": "NOT_FULLY_GREEN",
+    "repository": "kkoly10/personal-commands",
+    "sourceCommit": "8be1a6c910e35e6c8ba936896a43eb07eb6bc61b",
+    "runId": 47064057260,
+    "observed": {
+      "cloudJob": "PASSED",
+      "macNativeTestsStep": "PASSED",
+      "macHighSeverityNpmAudit": "FAILED",
+      "linuxPortableNpmTest": "FAILED"
+    },
+    "investigation": "Read-only attribution complete: all five relevant dependency/browser/test blobs match the pre-enrollment baseline. These files were not changed by enrollment, and no enrollment regression was identified in the attributed failures. The failed CI gates remain open; the source-supported portable browser teardown race is not yet reproduced on Linux.",
+    "originalGatesClosed": false,
+    "evidence": "docs/evidence/2026-12-03/kocre-managed-enrollment/ci-release-review.json",
+    "baselineAttribution": {
+      "baselineSource": "4c8fe0846e9e402f104846b35afeae16abf5321a",
+      "comparedSource": "8be1a6c910e35e6c8ba936896a43eb07eb6bc61b",
+      "matchingRelevantBlobs": 5,
+      "relevantBaselineFilesChangedByEnrollment": false,
+      "enrollmentRegressionIdentified": false,
+      "portableFailureCode": "BROWSER_PROFILE_ABSENCE_UNVERIFIED",
+      "portablePidSocketRace": "SOURCE_SUPPORTED_NOT_LINUX_REPRODUCED"
+    },
+    "testStepCounts": {
+      "cloud": {
+        "pass": 485,
+        "fail": 0,
+        "skipped": 26
+      },
+      "macos": {
+        "pass": 1822,
+        "fail": 0,
+        "skipped": 284
+      },
+      "portable": {
+        "pass": 1722,
+        "fail": 1,
+        "skipped": 374
+      }
+    },
+    "dependencyFindings": [
+      {
+        "package": "tar",
+        "installedVersion": "7.5.22",
+        "severity": "high",
+        "advisoryTarget": "8.1.0",
+        "qualification": "Major-version change requires release-parser and packager qualification."
+      },
+      {
+        "package": "ws",
+        "installedVersion": "8.22.0",
+        "severity": "high",
+        "advisoryTarget": "8.23.1"
+      },
+      {
+        "package": "hono",
+        "installedVersion": "4.13.13",
+        "severity": "moderate",
+        "transitive": true,
+        "advisoryTarget": "4.13.16"
+      }
+    ],
+    "dependencyUpdatesApplied": false,
+    "evidenceSha256": "83e4ff17d3a8029b473c358056c029d96e64acac3c910ef1f592cea47bacbe62"
   }
 }
