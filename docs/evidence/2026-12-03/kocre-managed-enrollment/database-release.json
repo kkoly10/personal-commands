@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "execution": [
+    {
+      "project": "gotyqamdmjxadntkvhkk",
+      "wrapperSha256": "434c565ab8b43e39035f5af4d14519d3d4cb0b3c9b06fac5b5fee8f3a18fbefb",
+      "result": [
+        {
+          "managed_enrollment_release": {
+            "committed": true,
+            "existingStatePreserved": true,
+            "initialManagedEnrollments": 0,
+            "initialManagedReceipts": 0,
+            "migrationSha256": "ad370fcc165c0728ff4e762fdf46e64b014f1fc84d06921685d6f85aae2fcb00",
+            "ownerDispatcherMatches": true,
+            "ownerDispatcherSha256": "07b7e20592ac1ea525abee6aec244242fd0e3a6275c00f3dbc9457f42dbcb6e2",
+            "release": "kocre-managed-enrollment-v1"
+          }
+        }
+      ]
+    },
+    {
+      "project": "ibmdgjfhuxlxmyejqqdx",
+      "wrapperSha256": "26b90dcf42ecdf2744478956ebae4e6da616ad9d647ab53431a4998fc9a90658",
+      "result": [
+        {
+          "automatic_enrollment_release": {
+            "modifiedFunctions": 3,
+            "name": "automatic_computer_enrollment",
+            "newPrivateTables": 2,
+            "newPrivilegedFunctions": 6,
+            "protectedTables": 13,
+            "sourceSha256": "eae2cf9e51010acfc9e2664396413fc5aa3dbf4dbddf3b1da9e5e83d0921650e",
+            "statementCount": 1,
+            "version": "20261203071025"
+          }
+        }
+      ]
+    }
+  ],
+  "independentPostCommitReadback": [
+    {
+      "project": "gotyqamdmjxadntkvhkk",
+      "result": [
+        {
+          "readback": {
+            "anonymousManagedTableAccess": false,
+            "authenticatedManagedTableAccess": false,
+            "integrationRpcPresent": true,
+            "knownDevicesUnrevoked": 3,
+            "managedEnrollments": 0,
+            "ownerDispatcherSha256": "07b7e20592ac1ea525abee6aec244242fd0e3a6275c00f3dbc9457f42dbcb6e2",
+            "ownerMetadataSha256": "104262707504c60c7ab67e9b619b5690c96a11b67925b66b0fbd351f4d798ceb"
+          }
+        }
+      ]
+    },
+    {
+      "project": "ibmdgjfhuxlxmyejqqdx",
+      "result": [
+        {
+          "readback": {
+            "anonymousSetupAccess": false,
+            "authenticatedSetupAccess": false,
+            "authorizationCount": 0,
+            "customerSetupRpcExecute": false,
+            "internalQa": {
+              "client_status": "active",
+              "id": "4650f892-80da-404c-a17a-0b1e10ea5eb1",
+              "is_internal_test": true,
+              "support_ready": false
+            },
+            "migrationSha256": "eae2cf9e51010acfc9e2664396413fc5aa3dbf4dbddf3b1da9e5e83d0921650e",
+            "setupCount": 0
+          }
+        }
+      ]
+    }
+  ],
+  "credentials": {
+    "dedicatedIntegrationId": "kocre-production",
+    "expiresAt": "2027-03-03T07:56:25.281Z",
+    "existingCredentialsChanged": false,
+    "customerPublicSetupEnabled": false
+  },
+  "hostedCodeDeployment": "pending"
+}

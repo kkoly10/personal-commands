@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "sourceBase": "4c8fe0846e9e402f104846b35afeae16abf5321a",
+  "qualification": "native_source_fixtures_not_installed_release",
+  "runs": [
+    {
+      "name": "Mac endpoint, legacy companion, real PostgreSQL transport and authorization fixtures",
+      "tests": 87,
+      "pass": 86,
+      "fail": 0,
+      "skipped": 1,
+      "skipReason": "Windows-only parser independently executed on Windows",
+      "logSha256": "f10064b18795aa421dc320b9a788997b4033b0b46421974ae79176708492915d"
+    },
+    {
+      "name": "Final Mac hub HTTP, PostgreSQL enrollment and guarded release",
+      "tests": 49,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 0,
+      "logSha256": "0b364e85fb6592d36ef0a09c417ee23810cd3e6f26e2295a9a46cd2d4dcc0d31"
+    },
+    {
+      "name": "Windows parser and receipt fixture",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "evidence": "windows-parser-qualification.json"
+    },
+    {
+      "name": "Mac live-runtime qualifier using local transport fixture",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "logSha256": "25ee7dfbd0b971687d1b3a2388c4e1814a3371891b5c9a64cb75b7ff97fec2cc"
+    }
+  ],
+  "nsis": {
+    "qualification": "syntax-and-PE-container-only",
+    "sourceSha256": "cb99ed79f6b8e76ee6809768231ddc9df068edd68660a007179fc9c2c0396ab5",
+    "personalCommandsCompiled": true,
+    "kocreCompiled": true,
+    "functionalInstaller": false,
+    "executed": false
+  },
+  "releaseGuard": {
+    "project": "gotyqamdmjxadntkvhkk",
+    "expectedOwnerDispatcherSha256": "07b7e20592ac1ea525abee6aec244242fd0e3a6275c00f3dbc9457f42dbcb6e2",
+    "migrationSha256": "ad370fcc165c0728ff4e762fdf46e64b014f1fc84d06921685d6f85aae2fcb00",
+    "wrapperSha256": "434c565ab8b43e39035f5af4d14519d3d4cb0b3c9b06fac5b5fee8f3a18fbefb",
+    "hostedApplied": true,
+    "evidence": "database-release.json"
+  },
+  "existingInstalledEndpointsChanged": false,
+  "freshWindowsQualified": false,
+  "publicInstallerQualified": false,
+  "hostedTrial": "pending",
+  "roadmapCheck": {
+    "passed": true,
+    "logSha256": "df925d3d03e213fba1b86ceca93e88151d32f5759ca0073ae6a92a430dc39075"
+  }
+}

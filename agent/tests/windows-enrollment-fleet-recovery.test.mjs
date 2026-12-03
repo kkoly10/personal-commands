@@ -28,6 +28,11 @@ $message=Get-PcEnrollmentFailureMessage -Lines @('unstructured sanitized diagnos
 if($message -notmatch 'Pairing is saved' -or $message -notmatch 'Do not choose another connection file' -or $message -notmatch '--resume-fleet-bootstrap'){throw 'Saved enrollment must offer recovery without a new invitation'}
 $expected="& 'C:\Owned folder''s tools\node.exe' 'C:\Owned folder''s release\scripts\enroll-cloud-device.mjs' --resume-fleet-bootstrap"
 if(-not $message.Contains($expected)){throw 'Resume command must preserve exact literal paths'}
+$managed='{"error":{"code":"PAIRING_OUTCOME_UNKNOWN"},"pairingProtocolVersion":2,"invitationRetryAllowed":true,"retrySameConnectionFile":true}'
+$connection="C:\Owned folder's download\connection.pcdevice"
+$managedMessage=Get-PcEnrollmentFailureMessage -Lines @($managed) -NodePath $node -EnrollmentScript $entry -ConnectionFile $connection
+$managedExpected="& 'C:\Owned folder''s tools\node.exe' 'C:\Owned folder''s release\scripts\enroll-cloud-device.mjs' 'C:\Owned folder''s download\connection.pcdevice'"
+if(-not $managedMessage.Contains($managedExpected) -or $managedMessage -notmatch 'Do not choose another invitation' -or $managedMessage -match '--resume-fleet-bootstrap'){throw 'Managed unknown response must recover only the exact saved enrollment command'}
 foreach($unknown in @('not JSON','{"error":{"code":"PAIRING_OUTCOME_UNKNOWN"}}','{"enrollmentConfirmed":true,"deviceId":"invalid","invitationRetryAllowed":false}','{"enrollmentConfirmed":true,"deviceId":"cdd440c8-12f0-4ef0-9dfe-f021f012c8cf","invitationRetryAllowed":true}')){
  $message=Get-PcEnrollmentFailureMessage -Lines @($unknown) -NodePath $node -EnrollmentScript $entry
  if($message -match '--resume-fleet-bootstrap' -or $message -notmatch 'do not blindly retry'){throw 'Unknown enrollment cannot masquerade as saved setup'}
@@ -42,10 +47,10 @@ if($message -notmatch 'Pairing is saved'){throw 'Actual native stderr JSON must 
 $missing=Invoke-PcEnrollmentCommand -NodePath ${literal(path.join(root,'missing-node.exe'))} -EnrollmentScript ${literal(nativeFixture)} -ConnectionFile 'owned-unused-setup.pcdevice'
 if(-not $missing.LaunchFailed){throw 'Failed native process creation cannot inherit a stale success exit'}
 if($ErrorActionPreference -ne 'Stop'){throw 'Native receipt capture must restore fail-fast behavior'}
-[pscustomobject]@{savedEnrollmentReceipt=$true;literalPaths=$true;unknownEnrollmentPreserved=$true;nativeCommandCaptured=$true;installerExecuted=$false;taskChanged=$false}|ConvertTo-Json -Compress
+[pscustomobject]@{savedEnrollmentReceipt=$true;literalPaths=$true;managedSameFileRecovery=$true;unknownEnrollmentPreserved=$true;nativeCommandCaptured=$true;installerExecuted=$false;taskChanged=$false}|ConvertTo-Json -Compress
 `,{mode:0o600});
  const powershell=path.join(process.env.SystemRoot??'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
  const result=JSON.parse(execFileSync(powershell,['-NoProfile','-NonInteractive','-File',script],{encoding:'utf8',timeout:15000}));
- for(const name of ['savedEnrollmentReceipt','literalPaths','unknownEnrollmentPreserved','nativeCommandCaptured'])assert.equal(result[name],true,name);
+ for(const name of ['savedEnrollmentReceipt','literalPaths','managedSameFileRecovery','unknownEnrollmentPreserved','nativeCommandCaptured'])assert.equal(result[name],true,name);
  assert.equal(result.installerExecuted,false);assert.equal(result.taskChanged,false);
 });

@@ -5,7 +5,18 @@ Unicode true
 !include "x64.nsh"
 !include "WinVer.nsh"
 !include "nsDialogs.nsh"
-Name "Personal Commands"
+; Kocre uses the same runtime, state, task, updater and release identity. This
+; build flag changes presentation only; customer identity stays in .pcdevice.
+!ifdef KOCRE_BRAND
+ !define PRODUCT_NAME "Kocre Support"
+ !define SETUP_INTRO "Install Kocre Support to connect this computer to your Kocre IT account."
+ !define CONNECTION_INTRO "Choose connection.pcdevice from your Kocre IT customer portal. An existing Personal Commands connection keeps its owner; this setup cannot silently adopt it. For an ordinary runtime update, leave this empty. The setup file is never bundled or logged."
+!else
+ !define PRODUCT_NAME "Personal Commands"
+ !define SETUP_INTRO "Install the Personal Commands companion to control this computer from your existing connected chat."
+ !define CONNECTION_INTRO "For a new device, choose connection.pcdevice from your signed-in Personal Commands Devices page. For an update, leave this empty to retain your saved connection. The setup file is never bundled or logged."
+!endif
+Name "${PRODUCT_NAME}"
 OutFile "${OUTPUT}"
 !ifdef SIGN_UNINSTALLER
  !uninstfinalize '${SIGN_UNINSTALLER}' = 0
@@ -17,11 +28,11 @@ SetCompressor /SOLID lzma
 ShowInstDetails show
 ShowUninstDetails show
 VIProductVersion "0.4.0.0"
-VIAddVersionKey "ProductName" "Personal Commands"
+VIAddVersionKey "ProductName" "${PRODUCT_NAME}"
 !ifdef SIGN_UNINSTALLER
-VIAddVersionKey "FileDescription" "Personal Commands per-user companion setup (signed candidate)"
+VIAddVersionKey "FileDescription" "${PRODUCT_NAME} per-user companion setup (signed candidate)"
 !else
-VIAddVersionKey "FileDescription" "Personal Commands per-user companion setup (development candidate)"
+VIAddVersionKey "FileDescription" "${PRODUCT_NAME} per-user companion setup (development candidate)"
 !endif
 VIAddVersionKey "FileVersion" "0.4.0-${RELEASE}"
 VIAddVersionKey "LegalCopyright" "COURANR LLC"
@@ -30,18 +41,26 @@ Var FileEdit
 Var StageOnly
 !define MUI_WELCOMEPAGE_TITLE "Connect this Windows computer"
 !ifdef SIGN_UNINSTALLER
-!define MUI_WELCOMEPAGE_TEXT "Install the Personal Commands companion to control this computer from your existing connected chat.$\r$\n$\r$\nThe runtime is included. Node, npm, Git and a compiler are not needed.$\r$\n$\r$\nPublisher-signed candidate. New-machine and Windows 10 qualification remain in progress."
+!define MUI_WELCOMEPAGE_TEXT "${SETUP_INTRO}$\r$\n$\r$\nThe runtime is included. Node, npm, Git and a compiler are not needed.$\r$\n$\r$\nPublisher-signed candidate. New-machine and Windows 10 qualification remain in progress."
 !else
-!define MUI_WELCOMEPAGE_TEXT "Install the Personal Commands companion to control this computer from your existing connected chat.$\r$\n$\r$\nThe runtime is included. Node, npm, Git and a compiler are not needed.$\r$\n$\r$\nDevelopment candidate: publisher signing and clean-machine qualification are not complete."
+!define MUI_WELCOMEPAGE_TEXT "${SETUP_INTRO}$\r$\n$\r$\nThe runtime is included. Node, npm, Git and a compiler are not needed.$\r$\n$\r$\nDevelopment candidate: publisher signing and clean-machine qualification are not complete."
 !endif
 !insertmacro MUI_PAGE_WELCOME
 Page custom ConnectionPage ConnectionLeave
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_TITLE "Personal Commands setup finished"
+!define MUI_FINISHPAGE_TITLE "${PRODUCT_NAME} setup finished"
+!ifdef KOCRE_BRAND
+!define MUI_FINISHPAGE_TEXT "Kocre Support is installed. Review the local access controls. Your Kocre IT portal shows this computer's connection and approved support permissions.$\r$\n$\r$\nKeep the computer awake and connected to the internet for support. You can pause access from the local controls."
+!else
 !define MUI_FINISHPAGE_TEXT "Choose Full Control in the local Personal Commands window to allow computer commands. Existing control selections are retained. You can close the browser.$\r$\n$\r$\nRemote desktop actions require Windows to be awake, signed in and unlocked."
+!endif
 !define MUI_FINISHPAGE_RUN
+!ifdef KOCRE_BRAND
+!define MUI_FINISHPAGE_RUN_TEXT "Open local access controls"
+!else
 !define MUI_FINISHPAGE_RUN_TEXT "Open Personal Commands - Choose Full Control"
+!endif
 !define MUI_FINISHPAGE_RUN_FUNCTION OpenLocalControls
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -77,7 +96,7 @@ FunctionEnd
 Function ConnectionPage
  nsDialogs::Create 1018
  Pop $0
- ${NSD_CreateLabel} 0 0 100% 48u "For a new device, choose connection.pcdevice from your signed-in Personal Commands Devices page. For an update, leave this empty to retain your saved connection. The setup file is never bundled or logged."
+ ${NSD_CreateLabel} 0 0 100% 48u "${CONNECTION_INTRO}"
  Pop $0
  ${NSD_CreateFileRequest} 0 56u 80% 14u "$ConnectionFile"
  Pop $FileEdit
@@ -121,7 +140,7 @@ Section "Personal Commands"
  ${EndIf}
  ${If} $StageOnly != "1"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalCommands-${RELEASE}" "DisplayName" "Personal Commands (${RELEASE})"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalCommands-${RELEASE}" "DisplayName" "${PRODUCT_NAME} (${RELEASE})"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalCommands-${RELEASE}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalCommands-${RELEASE}" "InstallLocation" "$INSTDIR"
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalCommands-${RELEASE}" "NoModify" 1

@@ -8,7 +8,7 @@ const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='
 export class ConnectionStore {
  constructor({url,key,transport,fetchImpl=fetch,wait=delay,adminTicketPrivateKey=null}){this.url=url;this.key=key;this.transport=transport;this.fetch=fetchImpl;this.wait=wait;this.adminTicketPrivateKey=adminTicketPrivateKey;}
  async rpc(action,body={},endpoint='pc_connection_dispatch'){
-  if(!['pc_connection_dispatch','pc_release_dispatch','pc_release_sign_dispatch','pc_release_platform_baseline'].includes(endpoint))throw fail('CONNECTION_RPC_INVALID');
+  if(!['pc_connection_dispatch','pc_release_dispatch','pc_release_sign_dispatch','pc_release_platform_baseline','pc_integration_dispatch'].includes(endpoint))throw fail('CONNECTION_RPC_INVALID');
   let r,result;
   try{
    r=await this.fetch(this.url+'/rest/v1/rpc/'+endpoint,{method:'POST',headers:{apikey:this.key,'content-type':'application/json'},body:JSON.stringify({p_transport:this.transport,p_action:action,p_body:body}),signal:AbortSignal.timeout(10000)});

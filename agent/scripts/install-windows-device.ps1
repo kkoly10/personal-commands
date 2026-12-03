@@ -25,12 +25,19 @@ function Invoke-PcNativeCommand {
  }finally{$child.Dispose()}
 }
 function Get-PcEnrollmentFailureMessage {
- param([object[]]$Lines,[string]$NodePath,[string]$EnrollmentScript)
+ param([object[]]$Lines,[string]$NodePath,[string]$EnrollmentScript,[string]$ConnectionFile)
  foreach($line in $Lines){
   try{$receipt=ConvertFrom-Json -InputObject ([string]$line) -ErrorAction Stop}catch{continue}
   if($receipt.enrollmentConfirmed -eq $true -and $receipt.invitationRetryAllowed -eq $false -and [string]$receipt.deviceId -match '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$'){
    $resume="& '"+$NodePath.Replace("'","''")+"' '"+$EnrollmentScript.Replace("'","''")+"' --resume-fleet-bootstrap"
    return ('Pairing is saved for device '+[string]$receipt.deviceId+'. Fleet updater setup did not complete. Do not choose another connection file or consume another invitation. Resume the saved setup with: '+$resume+'. The previous task is unchanged.')
+  }
+  if($receipt.pairingProtocolVersion -eq 2 -and $receipt.invitationRetryAllowed -eq $true -and $receipt.retrySameConnectionFile -eq $true){
+   if($ConnectionFile){
+    $resume="& '"+$NodePath.Replace("'","''")+"' '"+$EnrollmentScript.Replace("'","''")+"' '"+$ConnectionFile.Replace("'","''")+"'"
+    return ('Enrollment acknowledgement is unconfirmed. Keep this exact connection.pcdevice file and recover its saved identity with: '+$resume+'. Do not choose another invitation or remove private setup state. The previous task is unchanged.')
+   }
+   return 'Enrollment acknowledgement is unconfirmed. Keep this exact connection.pcdevice file and retry its saved enrollment command. Do not choose another invitation or remove private setup state. The previous task is unchanged.'
   }
  }
  return 'Pairing did not complete. Retain the pairing diagnostics; do not blindly retry a consumed invitation. The previous task is unchanged.'
@@ -99,7 +106,7 @@ if($ConnectionFile){
  $enrollmentAttempt=Invoke-PcEnrollmentCommand -NodePath $nodePath -EnrollmentScript $enrollmentScript -ConnectionFile $ConnectionFile
  $enrollmentLines=$enrollmentAttempt.Lines;$enrollmentExit=$enrollmentAttempt.ExitCode
  foreach($line in $enrollmentLines){Write-Output ([string]$line)}
- if($enrollmentAttempt.LaunchFailed -or $enrollmentExit -ne 0 -or $null -eq $enrollmentExit){throw (Get-PcEnrollmentFailureMessage -Lines $enrollmentLines -NodePath $nodePath -EnrollmentScript $enrollmentScript)}
+ if($enrollmentAttempt.LaunchFailed -or $enrollmentExit -ne 0 -or $null -eq $enrollmentExit){throw (Get-PcEnrollmentFailureMessage -Lines $enrollmentLines -NodePath $nodePath -EnrollmentScript $enrollmentScript -ConnectionFile $ConnectionFile)}
 }elseif(Test-Path -LiteralPath (Join-Path $StateDir 'cloud-connection.dpapi')){
  $checked=Invoke-PcNativeCommand -Executable $nodePath -Arguments @((Join-Path $InstallRoot 'scripts\enroll-cloud-device.mjs'),'--check')
  if($checked.ExitCode -ne 0){throw 'Saved connection could not be read. The previous task is unchanged; inspect local connection diagnostics.'}
