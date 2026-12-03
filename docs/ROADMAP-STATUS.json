@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-05",
+  "asOf": "2026-12-03",
   "scope": "workstreams, not individual delivery counts",
   "reviewBase": "bfc12845bcb153559d453494b73cce5b22548e18",
   "liveModeObserved": "full",
@@ -86,7 +86,7 @@
       },
       "ownerDeferral": {
         "at": "2026-10-18T01:52:47.873Z",
-        "instruction": "Okay let’s defer G2 again I’m not at the mac.",
+        "instruction": "Okay let\u2019s defer G2 again I\u2019m not at the mac.",
         "reason": "Owner away from the Mac",
         "remainingChecksNotRun": true,
         "closure": false,
@@ -122,12 +122,12 @@
       "ownerDeferralHistory": [
         {
           "at": "2026-10-17T23:19:25.016Z",
-          "instruction": "Let’s defer G2. and continue with other tasks",
+          "instruction": "Let\u2019s defer G2. and continue with other tasks",
           "remainingChecksNotRun": true,
           "closure": false,
           "resumed": true,
           "resumedAt": "2026-10-18T01:31:46.055475+00:00",
-          "resumptionInstruction": "I’m ready for G2, I’ve put in my password"
+          "resumptionInstruction": "I\u2019m ready for G2, I\u2019ve put in my password"
         }
       ]
     },
@@ -458,6 +458,11 @@
         "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
         "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
         "parentWorkstreamStillOpen": true
+      },
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
       }
     },
     {
@@ -674,6 +679,11 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
       }
     },
     {
@@ -823,7 +833,12 @@
         "C5",
         "C7"
       ],
-      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json"
+      "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
+      }
     },
     {
       "id": "PRIV-01",
@@ -967,6 +982,11 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
       }
     },
     {
@@ -2065,6 +2085,11 @@
         "installedMac": true,
         "installedWindows": true,
         "linuxQualified": false
+      },
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
       }
     },
     {
@@ -2391,6 +2416,11 @@
         "report": "docs/FOUNDATION-REPAIR-CHECKPOINT-2026-10-15.md",
         "evidence": "docs/evidence/2026-10-15/foundation-repair/resume-full-suite.json",
         "installed": false
+      },
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
       }
     },
     {
@@ -3515,6 +3545,11 @@
         "installed": false,
         "publicRelease": false,
         "codeCommit": "bbafc227f17908068b7f042844541b9e8729df17"
+      },
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
       }
     },
     {
@@ -3540,7 +3575,12 @@
         "C8"
       ],
       "architectureAssessment": "docs/ARCHITECTURE-ROADMAP-FIT.json",
-      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN"
+      "currentExecutionPriority": "DEFER_FURTHER_APPROVAL_OR_COMMERCIAL_FEATURES_WHILE_TOOL_QUALITY_IS_PROVEN",
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
+      }
     },
     {
       "id": "COMM-04",
@@ -3845,6 +3885,11 @@
         "evidence": "docs/evidence/2026-10-23/open-gaps/results.json",
         "sourceCommit": "f6ed05ca04ed94df37879e2525d634ef79934a6c",
         "parentWorkstreamStillOpen": true
+      },
+      "kocreManagedEnrollment20261203": {
+        "scopeRecord": "SCOPE-086",
+        "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+        "status": "SOURCE_EXTENSION_RELEASE_OPEN"
       }
     },
     {
@@ -4573,7 +4618,7 @@
       "hostedCi": "ACCOUNT_BILLING_BLOCKED_BEFORE_TESTS"
     },
     "ownerPublicInstallationDeferral20261020": {
-      "instruction": "Since it’s private now let’s not make the public installation until the app is comparable to desk to commanders let’s check",
+      "instruction": "Since it\u2019s private now let\u2019s not make the public installation until the app is comparable to desk to commanders let\u2019s check",
       "status": "PUBLIC_INSTALLATION_DEFERRED_CAPABILITY_PARITY_NOT_YET_QUALIFIED",
       "privateDevelopmentContinues": true,
       "privatePluginVersion": "1.0.5",
@@ -7001,5 +7046,71 @@
     "nativeAgentRuntime": "UNCHANGED",
     "hostedKocreFixture": "NOT_YET_RUN",
     "closureClaim": "No original feature or commercial acceptance gate is closed by these source tests."
+  },
+  "kocreManagedEnrollment20261203": {
+    "asOf": "2026-12-03",
+    "status": "SOURCE_NATIVE_FIXTURES_QUALIFIED_HOSTED_RELEASE_OPEN",
+    "sourceBase": "4c8fe0846e9e402f104846b35afeae16abf5321a",
+    "scopeRecord": "SCOPE-086",
+    "report": "docs/KOCRE_MANAGED_ENROLLMENT_CONTRACT.md",
+    "handoff": "docs/GRAND-VISION-HANDOFF-2026-11-28.md#30-kocre-managed-enrollment-continuation--december-3-2026",
+    "workstreams": [
+      "AUTH-03",
+      "AUTH-07",
+      "CONN-01",
+      "JOBS-02",
+      "MULTI-01",
+      "SEC-01",
+      "COMM-02",
+      "COMM-03",
+      "QA-02"
+    ],
+    "program": "PC-MSP-001",
+    "ownerAuthorization": "The current Kocre continuation authorizes an internal activation profile and a bundled installation that enrolls the customer computer through the Personal Commands hub for the Kocre technician. This checkpoint covers only the shared enrollment and delegated diagnostic integration, without replacing owner-fleet reliability work.",
+    "implementedContract": {
+      "enrollment": "Protocol 2 uses an organization/enrollment-bound one-use invitation. The endpoint persists its own device UUID, attempt UUID, secret and exact request before consume; only its secret hash crosses the consume wire. Exact lost-response replay recovers the same identity after invitation expiry while integration authority remains valid and the enrollment/device is not revoked.",
+      "ownership": "Existing established connections are preserved and refuse new Kocre adoption. Protocol 1 and existing owner/static-service routes retain their current semantics.",
+      "authority": "A separate backend integration credential binds the exact organization, enrollment and newly created device. The initial policy kocre-health-diagnostics-v1 permits only system.health {} and system.info {}; local Full/Restricted, Stop/Private, native permissions and protected state remain authoritative.",
+      "revocation": "A permanent enrollment tombstone prevents late issue, consume, grant or new dispatch; queued work for that integration principal is cancelled. Already-dispatched work may finish and remains reconcilable through its original receipt. Kocre local access blocking and provider cleanup confirmation are distinct outcomes.",
+      "packaging": "Optional Kocre branding uses the shared NSIS/runtime packaging path and a separate private connection file; no per-customer binary or owner credential is embedded."
+    },
+    "qualification": {
+      "sourceFixtures": {
+        "status": "PASSED_NATIVE_FIXTURES",
+        "paths": [
+          "agent/tests/managed-companion.test.mjs",
+          "agent/tests/windows-enrollment-fleet-recovery.test.mjs",
+          "cloud/connection/tests/managed-enrollment.test.mjs",
+          "cloud/connection/tests/managed-enrollment-postgres.test.mjs",
+          "cloud/connection/tests/managed-enrollment-release.test.mjs"
+        ],
+        "scope": "Durable pre-consume identity, lost reply and process interruption, immutable replay, ownership refusal, strict inputs, tenant isolation, grants/revocation, durable receipts and the guarded additive migration.",
+        "evidence": "docs/evidence/2026-12-03/kocre-managed-enrollment/native-qualification.json"
+      },
+      "nativeWindowsParser": {
+        "status": "PASSED_BOUNDED_HELPER_FIXTURE",
+        "evidence": "docs/evidence/2026-12-03/kocre-managed-enrollment/windows-parser-qualification.json",
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "limit": "Production PowerShell parser and receipt helpers only. No installer execution, task change, endpoint credential change, installed runtime replacement or foreground UI."
+      },
+      "nativeEndpointAndHubAcceptance": "NATIVE_SOURCE_FIXTURES_PASSED_HOSTED_TRIAL_PENDING",
+      "windowsDpapiAndPowerLoss": "OPEN_NATIVE_ENDPOINT_AND_DURABILITY_QUALIFICATION",
+      "hostedCustomerFlow": "OPEN_PREPARE_CONSUME_DIAGNOSTIC_AND_REVOKE_ACCEPTANCE",
+      "freshWindowsInstallation": "OPEN_REQUIRES_GENUINELY_FRESH_ISOLATED_WINDOWS_ENDPOINT",
+      "customerPublicInstaller": "OPEN_COMPATIBLE_ARTIFACT_SIGNING_INSTALL_UPDATE_AND_UNINSTALL_QUALIFICATION",
+      "ownerFleetLifecycle": "OPEN_UNCHANGED_BY_THIS_EXTENSION"
+    },
+    "release": {
+      "frozenCandidateSource": "PENDING_RELEASE_RECEIPT",
+      "transportMigration": "APPLIED_AND_READ_BACK: docs/evidence/2026-12-03/kocre-managed-enrollment/database-release.json",
+      "hubDeployment": "PENDING_DEPLOYMENT_AND_HTTP_ACCEPTANCE_RECEIPT",
+      "kocreDeployment": "RECORDED_SEPARATELY_IN_KOCRE_REPOSITORY",
+      "endpointInstallation": "NOT_ESTABLISHED_BY_THIS_DOCUMENTATION_CHECKPOINT",
+      "publicCustomerAvailability": "NOT_QUALIFIED",
+      "instruction": "Append actual source, migration, deployment and live receipts before upgrading these states. A source test, parser fixture, publication or branded installer shell is not installed acceptance."
+    },
+    "preservation": "All existing feature IDs, architecture mappings, implementation/verification/release states, product invariants, historical evidence and SCOPE-085 remain intact. No original gate, fleet repair or commercial offering is closed or displaced."
   }
 }

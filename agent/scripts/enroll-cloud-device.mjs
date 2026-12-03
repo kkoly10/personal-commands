@@ -9,8 +9,8 @@ import {AgentRuntime} from '../src/runtime.mjs';
 import {connectCompanion,companionTools,readConnection} from '../src/companion/connection.mjs';
 import {provisionFreshFleetBootstrap} from '../src/companion/fresh-fleet-bootstrap.mjs';
 
-// Reuse the durable pairing journal. A consumed invitation with an unknown
-// result is never silently retried by a second installer invocation.
+// Legacy pairing keeps its unknown-outcome fence. Managed protocol2 can retry
+// only its exact private persisted identity and request after a lost response.
 let confirmedEnrollment;
 try{
  if(process.platform!=='win32')throw Object.assign(Error(),{code:'WINDOWS_REQUIRED'});
@@ -35,4 +35,4 @@ try{
   console.log(JSON.stringify({...enrollment,fleetUpdater}));
   }
  }
-}catch(e){console.error(JSON.stringify({error:{code:/^[A-Z][A-Z0-9_]{0,95}$/.test(e.code??'')?e.code:'PAIRING_FAILED'},...(confirmedEnrollment?{enrollmentConfirmed:true,deviceId:confirmedEnrollment.deviceId,invitationRetryAllowed:false,instruction:'Pairing is saved. Inspect the fleet bootstrap error; an owned fresh intent may be resumed with --resume-fleet-bootstrap. Do not consume another invitation.'}:{})}));process.exitCode=1;}
+}catch(e){console.error(JSON.stringify({error:{code:/^[A-Z][A-Z0-9_]{0,95}$/.test(e.code??'')?e.code:'PAIRING_FAILED'},...(confirmedEnrollment?{enrollmentConfirmed:true,deviceId:confirmedEnrollment.deviceId,invitationRetryAllowed:false,instruction:'Pairing is saved. Inspect the fleet bootstrap error; an owned fresh intent may be resumed with --resume-fleet-bootstrap. Do not consume another invitation.'}:e.pairingProtocolVersion===2&&e.retrySameConnectionFile===true?{pairingProtocolVersion:2,invitationRetryAllowed:true,retrySameConnectionFile:true,instruction:'Keep this exact connection.pcdevice file. Retry the same setup to recover its saved enrollment identity. Do not choose another invitation or remove private setup state.'}:{})}));process.exitCode=1;}

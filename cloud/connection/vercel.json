@@ -72,6 +72,14 @@
     {
       "source": "/browser/:path*",
       "destination": "/api/index"
+    },
+    {
+      "source": "/integrations/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/enroll/managed",
+      "destination": "/api/index"
     }
   ],
   "headers": [

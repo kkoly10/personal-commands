@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import * as crypto from 'node:crypto';
 import * as grants from '../src/service-grants.mjs';
+import * as integrations from '../src/managed-enrollment.mjs';
 import {connectionFailure} from '../src/errors.mjs';
 
 const deviceId='944ba56a-aa36-4e55-90d5-e3c143c5f5d5';
@@ -27,7 +28,7 @@ const capability=(extra={})=>({jsonrpc:'2.0',id:'catalog-request',method:'tools/
 // Exercise the actual HTTP entrypoint and service-scope module. Only its
 // unrelated owner services and external persistence/execution are substituted.
 // No enrollment token, real endpoint, deployed service or credential is used.
-async function fixture(t,{configuration=config(),nativeResult,storeError}={}){
+async function fixture(t,{configuration=config(),integrationConfiguration={version:1,integrations:[]},nativeResult,storeError}={}){
  const events=[],receipts=new Map();
  const native=['system.health','system.info','filesystem.info','filesystem.read','filesystem.write','shell.exec','ui.click'].map(name=>({name,description:`Native ${name}`,inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:name!=='filesystem.write'}}));
  const devices=[{id:deviceId,label:'Mac fixture',platform:'darwin',status:'online',lastSeen:123,capabilities:native.map(tool=>tool.name),privateField:'DO_NOT_DISCLOSE'},
@@ -43,6 +44,8 @@ async function fixture(t,{configuration=config(),nativeResult,storeError}={}){
   async enroll(value){events.push({kind:'enroll',value});return {enrolled:true};}
   async revoke(id){events.push({kind:'revoke',deviceId:id});return {revoked:true};}
   async poll(id,deviceToken,session){events.push({kind:'poll',deviceId:id,session});return {id:'synthetic-job'};}
+  validateCatalog(tools,capabilities){if(!Array.isArray(tools)||!Array.isArray(capabilities))throw Object.assign(Error('invalid'),{code:'DEVICE_CATALOG_INVALID'});}
+  async rpc(action,value,endpoint){events.push({kind:'integration_rpc',action,value,endpoint});if(storeError)throw Object.assign(Error('PRIVATE_BACKEND_DETAIL'),storeError);return {version:1,integrationId:value.integrationId??value.allowedIssuers?.[0]?.id,organizationId:value.organizationId,enrollmentId:value.enrollmentId,phase:action==='revoke'?'revoked':action==='consume'?'consumed':'invited'};}
  }
  const sendOwner=(res,value)=>{res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(value));};
  const ownerMcp=()=>async(_req,res)=>{events.push({kind:'owner_mcp'});sendOwner(res,{ownerMcp:true});};
@@ -64,12 +67,13 @@ async function fixture(t,{configuration=config(),nativeResult,storeError}={}){
   '../src/fleet-releases.mjs':{FleetReleases:class{},releaseConfigFromEnv:()=>({})},
   '../src/release-sign-prepare.mjs':{prepareCloudFleetRelease:()=>{throw Error('Unexpected signing');}},
   '../src/service-grants.mjs':grants,
+  '../src/managed-enrollment.mjs':integrations,
  };
  let source=await fs.readFile(new URL('../api/index.mjs',import.meta.url),'utf8');
  source=source.replace(/^import\s+\{([^}]+)\}\s+from\s+'([^']+)';$/gm,(_all,names,specifier)=>{
   assert.ok(dependencies[specifier],`Uninjected dependency ${specifier}`);return `const {${names}}=__dependencies[${JSON.stringify(specifier)}];`;
  }).replace('export default async function handler','async function handler');
- const context={__dependencies:dependencies,process:{env:{PC_OWNER_TOKEN:ownerToken,PC_DB_TRANSPORT:'synthetic-transport',PC_SERVICE_GRANTS_JSON:typeof configuration==='string'?configuration:JSON.stringify(configuration)}},
+ const context={__dependencies:dependencies,process:{env:{PC_OWNER_TOKEN:ownerToken,PC_DB_TRANSPORT:'synthetic-transport',PC_SERVICE_GRANTS_JSON:typeof configuration==='string'?configuration:JSON.stringify(configuration),PC_INTEGRATION_GRANTS_JSON:typeof integrationConfiguration==='string'?integrationConfiguration:JSON.stringify(integrationConfiguration)}},
   URL,Buffer,AbortController,console:{error(){}},__handler:null};
  vm.createContext(context);new vm.Script(source+'\n__handler=handler;',{}).runInContext(context);
  const server=http.createServer((req,res)=>context.__handler(req,res));
@@ -205,4 +209,34 @@ test('existing owner, device enrollment and unauthenticated liveness behavior re
  const enrolled=await f.request('/enroll',{method:'POST',bearer:null,body:{invitation:'synthetic-valid-invitation'}});assert.equal(enrolled.body.enrolled,true);
  const polled=await f.request(`/devices/${deviceId}/poll?session=synthetic`,{bearer:'synthetic-device-token'});assert.equal(polled.status,200);
  const service=await f.request('/admin/devices');assert.equal(service.status,503);assert.equal(service.body.error.code,'SERVICE_GRANTS_INVALID');
+});
+
+const integrationToken='pci_v1_'+'i'.repeat(43);
+const integrationConfig=()=>({version:1,integrations:[{id:'kocre-http-test',tokenSha256:hash(integrationToken),expiresAt:'2099-01-01T00:00:00.000Z',policies:['kocre-health-diagnostics-v1']}]});
+const enrollmentContext={organizationId:'a9ebc7f9-45b4-4d6d-9b78-8b38b4557bc5',enrollmentId:'5dc2d5b2-ef94-49b7-8509-929152a57bd6'};
+test('actual HTTP integration entrypoint routes exact issue context and denies owner/public routes',async t=>{
+ const f=await fixture(t,{integrationConfiguration:integrationConfig()}),body={requestId,...enrollmentContext,invitationHash:hash('synthetic managed invite'),label:'QA computer',platform:'win32',expiresAt:Date.now()+60000};
+ const r=await f.request('/integrations/enrollments/issue',{method:'POST',bearer:integrationToken,body});assert.equal(r.status,200);assert.equal(r.cache,'no-store');
+ assert.equal(f.events.find(e=>e.kind==='integration_rpc').endpoint,'pc_integration_dispatch');
+ assert.equal(f.events.find(e=>e.kind==='integration_rpc').value.organizationId,body.organizationId);
+ for(const url of ['/admin/invite','/admin/call','/admin/revoke','/mcp/hub','/enroll','/enroll/managed'])assert.equal((await f.request(url,{method:'POST',bearer:integrationToken,body})).status,403,url);
+ assert.equal((await f.request('/integrations/enrollments/status',{method:'POST',body:enrollmentContext})).status,403,'static pcs_v1 cannot become an integration issuer');
+ assert.ok(!f.events.some(e=>['invite','enroll','call','revoke','owner_mcp'].includes(e.kind)));
+});
+test('invalid integration credentials never fall through to public enrollment',async t=>{
+ const expired=integrationConfig();expired.integrations[0].expiresAt='2000-01-01T00:00:00.000Z';const f=await fixture(t,{integrationConfiguration:expired});
+ for(const bearer of [integrationToken,'pci_v1_short','pci_v1_'+'u'.repeat(43)])assert.equal((await f.request('/enroll',{method:'POST',bearer,body:{invitation:'synthetic managed invite'}})).status,401);
+ assert.ok(!f.events.some(e=>e.kind==='enroll'||e.kind==='integration_rpc'));
+});
+test('actual HTTP protocol2 consume hashes handoff and never forwards raw invitation or a new secret',async t=>{
+ const f=await fixture(t,{integrationConfiguration:integrationConfig()}),invitation='h'.repeat(43);
+ const body={protocolVersion:2,invitation,...enrollmentContext,attemptId:requestId,deviceId,tokenHash:hash('saved-local-device-secret'),platform:'win32',hostname:'QA',capabilities:['system.health','system.info'],tools:[]};
+ const r=await f.request('/enroll/managed',{method:'POST',bearer:null,body});assert.equal(r.status,200);
+ const event=f.events.find(e=>e.kind==='integration_rpc');assert.equal(event.action,'consume');assert.equal(event.value.invitationHash,hash(invitation));assert.equal(event.value.tokenHash,body.tokenHash);
+ assert.ok(!JSON.stringify(event).includes(invitation));assert.ok(!Object.hasOwn(r.body,'token'));assert.ok(!f.events.some(e=>e.kind==='enroll'));
+});
+test('actual HTTP ambiguous managed write returns503 and exact request identity without backend detail',async t=>{
+ const f=await fixture(t,{integrationConfiguration:integrationConfig(),storeError:{code:'CONNECTION_DATABASE_TIMEOUT'}});
+ const r=await f.request('/integrations/enrollments/revoke',{method:'POST',bearer:integrationToken,body:{requestId,...enrollmentContext}});
+ assert.equal(r.status,503);assert.equal(r.body.effectOutcome,'unknown');assert.equal(r.body.requestId,requestId);assert.ok(!JSON.stringify(r).includes('PRIVATE_BACKEND_DETAIL'));
 });

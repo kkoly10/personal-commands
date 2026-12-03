@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "qualification": "Kocre managed enrollment installer recovery receipt",
+  "observedAt": "2026-12-03T08:03:09.675Z",
+  "sourceBaseline": "4c8fe0846e9e402f104846b35afeae16abf5321a",
+  "deviceId": "b970c562-243e-494b-a371-bc4b19c82b3b",
+  "hostname": "DESKTOP-GK1O0VJ",
+  "platform": "win32",
+  "scope": "Production PowerShell parser and enrollment receipt helpers extracted into a disposable fixture; not installer execution.",
+  "files": [
+    {
+      "path": "agent/scripts/install-windows-device.ps1",
+      "sha256": "7ec53f2f11402a21fcb9b685821998f8358d55b5d3b1b633058f489b3a428890"
+    },
+    {
+      "path": "agent/tests/windows-enrollment-fleet-recovery.test.mjs",
+      "sha256": "257576ce6ef591c6833af3f3649e57021992dbbbafc84608f53246abb1e1780d"
+    }
+  ],
+  "test": {
+    "path": "agent/tests/windows-enrollment-fleet-recovery.test.mjs",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "requestId": "f61ac16b-64fa-47c8-9116-93eb1e0e1f44",
+    "sessionId": "0b993d0f-fff5-4baa-b1dc-bc1188be50ba",
+    "durationMs": 1435,
+    "outputComplete": true,
+    "checks": [
+      "Production installer parses successfully in Windows PowerShell",
+      "Confirmed enrollment retains exact safe updater-resume command",
+      "Managed uncertain response offers only the exact same connection-file enrollment command",
+      "Apostrophes and spaces in owned paths are quoted literally",
+      "Legacy unknown enrollment does not gain retry permission",
+      "Native stderr and original child exit status survive capture",
+      "Failed native process creation cannot inherit stale success"
+    ]
+  },
+  "effects": {
+    "installedRuntimeChanged": false,
+    "scheduledTasksChanged": false,
+    "endpointCredentialsChanged": false,
+    "localControlsChanged": false,
+    "foregroundUiUsed": false
+  },
+  "remaining": [
+    "Managed protocol DPAPI and full Windows endpoint tests require separate native qualification",
+    "NSIS candidate compilation and publisher signing are not qualified here",
+    "Fresh Windows installation, reboot, updates and uninstall are not qualified here"
+  ]
+}
